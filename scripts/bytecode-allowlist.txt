@@ -1,0 +1,18 @@
+# 字节码差分允许清单（scripts/bytecode-diff.sh --allow 使用）
+#
+# 只放行“已人工确认行为等价”的方法级 DIFF；缺失/新增方法、字段差异不会被放行。
+# 新增条目必须写清等价理由，禁止为了让门禁变绿而直接加。
+#
+# 格式: 类名#方法名+描述符（与 javap -s 的描述符一致）
+
+# 重写时删除了纯死的局部变量计算（原版算完后未使用）
+com.corrodinggames.rts.gameFramework.ui.StatsHistoryChart#drawChart(Lio/github/rwx/geometry/Rect;Lio/github/rwx/geometry/Rect;FZZ)V
+
+# 把 Rect.c() 提出循环、并合并了等价的空值分支；getter 无副作用
+com.corrodinggames.rts.gameFramework.ui.StatsHistoryChart#drawTeamStatsChart(Lcom/corrodinggames/rts/gameFramework/graphics/GraphicsEngine;Lcom/corrodinggames/rts/gameFramework/StatisticType;Lcom/corrodinggames/rts/gameFramework/statistics/ValueDisplayMode;Lio/github/rwx/geometry/Rect;)V
+
+# 把 double 表达式提前存入局部变量（dstore/dload），求值顺序不影响结果
+com.corrodinggames.rts.gameFramework.mod.ModInfo#getMemoryUsageString()Ljava/lang/String;
+
+# ifne 改写为 ifeq + goto，条件取反但跳转语义相同
+com.corrodinggames.rts.game.units.custom.price.UnitPrice#b(Lcom/corrodinggames/rts/game/units/custom/CustomUnitConfig;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/price/UnitPrice;

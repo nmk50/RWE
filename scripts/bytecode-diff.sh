@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # bytecode-diff.sh —— 归一化 javap 字节码差分原型
 #
-# 用法: scripts/bytecode-diff.sh <原版classes目录> <新版classes目录> <全限定类名>...
+# 用法: scripts/bytecode-diff.sh [--allow <清单文件>] <原版classes目录> <新版classes目录> <全限定类名>...
 #
+# 允许清单格式: 每行 "类名#方法名+描述符"，例如
+#   com.foo.Bar#update(J)V
+# 只对方法级 DIFF 生效；缺失/新增方法、字段差异永远不会被放行。
 # 归一化内容:
 #   - 去掉行号表、局部变量表、常量池索引、指令偏移、跳转目标偏移
 #   - 归一化 invokedynamic 引导序号、lambda$/access$ 合成方法编号
@@ -16,9 +19,30 @@
 # 退出码: 0=无差异, 1=有差异, 2=用法/JDK 错误
 set -uo pipefail
 
-orig_dir=${1:?用法: $0 <原版classes目录> <新版classes目录> <全限定类名>...}
-new_dir=${2:?用法: $0 <原版classes目录> <新版classes目录> <全限定类名>...}
-shift 2
+allow_file=${ALLOW_FILE:-}
+positional=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --allow)
+      allow_file=${2:?--allow 需要一个清单文件}
+      shift 2
+      ;;
+    *)
+      positional+=("$1")
+      shift
+      ;;
+  esac
+done
+
+[ ${#positional[@]} -ge 3 ] || {
+  echo "用法: $0 [--allow <清单文件>] <原版classes目录> <新版classes目录> <全限定类名>..." >&2
+  exit 2
+}
+orig_dir=${positional[0]}
+new_dir=${positional[1]}
+classes=("${positional[@]:2}")
+
+[ -z "$allow_file" ] || [ -f "$allow_file" ] || { echo "bytecode-diff: 找不到允许清单 $allow_file" >&2; exit 2; }
 
 if [ -n "${JAVAP:-}" ]; then
   javap_bin=$JAVAP
@@ -95,11 +119,12 @@ normalize() {
 status=0
 overall_methods=0
 overall_diff=0
+overall_allowed=0
 overall_missing=0
 overall_extra=0
 overall_fields=0
 
-for cls in "$@"; do
+for cls in "${classes[@]}"; do
   normalize "$orig_dir" "$cls" > "$tmp/orig.txt"
   normalize "$new_dir" "$cls" > "$tmp/new.txt"
 
@@ -117,7 +142,18 @@ for cls in "$@"; do
     continue
   fi
 
-  awk -v cls="$cls" '
+  awk -v cls="$cls" -v allowfile="$allow_file" '
+    BEGIN {
+      if (allowfile != "") {
+        while ((getline line < allowfile) > 0) {
+          if (line ~ /^[ \t]*#/ || line ~ /^[ \t]*$/) continue
+          gsub(/[ \t\r]+$/, "", line)
+          p=index(line, "#")
+          if (p > 1) allowed[substr(line, 1, p-1) "#" substr(line, p+1)]=1
+        }
+        close(allowfile)
+      }
+    }
     FILENAME==ARGV[1] {
       if ($0 ~ /^MEMBER /) {
         rec=substr($0, 8)
@@ -148,31 +184,37 @@ for cls in "$@"; do
       d=0; m=0; e=0; fd=0
       for (h in bmethod) {
         if (!(h in cmethod)) { m++; print "  MISSING " disp[h] }
-        else if (bblock[h] != cblock[h]) { d++; print "  DIFF " disp[h] }
+        else if (bblock[h] != cblock[h]) {
+          split(h, hp, " ")
+          k2 = cls "#" hp[2] hp[3]
+          if (k2 in allowed) { al++; print "  ALLOWED " disp[h] }
+          else { d++; print "  DIFF " disp[h] }
+        }
       }
       for (h in cmethod) if (!(h in bmethod)) { e++; print "  EXTRA " cdisp[h] }
       for (f in bfield) if (!(f in cfield)) fd++
       for (f in cfield) if (!(f in bfield)) fd++
-      printf "SUMMARY %d %d %d %d %d\n", bmcount+0, d, m, e, fd
+      printf "SUMMARY %d %d %d %d %d %d\n", bmcount+0, d, m, e, fd, al
     }
   ' "$tmp/orig.txt" "$tmp/new.txt" > "$tmp/report.txt"
 
   summary=$(grep '^SUMMARY ' "$tmp/report.txt" | head -1)
-  read -r _ tm td tmiss textra tfields <<< "$summary"
+  read -r _ tm td tmiss textra tfields tallowed <<< "$summary"
   overall_methods=$((overall_methods + tm))
   overall_diff=$((overall_diff + td))
+  overall_allowed=$((overall_allowed + tallowed))
   overall_missing=$((overall_missing + tmiss))
   overall_extra=$((overall_extra + textra))
   overall_fields=$((overall_fields + tfields))
 
   echo "class $cls"
   grep -v '^SUMMARY ' "$tmp/report.txt" | sed 's/^/  /'
-  echo "  方法总数=$tm 字节码差异=$td 缺失=$tmiss 新增=$textra 字段差异=$tfields"
+  echo "  方法总数=$tm 字节码差异=$td 允许=$tallowed 缺失=$tmiss 新增=$textra 字段差异=$tfields"
   if [ "$td" -gt 0 ] || [ "$tmiss" -gt 0 ] || [ "$textra" -gt 0 ] || [ "$tfields" -gt 0 ]; then
     status=1
   fi
 done
 
 echo
-echo "合计: 方法 $overall_methods / 字节码差异 $overall_diff / 缺失 $overall_missing / 新增 $overall_extra / 字段差异 $overall_fields"
+echo "合计: 方法 $overall_methods / 字节码差异 $overall_diff / 允许 $overall_allowed / 缺失 $overall_missing / 新增 $overall_extra / 字段差异 $overall_fields"
 exit $status

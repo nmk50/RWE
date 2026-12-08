@@ -446,7 +446,8 @@ public class StatsHistoryChart {
                 cursor = "_";
             }
 
-            // 用空格补齐到原长度，保证右侧数值列不会随揭示进度左右晃动
+            // 用空格补齐到原长度，保证右侧数值列不会随揭示进度左右晃动；
+            // 原版两处偏移都用 leftTextPaint 取宽度（两个 Paint 字号相同），保持一致
             gameEngine.renderGraphicsEngine.a(
                     name.substring(0, clampedChars) + cursor
                             + Utility.repeat(" ", (name.length() + cursor.length()) - clampedChars),
@@ -456,7 +457,7 @@ public class StatsHistoryChart {
 
             gameEngine.renderGraphicsEngine.a(
                     valueText,
-                    rightEdge + (8.0f * this.rightTextPaint.k()),
+                    rightEdge + (8.0f * this.leftTextPaint.k()),
                     y,
                     this.rightTextPaint);
 
