@@ -89,7 +89,7 @@ public abstract class BaseUnit extends SizedObject {
             this.isHidden = false;
         }
         bE.remove(this);
-        a.b(this);
+        a.queueRemove(this);
         GameEngine engine = GameEngine.getInstance();
         engine.unitSpatialIndex.a(this);
         if (engine.gameUI != null) engine.gameUI.deselectUnit(this);
@@ -99,7 +99,7 @@ public abstract class BaseUnit extends SizedObject {
         if (!transaction.equals(this.pendingPortalTransfer)) return;
         this.pendingPortalTransfer = null;
         if (!bE.contains(this)) bE.add(this);
-        a.a(this);
+        a.queueAdd(this);
         if (!this.isHidden && this.team != null) {
             this.team.teamStatistics.a(this);
             this.isHidden = true;
@@ -111,7 +111,7 @@ public abstract class BaseUnit extends SizedObject {
         registerTransferObject();
         this.isHighlighted = true;
         bE.add(this);
-        a.a(this);
+        a.queueAdd(this);
         PlayerTeam.c(this);
         GameEngine.getInstance().unitSpatialIndex.a(this);
     }
@@ -127,7 +127,7 @@ public abstract class BaseUnit extends SizedObject {
         }
         this.pendingPortalTransfer = "disposed";
         bE.remove(this);
-        a.b(this);
+        a.queueRemove(this);
         GameEngine engine = GameEngine.getInstance();
         engine.unitSpatialIndex.a(this);
         if (engine.gameUI != null) engine.gameUI.deselectUnit(this);
@@ -552,7 +552,7 @@ public abstract class BaseUnit extends SizedObject {
         if (!z) {
             this.isHighlighted = true;
             bE.add(this);
-            a.a(this);
+            a.queueAdd(this);
         }
         this.timeAliveStamp = GameEngine.getInstance().gameTimeMillis;
         this.unitType = r();
@@ -704,13 +704,13 @@ public abstract class BaseUnit extends SizedObject {
 
     /* JADX INFO: renamed from: bF */
     public static TransactionalArrayList<BaseUnit> getGlobalUnitList() {
-        a.a();
+        a.commit();
         return a;
     }
 
     /** 提交全局单位列表的待处理增删（事务式列表的 flush）。 */
     public static void bG() {
-        a.a();
+        a.commit();
     }
 
     /* JADX INFO: renamed from: bH */
@@ -1067,7 +1067,7 @@ public abstract class BaseUnit extends SizedObject {
         PlayerTeam.a(this);
         if (this.isHighlighted) {
             bE.remove(this);
-            a.b(this);
+            a.queueRemove(this);
         }
         GameEngine.getInstance().gameUI.deselectUnit(this);
         super.remove();

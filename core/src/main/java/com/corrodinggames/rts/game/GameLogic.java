@@ -1542,7 +1542,7 @@ public class GameLogic extends GameEngine {
         // 3) 更新所有 GameObject；使用快照数组，避免遍历时集合被修改。
         BaseUnit.getGlobalUnitList();
         TransactionalArrayList objects = GameObject.dK();
-        Object[] objectSnapshot = objects.b();
+        Object[] objectSnapshot = objects.backingArray();
         int objectCount = objects.size();
         boolean networkedOrReplay = isInNetworkOrReplay();
         for (int index = 0; index < objectCount; index++) {

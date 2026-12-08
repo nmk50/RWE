@@ -787,7 +787,7 @@ public class Minimap {
             }
 
             int previewCount = 0;
-            Object[] previews = BuildPreview.activePreviews.b();
+            Object[] previews = BuildPreview.activePreviews.backingArray();
             int previewSize = BuildPreview.activePreviews.size();
             for (int index = 0; index < previewSize; index++) {
                 BuildPreview preview = (BuildPreview) previews[index];
@@ -800,7 +800,7 @@ public class Minimap {
                 previewPaint.a((float) pointSize);
                 LineDrawer previewDrawer = getLineDrawer(previewCount, previewPaint);
 
-                Object[] previewsForDraw = BuildPreview.activePreviews.b();
+                Object[] previewsForDraw = BuildPreview.activePreviews.backingArray();
                 int previewSizeForDraw = BuildPreview.activePreviews.size();
                 for (int index = 0; index < previewSizeForDraw; index++) {
                     BuildPreview preview = (BuildPreview) previewsForDraw[index];
@@ -856,7 +856,7 @@ public class Minimap {
         }
 
         // 吸附型建造预览（建造形态走队列坐标，不在这里）
-        Object[] previews = BuildPreview.activePreviews.b();
+        Object[] previews = BuildPreview.activePreviews.backingArray();
         int previewSize = BuildPreview.activePreviews.size();
         for (int index = 0; index < previewSize; index++) {
             BuildPreview preview = (BuildPreview) previews[index];

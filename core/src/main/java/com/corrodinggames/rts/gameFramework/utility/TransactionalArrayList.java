@@ -4,71 +4,92 @@ import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.util.*;
 
-/* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.utility.o */
-/* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/utility/o.class */
-public final class TransactionalArrayList<T> extends AbstractList<T> implements Serializable, Cloneable, RandomAccess {
-    /* JADX INFO: renamed from: c */
+/**
+ * 事务式数组列表。
+ *
+ * <p>遍历期间不直接修改底层数组，而是把增删记录到 {@link #pendingOperations}，
+ * 由 {@link #commit()} 统一应用。这样调用方可以在迭代过程中安全地“标记”增删，
+ * 避免 {@link java.util.ConcurrentModificationException}，同时把同一帧内的
+ * 多次修改合并成一次结构变更。
+ *
+ * <p>{@link #completedOperations} 保存已经提交过的操作记录对象，供后续复用，
+ * 减少热路径上的临时对象分配；待处理操作少于 100 条时才会回收。
+ */
+public final class TransactionalArrayList<T> extends AbstractList<T>
+        implements Serializable, Cloneable, RandomAccess {
+
+    /** 当前元素数量，同时也是下一个可写入位置。 */
     public int size;
 
-    /* JADX INFO: renamed from: a */
+    /** 尚未提交的增删操作。 */
     public FastArrayList<ListOperationEntry> pendingOperations = new FastArrayList();
 
-    /* JADX INFO: renamed from: b */
+    /** 已提交、可复用的操作记录对象。 */
     public FastArrayList<ListOperationEntry> completedOperations = new FastArrayList();
 
-    /* JADX INFO: renamed from: d */
+    /** 元素存储；容量可能大于 {@link #size}。 */
     transient Object[] elements = EmptyArrays.EMPTY_OBJECT;
 
-    static /* synthetic */ int e(TransactionalArrayList transactionalArrayList) {
-        return transactionalArrayList.modCount;
+    /** 读取 {@code modCount}，供迭代器做 fail-fast 检查。 */
+    static int modCountOf(TransactionalArrayList list) {
+        return list.modCount;
     }
 
-    static /* synthetic */ int d(TransactionalArrayList transactionalArrayList) {
-        int i = transactionalArrayList.modCount + 1;
-        transactionalArrayList.modCount = i;
-        return i;
+    /** 递增并返回 {@code modCount}。 */
+    static int incrementModCount(TransactionalArrayList list) {
+        int modCount = list.modCount + 1;
+        list.modCount = modCount;
+        return modCount;
     }
 
-    public void a(Object obj) {
-        ListOperationEntry listOperationEntry;
+    /** 排队一次新增；真正写入要等到 {@link #commit()}。 */
+    public void queueAdd(Object value) {
+        ListOperationEntry entry;
         if (this.completedOperations.size != 0) {
-            listOperationEntry = (ListOperationEntry) this.completedOperations.b();
+            entry = (ListOperationEntry) this.completedOperations.b();
         } else {
-            listOperationEntry = new ListOperationEntry();
+            entry = new ListOperationEntry();
         }
-        listOperationEntry.operation = ListOperation.add;
-        listOperationEntry.value = obj;
-        this.pendingOperations.add(listOperationEntry);
+        entry.operation = ListOperation.add;
+        entry.value = value;
+        this.pendingOperations.add(entry);
     }
 
-    public void b(Object obj) {
-        ListOperationEntry listOperationEntry;
+    /** 排队一次删除；按对象引用匹配，真正删除要等到 {@link #commit()}。 */
+    public void queueRemove(Object value) {
+        ListOperationEntry entry;
         if (this.completedOperations.size != 0) {
-            listOperationEntry = (ListOperationEntry) this.completedOperations.b();
+            entry = (ListOperationEntry) this.completedOperations.b();
         } else {
-            listOperationEntry = new ListOperationEntry();
+            entry = new ListOperationEntry();
         }
-        listOperationEntry.operation = ListOperation.remove;
-        listOperationEntry.value = obj;
-        this.pendingOperations.add(listOperationEntry);
+        entry.operation = ListOperation.remove;
+        entry.value = value;
+        this.pendingOperations.add(entry);
     }
 
-    public void a() {
+    /**
+     * 按顺序应用所有待处理操作。
+     *
+     * <p>即使没有待处理操作也会递增一次 {@code modCount}；这是原有行为，
+     * 调用方依赖它让活跃迭代器在下一次访问时感知到结构变化。
+     */
+    public void commit() {
         this.modCount++;
         if (this.pendingOperations.size != 0) {
-            for (ListOperationEntry listOperationEntry : this.pendingOperations) {
-                if (listOperationEntry.operation == ListOperation.add) {
-                    Object obj = listOperationEntry.value;
-                    if (obj == null) {
+            for (ListOperationEntry entry : this.pendingOperations) {
+                if (entry.operation == ListOperation.add) {
+                    Object value = entry.value;
+                    if (value == null) {
                         throw new RuntimeException("Trying to insert null into array");
                     }
-                    add(obj);
-                } else if (listOperationEntry.operation == ListOperation.remove) {
-                    remove(listOperationEntry.value);
+                    add(value);
+                } else if (entry.operation == ListOperation.remove) {
+                    remove(entry.value);
                 } else {
-                    throw new RuntimeException("Unknown operationType:" + listOperationEntry.operation);
+                    throw new RuntimeException("Unknown operationType:" + entry.operation);
                 }
-                listOperationEntry.value = null;
+                entry.value = null;
             }
             if (this.pendingOperations.size() < 100) {
                 this.completedOperations.addAll(this.pendingOperations);
@@ -77,103 +98,106 @@ public final class TransactionalArrayList<T> extends AbstractList<T> implements 
         }
     }
 
-    public Object[] b() {
+    /** 直接返回底层数组；调用方只能读取前 {@link #size} 个元素。 */
+    public Object[] backingArray() {
         return this.elements;
     }
 
     @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean add(Object obj) {
-        Object[] objArr = this.elements;
-        int i = this.size;
-        if (i == objArr.length) {
-            Object[] objArr2 = new Object[i + (i < 6 ? 12 : i >> 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            objArr = objArr2;
-            this.elements = objArr2;
+    public boolean add(Object value) {
+        Object[] array = this.elements;
+        int count = this.size;
+        if (count == array.length) {
+            Object[] grown = new Object[count + (count < 6 ? 12 : count >> 1)];
+            System.arraycopy(array, 0, grown, 0, count);
+            array = grown;
+            this.elements = grown;
         }
-        objArr[i] = obj;
-        this.size = i + 1;
+        array[count] = value;
+        this.size = count + 1;
         this.modCount++;
         return true;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public void add(int i, Object obj) {
-        Object[] objArr = this.elements;
-        int i2 = this.size;
-        if (i > i2 || i < 0) {
-            a(i, i2);
+    public void add(int index, Object value) {
+        Object[] array = this.elements;
+        int count = this.size;
+        if (index > count || index < 0) {
+            indexOutOfBounds(index, count);
         }
-        if (i2 < objArr.length) {
-            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+        if (count < array.length) {
+            System.arraycopy(array, index, array, index + 1, count - index);
         } else {
-            Object[] objArr2 = new Object[a(i2)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            System.arraycopy(objArr, i, objArr2, i + 1, i2 - i);
-            objArr = objArr2;
-            this.elements = objArr2;
+            Object[] grown = new Object[capacityFor(count)];
+            System.arraycopy(array, 0, grown, 0, index);
+            System.arraycopy(array, index, grown, index + 1, count - index);
+            array = grown;
+            this.elements = grown;
         }
-        objArr[i] = obj;
-        this.size = i2 + 1;
+        array[index] = value;
+        this.size = count + 1;
         this.modCount++;
     }
 
-    private static int a(int i) {
-        return i + (i < 6 ? 12 : i >> 1);
+    /** 计算扩容后的容量：小表一次多加 12 个槽位，大表按 1.5 倍增长。 */
+    private static int capacityFor(int currentSize) {
+        return currentSize + (currentSize < 6 ? 12 : currentSize >> 1);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public boolean addAll(Collection collection) {
-        Object[] array = collection.toArray();
-        int length = array.length;
-        if (length == 0) {
+        Object[] added = collection.toArray();
+        int addedCount = added.length;
+        if (addedCount == 0) {
             return false;
         }
-        Object[] objArr = this.elements;
-        int i = this.size;
-        int i2 = i + length;
-        if (i2 > objArr.length) {
-            Object[] objArr2 = new Object[a(i2 - 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            objArr = objArr2;
-            this.elements = objArr2;
+        Object[] array = this.elements;
+        int count = this.size;
+        int newSize = count + addedCount;
+        if (newSize > array.length) {
+            Object[] grown = new Object[capacityFor(newSize - 1)];
+            System.arraycopy(array, 0, grown, 0, count);
+            array = grown;
+            this.elements = grown;
         }
-        System.arraycopy(array, 0, objArr, i, length);
-        this.size = i2;
+        System.arraycopy(added, 0, array, count, addedCount);
+        this.size = newSize;
         this.modCount++;
         return true;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public boolean addAll(int i, Collection collection) {
-        int i2 = this.size;
-        if (i > i2 || i < 0) {
-            a(i, i2);
+    public boolean addAll(int index, Collection collection) {
+        int count = this.size;
+        if (index > count || index < 0) {
+            indexOutOfBounds(index, count);
         }
-        Object[] array = collection.toArray();
-        int length = array.length;
-        if (length == 0) {
+        Object[] added = collection.toArray();
+        int addedCount = added.length;
+        if (addedCount == 0) {
             return false;
         }
-        Object[] objArr = this.elements;
-        int i3 = i2 + length;
-        if (i3 <= objArr.length) {
-            System.arraycopy(objArr, i, objArr, i + length, i2 - i);
+        Object[] array = this.elements;
+        int newSize = count + addedCount;
+        if (newSize <= array.length) {
+            System.arraycopy(array, index, array, index + addedCount, count - index);
         } else {
-            Object[] objArr2 = new Object[a(i3 - 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            System.arraycopy(objArr, i, objArr2, i + length, i2 - i);
-            objArr = objArr2;
-            this.elements = objArr2;
+            Object[] grown = new Object[capacityFor(newSize - 1)];
+            System.arraycopy(array, 0, grown, 0, index);
+            System.arraycopy(array, index, grown, index + addedCount, count - index);
+            array = grown;
+            this.elements = grown;
         }
-        System.arraycopy(array, 0, objArr, i, length);
-        this.size = i3;
+        System.arraycopy(added, 0, array, index, addedCount);
+        this.size = newSize;
         this.modCount++;
         return true;
     }
 
-    static IndexOutOfBoundsException a(int i, int i2) {
-        throw new IndexOutOfBoundsException("Invalid index " + i + ", size is " + i2);
+    /** 构造并抛出带下标的越界异常。 */
+    static IndexOutOfBoundsException indexOutOfBounds(int index, int size) {
+        throw new IndexOutOfBoundsException("Invalid index " + index + ", size is " + size);
     }
 
     @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -186,22 +210,23 @@ public final class TransactionalArrayList<T> extends AbstractList<T> implements 
         }
     }
 
+    @Override
     public Object clone() {
         try {
-            TransactionalArrayList transactionalArrayList = (TransactionalArrayList) super.clone();
-            transactionalArrayList.elements = (Object[]) this.elements.clone();
-            return transactionalArrayList;
+            TransactionalArrayList copy = (TransactionalArrayList) super.clone();
+            copy.elements = (Object[]) this.elements.clone();
+            return copy;
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();
         }
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public T get(int i) {
-        if (i >= this.size) {
-            a(i, this.size);
+    public T get(int index) {
+        if (index >= this.size) {
+            indexOutOfBounds(index, this.size);
         }
-        return (T) this.elements[i];
+        return (T) this.elements[index];
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -215,19 +240,19 @@ public final class TransactionalArrayList<T> extends AbstractList<T> implements 
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean contains(Object obj) {
-        Object[] objArr = this.elements;
-        int i = this.size;
-        if (obj != null) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (obj.equals(objArr[i2])) {
+    public boolean contains(Object target) {
+        Object[] array = this.elements;
+        int count = this.size;
+        if (target != null) {
+            for (int i = 0; i < count; i++) {
+                if (target.equals(array[i])) {
                     return true;
                 }
             }
             return false;
         }
-        for (int i3 = 0; i3 < i; i3++) {
-            if (objArr[i3] == null) {
+        for (int i = 0; i < count; i++) {
+            if (array[i] == null) {
                 return true;
             }
         }
@@ -235,83 +260,83 @@ public final class TransactionalArrayList<T> extends AbstractList<T> implements 
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public int indexOf(Object obj) {
-        Object[] objArr = this.elements;
-        int i = this.size;
-        if (obj != null) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (obj.equals(objArr[i2])) {
-                    return i2;
-                }
-            }
-            return -1;
-        }
-        for (int i3 = 0; i3 < i; i3++) {
-            if (objArr[i3] == null) {
-                return i3;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public int lastIndexOf(Object obj) {
-        Object[] objArr = this.elements;
-        if (obj != null) {
-            for (int i = this.size - 1; i >= 0; i--) {
-                if (obj.equals(objArr[i])) {
+    public int indexOf(Object target) {
+        Object[] array = this.elements;
+        int count = this.size;
+        if (target != null) {
+            for (int i = 0; i < count; i++) {
+                if (target.equals(array[i])) {
                     return i;
                 }
             }
             return -1;
         }
-        for (int i2 = this.size - 1; i2 >= 0; i2--) {
-            if (objArr[i2] == null) {
-                return i2;
+        for (int i = 0; i < count; i++) {
+            if (array[i] == null) {
+                return i;
             }
         }
         return -1;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public T remove(int i) {
-        Object[] objArr = this.elements;
-        int i2 = this.size;
-        if (i >= i2) {
-            a(i, i2);
+    public int lastIndexOf(Object target) {
+        Object[] array = this.elements;
+        if (target != null) {
+            for (int i = this.size - 1; i >= 0; i--) {
+                if (target.equals(array[i])) {
+                    return i;
+                }
+            }
+            return -1;
         }
-        Object obj = objArr[i];
-        int i3 = i2 - 1;
-        System.arraycopy(objArr, i + 1, objArr, i, i3 - i);
-        objArr[i3] = null;
-        this.size = i3;
+        for (int i = this.size - 1; i >= 0; i--) {
+            if (array[i] == null) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public T remove(int index) {
+        Object[] array = this.elements;
+        int count = this.size;
+        if (index >= count) {
+            indexOutOfBounds(index, count);
+        }
+        T removed = (T) array[index];
+        int newSize = count - 1;
+        System.arraycopy(array, index + 1, array, index, newSize - index);
+        array[newSize] = null;
+        this.size = newSize;
         this.modCount++;
-        return (T) obj;
+        return removed;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean remove(Object obj) {
-        Object[] objArr = this.elements;
-        int i = this.size;
-        if (obj != null) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (obj.equals(objArr[i2])) {
-                    int i3 = i - 1;
-                    System.arraycopy(objArr, i2 + 1, objArr, i2, i3 - i2);
-                    objArr[i3] = null;
-                    this.size = i3;
+    public boolean remove(Object target) {
+        Object[] array = this.elements;
+        int count = this.size;
+        if (target != null) {
+            for (int i = 0; i < count; i++) {
+                if (target.equals(array[i])) {
+                    int newSize = count - 1;
+                    System.arraycopy(array, i + 1, array, i, newSize - i);
+                    array[newSize] = null;
+                    this.size = newSize;
                     this.modCount++;
                     return true;
                 }
             }
             return false;
         }
-        for (int i4 = 0; i4 < i; i4++) {
-            if (objArr[i4] == null) {
-                int i5 = i - 1;
-                System.arraycopy(objArr, i4 + 1, objArr, i4, i5 - i4);
-                objArr[i5] = null;
-                this.size = i5;
+        for (int i = 0; i < count; i++) {
+            if (array[i] == null) {
+                int newSize = count - 1;
+                System.arraycopy(array, i + 1, array, i, newSize - i);
+                array[newSize] = null;
+                this.size = newSize;
                 this.modCount++;
                 return true;
             }
@@ -320,115 +345,114 @@ public final class TransactionalArrayList<T> extends AbstractList<T> implements 
     }
 
     @Override // java.util.AbstractList
-    protected void removeRange(int i, int i2) {
-        if (i == i2) {
+    protected void removeRange(int fromIndex, int toIndex) {
+        if (fromIndex == toIndex) {
             return;
         }
-        Object[] objArr = this.elements;
-        int i3 = this.size;
-        if (i >= i3) {
-            throw new IndexOutOfBoundsException("fromIndex " + i + " >= size " + this.size);
+        Object[] array = this.elements;
+        int count = this.size;
+        if (fromIndex >= count) {
+            throw new IndexOutOfBoundsException("fromIndex " + fromIndex + " >= size " + this.size);
         }
-        if (i2 > i3) {
-            throw new IndexOutOfBoundsException("toIndex " + i2 + " > size " + this.size);
+        if (toIndex > count) {
+            throw new IndexOutOfBoundsException("toIndex " + toIndex + " > size " + this.size);
         }
-        if (i > i2) {
-            throw new IndexOutOfBoundsException("fromIndex " + i + " > toIndex " + i2);
+        if (fromIndex > toIndex) {
+            throw new IndexOutOfBoundsException("fromIndex " + fromIndex + " > toIndex " + toIndex);
         }
-        System.arraycopy(objArr, i2, objArr, i, i3 - i2);
-        int i4 = i2 - i;
-        Arrays.fill(objArr, i3 - i4, i3, (Object) null);
-        this.size = i3 - i4;
+        System.arraycopy(array, toIndex, array, fromIndex, count - toIndex);
+        int removedCount = toIndex - fromIndex;
+        Arrays.fill(array, count - removedCount, count, (Object) null);
+        this.size = count - removedCount;
         this.modCount++;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public Object set(int i, Object obj) {
-        Object[] objArr = this.elements;
-        if (i >= this.size) {
-            a(i, this.size);
+    public Object set(int index, Object value) {
+        Object[] array = this.elements;
+        if (index >= this.size) {
+            indexOutOfBounds(index, this.size);
         }
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        return obj2;
+        Object previous = array[index];
+        array[index] = value;
+        return previous;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public Object[] toArray() {
-        int i = this.size;
-        Object[] objArr = new Object[i];
-        System.arraycopy(this.elements, 0, objArr, 0, i);
-        return objArr;
+        int count = this.size;
+        Object[] copy = new Object[count];
+        System.arraycopy(this.elements, 0, copy, 0, count);
+        return copy;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public Object[] toArray(Object[] objArr) {
-        int i = this.size;
-        if (objArr.length < i) {
-            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+    public Object[] toArray(Object[] target) {
+        int count = this.size;
+        if (target.length < count) {
+            target = (Object[]) Array.newInstance(target.getClass().getComponentType(), count);
         }
-        System.arraycopy(this.elements, 0, objArr, 0, i);
-        if (objArr.length > i) {
-            objArr[i] = null;
+        System.arraycopy(this.elements, 0, target, 0, count);
+        if (target.length > count) {
+            target[count] = null;
         }
-        return objArr;
+        return target;
     }
 
     @Override
-    // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
     public Iterator iterator() {
         return new TransactionalListIterator(this);
     }
 
     @Override // java.util.AbstractList, java.util.Collection, java.util.List
     public int hashCode() {
-        Object[] objArr = this.elements;
-        int iHashCode = 1;
-        int i = this.size;
-        for (int i2 = 0; i2 < i; i2++) {
-            Object obj = objArr[i2];
-            iHashCode = (31 * iHashCode) + (obj == null ? 0 : obj.hashCode());
+        Object[] array = this.elements;
+        int hash = 1;
+        int count = this.size;
+        for (int i = 0; i < count; i++) {
+            Object value = array[i];
+            hash = (31 * hash) + (value == null ? 0 : value.hashCode());
         }
-        return iHashCode;
+        return hash;
     }
 
     @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public boolean equals(Object obj) {
-        if (obj == this) {
+    public boolean equals(Object other) {
+        if (other == this) {
             return true;
         }
-        if (!(obj instanceof List)) {
+        if (!(other instanceof List)) {
             return false;
         }
-        List list = (List) obj;
-        int i = this.size;
-        if (list.size() != i) {
+        List list = (List) other;
+        int count = this.size;
+        if (list.size() != count) {
             return false;
         }
-        Object[] objArr = this.elements;
+        Object[] array = this.elements;
         if (list instanceof RandomAccess) {
-            for (int i2 = 0; i2 < i; i2++) {
-                Object obj2 = objArr[i2];
-                Object obj3 = list.get(i2);
-                if (obj2 == null) {
-                    if (obj3 != null) {
+            for (int i = 0; i < count; i++) {
+                Object value = array[i];
+                Object otherValue = list.get(i);
+                if (value == null) {
+                    if (otherValue != null) {
                         return false;
                     }
-                } else if (!obj2.equals(obj3)) {
+                } else if (!value.equals(otherValue)) {
                     return false;
                 }
             }
             return true;
         }
-        Iterator it = list.iterator();
-        for (int i3 = 0; i3 < i; i3++) {
-            Object obj4 = objArr[i3];
-            Object next = it.next();
-            if (obj4 == null) {
-                if (next != null) {
+        Iterator iterator = list.iterator();
+        for (int i = 0; i < count; i++) {
+            Object value = array[i];
+            Object otherValue = iterator.next();
+            if (value == null) {
+                if (otherValue != null) {
                     return false;
                 }
-            } else if (!obj4.equals(next)) {
+            } else if (!value.equals(otherValue)) {
                 return false;
             }
         }

@@ -162,7 +162,7 @@ public class BuildPreview {
     public BuildPreview() {
         // 构造即入表；a() 提交本次事务（把新增项并入底层数组）
         activePreviews.add(this);
-        activePreviews.a();
+        activePreviews.commit();
     }
 
     static {
@@ -189,13 +189,13 @@ public class BuildPreview {
         while (iterator.hasNext()) {
             iterator.next().update(delta);
         }
-        activePreviews.a();
+        activePreviews.commit();
     }
 
     /** 绘制全部预览（使用事务列表的快照数组，避免绘制期间结构变化）。 */
     /* JADX INFO: renamed from: b */
     public static void drawAll(float delta) {
-        Object[] snapshot = activePreviews.b();
+        Object[] snapshot = activePreviews.backingArray();
         int count = activePreviews.size();
         for (int index = 0; index < count; index++) {
             ((BuildPreview) snapshot[index]).draw(delta);
@@ -357,7 +357,7 @@ public class BuildPreview {
 
         if (shouldRemove) {
             this.isDead = true;
-            activePreviews.b(this);
+            activePreviews.queueRemove(this);
         }
     }
 
