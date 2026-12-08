@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 #
-# verify-surface.sh —— 校验反编译代码重写后"对外接口面"没有变化
+# verify-surface.sh —— 校验反编译代码重写后的偏好键接口面
+#
+# 注意: 方法/字段的签名比对已由 scripts/verify-api.sh 取代（基于 javap，
+#       能识别字段类型、可见性与 static/final 变化）；本脚本保留偏好键检查。
 #
 # 用法:
 #   scripts/verify-surface.sh <新文件> [<新文件> ...]
