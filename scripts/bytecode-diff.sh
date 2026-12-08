@@ -16,6 +16,8 @@
 #   SLOTS=1     忽略局部变量槽位编号（用于区分“槽位重排”噪声）
 #   SYMBOLS=1   只比较语义符号：字段/方法/类引用、常量、条件跳转与返回；
 #               忽略 load/store/算术/栈操作，用于在大批量里快速找“换了目标”的改动
+#   NONAMES=1   比较时忽略方法/字段名（只保留 Method/Field/InterfaceMethod 标记），
+#               用于重命名后验证方法体是否仍然等价
 #   DUMP_DIR=…  把归一化后的文本保存到该目录，便于人工看 diff
 #
 # 退出码: 0=无差异, 1=有差异, 2=用法/JDK 错误
@@ -64,7 +66,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 normalize() {
-  "$javap_bin" -p -c -s -classpath "$1" "$2" 2>/dev/null | awk -v slots="${SLOTS:-0}" -v symbols="${SYMBOLS:-0}" '
+  "$javap_bin" -p -c -s -classpath "$1" "$2" 2>/dev/null | awk -v slots="${SLOTS:-0}" -v symbols="${SYMBOLS:-0}" -v nonames="${NONAMES:-0}" '
     BEGIN { sw=0 }
     /^Compiled from/ { next }
     /^[^ \t]/ {
@@ -85,7 +87,9 @@ normalize() {
     /^    descriptor: / {
       desc=$0
       sub(/^    descriptor: /, "", desc)
-      if (pending != "" && pending !~ /^static[ \t]*\{\}/) {
+      if (pending ~ /^static[ \t]*\{\}/) {
+        print "MEMBER M <clinit> " desc " :: " pending
+      } else if (pending != "") {
         kind = (index(pending, "(") > 0) ? "M" : "F"
         head = (kind=="M") ? substr(pending, 1, index(pending, "(")-1) : pending
         n=split(head, p, /[ \t]+/)
@@ -103,6 +107,11 @@ normalize() {
       gsub(/#[0-9]+/, "#", ins)
       gsub(/lambda\$[A-Za-z0-9_$]*\$[0-9]+/, "lambda$L", ins)
       gsub(/access\$[0-9]+/, "access$N", ins)
+      if (nonames==1) {
+        sub(/\/\/ Method [^:]+:/, "// Method:", ins)
+        sub(/\/\/ InterfaceMethod [^:]+:/, "// InterfaceMethod:", ins)
+        sub(/\/\/ Field [^:]+:/, "// Field:", ins)
+      }
       if (ins ~ /^invokedynamic/) sub(/,[ \t]*[0-9]+[ \t]*$/, "", ins)
       split(ins, a, /[ \t]+/)
       if (a[1] ~ /^(if|goto|jsr)/) sub(/[0-9]+[ \t]*$/, "T", ins)

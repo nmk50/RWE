@@ -50,3 +50,5 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/utility/ListOperationEnt
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/StringUtils.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/UnitList.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/UnitListIterator.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/DirectAccessPathNodeArrayList.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/DirectAccessPathNodeArrayListIterator.java

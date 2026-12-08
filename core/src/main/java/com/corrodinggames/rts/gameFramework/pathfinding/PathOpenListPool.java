@@ -25,12 +25,12 @@ public final class PathOpenListPool {
             c++;
             return new PathOpenListNode();
         }
-        return this.pool.b();
+        return this.pool.removeLast();
     }
 
     final void a(PathOpenListNode pathOpenListNode) {
         if (pathOpenListNode != null) {
-            this.pool.b(pathOpenListNode);
+            this.pool.addFast(pathOpenListNode);
         }
     }
 

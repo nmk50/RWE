@@ -4,149 +4,173 @@ import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.util.*;
 
-/* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.k.a */
-/* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/k/a.class */
-public final class DirectAccessPathNodeArrayList extends AbstractList<PathOpenListNode> implements Serializable, Cloneable, RandomAccess {
-    public static final PathOpenListNode[] a = new PathOpenListNode[0];
-    /* JADX INFO: renamed from: b */
+/**
+ * 路径开放列表专用的数组列表。
+ *
+ * <p>与 {@link java.util.ArrayList} 相比，它刻意暴露底层数组、容量增长规则，并提供
+ * 不递增修改计数的快速写入/弹出方法，供寻路热路径避免迭代器和装箱开销。
+ *
+ * <p>它仍然实现 {@link RandomAccess} 和 {@link List}，但直接读写 {@link #size}、
+ * {@link #elements} 的调用方必须自行保证并发安全。
+ */
+public final class DirectAccessPathNodeArrayList extends AbstractList<PathOpenListNode>
+        implements Serializable, Cloneable, RandomAccess {
+
+    /** 空表共享的底层数组，避免为每个空列表单独分配。 */
+    public static final PathOpenListNode[] EMPTY = new PathOpenListNode[0];
+
+    /** 当前元素数量，同时也是下一个可写入位置。 */
     public int size;
 
-    /* JADX INFO: renamed from: c */
+    /** 元素存储；容量可能大于 {@link #size}，尾部空槽为 {@code null}。 */
     transient PathOpenListNode[] elements;
 
-    static /* synthetic */ int e(DirectAccessPathNodeArrayList directAccessPathNodeArrayList) {
-        return directAccessPathNodeArrayList.modCount;
+    /** 读取 {@code modCount}，供迭代器做 fail-fast 检查。 */
+    static int modCountOf(DirectAccessPathNodeArrayList list) {
+        return list.modCount;
     }
 
-    static /* synthetic */ int d(DirectAccessPathNodeArrayList directAccessPathNodeArrayList) {
-        int i = directAccessPathNodeArrayList.modCount + 1;
-        directAccessPathNodeArrayList.modCount = i;
-        return i;
+    /** 递增并返回 {@code modCount}。 */
+    static int incrementModCount(DirectAccessPathNodeArrayList list) {
+        int modCount = list.modCount + 1;
+        list.modCount = modCount;
+        return modCount;
     }
 
-    public DirectAccessPathNodeArrayList(int i) {
-        if (i < 0) {
-            throw new IllegalArgumentException("capacity < 0: " + i);
+    /** 以指定初始容量创建列表；容量为 0 时共享 {@link #EMPTY}。 */
+    public DirectAccessPathNodeArrayList(int initialCapacity) {
+        if (initialCapacity < 0) {
+            throw new IllegalArgumentException("capacity < 0: " + initialCapacity);
         }
-        this.elements = i == 0 ? a : new PathOpenListNode[i];
+        this.elements = initialCapacity == 0 ? EMPTY : new PathOpenListNode[initialCapacity];
     }
 
+    /** 创建空列表，初始共享 {@link #EMPTY}。 */
     public DirectAccessPathNodeArrayList() {
-        this.elements = a;
+        this.elements = EMPTY;
     }
 
-    public PathOpenListNode[] a() {
+    /** 直接返回底层数组；调用方只能读取前 {@link #size} 个元素。 */
+    public PathOpenListNode[] backingArray() {
         return this.elements;
     }
 
     @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
-    public boolean add(PathOpenListNode pathOpenListNode) {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        int i = this.size;
-        if (i == pathOpenListNodeArr.length) {
-            PathOpenListNode[] pathOpenListNodeArr2 = new PathOpenListNode[i + (i < 6 ? 12 : i >> 1)];
-            System.arraycopy(pathOpenListNodeArr, 0, pathOpenListNodeArr2, 0, i);
-            pathOpenListNodeArr = pathOpenListNodeArr2;
-            this.elements = pathOpenListNodeArr2;
+    public boolean add(PathOpenListNode node) {
+        PathOpenListNode[] array = this.elements;
+        int count = this.size;
+        if (count == array.length) {
+            PathOpenListNode[] grown = new PathOpenListNode[count + (count < 6 ? 12 : count >> 1)];
+            System.arraycopy(array, 0, grown, 0, count);
+            array = grown;
+            this.elements = grown;
         }
-        pathOpenListNodeArr[i] = pathOpenListNode;
-        this.size = i + 1;
+        array[count] = node;
+        this.size = count + 1;
         this.modCount++;
         return true;
     }
 
-    public void b(PathOpenListNode pathOpenListNode) {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        int i = this.size;
-        if (i == pathOpenListNodeArr.length) {
-            PathOpenListNode[] pathOpenListNodeArr2 = new PathOpenListNode[i + (i < 6 ? 12 : i >> 1)];
-            System.arraycopy(pathOpenListNodeArr, 0, pathOpenListNodeArr2, 0, i);
-            pathOpenListNodeArr = pathOpenListNodeArr2;
-            this.elements = pathOpenListNodeArr2;
+    /**
+     * 追加元素但不递增 {@code modCount}。
+     *
+     * <p>供对象池在搬运节点时使用；调用方必须保证此刻没有活跃迭代器，
+     * 否则迭代器的 fail-fast 检查会被绕过。
+     */
+    public void addFast(PathOpenListNode node) {
+        PathOpenListNode[] array = this.elements;
+        int count = this.size;
+        if (count == array.length) {
+            PathOpenListNode[] grown = new PathOpenListNode[count + (count < 6 ? 12 : count >> 1)];
+            System.arraycopy(array, 0, grown, 0, count);
+            array = grown;
+            this.elements = grown;
         }
-        pathOpenListNodeArr[i] = pathOpenListNode;
-        this.size = i + 1;
+        array[count] = node;
+        this.size = count + 1;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
-    public void add(int i, PathOpenListNode pathOpenListNode) {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        int i2 = this.size;
-        if (i > i2 || i < 0) {
-            a(i, i2);
+    public void add(int index, PathOpenListNode node) {
+        PathOpenListNode[] array = this.elements;
+        int count = this.size;
+        if (index > count || index < 0) {
+            indexOutOfBounds(index, count);
         }
-        if (i2 < pathOpenListNodeArr.length) {
-            System.arraycopy(pathOpenListNodeArr, i, pathOpenListNodeArr, i + 1, i2 - i);
+        if (count < array.length) {
+            System.arraycopy(array, index, array, index + 1, count - index);
         } else {
-            PathOpenListNode[] pathOpenListNodeArr2 = new PathOpenListNode[c(i2)];
-            System.arraycopy(pathOpenListNodeArr, 0, pathOpenListNodeArr2, 0, i);
-            System.arraycopy(pathOpenListNodeArr, i, pathOpenListNodeArr2, i + 1, i2 - i);
-            pathOpenListNodeArr = pathOpenListNodeArr2;
-            this.elements = pathOpenListNodeArr2;
+            PathOpenListNode[] grown = new PathOpenListNode[capacityFor(count)];
+            System.arraycopy(array, 0, grown, 0, index);
+            System.arraycopy(array, index, grown, index + 1, count - index);
+            array = grown;
+            this.elements = grown;
         }
-        pathOpenListNodeArr[i] = pathOpenListNode;
-        this.size = i2 + 1;
+        array[index] = node;
+        this.size = count + 1;
         this.modCount++;
     }
 
-    private static int c(int i) {
-        return i + (i < 6 ? 12 : i >> 1);
+    /**
+     * 计算扩容后的容量：小表一次多加 12 个槽位，大表按 1.5 倍增长。
+     */
+    private static int capacityFor(int currentSize) {
+        return currentSize + (currentSize < 6 ? 12 : currentSize >> 1);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public boolean addAll(Collection collection) {
-        PathOpenListNode[] pathOpenListNodeArr = (PathOpenListNode[]) collection.toArray();
-        int length = pathOpenListNodeArr.length;
-        if (length == 0) {
+        PathOpenListNode[] added = (PathOpenListNode[]) collection.toArray();
+        int addedCount = added.length;
+        if (addedCount == 0) {
             return false;
         }
-        PathOpenListNode[] pathOpenListNodeArr2 = this.elements;
-        int i = this.size;
-        int i2 = i + length;
-        if (i2 > pathOpenListNodeArr2.length) {
-            PathOpenListNode[] pathOpenListNodeArr3 = new PathOpenListNode[c(i2 - 1)];
-            System.arraycopy(pathOpenListNodeArr2, 0, pathOpenListNodeArr3, 0, i);
-            pathOpenListNodeArr2 = pathOpenListNodeArr3;
-            this.elements = pathOpenListNodeArr3;
+        PathOpenListNode[] array = this.elements;
+        int count = this.size;
+        int newSize = count + addedCount;
+        if (newSize > array.length) {
+            PathOpenListNode[] grown = new PathOpenListNode[capacityFor(newSize - 1)];
+            System.arraycopy(array, 0, grown, 0, count);
+            array = grown;
+            this.elements = grown;
         }
-        System.arraycopy(pathOpenListNodeArr, 0, pathOpenListNodeArr2, i, length);
-        this.size = i2;
+        System.arraycopy(added, 0, array, count, addedCount);
+        this.size = newSize;
         this.modCount++;
         return true;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public boolean addAll(int i, Collection collection) {
-        int i2 = this.size;
-        if (i > i2 || i < 0) {
-            a(i, i2);
+    public boolean addAll(int index, Collection collection) {
+        int count = this.size;
+        if (index > count || index < 0) {
+            indexOutOfBounds(index, count);
         }
-        PathOpenListNode[] pathOpenListNodeArr = (PathOpenListNode[]) collection.toArray();
-        int length = pathOpenListNodeArr.length;
-        if (length == 0) {
+        PathOpenListNode[] added = (PathOpenListNode[]) collection.toArray();
+        int addedCount = added.length;
+        if (addedCount == 0) {
             return false;
         }
-        PathOpenListNode[] pathOpenListNodeArr2 = this.elements;
-        int i3 = i2 + length;
-        if (i3 <= pathOpenListNodeArr2.length) {
-            System.arraycopy(pathOpenListNodeArr2, i, pathOpenListNodeArr2, i + length, i2 - i);
+        PathOpenListNode[] array = this.elements;
+        int newSize = count + addedCount;
+        if (newSize <= array.length) {
+            System.arraycopy(array, index, array, index + addedCount, count - index);
         } else {
-            PathOpenListNode[] pathOpenListNodeArr3 = new PathOpenListNode[c(i3 - 1)];
-            System.arraycopy(pathOpenListNodeArr2, 0, pathOpenListNodeArr3, 0, i);
-            System.arraycopy(pathOpenListNodeArr2, i, pathOpenListNodeArr3, i + length, i2 - i);
-            pathOpenListNodeArr2 = pathOpenListNodeArr3;
-            this.elements = pathOpenListNodeArr3;
+            PathOpenListNode[] grown = new PathOpenListNode[capacityFor(newSize - 1)];
+            System.arraycopy(array, 0, grown, 0, index);
+            System.arraycopy(array, index, grown, index + addedCount, count - index);
+            array = grown;
+            this.elements = grown;
         }
-        System.arraycopy(pathOpenListNodeArr, 0, pathOpenListNodeArr2, i, length);
-        this.size = i3;
+        System.arraycopy(added, 0, array, index, addedCount);
+        this.size = newSize;
         this.modCount++;
         return true;
     }
 
-    static IndexOutOfBoundsException a(int i, int i2) {
-        throw new IndexOutOfBoundsException("Invalid index " + i + ", size is " + i2);
+    /** 构造并抛出带下标的越界异常。 */
+    static IndexOutOfBoundsException indexOutOfBounds(int index, int size) {
+        throw new IndexOutOfBoundsException("Invalid index " + index + ", size is " + size);
     }
 
     @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -158,23 +182,23 @@ public final class DirectAccessPathNodeArrayList extends AbstractList<PathOpenLi
         }
     }
 
+    @Override
     public Object clone() {
         try {
-            DirectAccessPathNodeArrayList directAccessPathNodeArrayList = (DirectAccessPathNodeArrayList) super.clone();
-            directAccessPathNodeArrayList.elements = (PathOpenListNode[]) this.elements.clone();
-            return directAccessPathNodeArrayList;
+            DirectAccessPathNodeArrayList copy = (DirectAccessPathNodeArrayList) super.clone();
+            copy.elements = (PathOpenListNode[]) this.elements.clone();
+            return copy;
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();
         }
     }
 
     @Override // java.util.AbstractList, java.util.List
-    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
-    public PathOpenListNode get(int i) {
-        if (i >= this.size) {
-            a(i, this.size);
+    public PathOpenListNode get(int index) {
+        if (index >= this.size) {
+            indexOutOfBounds(index, this.size);
         }
-        return this.elements[i];
+        return this.elements[index];
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -189,18 +213,18 @@ public final class DirectAccessPathNodeArrayList extends AbstractList<PathOpenLi
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public boolean contains(Object obj) {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        int i = this.size;
+        PathOpenListNode[] array = this.elements;
+        int count = this.size;
         if (obj != null) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (obj.equals(pathOpenListNodeArr[i2])) {
+            for (int i = 0; i < count; i++) {
+                if (obj.equals(array[i])) {
                     return true;
                 }
             }
             return false;
         }
-        for (int i3 = 0; i3 < i; i3++) {
-            if (pathOpenListNodeArr[i3] == null) {
+        for (int i = 0; i < count; i++) {
+            if (array[i] == null) {
                 return true;
             }
         }
@@ -209,19 +233,19 @@ public final class DirectAccessPathNodeArrayList extends AbstractList<PathOpenLi
 
     @Override // java.util.AbstractList, java.util.List
     public int indexOf(Object obj) {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        int i = this.size;
+        PathOpenListNode[] array = this.elements;
+        int count = this.size;
         if (obj != null) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (obj.equals(pathOpenListNodeArr[i2])) {
-                    return i2;
+            for (int i = 0; i < count; i++) {
+                if (obj.equals(array[i])) {
+                    return i;
                 }
             }
             return -1;
         }
-        for (int i3 = 0; i3 < i; i3++) {
-            if (pathOpenListNodeArr[i3] == null) {
-                return i3;
+        for (int i = 0; i < count; i++) {
+            if (array[i] == null) {
+                return i;
             }
         }
         return -1;
@@ -229,72 +253,76 @@ public final class DirectAccessPathNodeArrayList extends AbstractList<PathOpenLi
 
     @Override // java.util.AbstractList, java.util.List
     public int lastIndexOf(Object obj) {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
+        PathOpenListNode[] array = this.elements;
         if (obj != null) {
             for (int i = this.size - 1; i >= 0; i--) {
-                if (obj.equals(pathOpenListNodeArr[i])) {
+                if (obj.equals(array[i])) {
                     return i;
                 }
             }
             return -1;
         }
-        for (int i2 = this.size - 1; i2 >= 0; i2--) {
-            if (pathOpenListNodeArr[i2] == null) {
-                return i2;
+        for (int i = this.size - 1; i >= 0; i--) {
+            if (array[i] == null) {
+                return i;
             }
         }
         return -1;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
-    public PathOpenListNode remove(int i) {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        int i2 = this.size;
-        if (i >= i2) {
-            a(i, i2);
+    public PathOpenListNode remove(int index) {
+        PathOpenListNode[] array = this.elements;
+        int count = this.size;
+        if (index >= count) {
+            indexOutOfBounds(index, count);
         }
-        PathOpenListNode pathOpenListNode = pathOpenListNodeArr[i];
-        int i3 = i2 - 1;
-        System.arraycopy(pathOpenListNodeArr, i + 1, pathOpenListNodeArr, i, i3 - i);
-        pathOpenListNodeArr[i3] = null;
-        this.size = i3;
+        PathOpenListNode removed = array[index];
+        int newSize = count - 1;
+        System.arraycopy(array, index + 1, array, index, newSize - index);
+        array[newSize] = null;
+        this.size = newSize;
         this.modCount++;
-        return pathOpenListNode;
+        return removed;
     }
 
-    public PathOpenListNode b() {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        int i = this.size - 1;
-        PathOpenListNode pathOpenListNode = pathOpenListNodeArr[i];
-        pathOpenListNodeArr[i] = null;
-        this.size = i;
-        return pathOpenListNode;
+    /**
+     * 移除并返回最后一个元素，但不递增 {@code modCount}。
+     *
+     * <p>供对象池回收节点时使用；调用方必须保证此刻没有活跃迭代器。
+     */
+    public PathOpenListNode removeLast() {
+        PathOpenListNode[] array = this.elements;
+        int last = this.size - 1;
+        PathOpenListNode removed = array[last];
+        array[last] = null;
+        this.size = last;
+        return removed;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public boolean remove(Object obj) {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        int i = this.size;
+        PathOpenListNode[] array = this.elements;
+        int count = this.size;
         if (obj != null) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (obj.equals(pathOpenListNodeArr[i2])) {
-                    int i3 = i - 1;
-                    System.arraycopy(pathOpenListNodeArr, i2 + 1, pathOpenListNodeArr, i2, i3 - i2);
-                    pathOpenListNodeArr[i3] = null;
-                    this.size = i3;
+            for (int i = 0; i < count; i++) {
+                if (obj.equals(array[i])) {
+                    int newSize = count - 1;
+                    System.arraycopy(array, i + 1, array, i, newSize - i);
+                    array[newSize] = null;
+                    this.size = newSize;
                     this.modCount++;
                     return true;
                 }
             }
             return false;
         }
-        for (int i4 = 0; i4 < i; i4++) {
-            if (pathOpenListNodeArr[i4] == null) {
-                int i5 = i - 1;
-                System.arraycopy(pathOpenListNodeArr, i4 + 1, pathOpenListNodeArr, i4, i5 - i4);
-                pathOpenListNodeArr[i5] = null;
-                this.size = i5;
+        for (int i = 0; i < count; i++) {
+            if (array[i] == null) {
+                int newSize = count - 1;
+                System.arraycopy(array, i + 1, array, i, newSize - i);
+                array[newSize] = null;
+                this.size = newSize;
                 this.modCount++;
                 return true;
             }
@@ -303,77 +331,75 @@ public final class DirectAccessPathNodeArrayList extends AbstractList<PathOpenLi
     }
 
     @Override // java.util.AbstractList
-    protected void removeRange(int i, int i2) {
-        if (i == i2) {
+    protected void removeRange(int fromIndex, int toIndex) {
+        if (fromIndex == toIndex) {
             return;
         }
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        int i3 = this.size;
-        if (i >= i3) {
-            throw new IndexOutOfBoundsException("fromIndex " + i + " >= size " + this.size);
+        PathOpenListNode[] array = this.elements;
+        int count = this.size;
+        if (fromIndex >= count) {
+            throw new IndexOutOfBoundsException("fromIndex " + fromIndex + " >= size " + this.size);
         }
-        if (i2 > i3) {
-            throw new IndexOutOfBoundsException("toIndex " + i2 + " > size " + this.size);
+        if (toIndex > count) {
+            throw new IndexOutOfBoundsException("toIndex " + toIndex + " > size " + this.size);
         }
-        if (i > i2) {
-            throw new IndexOutOfBoundsException("fromIndex " + i + " > toIndex " + i2);
+        if (fromIndex > toIndex) {
+            throw new IndexOutOfBoundsException("fromIndex " + fromIndex + " > toIndex " + toIndex);
         }
-        System.arraycopy(pathOpenListNodeArr, i2, pathOpenListNodeArr, i, i3 - i2);
-        int i4 = i2 - i;
-        Arrays.fill(pathOpenListNodeArr, i3 - i4, i3, (Object) null);
-        this.size = i3 - i4;
+        System.arraycopy(array, toIndex, array, fromIndex, count - toIndex);
+        int removedCount = toIndex - fromIndex;
+        Arrays.fill(array, count - removedCount, count, (Object) null);
+        this.size = count - removedCount;
         this.modCount++;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
-    public PathOpenListNode set(int i, PathOpenListNode pathOpenListNode) {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        if (i >= this.size) {
-            a(i, this.size);
+    public PathOpenListNode set(int index, PathOpenListNode node) {
+        PathOpenListNode[] array = this.elements;
+        if (index >= this.size) {
+            indexOutOfBounds(index, this.size);
         }
-        PathOpenListNode pathOpenListNode2 = pathOpenListNodeArr[i];
-        pathOpenListNodeArr[i] = pathOpenListNode;
-        return pathOpenListNode2;
+        PathOpenListNode previous = array[index];
+        array[index] = node;
+        return previous;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public Object[] toArray() {
-        int i = this.size;
-        Object[] objArr = new Object[i];
-        System.arraycopy(this.elements, 0, objArr, 0, i);
-        return objArr;
+        int count = this.size;
+        Object[] copy = new Object[count];
+        System.arraycopy(this.elements, 0, copy, 0, count);
+        return copy;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public Object[] toArray(Object[] objArr) {
-        int i = this.size;
-        if (objArr.length < i) {
-            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+    public Object[] toArray(Object[] target) {
+        int count = this.size;
+        if (target.length < count) {
+            target = (Object[]) Array.newInstance(target.getClass().getComponentType(), count);
         }
-        System.arraycopy(this.elements, 0, objArr, 0, i);
-        if (objArr.length > i) {
-            objArr[i] = null;
+        System.arraycopy(this.elements, 0, target, 0, count);
+        if (target.length > count) {
+            target[count] = null;
         }
-        return objArr;
+        return target;
     }
 
     @Override
-    // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
     public Iterator iterator() {
         return new DirectAccessPathNodeArrayListIterator(this);
     }
 
     @Override // java.util.AbstractList, java.util.Collection, java.util.List
     public int hashCode() {
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        int iHashCode = 1;
-        int i = this.size;
-        for (int i2 = 0; i2 < i; i2++) {
-            PathOpenListNode pathOpenListNode = pathOpenListNodeArr[i2];
-            iHashCode = (31 * iHashCode) + (pathOpenListNode == null ? 0 : pathOpenListNode.hashCode());
+        PathOpenListNode[] array = this.elements;
+        int hash = 1;
+        int count = this.size;
+        for (int i = 0; i < count; i++) {
+            PathOpenListNode node = array[i];
+            hash = (31 * hash) + (node == null ? 0 : node.hashCode());
         }
-        return iHashCode;
+        return hash;
     }
 
     @Override // java.util.AbstractList, java.util.Collection, java.util.List
@@ -384,35 +410,35 @@ public final class DirectAccessPathNodeArrayList extends AbstractList<PathOpenLi
         if (!(obj instanceof List)) {
             return false;
         }
-        List list = (List) obj;
-        int i = this.size;
-        if (list.size() != i) {
+        List other = (List) obj;
+        int count = this.size;
+        if (other.size() != count) {
             return false;
         }
-        PathOpenListNode[] pathOpenListNodeArr = this.elements;
-        if (list instanceof RandomAccess) {
-            for (int i2 = 0; i2 < i; i2++) {
-                PathOpenListNode pathOpenListNode = pathOpenListNodeArr[i2];
-                Object obj2 = list.get(i2);
-                if (pathOpenListNode == null) {
-                    if (obj2 != null) {
+        PathOpenListNode[] array = this.elements;
+        if (other instanceof RandomAccess) {
+            for (int i = 0; i < count; i++) {
+                PathOpenListNode node = array[i];
+                Object otherNode = other.get(i);
+                if (node == null) {
+                    if (otherNode != null) {
                         return false;
                     }
-                } else if (!pathOpenListNode.equals(obj2)) {
+                } else if (!node.equals(otherNode)) {
                     return false;
                 }
             }
             return true;
         }
-        Iterator it = list.iterator();
-        for (int i3 = 0; i3 < i; i3++) {
-            PathOpenListNode pathOpenListNode2 = pathOpenListNodeArr[i3];
-            Object next = it.next();
-            if (pathOpenListNode2 == null) {
-                if (next != null) {
+        Iterator iterator = other.iterator();
+        for (int i = 0; i < count; i++) {
+            PathOpenListNode node = array[i];
+            Object otherNode = iterator.next();
+            if (node == null) {
+                if (otherNode != null) {
                     return false;
                 }
-            } else if (!pathOpenListNode2.equals(next)) {
+            } else if (!node.equals(otherNode)) {
                 return false;
             }
         }

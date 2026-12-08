@@ -4,65 +4,72 @@ import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.k.b */
-/* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/k/b.class */
+/**
+ * {@link DirectAccessPathNodeArrayList} 的 fail-fast 迭代器。
+ *
+ * <p>它按“剩余元素数”推进，因此删除当前元素后仍可继续；任何会改变
+ * {@code modCount} 的外部修改都会在下一次访问时抛出
+ * {@link ConcurrentModificationException}。
+ */
 class DirectAccessPathNodeArrayListIterator implements Iterator {
-    /* JADX INFO: renamed from: b */
+
+    /** 被迭代的列表。 */
+    private final DirectAccessPathNodeArrayList list;
+
+    /** 尚未返回的元素数量。 */
     private int remaining;
 
-    /* JADX INFO: renamed from: c */
+    /** 上一次 {@link #next()} 返回的下标；{@code -1} 表示尚未返回或已删除。 */
     private int lastRetrieved;
 
-    /* JADX INFO: renamed from: d */
+    /** 创建迭代器时记录的修改计数，用于 fail-fast。 */
     private int expectedModCount;
-    final /* synthetic */ DirectAccessPathNodeArrayList a;
 
-    DirectAccessPathNodeArrayListIterator(DirectAccessPathNodeArrayList directAccessPathNodeArrayList) {
-        this.a = directAccessPathNodeArrayList;
-        this.remaining = this.a.size;
+    DirectAccessPathNodeArrayListIterator(DirectAccessPathNodeArrayList list) {
+        this.list = list;
+        this.remaining = this.list.size;
         this.lastRetrieved = -1;
-        this.expectedModCount = DirectAccessPathNodeArrayList.e(this.a);
+        this.expectedModCount = DirectAccessPathNodeArrayList.modCountOf(this.list);
     }
 
-    @Override // java.util.Iterator
+    @Override
     public boolean hasNext() {
         return this.remaining != 0;
     }
 
-    @Override // java.util.Iterator
-    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
+    @Override
     public PathOpenListNode next() {
-        DirectAccessPathNodeArrayList directAccessPathNodeArrayList = this.a;
-        int i = this.remaining;
-        if (DirectAccessPathNodeArrayList.e(directAccessPathNodeArrayList) != this.expectedModCount) {
+        DirectAccessPathNodeArrayList list = this.list;
+        int remaining = this.remaining;
+        if (DirectAccessPathNodeArrayList.modCountOf(list) != this.expectedModCount) {
             throw new ConcurrentModificationException();
         }
-        if (i == 0) {
+        if (remaining == 0) {
             throw new NoSuchElementException();
         }
-        this.remaining = i - 1;
-        PathOpenListNode[] pathOpenListNodeArr = directAccessPathNodeArrayList.elements;
-        int i2 = directAccessPathNodeArrayList.size - i;
-        this.lastRetrieved = i2;
-        return pathOpenListNodeArr[i2];
+        this.remaining = remaining - 1;
+        PathOpenListNode[] array = list.elements;
+        int index = list.size - remaining;
+        this.lastRetrieved = index;
+        return array[index];
     }
 
-    @Override // java.util.Iterator
+    @Override
     public void remove() {
-        PathOpenListNode[] pathOpenListNodeArr = this.a.elements;
-        int i = this.lastRetrieved;
-        if (DirectAccessPathNodeArrayList.e(this.a) != this.expectedModCount) {
+        PathOpenListNode[] array = this.list.elements;
+        int index = this.lastRetrieved;
+        if (DirectAccessPathNodeArrayList.modCountOf(this.list) != this.expectedModCount) {
             throw new ConcurrentModificationException();
         }
-        if (i < 0) {
+        if (index < 0) {
             throw new IllegalStateException();
         }
-        System.arraycopy(pathOpenListNodeArr, i + 1, pathOpenListNodeArr, i, this.remaining);
-        DirectAccessPathNodeArrayList directAccessPathNodeArrayList = this.a;
-        int i2 = directAccessPathNodeArrayList.size - 1;
-        directAccessPathNodeArrayList.size = i2;
-        pathOpenListNodeArr[i2] = null;
+        System.arraycopy(array, index + 1, array, index, this.remaining);
+        DirectAccessPathNodeArrayList list = this.list;
+        int newSize = list.size - 1;
+        list.size = newSize;
+        array[newSize] = null;
         this.lastRetrieved = -1;
-        this.expectedModCount = DirectAccessPathNodeArrayList.d(this.a);
+        this.expectedModCount = DirectAccessPathNodeArrayList.incrementModCount(this.list);
     }
 }

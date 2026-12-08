@@ -21,7 +21,7 @@ public final class BucketedNodeQueue extends NodeQueue {
         int i = pathOpenListNode.score;
         if (i <= this.currentBucketScore) {
             if (i == this.currentBucketScore) {
-                this.currentBucket.b(pathOpenListNode);
+                this.currentBucket.addFast(pathOpenListNode);
                 return;
             }
             c();
@@ -29,20 +29,20 @@ public final class BucketedNodeQueue extends NodeQueue {
             this.currentBucket.add(pathOpenListNode);
             return;
         }
-        this.overflowBucket.b(pathOpenListNode);
+        this.overflowBucket.addFast(pathOpenListNode);
     }
 
     @Override // com.corrodinggames.rts.gameFramework.pathfinding.NodeQueue
     public PathOpenListNode a() {
         if (this.currentBucket.size > 0) {
-            return this.currentBucket.b();
+            return this.currentBucket.removeLast();
         }
         if (this.overflowBucket.size == 0) {
             this.currentBucketScore = Integer.MAX_VALUE;
             return null;
         }
         d();
-        return this.currentBucket.b();
+        return this.currentBucket.removeLast();
     }
 
     @Override // com.corrodinggames.rts.gameFramework.pathfinding.NodeQueue
@@ -52,11 +52,11 @@ public final class BucketedNodeQueue extends NodeQueue {
 
     public void a(PathOpenListPool pathOpenListPool) {
         if (pathOpenListPool != null) {
-            PathOpenListNode[] pathOpenListNodeArrA = this.currentBucket.a();
+            PathOpenListNode[] pathOpenListNodeArrA = this.currentBucket.backingArray();
             for (int i = this.currentBucket.size - 1; i >= 0; i--) {
                 pathOpenListPool.a(pathOpenListNodeArrA[i]);
             }
-            PathOpenListNode[] pathOpenListNodeArrA2 = this.overflowBucket.a();
+            PathOpenListNode[] pathOpenListNodeArrA2 = this.overflowBucket.backingArray();
             for (int i2 = this.overflowBucket.size - 1; i2 >= 0; i2--) {
                 pathOpenListPool.a(pathOpenListNodeArrA2[i2]);
             }
@@ -68,7 +68,7 @@ public final class BucketedNodeQueue extends NodeQueue {
     }
 
     private void c() {
-        PathOpenListNode[] pathOpenListNodeArrA = this.currentBucket.a();
+        PathOpenListNode[] pathOpenListNodeArrA = this.currentBucket.backingArray();
         int i = this.currentBucket.size;
         for (int i2 = 0; i2 < i; i2++) {
             this.overflowBucket.add(pathOpenListNodeArrA[i2]);
@@ -79,7 +79,7 @@ public final class BucketedNodeQueue extends NodeQueue {
     private void d() {
         int i = Integer.MAX_VALUE;
         DirectAccessPathNodeArrayList directAccessPathNodeArrayList = this.overflowBucket;
-        PathOpenListNode[] pathOpenListNodeArrA = directAccessPathNodeArrayList.a();
+        PathOpenListNode[] pathOpenListNodeArrA = directAccessPathNodeArrayList.backingArray();
         for (int i2 = directAccessPathNodeArrayList.size - 1; i2 >= 0; i2--) {
             int i3 = pathOpenListNodeArrA[i2].score;
             if (i3 < i) {

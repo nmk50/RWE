@@ -206,7 +206,7 @@ public final class FastArrayList<T> extends AbstractList<T>
     }
 
     /** 不做边界检查地读取元素（反编译方法名：{@code a(int)}）。 */
-    public Object a(int index) {
+    public final Object a(int index) {
         return this.elements[index];
     }
 

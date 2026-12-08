@@ -10,6 +10,10 @@
 #   FAIL  原有非 private 成员被删除 / 描述符变更 / 可见性降低 / static|abstract|final 变化
 #   FAIL  public|protected 类被删除、可见性降低、类类型变化
 #   WARN  private 成员被删/改签名/修饰符变化；新增非 private 成员或类
+#
+# 环境变量:
+#   SEMANTIC=1  语义化重构模式：把“原有非 private 成员被删除/改名”降级为 WARN，
+#               用于允许重命名的重构；默认仍按 FAIL 处理
 #   INFO  新增 private 成员，或 private/包私有类（只记录，不影响退出码）
 #
 # 前置条件: 先运行 gradle :core:compileJava 生成最新 class。
@@ -112,7 +116,7 @@ fi
 
 # ---- 比较 --------------------------------------------------------------
 
-if ! awk '
+if ! awk -v semantic="${SEMANTIC:-0}" '
 BEGIN { FS=" "; OFS="\t" }
 FNR==NR {
   # 基线
@@ -183,11 +187,11 @@ END {
     if (!(k in cvis_k)) {
       nk = cls SUBSEP b_kind[k] SUBSEP b_name[k]
       what = (nk in cname) ? ((bnamecount[nk]==1 && cnamecount[nk]==1) ? "签名变更" : "重载被删除") : "成员被删除"
-      sev = (bvis_k[k] > 0) ? "FAIL" : "WARN"
+      sev = (bvis_k[k] > 0 && semantic != 1) ? "FAIL" : "WARN"
       emit(sev, cls, what ": " b_kind[k] " " b_name[k] " " b_desc[k])
     } else {
       if (cvis_k[k] < bvis_k[k])
-        emit(bvis_k[k] > 0 ? "FAIL" : "WARN", cls,
+        emit((bvis_k[k] > 0 && semantic != 1) ? "FAIL" : "WARN", cls,
              "可见性降低: " b_kind[k] " " b_name[k] " " visname(bvis_k[k]) " -> " visname(cvis_k[k]))
       if (bst[k] != cst[k] || bab_k[k] != cab_k[k] || bfin_k[k] != cfin_k[k])
         emit(bvis_k[k] > 0 ? "FAIL" : "WARN", cls,
