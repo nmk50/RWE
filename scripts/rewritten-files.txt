@@ -56,3 +56,4 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/utility/TransactionalArr
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/TransactionalListIterator.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/GameObjectArrayList.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/GameObjectArrayListIterator.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicString.java
