@@ -14,6 +14,8 @@
 #
 # 环境变量:
 #   SLOTS=1     忽略局部变量槽位编号（用于区分“槽位重排”噪声）
+#   SYMBOLS=1   只比较语义符号：字段/方法/类引用、常量、条件跳转与返回；
+#               忽略 load/store/算术/栈操作，用于在大批量里快速找“换了目标”的改动
 #   DUMP_DIR=…  把归一化后的文本保存到该目录，便于人工看 diff
 #
 # 退出码: 0=无差异, 1=有差异, 2=用法/JDK 错误
@@ -62,7 +64,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 normalize() {
-  "$javap_bin" -p -c -s -classpath "$1" "$2" 2>/dev/null | awk -v slots="${SLOTS:-0}" '
+  "$javap_bin" -p -c -s -classpath "$1" "$2" 2>/dev/null | awk -v slots="${SLOTS:-0}" -v symbols="${SYMBOLS:-0}" '
     BEGIN { sw=0 }
     /^Compiled from/ { next }
     /^[^ \t]/ {
@@ -107,6 +109,11 @@ normalize() {
       if (slots==1) {
         if (a[1] ~ /^(i|a|l|f|d)(load|store)$/ || a[1]=="ret") ins=a[1] " S"
         else if (a[1]=="iinc") ins="iinc S, " a[3]
+      }
+      if (symbols==1) {
+        op=a[1]
+        keep = (ins ~ /\/\//) || (op ~ /^(if|goto|jsr|return|ireturn|lreturn|freturn|dreturn|areturn|athrow|monitorenter|monitorexit|bipush|sipush|tableswitch|lookupswitch)/)
+        if (!keep) next
       }
       print "  " ins
       if (a[1] ~ /^(tableswitch|lookupswitch)/) sw=1
