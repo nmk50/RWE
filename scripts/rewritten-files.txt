@@ -54,3 +54,5 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/DirectAccess
 core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/DirectAccessPathNodeArrayListIterator.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/TransactionalArrayList.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/TransactionalListIterator.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/utility/GameObjectArrayList.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/utility/GameObjectArrayListIterator.java

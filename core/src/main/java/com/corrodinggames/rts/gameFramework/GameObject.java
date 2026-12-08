@@ -150,7 +150,7 @@ public abstract class GameObject extends Serializable {
         if (j == -1) {
             return null;
         }
-        GameObject[] gameObjectArrA = fastGameObjectList.a();
+        GameObject[] gameObjectArrA = fastGameObjectList.backingArray();
         int size = fastGameObjectList.size();
         for (int i = 0; i < size; i++) {
             GameObject gameObject = gameObjectArrA[i];

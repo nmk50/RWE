@@ -6,166 +6,187 @@ import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.util.*;
 
-/* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.utility.s */
-/* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/utility/s.class */
-public final class GameObjectArrayList extends AbstractList<GameObject> implements Serializable, Cloneable, RandomAccess {
-    public static final GameObject[] a = new GameObject[0];
-    /* JADX INFO: renamed from: b */
+/**
+ * 存放 {@link GameObject} 的数组列表。
+ *
+ * <p>它是渲染与逻辑热路径上的专用容器：暴露底层数组、容量增长规则，并提供
+ * 只重置计数、不清理数组的快速清空方法，避免每帧重复分配和遍历。
+ *
+ * <p>{@link #name} 只用于迭代器抛出并发修改异常时定位是哪一个列表。
+ */
+public final class GameObjectArrayList extends AbstractList<GameObject>
+        implements Serializable, Cloneable, RandomAccess {
+
+    /** 空表共享的底层数组。 */
+    public static final GameObject[] EMPTY = new GameObject[0];
+
+    /** 当前元素数量，同时也是下一个可写入位置。 */
     int size;
 
-    transient GameObject[] c = a;
+    /** 元素存储；容量可能大于 {@link #size}，尾部空槽为 {@code null}。 */
+    transient GameObject[] elements = EMPTY;
 
-    /* JADX INFO: renamed from: d */
+    /** 列表名称，仅用于迭代器的诊断信息。 */
     String name;
 
-    static /* synthetic */ int e(GameObjectArrayList gameObjectArrayList) {
-        return gameObjectArrayList.modCount;
+    /** 读取 {@code modCount}，供迭代器做 fail-fast 检查。 */
+    static int modCountOf(GameObjectArrayList list) {
+        return list.modCount;
     }
 
-    static /* synthetic */ int f(GameObjectArrayList gameObjectArrayList) {
-        int i = gameObjectArrayList.modCount + 1;
-        gameObjectArrayList.modCount = i;
-        return i;
+    /** 递增并返回 {@code modCount}。 */
+    static int incrementModCount(GameObjectArrayList list) {
+        int modCount = list.modCount + 1;
+        list.modCount = modCount;
+        return modCount;
     }
 
-    public GameObjectArrayList(String str) {
-        this.name = str;
+    /** 以指定名称创建空列表。 */
+    public GameObjectArrayList(String name) {
+        this.name = name;
     }
 
-    public GameObject[] a() {
-        return this.c;
+    /** 直接返回底层数组；调用方只能读取前 {@link #size} 个元素。 */
+    public GameObject[] backingArray() {
+        return this.elements;
     }
 
     @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
     public boolean add(GameObject gameObject) {
-        GameObject[] gameObjectArr = this.c;
-        int i = this.size;
-        if (i == gameObjectArr.length) {
-            GameObject[] gameObjectArr2 = new GameObject[i + (i < 6 ? 12 : i >> 1)];
-            System.arraycopy(gameObjectArr, 0, gameObjectArr2, 0, i);
-            gameObjectArr = gameObjectArr2;
-            this.c = gameObjectArr2;
+        GameObject[] array = this.elements;
+        int count = this.size;
+        if (count == array.length) {
+            GameObject[] grown = new GameObject[count + (count < 6 ? 12 : count >> 1)];
+            System.arraycopy(array, 0, grown, 0, count);
+            array = grown;
+            this.elements = grown;
         }
-        gameObjectArr[i] = gameObject;
-        this.size = i + 1;
+        array[count] = gameObject;
+        this.size = count + 1;
         this.modCount++;
         return true;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
-    public void add(int i, GameObject gameObject) {
-        GameObject[] gameObjectArr = this.c;
-        int i2 = this.size;
-        if (i > i2 || i < 0) {
-            a(i, i2);
+    public void add(int index, GameObject gameObject) {
+        GameObject[] array = this.elements;
+        int count = this.size;
+        if (index > count || index < 0) {
+            indexOutOfBounds(index, count);
         }
-        if (i2 < gameObjectArr.length) {
-            System.arraycopy(gameObjectArr, i, gameObjectArr, i + 1, i2 - i);
+        if (count < array.length) {
+            System.arraycopy(array, index, array, index + 1, count - index);
         } else {
-            GameObject[] gameObjectArr2 = new GameObject[c(i2)];
-            System.arraycopy(gameObjectArr, 0, gameObjectArr2, 0, i);
-            System.arraycopy(gameObjectArr, i, gameObjectArr2, i + 1, i2 - i);
-            gameObjectArr = gameObjectArr2;
-            this.c = gameObjectArr2;
+            GameObject[] grown = new GameObject[capacityFor(count)];
+            System.arraycopy(array, 0, grown, 0, index);
+            System.arraycopy(array, index, grown, index + 1, count - index);
+            array = grown;
+            this.elements = grown;
         }
-        gameObjectArr[i] = gameObject;
-        this.size = i2 + 1;
+        array[index] = gameObject;
+        this.size = count + 1;
         this.modCount++;
     }
 
-    private static int c(int i) {
-        return i + (i < 6 ? 12 : i >> 1);
+    /** 计算扩容后的容量：小表一次多加 12 个槽位，大表按 1.5 倍增长。 */
+    private static int capacityFor(int currentSize) {
+        return currentSize + (currentSize < 6 ? 12 : currentSize >> 1);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public boolean addAll(Collection collection) {
-        GameObject[] gameObjectArr = (GameObject[]) collection.toArray();
-        int length = gameObjectArr.length;
-        if (length == 0) {
+        GameObject[] added = (GameObject[]) collection.toArray();
+        int addedCount = added.length;
+        if (addedCount == 0) {
             return false;
         }
-        GameObject[] gameObjectArr2 = this.c;
-        int i = this.size;
-        int i2 = i + length;
-        if (i2 > gameObjectArr2.length) {
-            GameObject[] gameObjectArr3 = new GameObject[c(i2 - 1)];
-            System.arraycopy(gameObjectArr2, 0, gameObjectArr3, 0, i);
-            gameObjectArr2 = gameObjectArr3;
-            this.c = gameObjectArr3;
+        GameObject[] array = this.elements;
+        int count = this.size;
+        int newSize = count + addedCount;
+        if (newSize > array.length) {
+            GameObject[] grown = new GameObject[capacityFor(newSize - 1)];
+            System.arraycopy(array, 0, grown, 0, count);
+            array = grown;
+            this.elements = grown;
         }
-        System.arraycopy(gameObjectArr, 0, gameObjectArr2, i, length);
-        this.size = i2;
+        System.arraycopy(added, 0, array, count, addedCount);
+        this.size = newSize;
         this.modCount++;
         return true;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public boolean addAll(int i, Collection collection) {
-        int i2 = this.size;
-        if (i > i2 || i < 0) {
-            a(i, i2);
+    public boolean addAll(int index, Collection collection) {
+        int count = this.size;
+        if (index > count || index < 0) {
+            indexOutOfBounds(index, count);
         }
-        GameObject[] gameObjectArr = (GameObject[]) collection.toArray();
-        int length = gameObjectArr.length;
-        if (length == 0) {
+        GameObject[] added = (GameObject[]) collection.toArray();
+        int addedCount = added.length;
+        if (addedCount == 0) {
             return false;
         }
-        GameObject[] gameObjectArr2 = this.c;
-        int i3 = i2 + length;
-        if (i3 <= gameObjectArr2.length) {
-            System.arraycopy(gameObjectArr2, i, gameObjectArr2, i + length, i2 - i);
+        GameObject[] array = this.elements;
+        int newSize = count + addedCount;
+        if (newSize <= array.length) {
+            System.arraycopy(array, index, array, index + addedCount, count - index);
         } else {
-            GameObject[] gameObjectArr3 = new GameObject[c(i3 - 1)];
-            System.arraycopy(gameObjectArr2, 0, gameObjectArr3, 0, i);
-            System.arraycopy(gameObjectArr2, i, gameObjectArr3, i + length, i2 - i);
-            gameObjectArr2 = gameObjectArr3;
-            this.c = gameObjectArr3;
+            GameObject[] grown = new GameObject[capacityFor(newSize - 1)];
+            System.arraycopy(array, 0, grown, 0, index);
+            System.arraycopy(array, index, grown, index + addedCount, count - index);
+            array = grown;
+            this.elements = grown;
         }
-        System.arraycopy(gameObjectArr, 0, gameObjectArr2, i, length);
-        this.size = i3;
+        System.arraycopy(added, 0, array, index, addedCount);
+        this.size = newSize;
         this.modCount++;
         return true;
     }
 
-    static IndexOutOfBoundsException a(int i, int i2) {
-        throw new IndexOutOfBoundsException("Invalid index " + i + ", size is " + i2);
+    /** 构造并抛出带下标的越界异常。 */
+    static IndexOutOfBoundsException indexOutOfBounds(int index, int size) {
+        throw new IndexOutOfBoundsException("Invalid index " + index + ", size is " + size);
     }
 
     @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
     public void clear() {
         if (this.size != 0) {
-            Arrays.fill(this.c, 0, this.size, (Object) null);
+            Arrays.fill(this.elements, 0, this.size, (Object) null);
             this.size = 0;
             this.modCount++;
         }
     }
 
-    public void b() {
+    /**
+     * 只把元素计数清零，不清理底层数组中的引用。
+     *
+     * <p>用于每帧重建的缓冲区：保留旧引用可以避免写屏障与额外的空指针存储，
+     * 但数组仍持有对象，调用方应确保这些对象本身会被复用或不再需要释放。
+     */
+    public void clearFast() {
         if (this.size != 0) {
             this.size = 0;
             this.modCount++;
         }
     }
 
+    @Override
     public Object clone() {
         try {
-            GameObjectArrayList gameObjectArrayList = (GameObjectArrayList) super.clone();
-            gameObjectArrayList.c = (GameObject[]) this.c.clone();
-            return gameObjectArrayList;
+            GameObjectArrayList copy = (GameObjectArrayList) super.clone();
+            copy.elements = (GameObject[]) this.elements.clone();
+            return copy;
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();
         }
     }
 
     @Override // java.util.AbstractList, java.util.List
-    /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
-    public GameObject get(int i) {
-        if (i >= this.size) {
-            a(i, this.size);
+    public GameObject get(int index) {
+        if (index >= this.size) {
+            indexOutOfBounds(index, this.size);
         }
-        return this.c[i];
+        return this.elements[index];
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -179,19 +200,19 @@ public final class GameObjectArrayList extends AbstractList<GameObject> implemen
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean contains(Object obj) {
-        GameObject[] gameObjectArr = this.c;
-        int i = this.size;
-        if (obj != null) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (obj.equals(gameObjectArr[i2])) {
+    public boolean contains(Object target) {
+        GameObject[] array = this.elements;
+        int count = this.size;
+        if (target != null) {
+            for (int i = 0; i < count; i++) {
+                if (target.equals(array[i])) {
                     return true;
                 }
             }
             return false;
         }
-        for (int i3 = 0; i3 < i; i3++) {
-            if (gameObjectArr[i3] == null) {
+        for (int i = 0; i < count; i++) {
+            if (array[i] == null) {
                 return true;
             }
         }
@@ -199,84 +220,83 @@ public final class GameObjectArrayList extends AbstractList<GameObject> implemen
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public int indexOf(Object obj) {
-        GameObject[] gameObjectArr = this.c;
-        int i = this.size;
-        if (obj != null) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (obj.equals(gameObjectArr[i2])) {
-                    return i2;
-                }
-            }
-            return -1;
-        }
-        for (int i3 = 0; i3 < i; i3++) {
-            if (gameObjectArr[i3] == null) {
-                return i3;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public int lastIndexOf(Object obj) {
-        GameObject[] gameObjectArr = this.c;
-        if (obj != null) {
-            for (int i = this.size - 1; i >= 0; i--) {
-                if (obj.equals(gameObjectArr[i])) {
+    public int indexOf(Object target) {
+        GameObject[] array = this.elements;
+        int count = this.size;
+        if (target != null) {
+            for (int i = 0; i < count; i++) {
+                if (target.equals(array[i])) {
                     return i;
                 }
             }
             return -1;
         }
-        for (int i2 = this.size - 1; i2 >= 0; i2--) {
-            if (gameObjectArr[i2] == null) {
-                return i2;
+        for (int i = 0; i < count; i++) {
+            if (array[i] == null) {
+                return i;
             }
         }
         return -1;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
-    public GameObject remove(int i) {
-        GameObject[] gameObjectArr = this.c;
-        int i2 = this.size;
-        if (i >= i2) {
-            a(i, i2);
+    public int lastIndexOf(Object target) {
+        GameObject[] array = this.elements;
+        if (target != null) {
+            for (int i = this.size - 1; i >= 0; i--) {
+                if (target.equals(array[i])) {
+                    return i;
+                }
+            }
+            return -1;
         }
-        GameObject gameObject = gameObjectArr[i];
-        int i3 = i2 - 1;
-        System.arraycopy(gameObjectArr, i + 1, gameObjectArr, i, i3 - i);
-        gameObjectArr[i3] = null;
-        this.size = i3;
+        for (int i = this.size - 1; i >= 0; i--) {
+            if (array[i] == null) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public GameObject remove(int index) {
+        GameObject[] array = this.elements;
+        int count = this.size;
+        if (index >= count) {
+            indexOutOfBounds(index, count);
+        }
+        GameObject removed = array[index];
+        int newSize = count - 1;
+        System.arraycopy(array, index + 1, array, index, newSize - index);
+        array[newSize] = null;
+        this.size = newSize;
         this.modCount++;
-        return gameObject;
+        return removed;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean remove(Object obj) {
-        GameObject[] gameObjectArr = this.c;
-        int i = this.size;
-        if (obj != null) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (obj.equals(gameObjectArr[i2])) {
-                    int i3 = i - 1;
-                    System.arraycopy(gameObjectArr, i2 + 1, gameObjectArr, i2, i3 - i2);
-                    gameObjectArr[i3] = null;
-                    this.size = i3;
+    public boolean remove(Object target) {
+        GameObject[] array = this.elements;
+        int count = this.size;
+        if (target != null) {
+            for (int i = 0; i < count; i++) {
+                if (target.equals(array[i])) {
+                    int newSize = count - 1;
+                    System.arraycopy(array, i + 1, array, i, newSize - i);
+                    array[newSize] = null;
+                    this.size = newSize;
                     this.modCount++;
                     return true;
                 }
             }
             return false;
         }
-        for (int i4 = 0; i4 < i; i4++) {
-            if (gameObjectArr[i4] == null) {
-                int i5 = i - 1;
-                System.arraycopy(gameObjectArr, i4 + 1, gameObjectArr, i4, i5 - i4);
-                gameObjectArr[i5] = null;
-                this.size = i5;
+        for (int i = 0; i < count; i++) {
+            if (array[i] == null) {
+                int newSize = count - 1;
+                System.arraycopy(array, i + 1, array, i, newSize - i);
+                array[newSize] = null;
+                this.size = newSize;
                 this.modCount++;
                 return true;
             }
@@ -285,116 +305,114 @@ public final class GameObjectArrayList extends AbstractList<GameObject> implemen
     }
 
     @Override // java.util.AbstractList
-    protected void removeRange(int i, int i2) {
-        if (i == i2) {
+    protected void removeRange(int fromIndex, int toIndex) {
+        if (fromIndex == toIndex) {
             return;
         }
-        GameObject[] gameObjectArr = this.c;
-        int i3 = this.size;
-        if (i >= i3) {
-            throw new IndexOutOfBoundsException("fromIndex " + i + " >= size " + this.size);
+        GameObject[] array = this.elements;
+        int count = this.size;
+        if (fromIndex >= count) {
+            throw new IndexOutOfBoundsException("fromIndex " + fromIndex + " >= size " + this.size);
         }
-        if (i2 > i3) {
-            throw new IndexOutOfBoundsException("toIndex " + i2 + " > size " + this.size);
+        if (toIndex > count) {
+            throw new IndexOutOfBoundsException("toIndex " + toIndex + " > size " + this.size);
         }
-        if (i > i2) {
-            throw new IndexOutOfBoundsException("fromIndex " + i + " > toIndex " + i2);
+        if (fromIndex > toIndex) {
+            throw new IndexOutOfBoundsException("fromIndex " + fromIndex + " > toIndex " + toIndex);
         }
-        System.arraycopy(gameObjectArr, i2, gameObjectArr, i, i3 - i2);
-        int i4 = i2 - i;
-        Arrays.fill(gameObjectArr, i3 - i4, i3, (Object) null);
-        this.size = i3 - i4;
+        System.arraycopy(array, toIndex, array, fromIndex, count - toIndex);
+        int removedCount = toIndex - fromIndex;
+        Arrays.fill(array, count - removedCount, count, (Object) null);
+        this.size = count - removedCount;
         this.modCount++;
     }
 
     @Override // java.util.AbstractList, java.util.List
-    /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
-    public GameObject set(int i, GameObject gameObject) {
-        GameObject[] gameObjectArr = this.c;
-        if (i >= this.size) {
-            a(i, this.size);
+    public GameObject set(int index, GameObject gameObject) {
+        GameObject[] array = this.elements;
+        if (index >= this.size) {
+            indexOutOfBounds(index, this.size);
         }
-        GameObject gameObject2 = gameObjectArr[i];
-        gameObjectArr[i] = gameObject;
-        return gameObject2;
+        GameObject previous = array[index];
+        array[index] = gameObject;
+        return previous;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public Object[] toArray() {
-        int i = this.size;
-        Object[] objArr = new Object[i];
-        System.arraycopy(this.c, 0, objArr, 0, i);
-        return objArr;
+        int count = this.size;
+        Object[] copy = new Object[count];
+        System.arraycopy(this.elements, 0, copy, 0, count);
+        return copy;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public Object[] toArray(Object[] objArr) {
-        int i = this.size;
-        if (objArr.length < i) {
-            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+    public Object[] toArray(Object[] target) {
+        int count = this.size;
+        if (target.length < count) {
+            target = (Object[]) Array.newInstance(target.getClass().getComponentType(), count);
         }
-        System.arraycopy(this.c, 0, objArr, 0, i);
-        if (objArr.length > i) {
-            objArr[i] = null;
+        System.arraycopy(this.elements, 0, target, 0, count);
+        if (target.length > count) {
+            target[count] = null;
         }
-        return objArr;
+        return target;
     }
 
     @Override
-    // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
     public Iterator iterator() {
         return new GameObjectArrayListIterator(this);
     }
 
     @Override // java.util.AbstractList, java.util.Collection, java.util.List
     public int hashCode() {
-        GameObject[] gameObjectArr = this.c;
-        int iHashCode = 1;
-        int i = this.size;
-        for (int i2 = 0; i2 < i; i2++) {
-            GameObject gameObject = gameObjectArr[i2];
-            iHashCode = (31 * iHashCode) + (gameObject == null ? 0 : gameObject.hashCode());
+        GameObject[] array = this.elements;
+        int hash = 1;
+        int count = this.size;
+        for (int i = 0; i < count; i++) {
+            GameObject gameObject = array[i];
+            hash = (31 * hash) + (gameObject == null ? 0 : gameObject.hashCode());
         }
-        return iHashCode;
+        return hash;
     }
 
     @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public boolean equals(Object obj) {
-        if (obj == this) {
+    public boolean equals(Object other) {
+        if (other == this) {
             return true;
         }
-        if (!(obj instanceof List)) {
+        if (!(other instanceof List)) {
             return false;
         }
-        List list = (List) obj;
-        int i = this.size;
-        if (list.size() != i) {
+        List list = (List) other;
+        int count = this.size;
+        if (list.size() != count) {
             return false;
         }
-        GameObject[] gameObjectArr = this.c;
+        GameObject[] array = this.elements;
         if (list instanceof RandomAccess) {
-            for (int i2 = 0; i2 < i; i2++) {
-                GameObject gameObject = gameObjectArr[i2];
-                Object obj2 = list.get(i2);
+            for (int i = 0; i < count; i++) {
+                GameObject gameObject = array[i];
+                Object otherValue = list.get(i);
                 if (gameObject == null) {
-                    if (obj2 != null) {
+                    if (otherValue != null) {
                         return false;
                     }
-                } else if (!gameObject.equals(obj2)) {
+                } else if (!gameObject.equals(otherValue)) {
                     return false;
                 }
             }
             return true;
         }
-        Iterator it = list.iterator();
-        for (int i3 = 0; i3 < i; i3++) {
-            GameObject gameObject2 = gameObjectArr[i3];
-            Object next = it.next();
-            if (gameObject2 == null) {
-                if (next != null) {
+        Iterator iterator = list.iterator();
+        for (int i = 0; i < count; i++) {
+            GameObject gameObject = array[i];
+            Object otherValue = iterator.next();
+            if (gameObject == null) {
+                if (otherValue != null) {
                     return false;
                 }
-            } else if (!gameObject2.equals(next)) {
+            } else if (!gameObject.equals(otherValue)) {
                 return false;
             }
         }

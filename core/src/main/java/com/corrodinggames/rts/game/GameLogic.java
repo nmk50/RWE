@@ -1836,10 +1836,10 @@ public class GameLogic extends GameEngine {
     public void drawGame(float float2) {
         if (this.hasLoadedLevel) {
             this.performanceProfiler.a(ProfilerSection.update_game_shouldDraw);
-            this.renderListBuffer.b();
+            this.renderListBuffer.clearFast();
             this.selectedWaypointDrawCount = 0;
             boolean var3 = false;
-            GameObject[] var4 = BaseUnit.fastGameObjectList.a();
+            GameObject[] var4 = BaseUnit.fastGameObjectList.backingArray();
             int var5 = GameObject.fastGameObjectList.size();
 
             for (int var6 = 0; var6 < var5; var6++) {
@@ -1928,7 +1928,7 @@ public class GameLogic extends GameEngine {
             boolean var13 = this.shouldDrawUnitIcons();
             this.pathfindingEngine.c(float2);
             this.performanceProfiler.b(ProfilerSection.draw_setup);
-            GameObject[] var14 = this.renderList.a();
+            GameObject[] var14 = this.renderList.backingArray();
             int var15 = this.renderList.size();
             this.shouldDrawHighDetailEffects = true;
             this.shouldDrawMediumDetailEffects = true;

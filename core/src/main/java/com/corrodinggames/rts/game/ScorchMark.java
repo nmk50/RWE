@@ -116,7 +116,7 @@ public class ScorchMark extends GameObject {
         if (explosionType == ExplosionType.nuke) {
             i4 = 45;
         }
-        GameObject[] gameObjectArrA = GameObject.fastGameObjectList.a();
+        GameObject[] gameObjectArrA = GameObject.fastGameObjectList.backingArray();
         int size = GameObject.fastGameObjectList.size();
         for (int i5 = 0; i5 < size; i5++) {
             GameObject gameObject = gameObjectArrA[i5];

@@ -1643,7 +1643,7 @@ public final class TileMap {
             this.fogMaintenanceElapsedSeconds += f;
             if (this.fogMaintenanceElapsedSeconds > 260.0f) {
                 this.fogMaintenanceElapsedSeconds = 0.0f;
-                GameObject[] gameObjectArrA = BaseUnit.fastGameObjectList.a();
+                GameObject[] gameObjectArrA = BaseUnit.fastGameObjectList.backingArray();
                 int size = GameObject.fastGameObjectList.size();
                 boolean z = false;
                 for (int i = 0; i < PlayerTeam.TEAM_NEUTRAL; i++) {

@@ -119,6 +119,7 @@ normalize() {
         if (a[1] ~ /^(i|a|l|f|d)(load|store)$/ || a[1]=="ret") ins=a[1] " S"
         else if (a[1]=="iinc") ins="iinc S, " a[3]
       }
+      gsub(/[ \t]+/, " ", ins)
       if (symbols==1) {
         op=a[1]
         keep = (ins ~ /\/\//) || (op ~ /^(if|goto|jsr|return|ireturn|lreturn|freturn|dreturn|areturn|athrow|monitorenter|monitorexit|bipush|sipush|tableswitch|lookupswitch)/)

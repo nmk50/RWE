@@ -398,7 +398,7 @@ public final class LayerBufferManager {
         }
         Rect worldBoundsRect = layerBufferCell.getWorldBoundsRect();
         Utility.grow(worldBoundsRect, 95.0f);
-        GameObject[] gameObjectArrA = GameObject.fastGameObjectList.a();
+        GameObject[] gameObjectArrA = GameObject.fastGameObjectList.backingArray();
         int size = GameObject.fastGameObjectList.size();
         for (int i3 = 0; i3 < size; i3++) {
             GameObject gameObject = gameObjectArrA[i3];
