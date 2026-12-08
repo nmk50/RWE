@@ -1,0 +1,178 @@
+#!/usr/bin/env bash
+# bytecode-diff.sh —— 归一化 javap 字节码差分原型
+#
+# 用法: scripts/bytecode-diff.sh <原版classes目录> <新版classes目录> <全限定类名>...
+#
+# 归一化内容:
+#   - 去掉行号表、局部变量表、常量池索引、指令偏移、跳转目标偏移
+#   - 归一化 invokedynamic 引导序号、lambda$/access$ 合成方法编号
+#   - 跳过 tableswitch/lookupswitch 的分支表（原型阶段先不做控制流对齐）
+#   - 按方法块比较，分别报告 差异 / 缺失 / 新增，字段单独比较声明集合
+#
+# 环境变量:
+#   SLOTS=1     忽略局部变量槽位编号（用于区分“槽位重排”噪声）
+#   DUMP_DIR=…  把归一化后的文本保存到该目录，便于人工看 diff
+#
+# 退出码: 0=无差异, 1=有差异, 2=用法/JDK 错误
+set -uo pipefail
+
+orig_dir=${1:?用法: $0 <原版classes目录> <新版classes目录> <全限定类名>...}
+new_dir=${2:?用法: $0 <原版classes目录> <新版classes目录> <全限定类名>...}
+shift 2
+
+if [ -n "${JAVAP:-}" ]; then
+  javap_bin=$JAVAP
+elif [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/javap" ]; then
+  javap_bin="$JAVA_HOME/bin/javap"
+elif command -v javap >/dev/null 2>&1; then
+  javap_bin=$(command -v javap)
+else
+  javap_bin=$(ls -d "$HOME"/.gradle/jdks/jdk-25*/bin/javap 2>/dev/null | tail -1 || true)
+fi
+[ -n "${javap_bin:-}" ] && [ -x "$javap_bin" ] || {
+  echo "bytecode-diff: 找不到 javap，请设置 JAVA_HOME 或 JAVAP" >&2
+  exit 2
+}
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+normalize() {
+  "$javap_bin" -p -c -s -classpath "$1" "$2" 2>/dev/null | awk -v slots="${SLOTS:-0}" '
+    BEGIN { sw=0 }
+    /^Compiled from/ { next }
+    /^[^ \t]/ {
+      if ($0 ~ /^}/) next
+      cls=""
+      if (match($0, /(class|interface|enum) /)) {
+        cls=substr($0, RSTART+RLENGTH)
+        sub(/[ <].*/, "", cls)
+      }
+      print "CLASS " $0
+      next
+    }
+    /^  [^ ]/ {
+      pending=$0
+      sub(/^  /, "", pending)
+      next
+    }
+    /^    descriptor: / {
+      desc=$0
+      sub(/^    descriptor: /, "", desc)
+      if (pending != "" && pending !~ /^static[ \t]*\{\}/) {
+        kind = (index(pending, "(") > 0) ? "M" : "F"
+        head = (kind=="M") ? substr(pending, 1, index(pending, "(")-1) : pending
+        n=split(head, p, /[ \t]+/)
+        name=p[n]
+        if (name==cls) name="<init>"
+        print "MEMBER " kind " " name " " desc " :: " pending
+      }
+      pending=""
+      next
+    }
+    /^ +[0-9]+: / {
+      if (sw) next
+      ins=$0
+      sub(/^ +[0-9]+: /, "", ins)
+      gsub(/#[0-9]+/, "#", ins)
+      gsub(/lambda\$[A-Za-z0-9_$]*\$[0-9]+/, "lambda$L", ins)
+      gsub(/access\$[0-9]+/, "access$N", ins)
+      if (ins ~ /^invokedynamic/) sub(/,[ \t]*[0-9]+[ \t]*$/, "", ins)
+      split(ins, a, /[ \t]+/)
+      if (a[1] ~ /^(if|goto|jsr)/) sub(/[0-9]+[ \t]*$/, "T", ins)
+      if (slots==1) {
+        if (a[1] ~ /^(i|a|l|f|d)(load|store)$/ || a[1]=="ret") ins=a[1] " S"
+        else if (a[1]=="iinc") ins="iinc S, " a[3]
+      }
+      print "  " ins
+      if (a[1] ~ /^(tableswitch|lookupswitch)/) sw=1
+      next
+    }
+    /^ +} *$/ { if (sw) { sw=0; next } }
+  '
+}
+
+status=0
+overall_methods=0
+overall_diff=0
+overall_missing=0
+overall_extra=0
+overall_fields=0
+
+for cls in "$@"; do
+  normalize "$orig_dir" "$cls" > "$tmp/orig.txt"
+  normalize "$new_dir" "$cls" > "$tmp/new.txt"
+
+  if [ -n "${DUMP_DIR:-}" ]; then
+    mkdir -p "$DUMP_DIR"
+    safe=${cls//\$/_}
+    cp "$tmp/orig.txt" "$DUMP_DIR/$safe.orig.txt"
+    cp "$tmp/new.txt" "$DUMP_DIR/$safe.new.txt"
+  fi
+
+  if [ ! -s "$tmp/orig.txt" ]; then
+    echo "class $cls"
+    echo "  [错误] 原版中找不到该类"
+    status=1
+    continue
+  fi
+
+  awk -v cls="$cls" '
+    FILENAME==ARGV[1] {
+      if ($0 ~ /^MEMBER /) {
+        rec=substr($0, 8)
+        sep=index(rec, " :: ")
+        h=substr(rec, 1, sep-1)
+        disp[h]=substr(rec, sep+4)
+        cur=h
+        if (substr(h,1,1)=="M") { bmethod[h]=1; bmcount++ } else { bfield[h]=1 }
+        next
+      }
+      if ($0 ~ /^  /) { bblock[cur]=bblock[cur] $0 "\n"; next }
+      next
+    }
+    {
+      if ($0 ~ /^MEMBER /) {
+        rec=substr($0, 8)
+        sep=index(rec, " :: ")
+        h=substr(rec, 1, sep-1)
+        cdisp[h]=substr(rec, sep+4)
+        cur=h
+        if (substr(h,1,1)=="M") { cmethod[h]=1; cmcount++ } else { cfield[h]=1 }
+        next
+      }
+      if ($0 ~ /^  /) { cblock[cur]=cblock[cur] $0 "\n"; next }
+      next
+    }
+    END {
+      d=0; m=0; e=0; fd=0
+      for (h in bmethod) {
+        if (!(h in cmethod)) { m++; print "  MISSING " disp[h] }
+        else if (bblock[h] != cblock[h]) { d++; print "  DIFF " disp[h] }
+      }
+      for (h in cmethod) if (!(h in bmethod)) { e++; print "  EXTRA " cdisp[h] }
+      for (f in bfield) if (!(f in cfield)) fd++
+      for (f in cfield) if (!(f in bfield)) fd++
+      printf "SUMMARY %d %d %d %d %d\n", bmcount+0, d, m, e, fd
+    }
+  ' "$tmp/orig.txt" "$tmp/new.txt" > "$tmp/report.txt"
+
+  summary=$(grep '^SUMMARY ' "$tmp/report.txt" | head -1)
+  read -r _ tm td tmiss textra tfields <<< "$summary"
+  overall_methods=$((overall_methods + tm))
+  overall_diff=$((overall_diff + td))
+  overall_missing=$((overall_missing + tmiss))
+  overall_extra=$((overall_extra + textra))
+  overall_fields=$((overall_fields + tfields))
+
+  echo "class $cls"
+  grep -v '^SUMMARY ' "$tmp/report.txt" | sed 's/^/  /'
+  echo "  方法总数=$tm 字节码差异=$td 缺失=$tmiss 新增=$textra 字段差异=$tfields"
+  if [ "$td" -gt 0 ] || [ "$tmiss" -gt 0 ] || [ "$textra" -gt 0 ] || [ "$tfields" -gt 0 ]; then
+    status=1
+  fi
+done
+
+echo
+echo "合计: 方法 $overall_methods / 字节码差异 $overall_diff / 缺失 $overall_missing / 新增 $overall_extra / 字段差异 $overall_fields"
+exit $status
