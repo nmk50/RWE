@@ -256,7 +256,6 @@ public class MapLayer {
                 if (unitObject.worldX == tileX && unitObject.worldY == tileY) {
                     GameEngine.log("resPools point:" + tileX + ", " + tileY + " already exists");
                     alreadyRegistered = true;
-                    break;
                 }
             }
             if (!alreadyRegistered) {

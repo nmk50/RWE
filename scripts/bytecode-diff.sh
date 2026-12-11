@@ -18,6 +18,8 @@
 #               忽略 load/store/算术/栈操作，用于在大批量里快速找“换了目标”的改动
 #   NONAMES=1   比较时忽略方法/字段名（只保留 Method/Field/InterfaceMethod 标记），
 #               用于重命名后验证方法体是否仍然等价
+#   ALLOW_RENAMES=1  只把方法体 DIFF 视为失败；缺失/新增/字段变化只报告，
+#                    用于语义化重构后的门禁
 #   DUMP_DIR=…  把归一化后的文本保存到该目录，便于人工看 diff
 #
 # 退出码: 0=无差异, 1=有差异, 2=用法/JDK 错误
@@ -227,7 +229,9 @@ for cls in "${classes[@]}"; do
   echo "class $cls"
   grep -v '^SUMMARY ' "$tmp/report.txt" | sed 's/^/  /'
   echo "  方法总数=$tm 字节码差异=$td 允许=$tallowed 缺失=$tmiss 新增=$textra 字段差异=$tfields"
-  if [ "$td" -gt 0 ] || [ "$tmiss" -gt 0 ] || [ "$textra" -gt 0 ] || [ "$tfields" -gt 0 ]; then
+  if [ "$td" -gt 0 ]; then
+    status=1
+  elif [ "${ALLOW_RENAMES:-0}" != "1" ] && { [ "$tmiss" -gt 0 ] || [ "$textra" -gt 0 ] || [ "$tfields" -gt 0 ]; }; then
     status=1
   fi
 done

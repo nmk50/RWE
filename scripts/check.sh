@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# check.sh —— 重写项目的统一检查入口
+#
+# 依次执行：
+#   1. 对照源完整性校验
+#   2. :core:compileJava
+#   3. 语义化 API 门禁（SEMANTIC=1）
+#   4. 自动字节码门禁（NONAMES + ALLOW_RENAMES）
+#   5. 原版/重写版差分冒烟
+#   6. 整局差分（MATCH=1 时）
+#
+# 环境变量:
+#   JAVA_HOME        JDK 路径；未设置时尝试 ~/.gradle/jdks/jdk-25.0.5.1+2
+#   GRADLE           Gradle 可执行文件；默认 /d/gradle/bin/gradle
+#   ORIG_CLASSES     原版 classes 目录；默认从 /tmp/rwx-orig-dir.txt 推导
+#   SKIP_REFERENCE=1 跳过对照源校验
+#   SKIP_COMPILE=1   跳过编译
+#   HEADLESS=1       额外运行无头运行时差分（需要 desktop fat jar）
+#   MATCH=1          额外运行整局差分（需要原版 classes 与 desktop fat jar）
+#   MATCH_MAP        整局差分地图；默认 mission_1
+#   MATCH_TICKS      整局差分 tick 数；默认 2400
+set -uo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+
+if [ -z "${JAVA_HOME:-}" ] && [ -d "$HOME/.gradle/jdks/jdk-25.0.5.1+2" ]; then
+  JAVA_HOME="$HOME/.gradle/jdks/jdk-25.0.5.1+2"
+fi
+export JAVA_HOME
+
+gradle_bin=${GRADLE:-/d/gradle/bin/gradle}
+if [ ! -x "$gradle_bin" ]; then
+  gradle_bin=gradle
+fi
+
+status=0
+run_step() {
+  local name=$1
+  shift
+  echo
+  echo "===== $name ====="
+  if "$@"; then
+    echo "[PASS] $name"
+  else
+    echo "[FAIL] $name"
+    status=1
+  fi
+}
+
+if [ "${SKIP_REFERENCE:-0}" != "1" ]; then
+  run_step "对照源完整性" bash scripts/reference-sha256.sh
+fi
+
+if [ "${SKIP_COMPILE:-0}" != "1" ]; then
+  run_step "编译 :core:compileJava" \
+    "$gradle_bin" --no-daemon --console=plain \
+    -Pkotlin.compiler.execution.strategy=in-process :core:compileJava
+fi
+
+run_step "语义化 API 门禁" env SEMANTIC=1 bash scripts/verify-api-rewritten.sh
+run_step "自动字节码门禁" bash scripts/verify-bytecode-rewritten.sh
+run_step "原版/重写版差分冒烟" bash scripts/run-differential-smoke.sh
+if [ "${HEADLESS:-0}" = "1" ]; then
+  run_step "无头运行时差分" bash scripts/run-headless-differential.sh
+fi
+if [ "${MATCH:-0}" = "1" ]; then
+  match_map=${MATCH_MAP:-"maps/normal/l010;[demo]mission_1__-__Dividing_River.tmx"}
+  match_ticks=${MATCH_TICKS:-2400}
+  run_step "整局差分（$match_ticks tick）" \
+    bash scripts/run-match-differential.sh "$match_map" "$match_ticks"
+fi
+
+echo
+if [ "$status" -eq 0 ]; then
+  echo "check: 全部通过"
+else
+  echo "check: 有检查失败"
+fi
+exit "$status"

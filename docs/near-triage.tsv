@@ -1,0 +1,116 @@
+class	method	ratio	risk	ref	const	jump	stack	other
+com.corrodinggames.rts.game.Projectile	public void update(float);	0.996	ref	2	1	3	0	13
+com.corrodinggames.rts.game.ai.BaseZone	public void fixOverlaps();	0.953	other	0	0	6	0	2
+com.corrodinggames.rts.game.ai.BaseZone	private com.corrodinggames.rts.game.units.OrderableUnit findBuilderForUnitType(com.corrodinggames.rts.game.units.UnitType, io.github.rwx.geometry.PointF, boolean);	0.965	ref	1	0	9	0	0
+com.corrodinggames.rts.game.ai.BaseZone	public void refreshUnitCounts(float);	0.979	layout	0	0	2	0	0
+com.corrodinggames.rts.game.ai.BaseZone	public void repairDamagedBuildings();	0.968	layout	0	0	2	1	0
+com.corrodinggames.rts.game.ai.BaseZone	public io.github.rwx.geometry.PointF findClosestResource();	0.969	other	0	0	6	1	1
+com.corrodinggames.rts.game.ai.BaseZone	public com.corrodinggames.rts.game.units.UnitType getBestBuildingToBuild();	0.997	layout	0	0	3	0	0
+com.corrodinggames.rts.game.ai.BaseZone	public boolean canBuild(com.corrodinggames.rts.game.units.UnitType);	0.978	layout	0	0	3	0	0
+com.corrodinggames.rts.game.ai.BaseZone	public boolean tryBuildRecommendedHarvester(com.corrodinggames.rts.game.units.UnitType);	0.944	ref	1	0	2	0	3
+com.corrodinggames.rts.game.ai.BaseZone	private com.corrodinggames.rts.game.units.OrderableUnit findHarvesterForBuildTarget(com.corrodinggames.rts.game.units.BaseUnit, io.github.rwx.geometry.PointF, boolean);	0.936	ref	1	0	9	0	0
+com.corrodinggames.rts.game.ai.BaseZone	public void requestReinforcement();	0.968	layout	0	0	6	3	0
+com.corrodinggames.rts.game.ai.BaseZone	private com.corrodinggames.rts.game.units.OrderableUnit findFactoryForUnitType(com.corrodinggames.rts.game.units.UnitType, boolean, boolean);	0.984	layout	0	0	3	0	0
+com.corrodinggames.rts.game.ai.BaseZone	public void commandUnitsToAttackClosestEnemy();	0.965	layout	0	0	5	1	0
+com.corrodinggames.rts.game.map.LayerBufferManager	public void updateGridParams();	0.957	ref	3	1	1	0	4
+com.corrodinggames.rts.game.map.LayerBufferManager	public void invalidateAllCells();	0.947	layout	0	0	2	1	0
+com.corrodinggames.rts.game.map.TileMap	public com.corrodinggames.rts.game.map.MapTile getTileVariant(com.corrodinggames.rts.game.map.MapTile, int, int);	0.931	other	0	0	0	0	2
+com.corrodinggames.rts.game.map.TileMap	public com.corrodinggames.rts.game.map.MapTile getTileAt(int, int);	0.923	other	0	0	1	0	1
+com.corrodinggames.rts.game.units.BaseUnit	public final boolean isWithinRange(float, float, float);	0.957	other	0	0	1	0	1
+com.corrodinggames.rts.game.units.BaseUnit	public static com.corrodinggames.rts.game.units.BaseUnit getPrototypeForUnitType(com.corrodinggames.rts.game.units.UnitType);	0.981	other	0	0	0	0	2
+com.corrodinggames.rts.game.units.BaseUnit	final void bR();	0.923	const	0	1	2	0	1
+com.corrodinggames.rts.game.units.BaseUnit	public void bu();	0.982	layout	0	0	1	1	0
+com.corrodinggames.rts.game.units.BaseUnit	public static void loadAllUnits();	0.964	other	0	0	0	0	2
+com.corrodinggames.rts.game.units.BaseUnit	public boolean isWithinRect(io.github.rwx.geometry.RectF);	0.975	other	0	0	1	0	1
+com.corrodinggames.rts.game.units.BaseUnit	public boolean isCollidingWith(com.corrodinggames.rts.game.units.BaseUnit);	0.976	other	0	0	1	0	1
+com.corrodinggames.rts.game.units.OrderableUnit	public com.corrodinggames.rts.game.units.TriggerDebugAction a(com.corrodinggames.rts.game.units.UnitCommand, com.corrodinggames.rts.game.units.UnitType, int, float, float);	0.971	ref	1	0	1	0	1
+com.corrodinggames.rts.game.units.OrderableUnit	public io.github.rwx.render.canvas.Paint a(int, io.github.rwx.render.canvas.ColorFilter, boolean);	0.989	other	0	0	1	0	1
+com.corrodinggames.rts.game.units.OrderableUnit	private void updateRepairOrReclaimCommand(float, com.corrodinggames.rts.game.units.UnitCommand, com.corrodinggames.rts.game.units.UnitStateTracker);	0.954	ref	5	3	15	1	13
+com.corrodinggames.rts.game.units.OrderableUnit	private void updateMoveAttackMovePatrolCommand(float, com.corrodinggames.rts.game.units.UnitCommand, com.corrodinggames.rts.game.units.UnitStateTracker, boolean);	0.949	other	0	0	1	0	1
+com.corrodinggames.rts.game.units.OrderableUnit	private void updateGuardOrFollowCommand(float, com.corrodinggames.rts.game.units.UnitCommand, com.corrodinggames.rts.game.units.UnitStateTracker);	0.979	const	0	2	1	0	5
+com.corrodinggames.rts.game.units.OrderableUnit	public void requestPathToTarget(float, float, int, boolean, boolean);	0.998	other	0	0	1	0	1
+com.corrodinggames.rts.game.units.OrderableUnit	public float rotateToward(float, float, boolean, boolean);	0.994	const	0	1	0	0	1
+com.corrodinggames.rts.game.units.OrderableUnit	private void syncAttackTargetToMovementLevels(com.corrodinggames.rts.gameFramework.GameEngine, float);	0.986	layout	0	0	3	0	0
+com.corrodinggames.rts.game.units.OrderableUnit	public boolean isValidNewWaypoint(com.corrodinggames.rts.game.units.UnitCommand, boolean);	0.943	const	0	5	0	0	5
+com.corrodinggames.rts.game.units.OrderableUnit	private void updateLoadIntoCommand(float, com.corrodinggames.rts.game.units.UnitCommand, com.corrodinggames.rts.game.units.UnitStateTracker);	0.982	other	0	0	3	2	1
+com.corrodinggames.rts.game.units.OrderableUnit	private void updateLoadUpCommand(float, com.corrodinggames.rts.game.units.UnitCommand, com.corrodinggames.rts.game.units.UnitStateTracker);	0.982	layout	0	0	2	0	0
+com.corrodinggames.rts.game.units.OrderableUnit	public static com.corrodinggames.rts.gameFramework.graphics.GamePaint a(boolean);	0.949	ref	3	6	2	0	5
+com.corrodinggames.rts.game.units.OrderableUnit	public float a(float, float, int);	0.913	ref	1	8	9	0	8
+com.corrodinggames.rts.game.units.OrderableUnit	public void bx();	0.920	ref	2	0	1	0	1
+com.corrodinggames.rts.game.units.OrderableUnit	public com.corrodinggames.rts.game.units.custom.price.UnitPrice getRepairOrReclaimPriceDelta();	0.932	layout	0	0	0	0	0
+com.corrodinggames.rts.game.units.OrderableUnit	private void updateAttackTargetState(float, com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.game.units.UnitStateTracker, boolean);	0.994	ref	1	0	0	0	0
+com.corrodinggames.rts.game.units.actions.AbstractUnitAction	public void renderDisplayText(com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.ui.TextRenderQueue, io.github.rwx.render.canvas.Paint, io.github.rwx.render.canvas.Paint);	0.947	other	0	0	0	1	1
+com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory	public void updateTurretRotation(float);	0.983	layout	0	0	1	2	0
+com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory	public boolean c(float);	0.978	const	0	1	0	0	1
+com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory	public void setTurretTypeInternal(java.lang.String);	0.919	layout	0	0	2	1	0
+com.corrodinggames.rts.game.units.custom.UnitStats	public static com.corrodinggames.rts.game.units.custom.CustomUnitDataField[] a(com.corrodinggames.rts.gameFramework.utility.IniFile, java.lang.String, java.lang.String, com.corrodinggames.rts.game.units.custom.CustomUnitDataField[]);	0.974	ref	1	0	0	0	0
+com.corrodinggames.rts.game.units.custom.condition.StoredResources	public java.lang.String a(com.corrodinggames.rts.game.units.BaseUnit, java.lang.String, int, boolean);	0.953	ref	1	0	2	0	4
+com.corrodinggames.rts.game.units.custom.condition.StoredResources	public void a(com.corrodinggames.rts.gameFramework.ui.TextRenderQueue, boolean, boolean, int, boolean, boolean, com.corrodinggames.rts.game.units.BaseUnit, int);	0.996	layout	0	0	2	0	0
+com.corrodinggames.rts.gameFramework.Command	public void precomputeCommandTargets();	0.981	layout	0	0	1	1	0
+com.corrodinggames.rts.gameFramework.Command	public void executeCommand();	0.965	layout	0	0	3	0	0
+com.corrodinggames.rts.gameFramework.GameEngine	public static final boolean hasTimeElapsed(long, long);	0.944	other	0	0	1	0	1
+com.corrodinggames.rts.gameFramework.GameEngine	public float getScreenScale();	0.962	layout	0	0	0	0	0
+com.corrodinggames.rts.gameFramework.GameEngine	public java.lang.String getPlatformName();	0.952	other	0	0	1	0	1
+com.corrodinggames.rts.gameFramework.GameEngine	public boolean isInGameOrLobby();	0.900	const	0	1	2	0	1
+com.corrodinggames.rts.gameFramework.GameEngine	public void setViewpoint(float, float);	0.986	other	0	0	1	0	1
+com.corrodinggames.rts.gameFramework.SettingsEngine	public synchronized boolean save();	0.991	ref	6	0	0	0	0
+com.corrodinggames.rts.gameFramework.effects.BuildPreview	public com.corrodinggames.rts.gameFramework.effects.BuildPreview();	0.923	ref	2	0	0	0	0
+com.corrodinggames.rts.gameFramework.effects.BuildPreview	public static com.corrodinggames.rts.gameFramework.effects.BuildPreview findClosestPreview(com.corrodinggames.rts.game.PlayerTeam, float, float);	0.970	layout	0	0	3	0	0
+com.corrodinggames.rts.gameFramework.effects.BuildPreview	public static boolean isRectOverBlueprint(com.corrodinggames.rts.game.PlayerTeam, io.github.rwx.geometry.RectF, int);	0.953	layout	0	0	6	0	0
+com.corrodinggames.rts.gameFramework.effects.Effect	public void reset();	0.957	layout	0	0	4	2	0
+com.corrodinggames.rts.gameFramework.effects.Effect	public boolean update(com.corrodinggames.rts.gameFramework.GameEngine, boolean);	0.964	const	0	1	0	0	1
+com.corrodinggames.rts.gameFramework.effects.EffectEmitter	public void update(float);	0.995	other	0	0	0	1	1
+com.corrodinggames.rts.gameFramework.effects.EffectEmitter	public com.corrodinggames.rts.gameFramework.effects.EffectEmitter(com.corrodinggames.rts.gameFramework.effects.EffectManager);	0.905	layout	0	0	0	0	0
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect createFlameEffectInternal(float, float, float, float, int, int);	0.986	ref	2	0	0	0	0
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public void createDirectedExplosion(float, float, float, int, float, float, float);	0.940	ref	6	0	0	0	0
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect createBloodEffectInternal(float, float, float, float, float);	0.990	ref	2	0	0	0	0
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect createMuzzleFlash(float, float, float, float, int);	0.986	ref	2	0	0	0	0
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect getNewEffect(com.corrodinggames.rts.gameFramework.effects.EffectQuality);	0.995	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect createRedLaserEffect(float, float, float, int, float, float);	0.984	ref	2	0	0	0	0
+com.corrodinggames.rts.gameFramework.path.PathEngine	public void a();	0.902	ref	3	0	0	0	12
+com.corrodinggames.rts.gameFramework.path.PathEngine	public void c(float);	0.983	const	0	2	0	0	0
+com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap	public void c(com.corrodinggames.rts.game.units.OrderableUnit);	0.908	ref	1	0	0	1	1
+com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap	public void e();	0.954	ref	2	2	0	4	7
+com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap	final void a(com.corrodinggames.rts.game.map.TileMap, short, short, byte[]);	0.975	ref	1	0	0	1	5
+com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap	final byte a(com.corrodinggames.rts.game.map.TileMap, short, short);	0.989	other	0	0	0	1	1
+com.corrodinggames.rts.gameFramework.ui.Minimap	public void draw(float);	0.915	layout	0	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.FastArrayList	public T get(int);	0.929	ref	2	0	0	2	0
+com.corrodinggames.rts.gameFramework.utility.FastArrayList	public java.lang.Object clone();	0.971	ref	2	0	0	0	1
+com.corrodinggames.rts.gameFramework.utility.FastArrayListIterator	public void remove();	0.901	ref	5	0	0	0	2
+com.corrodinggames.rts.gameFramework.utility.GameViewUtils	public static final boolean a(int, int);	0.941	other	0	0	1	0	1
+com.corrodinggames.rts.gameFramework.utility.GameViewUtils	public static boolean a(float, float, float, float, com.corrodinggames.rts.game.units.UnitMovementType);	0.925	other	0	0	4	0	2
+com.corrodinggames.rts.gameFramework.utility.GameViewUtils	public static final boolean b(int, int);	0.941	other	0	0	1	0	1
+com.corrodinggames.rts.gameFramework.utility.GameViewUtils	public static void b(float);	0.944	ref	7	0	1	0	3
+com.corrodinggames.rts.gameFramework.utility.GameViewUtils	public static short b(float, float, com.corrodinggames.rts.game.units.UnitMovementType);	0.952	ref	1	0	0	0	1
+com.corrodinggames.rts.gameFramework.utility.GameViewUtils	public static void a(float);	0.976	ref	2	0	2	0	0
+com.corrodinggames.rts.gameFramework.utility.GameViewUtils	public static boolean d(float, float);	0.907	const	0	1	2	0	1
+com.corrodinggames.rts.gameFramework.utility.IniFile	public java.lang.String getValueFromTwoKeys(java.lang.String, java.lang.String, java.lang.String, java.lang.String);	0.971	ref	2	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public com.corrodinggames.rts.gameFramework.utility.FastArrayList<java.lang.String> getSectionsWithKey(java.lang.String);	0.968	ref	4	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public io.github.rwx.geometry.Rect getRect(java.lang.String, java.lang.String, io.github.rwx.geometry.Rect);	0.992	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public com.corrodinggames.rts.game.units.custom.CustomUnitActionHandler getCustomUnitAction(com.corrodinggames.rts.game.units.custom.CustomUnitConfig, java.lang.String, java.lang.String, com.corrodinggames.rts.game.units.custom.CustomUnitActionHandler);	0.970	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public java.lang.String getStringRawStrict(java.lang.String, java.lang.String);	0.966	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public java.lang.Enum getEnum(java.lang.String, java.lang.String, java.lang.Enum, java.lang.Class);	0.995	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public java.lang.Float getFloatStrict(java.lang.String, java.lang.String);	0.971	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public java.lang.Float getTimeAsFrames(java.lang.String, java.lang.String, java.lang.Float);	0.971	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean getLogicBooleanWithReturnType(com.corrodinggames.rts.game.units.custom.CustomUnitConfig, java.lang.String, java.lang.String, com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean, com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean$ReturnType);	0.960	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public boolean hasKey(java.lang.String, java.lang.String);	0.900	other	0	0	1	0	1
+com.corrodinggames.rts.gameFramework.utility.IniFile	public void merge(com.corrodinggames.rts.gameFramework.utility.IniFile);	0.955	ref	3	1	3	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public com.corrodinggames.rts.game.units.custom.AnimationSet getAnimationSet(com.corrodinggames.rts.game.units.custom.CustomUnitConfig, java.lang.String, java.lang.String, com.corrodinggames.rts.game.units.custom.AnimationSet);	0.941	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean getLogicBoolean(com.corrodinggames.rts.game.units.custom.CustomUnitConfig, java.lang.String, java.lang.String, com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean);	0.976	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public java.lang.String getValueStrict(java.lang.String, java.lang.String);	0.966	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public boolean getBooleanStrict(java.lang.String, java.lang.String);	0.968	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public boolean hasKeyStartingWith(java.lang.String, java.lang.String);	0.909	const	0	1	1	0	3
+com.corrodinggames.rts.gameFramework.utility.IniFile	public void checkForUnusedKeys();	0.908	ref	1	0	10	0	1
+com.corrodinggames.rts.gameFramework.utility.IniFile	public java.lang.Integer getColorAsInt(java.lang.String, java.lang.String, java.lang.Integer);	0.986	ref	1	0	0	0	0
+com.corrodinggames.rts.gameFramework.utility.IniFile	public com.corrodinggames.rts.game.units.custom.condition.resources.Resource getAttachmentData(com.corrodinggames.rts.game.units.custom.CustomUnitConfig, java.lang.String, java.lang.String, com.corrodinggames.rts.game.units.custom.condition.resources.Resource, boolean);	0.958	ref	1	0	0	1	1
+com.corrodinggames.rts.gameFramework.utility.IniFile	public com.corrodinggames.rts.game.units.custom.LocaleString getLocaleString(java.lang.String, java.lang.String, java.lang.String, boolean);	0.975	ref	2	0	0	0	3
+com.corrodinggames.rts.gameFramework.utility.StringUtils	public static java.lang.String[] a(java.lang.String, char);	0.990	other	0	0	1	0	1
+com.corrodinggames.rts.gameFramework.utility.StringUtils	public static java.util.ArrayList<java.lang.String> a(java.lang.String, java.lang.String, boolean);	0.991	other	0	0	0	1	2
+com.corrodinggames.rts.gameFramework.utility.StringUtils	public static java.util.ArrayList<java.lang.String> a(java.lang.String, java.lang.String, boolean, boolean);	0.989	const	0	2	1	0	1
+com.corrodinggames.rts.gameFramework.utility.StringUtils	public static java.lang.String a(java.lang.String[]);	0.924	other	0	0	0	0	3
+com.corrodinggames.rts.gameFramework.utility.UnitList	public void add(int, com.corrodinggames.rts.game.units.BaseUnit);	0.986	ref	8	0	0	2	0
+com.corrodinggames.rts.gameFramework.utility.UnitList	public com.corrodinggames.rts.game.units.BaseUnit get(int);	0.929	ref	4	0	0	2	0
+com.corrodinggames.rts.gameFramework.utility.UnitList	public com.corrodinggames.rts.game.units.BaseUnit remove(int);	0.978	ref	4	0	0	2	0
+com.corrodinggames.rts.gameFramework.utility.UnitList	public com.corrodinggames.rts.game.units.BaseUnit set(int, com.corrodinggames.rts.game.units.BaseUnit);	0.955	ref	4	0	0	2	0
+com.corrodinggames.rts.gameFramework.utility.UnitList	public java.lang.Object clone();	0.971	ref	6	0	0	0	1
+com.corrodinggames.rts.gameFramework.utility.UnitListIterator	public void remove();	0.901	ref	15	0	0	0	2

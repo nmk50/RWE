@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# verify-bytecode-rewritten.sh —— 对已重写文件自动跑字节码门禁
+#
+# 默认检查 scripts/bytecode-strict-files.txt：只包含已证明方法体等价的文件。
+# 加 --all 则检查 scripts/rewritten-files.txt 的全部已重写文件，用于查看历史差异。
+#
+# 从清单读取源文件路径，推导出对应的顶层类和所有嵌套类
+# （包括 $1、$StaticString 等），在 NONAMES + ALLOW_RENAMES 模式下比较原版/重写版。
+#
+# 只把方法体 DIFF 视为失败；重命名造成的 MISSING/EXTRA 和字段改名只报告。
+#
+# 用法:
+#   ORIG_CLASSES=/path/to/orig/classes scripts/verify-bytecode-rewritten.sh [--all]
+#
+# 环境变量:
+#   REWRITTEN_LIST  覆盖默认的严格清单
+#   ALLOW_FILE      默认 scripts/bytecode-allowlist.txt
+set -uo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+
+orig=${ORIG_CLASSES:-}
+if [ -z "$orig" ] && [ -f /tmp/rwx-orig-dir.txt ]; then
+  orig="$(cat /tmp/rwx-orig-dir.txt)/core/build/classes/java/main"
+fi
+new=${NEW_CLASSES:-core/build/classes/java/main}
+list=${REWRITTEN_LIST:-scripts/bytecode-strict-files.txt}
+if [ "${1:-}" = "--all" ]; then
+  list=scripts/rewritten-files.txt
+fi
+allow=${ALLOW_FILE:-scripts/bytecode-allowlist.txt}
+
+[ -n "$orig" ] && [ -d "$orig" ] || {
+  echo "verify-bytecode-rewritten: 找不到原版 classes，请设置 ORIG_CLASSES" >&2
+  exit 2
+}
+[ -d "$new" ] || {
+  echo "verify-bytecode-rewritten: 找不到重写版 classes: $new" >&2
+  exit 2
+}
+[ -f "$list" ] || {
+  echo "verify-bytecode-rewritten: 找不到重写清单: $list" >&2
+  exit 2
+}
+
+classes_file=$(mktemp)
+trap 'rm -f "$classes_file"' EXIT
+: > "$classes_file"
+
+file_count=0
+while IFS= read -r file; do
+  file=${file%$'\r'}
+  [ -n "$file" ] || continue
+  case "$file" in \#*) continue ;; esac
+  [ -f "$file" ] || {
+    echo "verify-bytecode-rewritten: 清单中的文件不存在，已跳过: $file" >&2
+    continue
+  }
+  file_count=$((file_count + 1))
+
+  rel=${file#core/src/main/java/}
+  fqcn=${rel%.java}
+  fqcn=${fqcn//\//.}
+  package=${fqcn%.*}
+  simple=${fqcn##*.}
+  package_path=${package//.//}
+
+  for dir in "$orig" "$new"; do
+    [ -d "$dir/$package_path" ] || continue
+    find "$dir/$package_path" -maxdepth 1 \
+      \( -name "$simple.class" -o -name "$simple\$*.class" \) -print 2>/dev/null
+  done
+done < "$list" |
+  sed -e "s#^$orig/##" -e "s#^$new/##" -e 's#\.class$##' -e 's#/#.#g' |
+  sort -u > "$classes_file"
+
+file_count=$(grep -v '^#' "$list" | tr -d '\r' | grep -cv '^[[:space:]]*$')
+class_count=$(wc -l < "$classes_file")
+if [ "$class_count" -eq 0 ]; then
+  echo "verify-bytecode-rewritten: 没有解析到任何类（清单为空？）" >&2
+  exit 2
+fi
+
+echo "字节码门禁：$file_count 个文件 / $class_count 个类（NONAMES，允许重命名）"
+NONAMES=1 ALLOW_RENAMES=1 bash scripts/bytecode-diff.sh --allow "$allow" "$orig" "$new" \
+  $(cat "$classes_file")
+exit $?

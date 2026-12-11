@@ -1,0 +1,65 @@
+class	method	verdict	note
+com.corrodinggames.rts.game.PlayerTeam	public static void updateAllTeams(float);	equivalent	委托/等价重排：g() 委托 updateTeamInstances（refresh + d(false) 循环）；updateAllTeams 只把纯查询的投票计数提前。
+com.corrodinggames.rts.game.PlayerTeam	public static void g(float);	equivalent	委托/等价重排：g() 委托 updateTeamInstances（refresh + d(false) 循环）；updateAllTeams 只把纯查询的投票计数提前。
+com.corrodinggames.rts.game.ai.BaseZone	public void retargetHarvestersToBetterBuilding();	equivalent	嵌套 if 展平为 continue 守卫，短路顺序相同。
+com.corrodinggames.rts.game.map.LayerBufferManager	public com.corrodinggames.rts.game.map.LayerBufferCell getCellAt(int, int);	equivalent	条件顺序调整（null 检查后移），返回值相同。
+com.corrodinggames.rts.game.map.MapLayer	public void setTileAt(int, int, com.corrodinggames.rts.game.map.MapTile, boolean);	fixed	已修：删除提前 break，恢复“重复资源点逐条日志”的原行为；其余逻辑相同。
+com.corrodinggames.rts.game.map.MapLayer	public final com.corrodinggames.rts.game.map.MapTile getTileAt(int, int);	equivalent	瓦片初始化抽成 ensureTileIdsAllocated；renderLayerRegion 缓存 mask+128 下标，图集/迷雾分支相同。
+com.corrodinggames.rts.game.map.MapLayer	public short[] getTileIds();	equivalent	瓦片初始化抽成 ensureTileIdsAllocated；renderLayerRegion 缓存 mask+128 下标，图集/迷雾分支相同。
+com.corrodinggames.rts.game.map.MapLayer	public void renderLayerRegion(com.corrodinggames.rts.gameFramework.graphics.GraphicsEngine, float, float, float, float, float, float, float, float, boolean, boolean, boolean);	equivalent	瓦片初始化抽成 ensureTileIdsAllocated；renderLayerRegion 缓存 mask+128 下标，图集/迷雾分支相同。
+com.corrodinggames.rts.game.map.TileMap	public boolean isWorldPointVisibleForTeam(float, float, com.corrodinggames.rts.game.PlayerTeam);	equivalent	布尔表达式等价重写；Math.min 与 if 比较等价。
+com.corrodinggames.rts.game.map.TileMap	public float clampWorldY(float);	equivalent	布尔表达式等价重写；Math.min 与 if 比较等价。
+com.corrodinggames.rts.game.map.TileMap	public float clampWorldX(float);	equivalent	布尔表达式等价重写；Math.min 与 if 比较等价。
+com.corrodinggames.rts.game.map.TileMap	public boolean isTileVisibleForTeam(int, int, com.corrodinggames.rts.game.PlayerTeam);	equivalent	布尔表达式等价重写；Math.min 与 if 比较等价。
+com.corrodinggames.rts.game.units.BaseUnit	public void setUnitLevel(int);	equivalent	反编译 if/同义表达式改写；setUnitLevel 扩容公式一致；f_() 即 isAlive = !isDead。
+com.corrodinggames.rts.game.units.BaseUnit	public float bV();	equivalent	反编译 if/同义表达式改写；setUnitLevel 扩容公式一致；f_() 即 isAlive = !isDead。
+com.corrodinggames.rts.game.units.BaseUnit	public boolean d(com.corrodinggames.rts.game.PlayerTeam);	equivalent	反编译 if/同义表达式改写；setUnitLevel 扩容公式一致；f_() 即 isAlive = !isDead。
+com.corrodinggames.rts.game.units.BaseUnit	public void f_();	equivalent	反编译 if/同义表达式改写；setUnitLevel 扩容公式一致；f_() 即 isAlive = !isDead。
+com.corrodinggames.rts.game.units.OrderableUnit	public io.github.rwx.render.canvas.Paint getSelectionPaint();	equivalent	与反编译逐段一致；抽取 isInvalidOrFriendlyTarget、applyPositionChange 等辅助方法。
+com.corrodinggames.rts.game.units.OrderableUnit	public void update(float);	equivalent	与反编译逐段一致；抽取 isInvalidOrFriendlyTarget、applyPositionChange 等辅助方法。
+com.corrodinggames.rts.game.units.OrderableUnit	private void updateBuildCommand(float, com.corrodinggames.rts.game.units.UnitCommand, com.corrodinggames.rts.game.units.UnitStateTracker);	equivalent	与反编译逐段一致；抽取 isInvalidOrFriendlyTarget、applyPositionChange 等辅助方法。
+com.corrodinggames.rts.game.units.OrderableUnit	public void c(boolean);	equivalent	与反编译逐段一致；抽取 isInvalidOrFriendlyTarget、applyPositionChange 等辅助方法。
+com.corrodinggames.rts.game.units.OrderableUnit	public void updateUnitMovement();	equivalent	与反编译逐段一致；抽取 isInvalidOrFriendlyTarget、applyPositionChange 等辅助方法。
+com.corrodinggames.rts.game.units.OrderableUnit	private void updateAttackCommand(float, com.corrodinggames.rts.game.units.UnitCommand, com.corrodinggames.rts.game.units.UnitStateTracker);	equivalent	与反编译逐段一致；抽取 isInvalidOrFriendlyTarget、applyPositionChange 等辅助方法。
+com.corrodinggames.rts.game.units.UnitCommand	public com.corrodinggames.rts.game.units.UnitCommand();	equivalent	构造器写字段集合/调用一致；getCommandTypeOrdinal 为 0 + ordinal。
+com.corrodinggames.rts.game.units.UnitCommand	public long getCommandTypeOrdinal();	equivalent	构造器写字段集合/调用一致；getCommandTypeOrdinal 为 0 + ordinal。
+com.corrodinggames.rts.game.units.custom.EffectTemplate	public com.corrodinggames.rts.gameFramework.effects.Effect a(float, float, float, float, com.corrodinggames.rts.gameFramework.GameObject, int, short);	equivalent	内置类型分支抽成 spawnBuiltIn，各分支的工厂调用与字段写入逐一相同。
+com.corrodinggames.rts.game.units.custom.TurretConfig	public com.corrodinggames.rts.game.units.custom.TurretConfig();	equivalent	构造器字段写入集合一致，仅声明顺序不同。
+com.corrodinggames.rts.game.units.custom.UnitStats$1	public void a(com.corrodinggames.rts.game.units.custom.UnitStats, double);	equivalent	匿名类改为 lambda，mass 的 getter/setter 相同。
+com.corrodinggames.rts.game.units.custom.UnitStats$1	public double a(com.corrodinggames.rts.game.units.custom.UnitStats);	equivalent	匿名类改为 lambda，mass 的 getter/setter 相同。
+com.corrodinggames.rts.game.units.custom.UnitStats$3	public void a(com.corrodinggames.rts.game.units.custom.CustomUnit, double);	equivalent	匿名 UnitDataField 相同：energy 读写 currentEnergy。
+com.corrodinggames.rts.gameFramework.GameEngine	public boolean isSinglePlayerGame();	equivalent	单表达式/提前返回重写，布尔条件与字段读取相同。
+com.corrodinggames.rts.gameFramework.GameEngine	public static boolean detectDemoPackage();	equivalent	单表达式/提前返回重写，布尔条件与字段读取相同。
+com.corrodinggames.rts.gameFramework.GameEngine	public boolean isNetworkGameActive();	equivalent	单表达式/提前返回重写，布尔条件与字段读取相同。
+com.corrodinggames.rts.gameFramework.GameEngine	public void clampCameraPosition();	equivalent	单表达式/提前返回重写，布尔条件与字段读取相同。
+com.corrodinggames.rts.gameFramework.GameEngine	public boolean isMenuBackgroundMapActive();	equivalent	单表达式/提前返回重写，布尔条件与字段读取相同。
+com.corrodinggames.rts.gameFramework.GameEngine	public boolean isNetworkConnected();	equivalent	单表达式/提前返回重写，布尔条件与字段读取相同。
+com.corrodinggames.rts.gameFramework.MusicManager	public com.corrodinggames.rts.gameFramework.MusicManager();	equivalent	构造器少写 fadedOut = false，JVM 默认值相同。
+com.corrodinggames.rts.gameFramework.SettingsEngine	private com.corrodinggames.rts.gameFramework.SettingsEngine();	equivalent	初始化抽成 loadPreferences；120 个字段的写入集合与次数一致，依赖 settingsGameVersionFirst 的顺序保留。
+com.corrodinggames.rts.gameFramework.effects.BuildPreview	public void draw(float);	equivalent	draw 的符号轨迹一致；doUnitsOverlap 仅把 if-return 改为直接返回。
+com.corrodinggames.rts.gameFramework.effects.BuildPreview	public static boolean doUnitsOverlap(com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.OrderableUnit);	equivalent	draw 的符号轨迹一致；doUnitsOverlap 仅把 if-return 改为直接返回。
+com.corrodinggames.rts.gameFramework.effects.Effect	protected com.corrodinggames.rts.gameFramework.effects.Effect(com.corrodinggames.rts.gameFramework.effects.EffectManager);	equivalent	构造器只写 effectManager 字段，完全一致。
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect createEffectInternal(float, float, float, com.corrodinggames.rts.gameFramework.effects.EffectType, boolean, com.corrodinggames.rts.gameFramework.effects.EffectQuality);	equivalent	工厂抽 helper；loadContent 的 20 个图集参数与对象池容量逐一相同；createEffectInternal 逐段相同。
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect createBloodEffect2(float, float, float);	equivalent	工厂抽 helper；loadContent 的 20 个图集参数与对象池容量逐一相同；createEffectInternal 逐段相同。
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.EffectManager();	equivalent	工厂抽 helper；loadContent 的 20 个图集参数与对象池容量逐一相同；createEffectInternal 逐段相同。
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public void loadContent();	equivalent	工厂抽 helper；loadContent 的 20 个图集参数与对象池容量逐一相同；createEffectInternal 逐段相同。
+com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect createSmallExplosionInternal(float, float, float, int);	equivalent	工厂抽 helper；loadContent 的 20 个图集参数与对象池容量逐一相同；createEffectInternal 逐段相同。
+com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap	public void a(com.corrodinggames.rts.game.units.OrderableUnit);	equivalent	全图/局部重建循环与四条边界扩散一致。
+com.corrodinggames.rts.gameFramework.pathfinding.PathSolver	public final int a(int, int);	equivalent	a(int,int) 缓存下标；g() 流场扩散与反编译逐段一致；e() 仅常量与跳转布局差异。
+com.corrodinggames.rts.gameFramework.pathfinding.PathSolver	public void g();	equivalent	a(int,int) 缓存下标；g() 流场扩散与反编译逐段一致；e() 仅常量与跳转布局差异。
+com.corrodinggames.rts.gameFramework.pathfinding.PathSolver	public java.util.LinkedList e();	equivalent	a(int,int) 缓存下标；g() 流场扩散与反编译逐段一致；e() 仅常量与跳转布局差异。
+com.corrodinggames.rts.gameFramework.ui.Minimap	public com.corrodinggames.rts.gameFramework.ui.Minimap();	equivalent	构造器只有字段初始化顺序差异；addTrackedUnitMarker 等价。
+com.corrodinggames.rts.gameFramework.ui.Minimap	public void addTrackedUnitMarker(com.corrodinggames.rts.game.units.BaseUnit);	equivalent	构造器只有字段初始化顺序差异；addTrackedUnitMarker 等价。
+com.corrodinggames.rts.gameFramework.ui.StatHistory	public float getRatio(int);	equivalent	复制构造用 arraycopy 替代循环；getRatio 相同。
+com.corrodinggames.rts.gameFramework.ui.StatHistory	public com.corrodinggames.rts.gameFramework.ui.StatHistory(int, com.corrodinggames.rts.gameFramework.ui.StatHistory);	equivalent	复制构造用 arraycopy 替代循环；getRatio 相同。
+com.corrodinggames.rts.gameFramework.utility.FastArrayList	public boolean remove(java.lang.Object);	equivalent	remove 抽 removeAt（arraycopy/size/modCount 相同）；b() 空表异常的消息与类型相同。
+com.corrodinggames.rts.gameFramework.utility.FastArrayList	public java.lang.Object b();	equivalent	remove 抽 removeAt（arraycopy/size/modCount 相同）；b() 空表异常的消息与类型相同。
+com.corrodinggames.rts.gameFramework.utility.GameViewUtils	public static void a(com.corrodinggames.rts.game.PlayerTeam, io.github.rwx.geometry.PointF);	equivalent	去掉冗余 instanceof、缓存 getInstance；寻路阻挡调用相同。
+com.corrodinggames.rts.gameFramework.utility.GameViewUtils	public static boolean a(float, float, com.corrodinggames.rts.game.units.UnitMovementType);	equivalent	去掉冗余 instanceof、缓存 getInstance；寻路阻挡调用相同。
+com.corrodinggames.rts.gameFramework.utility.IniFile	public java.lang.Boolean getBooleanFromTwoKeys(java.lang.String, java.lang.String, java.lang.String, java.lang.Boolean);	equivalent	true/1 与 false/0 合并判断，结果相同；hasSection 相同。
+com.corrodinggames.rts.gameFramework.utility.IniFile	public java.lang.Boolean getBoolean(java.lang.String, java.lang.String, java.lang.Boolean);	equivalent	true/1 与 false/0 合并判断，结果相同；hasSection 相同。
+com.corrodinggames.rts.gameFramework.utility.IniFile	public boolean hasSection(java.lang.String);	equivalent	true/1 与 false/0 合并判断，结果相同；hasSection 相同。
+com.corrodinggames.rts.gameFramework.utility.UnitList	public boolean remove(java.lang.Object);	equivalent	add 抽 grow（容量公式相同）；b 委托 addFast；remove 抽 removeAt。
+com.corrodinggames.rts.gameFramework.utility.UnitList	public final void b(com.corrodinggames.rts.game.units.BaseUnit);	equivalent	add 抽 grow（容量公式相同）；b 委托 addFast；remove 抽 removeAt。
+com.corrodinggames.rts.gameFramework.utility.UnitList	public boolean add(com.corrodinggames.rts.game.units.BaseUnit);	equivalent	add 抽 grow（容量公式相同）；b 委托 addFast；remove 抽 removeAt。
+com.corrodinggames.rts.gameFramework.utility.UnitListIterator	public com.corrodinggames.rts.game.units.BaseUnit next();	equivalent	next 逻辑相同：剩余计数 + modCount fail-fast 检查。
