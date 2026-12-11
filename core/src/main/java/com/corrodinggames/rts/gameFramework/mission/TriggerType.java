@@ -1,92 +1,42 @@
 package com.corrodinggames.rts.gameFramework.mission;
 
+/**
+ * 地图触发器类型。
+ *
+ * <p>枚举常量名用于代码内部分派；{@link #configName} 是地图文件 {@code type=...}
+ * 里写的名字。两者不完全相同，例如 {@code event_move} 对应配置值 {@code move}。
+ */
 /* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.n.e */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/n/e.class */
 public enum TriggerType {
-    objective { // from class: com.corrodinggames.rts.gameFramework.n.e.1
+    objective("objective"),
+    event_move("move"),
+    event_changeCredits("changeCredits"),
+    event_teamTags("teamTags"),
+    event_unitAdd("unitAdd"),
+    event_unitRemove("unitRemove"),
+    mapText("mapText"),
+    moveCamera("moveCamera"),
+    trigger_unitDetect("unitDetect"),
+    trigger_teamTagDetect("teamTagDetect"),
+    trigger_basic("basic");
 
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "objective";
-        }
-    },
-    event_move { // from class: com.corrodinggames.rts.gameFramework.n.e.4
+    private final String configName;
 
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "move";
-        }
-    },
-    event_changeCredits { // from class: com.corrodinggames.rts.gameFramework.n.e.5
+    TriggerType(String configName) {
+        this.configName = configName;
+    }
 
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "changeCredits";
-        }
-    },
-    event_teamTags { // from class: com.corrodinggames.rts.gameFramework.n.e.6
+    /** 地图配置里的类型名。 */
+    public String configName() {
+        return this.configName;
+    }
 
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "teamTags";
-        }
-    },
-    event_unitAdd { // from class: com.corrodinggames.rts.gameFramework.n.e.7
-
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "unitAdd";
-        }
-    },
-    event_unitRemove { // from class: com.corrodinggames.rts.gameFramework.n.e.8
-
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "unitRemove";
-        }
-    },
-    mapText { // from class: com.corrodinggames.rts.gameFramework.n.e.9
-
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "mapText";
-        }
-    },
-    moveCamera { // from class: com.corrodinggames.rts.gameFramework.n.e.10
-
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "moveCamera";
-        }
-    },
-    trigger_unitDetect { // from class: com.corrodinggames.rts.gameFramework.n.e.11
-
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "unitDetect";
-        }
-    },
-    trigger_teamTagDetect { // from class: com.corrodinggames.rts.gameFramework.n.e.2
-
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "teamTagDetect";
-        }
-    },
-    trigger_basic { // from class: com.corrodinggames.rts.gameFramework.n.e.3
-
-        @Override // com.corrodinggames.rts.gameFramework.mission.TriggerType
-        public String a() {
-            return "basic";
-        }
-    };
-
-    public abstract String a();
-
-    public static TriggerType a(String str) {
-        for (TriggerType triggerType : values()) {
-            if (triggerType.a().equalsIgnoreCase(str)) {
-                return triggerType;
+    /** 按配置名查找类型；名字不区分大小写，找不到返回 null。 */
+    public static TriggerType fromConfigName(String name) {
+        for (TriggerType type : values()) {
+            if (type.configName.equalsIgnoreCase(name)) {
+                return type;
             }
         }
         return null;

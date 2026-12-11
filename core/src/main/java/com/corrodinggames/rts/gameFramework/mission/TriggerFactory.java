@@ -13,134 +13,152 @@ import com.corrodinggames.rts.gameFramework.mission.conditions.UnitCountConditio
 import io.github.rwx.render.canvas.Paint;
 import io.github.rwx.render.canvas.Typeface;
 
-import java.util.Iterator;
-
+/**
+ * 把一个地图对象（{@code [trigger_xxx]} 段）解析成 {@link MapTrigger}。
+ *
+ * <p>公共字段先按类型读取基础配置（队伍、延迟、重复次数、文本），再按触发器类型
+ * 读取专属字段。未知类型、找不到队伍或单位生成配置错误会返回 null，并记录日志。
+ */
 /* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.n.c */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/n/c.class */
 public class TriggerFactory {
-    public static MapTrigger a(MissionEngine missionEngine, MapObject mapObject) throws MapLoadException {
+
+    public static MapTrigger a(MissionEngine missionEngine, MapObject mapObject)
+            throws MapLoadException {
         try {
             GameEngine gameEngine = GameEngine.getInstance();
-            String str = mapObject.name;
-            if (str == null) {
-                str = "NULL";
+            String rawId = mapObject.name;
+            if (rawId == null) {
+                rawId = "NULL";
             }
-            String description = mapObject.getDescription("id");
-            if (description != null && !description.equals(VariableScope.nullOrMissingString)) {
-                str = description;
+            String configuredId = mapObject.getDescription("id");
+            if (configuredId != null && !configuredId.equals(VariableScope.nullOrMissingString)) {
+                rawId = configuredId;
             }
-            String strTrim = str.trim();
-            String str2 = mapObject.type;
-            if (str2 != null) {
-                TriggerType triggerTypeA = TriggerType.a(str2);
-                if (triggerTypeA == null) {
-                    MissionEngine.c("Error: Unknown type:" + str2 + " found on " + strTrim);
+            rawId = rawId.trim();
+
+            String typeName = mapObject.type;
+            if (typeName == null) {
+                MissionEngine.c("Error: no type field set for: " + rawId);
+                return null;
+            }
+            TriggerType triggerType = TriggerType.fromConfigName(typeName);
+            if (triggerType == null) {
+                MissionEngine.c("Error: Unknown type:" + typeName + " found on " + rawId);
+                return null;
+            }
+
+            MapTrigger trigger = new MapTrigger();
+            trigger.mapObject = mapObject;
+            trigger.triggerType = triggerType;
+            trigger.rawId = rawId;
+
+            int duplicateCount = 0;
+            for (Object existing : missionEngine.J) {
+                if (((MapTrigger) existing).rawId.equalsIgnoreCase(trigger.rawId)) {
+                    duplicateCount++;
+                }
+            }
+            trigger.uniqueId = trigger.rawId;
+            if (duplicateCount != 0) {
+                trigger.uniqueId += "_" + duplicateCount;
+            }
+            trigger.name = mapObject.name;
+
+            Integer teamId = trigger.d("team");
+            if (teamId != null) {
+                trigger.team = PlayerTeam.k(teamId.intValue());
+                if (trigger.team == null) {
+                    trigger.g("Cannot find team:" + teamId);
                     return null;
                 }
-                MapTrigger mapTrigger = new MapTrigger();
-                mapTrigger.mapObject = mapObject;
-                mapTrigger.triggerType = triggerTypeA;
-                mapTrigger.rawId = strTrim;
-                int i = 0;
-                Iterator it = missionEngine.J.iterator();
-                while (it.hasNext()) {
-                    if (((MapTrigger) it.next()).rawId.equalsIgnoreCase(mapTrigger.rawId)) {
-                        i++;
-                    }
-                }
-                mapTrigger.uniqueId = mapTrigger.rawId;
-                if (i != 0) {
-                    mapTrigger.uniqueId += "_" + i;
-                }
-                mapTrigger.name = mapObject.name;
-                Integer numD = mapTrigger.d("team");
-                if (numD != null) {
-                    mapTrigger.team = PlayerTeam.k(numD.intValue());
-                    if (mapTrigger.team == null) {
-                        mapTrigger.g("Cannot find team:" + numD);
-                        return null;
-                    }
-                }
-                mapTrigger.r = mapTrigger.b("delay", mapTrigger.r);
-                mapTrigger.repeatDelay = mapTrigger.b("repeatDelay", mapTrigger.repeatDelay);
-                mapTrigger.o = mapTrigger.a("repeatCount", mapTrigger.o);
-                mapTrigger.q = mapTrigger.b("resetActivationAfter", mapTrigger.q);
-                mapTrigger.allToActivate = mapTrigger.a("allToActivate", false);
-                mapTrigger.d.requireAll = mapTrigger.allToActivate;
-                mapTrigger.s = mapTrigger.b("warmup", mapTrigger.s);
-                mapTrigger.A = mapTrigger.a("globalMessage", (LocaleString) null);
-                mapTrigger.textOffsetX = mapTrigger.a("textOffsetX", 0.0f);
-                mapTrigger.textOffsetY = mapTrigger.a("textOffsetY", 0.0f);
-                if (mapTrigger.triggerType == TriggerType.mapText || mapTrigger.triggerType == TriggerType.objective) {
-                    mapTrigger.text = mapTrigger.a("text", (LocaleString) null);
-                }
-                if (mapTrigger.triggerType == TriggerType.mapText) {
-                    missionEngine.hasMapText = true;
-                    mapTrigger.B = new Paint();
-                    mapTrigger.B.a(true);
-                    mapTrigger.B.a(Paint.Align.CENTER);
-                    mapTrigger.B.a(Typeface.a(Typeface.c, 1));
-                    mapTrigger.B.b(mapTrigger.c("textColor", -1));
-                    gameEngine.setScaledTextSize(mapTrigger.B, mapTrigger.a("textSize", 20));
-                    if (mapTrigger.B.f() == 0) {
-                        mapTrigger.g("Text has an alpha of 0");
-                    }
-                    String strB = mapTrigger.b("style");
-                    if (strB != null && !strB.equals(VariableScope.nullOrMissingString)) {
-                        if (strB.equalsIgnoreCase("arrow")) {
-                            mapTrigger.C = true;
-                        } else {
-                            mapTrigger.g("Unknown style: " + strB);
-                        }
-                    }
-                }
-                if (mapTrigger.triggerType == TriggerType.event_unitAdd) {
-                    try {
-                        mapTrigger.v = UnitSpawner.a(mapTrigger.b("spawnUnits"), "<unitAdd>", "spawnUnits");
-                        if (mapTrigger.a() == null) {
-                            mapTrigger.g("No team set");
-                        }
-                    } catch (ConfigParseException e) {
-                        MissionEngine.c(e.getMessage());
-                        return null;
-                    }
-                }
-                if (mapTrigger.triggerType == TriggerType.event_teamTags) {
-                    mapTrigger.a("addTeamTags");
-                    mapTrigger.a("removeTeamTags");
-                }
-                if (mapTrigger.triggerType == TriggerType.event_changeCredits) {
-                    mapTrigger.a("add");
-                    mapTrigger.a("set");
-                }
-                if (mapTrigger.triggerType == TriggerType.trigger_unitDetect) {
-                    mapTrigger.a(UnitCountCondition.d(mapTrigger));
-                }
-                if (mapTrigger.triggerType == TriggerType.trigger_teamTagDetect) {
-                    mapTrigger.a(TeamTagDetectCondition.d(mapTrigger));
-                }
-                mapTrigger.a("comment");
-                mapTrigger.a("team");
-                mapTrigger.a("globalMessage");
-                mapTrigger.a("globalMessage_delayPerChar");
-                mapTrigger.a("globalMessage_textColor");
-                mapTrigger.a("debugMessage");
-                mapTrigger.a("showOnMap");
-                mapTrigger.a("text");
-                mapTrigger.a("target");
-                mapTrigger.a("onlyIfEmpty");
-                if (mapTrigger.triggerType == TriggerType.event_move) {
-                    mapTrigger.a("unload");
-                }
-                if (mapTrigger.triggerType == TriggerType.event_unitRemove) {
-                    mapTrigger.a("onlyIfEmpty");
-                }
-                return mapTrigger;
             }
-            MissionEngine.c("Error: no type field set for: " + strTrim);
-            return null;
-        } catch (RuntimeException e2) {
-            throw new MapLoadException("Error while reading: " + mapObject.getTriggerTag(), e2);
+
+            trigger.r = trigger.b("delay", trigger.r);
+            trigger.repeatDelay = trigger.b("repeatDelay", trigger.repeatDelay);
+            trigger.o = trigger.a("repeatCount", trigger.o);
+            trigger.q = trigger.b("resetActivationAfter", trigger.q);
+            trigger.allToActivate = trigger.a("allToActivate", false);
+            trigger.d.requireAll = trigger.allToActivate;
+            trigger.s = trigger.b("warmup", trigger.s);
+            trigger.A = trigger.a("globalMessage", (LocaleString) null);
+            trigger.textOffsetX = trigger.a("textOffsetX", 0.0f);
+            trigger.textOffsetY = trigger.a("textOffsetY", 0.0f);
+
+            if (trigger.triggerType == TriggerType.mapText
+                    || trigger.triggerType == TriggerType.objective) {
+                trigger.text = trigger.a("text", (LocaleString) null);
+            }
+
+            if (trigger.triggerType == TriggerType.mapText) {
+                missionEngine.hasMapText = true;
+                Paint paint = new Paint();
+                paint.a(true);
+                paint.a(Paint.Align.CENTER);
+                paint.a(Typeface.a(Typeface.c, 1));
+                paint.b(trigger.c("textColor", -1));
+                gameEngine.setScaledTextSize(paint, trigger.a("textSize", 20));
+                trigger.B = paint;
+                if (paint.f() == 0) {
+                    trigger.g("Text has an alpha of 0");
+                }
+                String style = trigger.b("style");
+                if (style != null && !style.equals(VariableScope.nullOrMissingString)) {
+                    if (style.equalsIgnoreCase("arrow")) {
+                        trigger.C = true;
+                    } else {
+                        trigger.g("Unknown style: " + style);
+                    }
+                }
+            }
+
+            if (trigger.triggerType == TriggerType.event_unitAdd) {
+                try {
+                    trigger.v = UnitSpawner.a(trigger.b("spawnUnits"), "<unitAdd>", "spawnUnits");
+                    if (trigger.a() == null) {
+                        trigger.g("No team set");
+                    }
+                } catch (ConfigParseException e) {
+                    MissionEngine.c(e.getMessage());
+                    return null;
+                }
+            }
+            if (trigger.triggerType == TriggerType.event_teamTags) {
+                trigger.a("addTeamTags");
+                trigger.a("removeTeamTags");
+            }
+            if (trigger.triggerType == TriggerType.event_changeCredits) {
+                trigger.a("add");
+                trigger.a("set");
+            }
+            if (trigger.triggerType == TriggerType.trigger_unitDetect) {
+                trigger.a(UnitCountCondition.d(trigger));
+            }
+            if (trigger.triggerType == TriggerType.trigger_teamTagDetect) {
+                trigger.a(TeamTagDetectCondition.d(trigger));
+            }
+
+            // 这些键由具体执行器读取；先标记为已消费，避免“未使用配置”警告。
+            trigger.a("comment");
+            trigger.a("team");
+            trigger.a("globalMessage");
+            trigger.a("globalMessage_delayPerChar");
+            trigger.a("globalMessage_textColor");
+            trigger.a("debugMessage");
+            trigger.a("showOnMap");
+            trigger.a("text");
+            trigger.a("target");
+            trigger.a("onlyIfEmpty");
+            if (trigger.triggerType == TriggerType.event_move) {
+                trigger.a("unload");
+            }
+            if (trigger.triggerType == TriggerType.event_unitRemove) {
+                trigger.a("onlyIfEmpty");
+            }
+            return trigger;
+        } catch (RuntimeException e) {
+            throw new MapLoadException(
+                    "Error while reading: " + mapObject.getTriggerTag(), e);
         }
     }
 }

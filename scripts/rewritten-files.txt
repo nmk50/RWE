@@ -65,3 +65,7 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/mission/TriggerGroup.jav
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/WaveUnitEntry.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/WaveUnitSpawner.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/WaveUnitGroup.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/TriggerType.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/MissionWave.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/TriggerFactory.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/TriggerExecutor.java

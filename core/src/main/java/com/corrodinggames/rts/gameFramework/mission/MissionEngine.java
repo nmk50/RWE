@@ -1046,7 +1046,7 @@ public class MissionEngine extends Serializable {
         if (this.isSurvival && this.N) {
             final MissionWave d = this.d();
             if (d != null) {
-                final int n4 = d.e - instance.gameTimeMillis / 1000;
+                final int n4 = d.scheduledTimeSeconds - instance.gameTimeMillis / 1000;
                 final int n3 = (int) (23.0f + this.G.k() / 2.0f);
                 String string2 = "Wave " + (this.r + 1) + " in " + Utility.padRight(String.valueOf(n4), 3);
                 if (this.isDefeatWave) {
@@ -1069,10 +1069,10 @@ public class MissionEngine extends Serializable {
         for (String str2 : str.split("\n")) {
             i2++;
             MissionWave waveVar = new MissionWave(this);
-            if (waveVar.waveGroups(str2)) {
-                waveVar.e = i + ((int) waveVar.timeSeconds);
-                i = waveVar.e;
-                GameEngine.log("Adding wave " + i2 + " at " + waveVar.e);
+            if (waveVar.parseWaveLine(str2)) {
+                waveVar.scheduledTimeSeconds = i + ((int) waveVar.timeSeconds);
+                i = waveVar.scheduledTimeSeconds;
+                GameEngine.log("Adding wave " + i2 + " at " + waveVar.scheduledTimeSeconds);
                 this.O.add(waveVar);
             }
         }
@@ -1314,8 +1314,8 @@ public class MissionEngine extends Serializable {
             } else if (!this.isDefeatWave) {
                 MissionWave waveVarD = d();
                 if (waveVarD != null) {
-                    if (waveVarD.e * 1000 < gameEngine.gameTimeMillis) {
-                        waveVarD.a();
+                    if (waveVarD.scheduledTimeSeconds * 1000 < gameEngine.gameTimeMillis) {
+                        waveVarD.spawn();
                         this.r++;
                     }
                 } else if (!gameEngine.hasWonGame && !gameEngine.replayEngine.j()) {
