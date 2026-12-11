@@ -57,3 +57,11 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/utility/TransactionalLis
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/GameObjectArrayList.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/GameObjectArrayListIterator.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicString.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/conditions/TriggerCondition.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/conditions/TeamTagDetectCondition.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/conditions/UnitCountCondition.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/TriggerWrapper.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/TriggerGroup.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/WaveUnitEntry.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/WaveUnitSpawner.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/WaveUnitGroup.java

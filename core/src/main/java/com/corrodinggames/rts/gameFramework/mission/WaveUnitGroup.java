@@ -8,95 +8,112 @@ import com.corrodinggames.rts.game.units.custom.CustomUnitConfig;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.gameFramework.Utility;
-import com.corrodinggames.rts.gameFramework.utility.SlickToAndroidKeycodes;
 import com.corrodinggames.rts.gameFramework.utility.FastArrayList;
 
+/**
+ * 一波敌人的单位清单与生成逻辑。
+ *
+ * <p>同一类型只保留一个条目（数量累加）。生成时所有单位都归到 1 号队伍，
+ * 并围绕指定坐标用确定性随机数散开；每个类型的第一个单位会加进小地图追踪列表。
+ */
 /* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.n.i */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/n/i.class */
 class WaveUnitGroup {
 
-    /* JADX INFO: renamed from: a */
+    /** 是否为 Boss 波。 */
     boolean isBossWave;
 
-    /* JADX INFO: renamed from: b */
+    /** 单位条目。 */
     FastArrayList<WaveUnitEntry> entries = new FastArrayList();
-    final /* synthetic */ MissionEngine c;
+
+    /** 所属任务引擎（合成外部类引用，原版字段名 {@code c}）。 */
+    final MissionEngine missionEngine;
 
     WaveUnitGroup(MissionEngine missionEngine) {
-        this.c = missionEngine;
+        this.missionEngine = missionEngine;
     }
 
-    public void a(UnitType unitType, int i) {
-        UnitType unitTypeC = CustomUnitConfig.c(unitType);
-        if (unitTypeC != null) {
-            unitType = unitTypeC;
+    /** 添加单位；自定义单位会先解析成实际使用的类型。 */
+    public void a(UnitType unitType, int count) {
+        UnitType resolvedType = CustomUnitConfig.c(unitType);
+        if (resolvedType != null) {
+            unitType = resolvedType;
         }
-        b(unitType, i);
+        b(unitType, count);
     }
 
-    public void b(UnitType unitType, int i) {
-        for (WaveUnitEntry waveUnitEntry : this.entries) {
-            if (waveUnitEntry.unitType == unitType) {
-                waveUnitEntry.count += i;
+    /** 按类型合并数量；类型不存在时新建条目。 */
+    public void b(UnitType unitType, int count) {
+        for (WaveUnitEntry entry : this.entries) {
+            if (entry.unitType == unitType) {
+                entry.count += count;
                 return;
             }
         }
-        WaveUnitEntry waveUnitEntry2 = new WaveUnitEntry(this);
-        waveUnitEntry2.unitType = unitType;
-        waveUnitEntry2.count = i;
-        this.entries.add(waveUnitEntry2);
+        WaveUnitEntry entry = new WaveUnitEntry(this);
+        entry.unitType = unitType;
+        entry.count = count;
+        this.entries.add(entry);
     }
 
-    public void a(float f, float f2) {
+    /** 在 {@code (centerX, centerY)} 周围生成整组单位。 */
+    public void a(float centerX, float centerY) {
         GameEngine gameEngine = GameEngine.getInstance();
-        int i = 0;
-        PlayerTeam playerTeamK = PlayerTeam.k(1);
-        if (playerTeamK == null) {
+        int randomIndex = 0;
+        PlayerTeam waveTeam = PlayerTeam.k(1);
+        if (waveTeam == null) {
             GameEngine.log("Warning: Creating missing wave team AI");
-            playerTeamK = new AIController(1);
-            playerTeamK.teamColorId = 100;
-            playerTeamK.isTeamObserver = true;
+            waveTeam = new AIController(1);
+            waveTeam.teamColorId = 100;
+            waveTeam.isTeamObserver = true;
         }
-        for (WaveUnitEntry waveUnitEntry : this.entries) {
-            for (int i2 = 0; i2 < waveUnitEntry.count; i2++) {
-                BaseUnit baseUnitA = waveUnitEntry.unitType.a();
-                baseUnitA.posX = f + Utility.getDeterministicRandomIntInRange(-85, 85, i + 0);
-                baseUnitA.posY = f2 + Utility.getDeterministicRandomIntInRange(-85, 85, i + 1);
-                baseUnitA.rotationSpeed = Utility.getDeterministicRandomIntInRange(-180, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_STB_INPUT, i + 2);
-                i += 3;
-                baseUnitA.setUnitTeam(playerTeamK);
-                if (baseUnitA.posX < 0.0f) {
-                    baseUnitA.posX = 0.0f;
-                }
-                if (baseUnitA.posY < 0.0f) {
-                    baseUnitA.posY = 0.0f;
-                }
-                if (baseUnitA.posX > gameEngine.tileMap.getWorldWidth()) {
-                    baseUnitA.posX = gameEngine.tileMap.getWorldWidth();
-                }
-                if (baseUnitA.posY > gameEngine.tileMap.getWorldHeight()) {
-                    baseUnitA.posY = gameEngine.tileMap.getWorldHeight();
-                }
-                if (i2 == 0) {
-                    gameEngine.minimap.addTrackedUnitMarker(baseUnitA);
+        for (WaveUnitEntry entry : this.entries) {
+            for (int i = 0; i < entry.count; i++) {
+                BaseUnit unit = entry.unitType.a();
+                unit.posX = centerX + Utility.getDeterministicRandomIntInRange(-85, 85, randomIndex);
+                unit.posY = centerY + Utility.getDeterministicRandomIntInRange(-85, 85, randomIndex + 1);
+                unit.rotationSpeed = Utility.getDeterministicRandomIntInRange(
+                        -180, 180, randomIndex + 2);
+                randomIndex += 3;
+                unit.setUnitTeam(waveTeam);
+                clampToMap(gameEngine, unit);
+                if (i == 0) {
+                    gameEngine.minimap.addTrackedUnitMarker(unit);
                 }
             }
         }
     }
 
+    /** 把生成点夹在地图范围内。 */
+    private static void clampToMap(GameEngine gameEngine, BaseUnit unit) {
+        if (unit.posX < 0.0f) {
+            unit.posX = 0.0f;
+        }
+        if (unit.posY < 0.0f) {
+            unit.posY = 0.0f;
+        }
+        if (unit.posX > gameEngine.tileMap.getWorldWidth()) {
+            unit.posX = gameEngine.tileMap.getWorldWidth();
+        }
+        if (unit.posY > gameEngine.tileMap.getWorldHeight()) {
+            unit.posY = gameEngine.tileMap.getWorldHeight();
+        }
+    }
+
+    @Override
     public String toString() {
         if (this.entries.size() == 0) {
             return "No units";
         }
-        String str = VariableScope.nullOrMissingString;
-        boolean z = true;
-        for (WaveUnitEntry waveUnitEntry : this.entries) {
-            if (!z) {
-                str = str + ", ";
+        String result = VariableScope.nullOrMissingString;
+        boolean first = true;
+        for (WaveUnitEntry entry : this.entries) {
+            if (!first) {
+                result = result + ", ";
             }
-            z = false;
-            str = (str + waveUnitEntry.count + "x ") + waveUnitEntry.unitType.getUnitName();
+            first = false;
+            result = (result + entry.count + "x ") + entry.unitType.getUnitName();
         }
-        return str;
+        return result;
     }
 }

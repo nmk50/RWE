@@ -113,6 +113,10 @@ com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodingg
 com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect createMuzzleFlash(float, float, float, float, int);	near	0.986	70	70
 com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect getNewEffect(com.corrodinggames.rts.gameFramework.effects.EffectQuality);	near	0.995	104	103
 com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodinggames.rts.gameFramework.effects.Effect createRedLaserEffect(float, float, float, int, float, float);	near	0.984	64	64
+com.corrodinggames.rts.gameFramework.mission.TriggerGroup	public boolean b();	near	0.969	31	33
+com.corrodinggames.rts.gameFramework.mission.WaveUnitGroup	public void a(float, float);	structural	0.802	128	89
+com.corrodinggames.rts.gameFramework.mission.conditions.TeamTagDetectCondition	public boolean b(com.corrodinggames.rts.gameFramework.mission.MapTrigger);	structural	0.778	11	7
+com.corrodinggames.rts.gameFramework.mission.conditions.UnitCountCondition	public boolean e(com.corrodinggames.rts.gameFramework.mission.MapTrigger);	structural	0.456	155	51
 com.corrodinggames.rts.gameFramework.path.PathEngine	public void a();	near	0.902	276	263
 com.corrodinggames.rts.gameFramework.path.PathEngine	public void c(float);	near	0.983	58	58
 com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap	public void c(com.corrodinggames.rts.game.units.OrderableUnit);	near	0.908	127	124
