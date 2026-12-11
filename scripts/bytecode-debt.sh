@@ -30,6 +30,9 @@ fi
 export JAVA_HOME
 
 # 全量门禁会因历史 DIFF 返回 1；这里只把它当作报告输入。
-bash scripts/verify-bytecode-rewritten.sh --all > /tmp/bcd-auto.log 2>&1 || true
+# 用仓库内相对路径，避免 Git Bash 的 /tmp 与 Windows Python 的临时目录不一致。
+gate_log=cache/bytecode-gate.log
+mkdir -p cache
+bash scripts/verify-bytecode-rewritten.sh --all > "$gate_log" 2>&1 || true
 
-"$python_bin" scripts/classify-bytecode-diffs.py "$orig" "$new"
+"$python_bin" scripts/classify-bytecode-diffs.py --gate-log "$gate_log" "$orig" "$new"

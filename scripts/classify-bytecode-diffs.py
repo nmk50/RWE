@@ -27,8 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 METHOD_RE = re.compile(
-    r"^  (?:public|protected|private|static|final|abstract|synchronized|native|strictfp|default|bridge|synthetic|\s)+"
-    r".*\(.*\);"
+    r"^  (?!\s*\d+:).*\(.*\).*;"
 )
 INSTRUCTION_RE = re.compile(r"^\s+\d+:\s+(\S+)")
 
