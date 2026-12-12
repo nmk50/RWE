@@ -55,8 +55,8 @@ public class TankDestroyer extends LandUnit {
     public TankDestroyer(boolean z) {
         super(z);
         this.e = new Rect();
-        T(16);
-        U(30);
+        setWidthInt(16);
+        setHeightInt(30);
         this.radius = 11.0f;
         this.displayRadius = this.radius + 2.0f;
         this.maxHealth = 350.0f;

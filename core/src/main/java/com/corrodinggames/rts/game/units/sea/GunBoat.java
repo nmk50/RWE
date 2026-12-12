@@ -89,8 +89,8 @@ public class GunBoat extends WaterUnit {
     public GunBoat(boolean z) {
         super(z);
         this.e = new Rect();
-        T(15);
-        U(27);
+        setWidthInt(15);
+        setHeightInt(27);
         this.radius = 12.0f;
         this.displayRadius = this.radius - 2.0f;
         this.maxHealth = 170.0f;

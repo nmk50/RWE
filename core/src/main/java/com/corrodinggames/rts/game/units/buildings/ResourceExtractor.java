@@ -346,8 +346,8 @@ public class ResourceExtractor extends FactoryWithQueue {
         // 中立/默认配色是数组最后一格
         this.baseTexture = level1Textures[9];
 
-        T(37); // 宽度（同时同步半宽）
-        U(56); // 高度（同时同步半高）
+        setWidthInt(37); // 宽度（同时同步半宽）
+        setHeightInt(56); // 高度（同时同步半高）
 
         this.radius = 18.0f;
         this.displayRadius = this.radius;

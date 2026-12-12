@@ -595,8 +595,8 @@ public class TurretFactory extends FactoryWithQueue {
         this.turretImplementation = new GunTurret(this);
         this.isAnimating = true;
         this.drawRect = new Rect();
-        T(35);
-        U(42);
+        setWidthInt(35);
+        setHeightInt(42);
         this.radius = 16.0f;
         this.displayRadius = this.radius;
         this.maxHealth = 700.0f;

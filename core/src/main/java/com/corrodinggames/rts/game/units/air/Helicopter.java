@@ -103,8 +103,8 @@ public class Helicopter extends AirUnit {
         this.bobPhase = 0.0f;
         this.r = new Rect();
         this.s = new Rect();
-        T(26);
-        U(46);
+        setWidthInt(26);
+        setHeightInt(46);
         this.radius = 13.0f;
         this.displayRadius = this.radius + 2.0f;
         this.maxHealth = 150.0f;

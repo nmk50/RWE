@@ -171,8 +171,8 @@ public class HovercraftUnit extends HoverLandUnit implements TransportUnitInterf
         super(z);
         this.animationTimer = 0.0f;
         this.transportedUnits = new FastArrayList();
-        T(20);
-        U(32);
+        setWidthInt(20);
+        setHeightInt(32);
         this.radius = 15.0f;
         this.displayRadius = this.radius;
         this.maxHealth = 450.0f;

@@ -61,8 +61,8 @@ public class Gunship extends AirUnit {
         super(z);
         this.f = 0.0f;
         this.g = new Rect();
-        T(25);
-        U(35);
+        setWidthInt(25);
+        setHeightInt(35);
         this.radius = 15.0f;
         this.displayRadius = this.radius + 0.0f;
         this.maxHealth = 260.0f;

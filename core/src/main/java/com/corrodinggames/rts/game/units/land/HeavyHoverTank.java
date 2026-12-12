@@ -64,8 +64,8 @@ public class HeavyHoverTank extends HoverLandUnit {
         super(z);
         this.a = 0.0f;
         this.f = new Rect();
-        T(24);
-        U(36);
+        setWidthInt(24);
+        setHeightInt(36);
         this.radius = 11.0f;
         this.displayRadius = this.radius + 2.0f;
         this.maxHealth = 450.0f;

@@ -61,8 +61,8 @@ public class AirShip extends AirUnit {
     public AirShip(boolean z) {
         super(z);
         this.g = new Rect();
-        T(24);
-        U(22);
+        setWidthInt(24);
+        setHeightInt(22);
         this.radius = 11.0f;
         this.displayRadius = this.radius + 0.0f;
         this.maxHealth = 250.0f;

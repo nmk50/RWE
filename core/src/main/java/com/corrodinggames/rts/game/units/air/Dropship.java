@@ -179,8 +179,8 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
         this.e = 0.0f;
         this.transportedUnits = new FastArrayList();
         this.p = new Rect();
-        T(45);
-        U(47);
+        setWidthInt(45);
+        setHeightInt(47);
         this.radius = 20.0f;
         this.displayRadius = this.radius + 0.0f;
         this.maxHealth = 500.0f;

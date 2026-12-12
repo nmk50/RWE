@@ -83,8 +83,8 @@ public class AirFactory extends FactoryWithQueue {
         this.factoryLevel = 1;
         this.animationTiming = 0.0f;
         this.baseTexture = level1Texture;
-        T(40);
-        U(61);
+        setWidthInt(40);
+        setHeightInt(61);
         this.radius = 30.0f;
         this.displayRadius = this.radius;
         this.maxHealth = 1000.0f;

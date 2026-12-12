@@ -74,8 +74,8 @@ public class Ladybug extends LandUnit {
         this.f = 0.0f;
         this.g = new Rect();
         this.h = new Rect();
-        T(17);
-        U(26);
+        setWidthInt(17);
+        setHeightInt(26);
         this.radius = 5.0f;
         this.displayRadius = this.radius + 3.0f;
         this.maxHealth = 130.0f;

@@ -142,8 +142,8 @@ public class Tree extends NaturalUnit {
         this.treeType = i;
         this.subType = i2;
         if (this.treeType == 0) {
-            T(27);
-            U(41);
+            setWidthInt(27);
+            setHeightInt(41);
             this.textureOffsetX = 1;
             this.textureOffsetY = 1;
             this.texture = a[0];
@@ -156,8 +156,8 @@ public class Tree extends NaturalUnit {
             if (i2 < 0 || i2 > 4) {
                 throw new RuntimeException("Tree subType out of range:" + i2);
             }
-            T(25);
-            U(30);
+            setWidthInt(25);
+            setHeightInt(30);
             if (this.treeType == 1) {
                 this.texture = a[1];
             } else {

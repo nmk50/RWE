@@ -34,8 +34,8 @@ public abstract class DummyUnit extends OrderableUnit {
 
     public DummyUnit(boolean z) {
         super(z);
-        T(20);
-        U(20);
+        setWidthInt(20);
+        setHeightInt(20);
         this.radius = 1.0f;
         this.displayRadius = this.radius;
         this.isAlive = false;

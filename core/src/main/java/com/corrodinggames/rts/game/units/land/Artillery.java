@@ -75,8 +75,8 @@ public class Artillery extends LandUnit {
 
     public Artillery(boolean z) {
         super(z);
-        T(28);
-        U(50);
+        setWidthInt(28);
+        setHeightInt(50);
         this.radius = 18.0f;
         this.displayRadius = this.radius;
         this.maxHealth = 140.0f;

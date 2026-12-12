@@ -86,8 +86,8 @@ public class CommandCenter extends FactoryWithQueue {
         this.frameIndex = 0;
         super.baseTexture = sharedBaseTexture;
         this.overlayTexture = backgroundTexture;
-        T(53);
-        U(68);
+        setWidthInt(53);
+        setHeightInt(68);
         this.radius = 30.0f;
         this.displayRadius = this.radius;
         this.maxHealth = 4000.0f;

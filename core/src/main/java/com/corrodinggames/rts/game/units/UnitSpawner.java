@@ -97,8 +97,8 @@ public class UnitSpawner extends LandUnit implements UnitPathPoints {
         e.a(55, 255, 60, 60);
         f = new Paint();
         f.a(60, 255, 255, 255);
-        T(20);
-        U(20);
+        setWidthInt(20);
+        setHeightInt(20);
         this.radius = 10.0f;
         this.posX = -1000.0f;
         this.posY = -1000.0f;

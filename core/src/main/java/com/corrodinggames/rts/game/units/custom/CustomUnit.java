@@ -1052,11 +1052,11 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             }
         }
         if (this.unitConfig.imageFloatingPointSize) {
-            V(this.unitConfig.frameWidth);
-            W(this.unitConfig.frameHeight);
+            setWidthFloat(this.unitConfig.frameWidth);
+            setHeightFloat(this.unitConfig.frameHeight);
         } else {
-            T(this.unitConfig.frameWidth);
-            U(this.unitConfig.frameHeight);
+            setWidthInt(this.unitConfig.frameWidth);
+            setHeightInt(this.unitConfig.frameHeight);
         }
         this.ew = false;
         this.radius = this.unitConfig.radius;

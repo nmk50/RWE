@@ -139,8 +139,8 @@ public class BuilderUnit extends LandUnit implements UnitPathPoints {
         linePaintOver.a(55, 255, 60, 60);
         chargePaint = new Paint();
         chargePaint.a(60, 255, 255, 255);
-        T(20);
-        U(20);
+        setWidthInt(20);
+        setHeightInt(20);
         this.radius = 10.0f;
         this.displayRadius = this.radius + 2.0f;
         this.maxHealth = 170.0f;

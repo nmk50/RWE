@@ -116,8 +116,8 @@ public class FireUnit extends NaturalUnit {
     public void a(int i) {
         this.fireType = i;
         if (this.fireType == 0) {
-            T(20);
-            U(20);
+            setWidthInt(20);
+            setHeightInt(20);
             this.textureOffsetX = 0;
             this.textureOffsetY = 0;
             this.texture = a[0];

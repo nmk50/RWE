@@ -1709,8 +1709,8 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         this.F = EditorUnitTypeFilter.land;
         this.G = EditorTab.all;
         this.I = true;
-        T(20);
-        U(20);
+        setWidthInt(20);
+        setHeightInt(20);
         this.radius = 10.0f;
         this.posX = -1000.0f;
         this.posY = -1000.0f;

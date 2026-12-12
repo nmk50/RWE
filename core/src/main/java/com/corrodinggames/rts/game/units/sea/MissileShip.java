@@ -78,8 +78,8 @@ public class MissileShip extends WaterUnit {
     public MissileShip(boolean z) {
         super(z);
         this.f = new Rect();
-        T(17);
-        U(31);
+        setWidthInt(17);
+        setHeightInt(31);
         this.radius = 15.0f;
         this.displayRadius = this.radius - 2.0f;
         this.maxHealth = 350.0f;

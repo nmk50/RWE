@@ -59,8 +59,8 @@ public class MegaTankUnit extends LandUnit {
     public MegaTankUnit(boolean z) {
         super(z);
         this.e = new Rect();
-        T(20);
-        U(25);
+        setWidthInt(20);
+        setHeightInt(25);
         this.radius = 12.0f;
         this.displayRadius = this.radius + 1.0f;
         this.maxHealth = 550.0f;
