@@ -161,13 +161,13 @@ public class CustomAction extends PopupQueueAction {
     /* JADX INFO: renamed from: j */
     public String getIcon(BaseUnit baseUnit) {
         if (isLocked(baseUnit, 1) && this.actionDef.isLockedMessage != null) {
-            return this.actionDef.isLockedMessage.b(baseUnit);
+            return this.actionDef.isLockedMessage.formatForUnit(baseUnit);
         }
         if (isLocked(baseUnit, 2) && this.actionDef.isLockedAltMessage != null) {
-            return this.actionDef.isLockedAltMessage.b(baseUnit);
+            return this.actionDef.isLockedAltMessage.formatForUnit(baseUnit);
         }
         if (isLocked(baseUnit, 3) && this.actionDef.isLockedAlt2Message != null) {
-            return this.actionDef.isLockedAlt2Message.b(baseUnit);
+            return this.actionDef.isLockedAlt2Message.formatForUnit(baseUnit);
         }
         return super.getIcon(baseUnit);
     }
@@ -236,7 +236,7 @@ public class CustomAction extends PopupQueueAction {
     public String getDisplayName() {
         String strB = null;
         if (this.actionDef.text != null) {
-            strB = this.actionDef.text.b();
+            strB = this.actionDef.text.resolveText();
         }
         return strB;
     }
@@ -247,7 +247,7 @@ public class CustomAction extends PopupQueueAction {
         UnitType typeOrNull;
         String strB = null;
         if (this.actionDef.text != null) {
-            strB = this.actionDef.text.b(baseUnit);
+            strB = this.actionDef.text.formatForUnit(baseUnit);
         }
         if (this.actionDef.textAddUnitName != null && (typeOrNull = this.actionDef.textAddUnitName.getTypeOrNull(baseUnit)) != null) {
             if (strB == null) {
@@ -273,7 +273,7 @@ public class CustomAction extends PopupQueueAction {
     public String getDescription() {
         String strB = null;
         if (this.actionDef.description != null) {
-            strB = this.actionDef.description.b();
+            strB = this.actionDef.description.resolveText();
         }
         return strB;
     }
@@ -284,7 +284,7 @@ public class CustomAction extends PopupQueueAction {
         UnitType typeOrNull;
         String strB = null;
         if (this.actionDef.description != null) {
-            strB = this.actionDef.description.b(baseUnit);
+            strB = this.actionDef.description.formatForUnit(baseUnit);
         }
         if (this.actionDef.descriptionAddFromUnit != null && (typeOrNull = this.actionDef.descriptionAddFromUnit.getTypeOrNull(baseUnit)) != null) {
             if (strB == null) {

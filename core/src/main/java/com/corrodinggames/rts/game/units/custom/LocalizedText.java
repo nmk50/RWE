@@ -11,10 +11,11 @@ import java.util.ArrayList;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.aj */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/aj.class */
+/** 带 %{...} 占位符的本地化文本。 */
 public class LocalizedText {
 
     /* JADX INFO: renamed from: a */
-    public static final LocalizedText EMPTY_INSTANCE = a(VariableScope.nullOrMissingString);
+    public static final LocalizedText EMPTY_INSTANCE = fromText(VariableScope.nullOrMissingString);
 
     /* JADX INFO: renamed from: b */
     public LocalePart[] parsedParts;
@@ -37,7 +38,8 @@ public class LocalizedText {
     /* JADX INFO: renamed from: h */
     CustomUnitConfig customUnitConfig;
 
-    public static LocalizedText a(String str) {
+    /** 从纯文本构造。 */
+    public static LocalizedText fromText(String str) {
         LocalizedText localizedText = new LocalizedText();
         ArrayList arrayList = new ArrayList();
         LanguagePart languagePart = new LanguagePart();
@@ -45,11 +47,12 @@ public class LocalizedText {
         languagePart.text = str;
         arrayList.add(languagePart);
         localizedText.localizedParts = (LanguagePart[]) arrayList.toArray(new LanguagePart[0]);
-        localizedText.a();
+        localizedText.resolve();
         return localizedText;
     }
 
-    public static LocalizedText a(LocaleString localeString) {
+    /** 从语言字符串构造。 */
+    public static LocalizedText fromLocaleString(LocaleString localeString) {
         if (localeString == null) {
             return null;
         }
@@ -63,7 +66,7 @@ public class LocalizedText {
                 }
             }
         }
-        localizedText.c();
+        localizedText.refreshCache();
         return localizedText;
     }
 
@@ -77,28 +80,31 @@ public class LocalizedText {
         if (this.localizedParts != null) {
             for (LanguagePart languagePart : this.localizedParts) {
                 if (languagePart.text != null && languagePart.text.contains("%{")) {
-                    a(languagePart.text, true);
+                    parseParts(languagePart.text, true);
                 }
             }
         }
-        a();
+        resolve();
     }
 
-    public void a() {
-        a(true);
+    /** 刷新文本并严格解析占位符。 */
+    public void resolve() {
+        resolve(true);
     }
 
-    public void a(boolean z) {
-        c();
+    /** 刷新文本；strict 为 true 时解析错误会抛出。 */
+    public void resolve(boolean strict) {
+        refreshCache();
         if (this.cachedString != null && this.cachedString.contains("%{")) {
-            this.parsedParts = a(this.cachedString, z);
+            this.parsedParts = parseParts(this.cachedString, strict);
         } else {
             this.parsedParts = null;
         }
     }
 
 
-    public LocalePart[] a(String string, boolean boolean2) {
+    /** 把 %{...} 占位符切分成文本段和逻辑段。 */
+    public LocalePart[] parseParts(String string, boolean strict) {
         ArrayList<LocalePart> var3 = new ArrayList();
         int var4 = 0;
         boolean var5 = false;
@@ -137,7 +143,7 @@ public class LocalizedText {
                     String var9 = "Error: " + var10.getMessage() + ", [parsing: '" + var7 + "']";
                     this.errorMessage = var9;
                     var3.add(new TextFormatPart("Error:< " + var9 + " >"));
-                    if (boolean2) {
+                    if (strict) {
                         throw var10;
                     }
                 }
@@ -150,7 +156,8 @@ public class LocalizedText {
         return var3.toArray(new LocalePart[0]);
     }
 
-    public String a(BaseUnit baseUnit) {
+    /** 用已解析的段格式化单位文本。 */
+    public String formatWithParsedParts(BaseUnit baseUnit) {
         if (!(baseUnit instanceof OrderableUnit)) {
             return "<No unit>:" + this.cachedString;
         }
@@ -162,29 +169,32 @@ public class LocalizedText {
         return stringBuffer.toString();
     }
 
-    public String b(BaseUnit baseUnit) {
+    /** 需要时刷新，再用单位格式化文本。 */
+    public String formatForUnit(BaseUnit baseUnit) {
         if (this.cacheState == Locale.reloadCount) {
             if (this.parsedParts != null) {
-                return a(baseUnit);
+                return formatWithParsedParts(baseUnit);
             }
             return this.cachedString;
         }
-        a(false);
+        resolve(false);
         if (this.parsedParts != null) {
-            return a(baseUnit);
+            return formatWithParsedParts(baseUnit);
         }
         return this.cachedString;
     }
 
-    public String b() {
+    /** 当前语言的文本。 */
+    public String resolveText() {
         if (this.cacheState == Locale.reloadCount) {
             return this.cachedString;
         }
-        a(false);
+        resolve(false);
         return this.cachedString;
     }
 
-    public void c() {
+    /** 按当前语言和 reloadCount 刷新缓存。 */
+    public void refreshCache() {
         if (this.formatString != null) {
             this.cacheState = Locale.reloadCount;
             this.cachedString = Locale.get(this.formatString, new Object[0]);

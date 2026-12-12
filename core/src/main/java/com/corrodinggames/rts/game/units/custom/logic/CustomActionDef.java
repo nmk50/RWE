@@ -293,7 +293,7 @@ public class CustomActionDef {
     /** 返回显示名：有本地化文本时用文本，否则用配置的 displayName。 */
     public String getDisplayName() {
         if (this.text != null) {
-            return this.text.b();
+            return this.text.resolveText();
         }
         return this.displayName;
     }

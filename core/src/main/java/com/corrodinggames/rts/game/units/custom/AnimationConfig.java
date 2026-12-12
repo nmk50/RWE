@@ -105,7 +105,7 @@ public class AnimationConfig {
         if (this.c != -1 && this.c < this.b) {
             throw new RuntimeException("animationEnd cannot before animationStart on animation:" + this.animationName);
         }
-        this.k = CustomUnitDirectionConfig.a(customUnitConfig, iniFile, str, VariableScope.nullOrMissingString, true);
+        this.k = CustomUnitDirectionConfig.parse(customUnitConfig, iniFile, str, VariableScope.nullOrMissingString, true);
         this.h = iniFile.getInvertedTime(str, str2 + "blendIn", Float.valueOf(-1.0f)).floatValue();
         this.i = iniFile.getInvertedTime(str, str2 + "blendOut", Float.valueOf(-1.0f)).floatValue();
         this.j = iniFile.getLogicBooleanWithReturnType(customUnitConfig, str, str2 + "playbackRate", (LogicBoolean) null, LogicBoolean.ReturnType.number);

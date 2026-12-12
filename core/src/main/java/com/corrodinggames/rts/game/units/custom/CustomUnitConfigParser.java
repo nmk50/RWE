@@ -1584,7 +1584,7 @@ public class CustomUnitConfigParser {
                 customUnitConfig.lockShadowRotationWithMainTurret = iniFile.getBoolean("graphics", "lock_shadow_rotation_with_main_turret", Boolean.valueOf(customUnitConfig.lockBodyRotationWithMainTurret)).booleanValue();
                 customUnitConfig.lockLegRotationWithMainTurret = iniFile.getBoolean("graphics", "lock_leg_rotation_with_main_turret", (Boolean) false).booleanValue();
                 customUnitConfig.whenBeingBuiltMakeTransparentTill = iniFile.getFloat("graphics", "whenBeingBuiltMakeTransparentTill", Float.valueOf(1.0f)).floatValue();
-                customUnitConfig.directionConfig = CustomUnitDirectionConfig.a(customUnitConfig, iniFile, "graphics", "animation_", false);
+                customUnitConfig.directionConfig = CustomUnitDirectionConfig.parse(customUnitConfig, iniFile, "graphics", "animation_", false);
                 for (String str10 : iniFile.getSectionsStartingWith("effect_")) {
                     EffectTemplate effectTemplate = new EffectTemplate(str10.substring("effect_".length()));
                     effectTemplate.a(customUnitConfig, iniFile, str10);

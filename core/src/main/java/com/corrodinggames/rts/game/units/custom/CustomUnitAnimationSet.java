@@ -53,7 +53,7 @@ public final class CustomUnitAnimationSet {
             return;
         }
         for (int i3 = i + 1; i3 <= i2; i3++) {
-            ((CustomUnitAnimation) customUnitDataArr[i3]).a(customUnit);
+            ((CustomUnitAnimation) customUnitDataArr[i3]).spawnEffect(customUnit);
         }
     }
 
@@ -71,7 +71,7 @@ public final class CustomUnitAnimationSet {
                 customUnitAnimationA = new CustomUnitAnimation(f, 0.0f);
                 this.g.add(customUnitAnimationA);
             }
-            customUnitAnimationA.a(customUnitConfig, str, str2);
+            customUnitAnimationA.parseConfig(customUnitConfig, str, str2);
             return;
         }
         try {

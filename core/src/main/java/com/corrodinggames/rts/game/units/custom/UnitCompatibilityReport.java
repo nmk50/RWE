@@ -7,6 +7,7 @@ import com.corrodinggames.rts.gameFramework.mod.ModInfo;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.ab */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/ab.class */
+/** 服务器与客户端的单位配置不一致报告。 */
 public class UnitCompatibilityReport {
 
     /* JADX INFO: renamed from: a */

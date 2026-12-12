@@ -2,6 +2,7 @@ package com.corrodinggames.rts.game.units.custom;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.b */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/b.class */
+/** 动画配置：生成的效果和偏移。 */
 class CustomUnitAnimation extends CustomUnitData {
 
     /* JADX INFO: renamed from: e */
@@ -20,7 +21,8 @@ class CustomUnitAnimation extends CustomUnitData {
         super(f, f2);
     }
 
-    public void a(CustomUnitConfig customUnitConfig, String str, String str2) throws ConfigParseException {
+    /** 读取动画键：x、y 和 name。 */
+    public void parseConfig(CustomUnitConfig customUnitConfig, String str, String str2) throws ConfigParseException {
         try {
             if (str.equalsIgnoreCase("x")) {
                 this.offsetX = Float.parseFloat(str2);
@@ -45,7 +47,8 @@ class CustomUnitAnimation extends CustomUnitData {
         }
     }
 
-    public void a(CustomUnit customUnit) {
+    /** 在单位位置生成动画效果。 */
+    public void spawnEffect(CustomUnit customUnit) {
         if (this.effect != null) {
             float f = customUnit.posX;
             float f2 = customUnit.posY;

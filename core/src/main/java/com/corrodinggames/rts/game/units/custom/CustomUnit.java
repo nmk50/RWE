@@ -284,7 +284,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                         z = false;
                     }
                     if (!z) {
-                        customUnitEventData2.a();
+                        customUnitEventData2.clear();
                         dX.add(customUnitEventData2);
                     } else {
                         dV.add(customUnitEventData2);
@@ -306,7 +306,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         Object[] objArrA3 = dW.a();
         for (int i8 = dW.size - 1; i8 >= 0; i8--) {
             CustomUnitEventData customUnitEventData3 = (CustomUnitEventData) objArrA3[i8];
-            customUnitEventData3.a();
+            customUnitEventData3.clear();
             dX.add(customUnitEventData3);
         }
         dW.clear();

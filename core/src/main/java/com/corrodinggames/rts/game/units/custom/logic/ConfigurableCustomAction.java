@@ -105,7 +105,7 @@ public class ConfigurableCustomAction extends UnitAction {
         }
         ConfigurableCustomAction configurableCustomAction = new ConfigurableCustomAction();
         configurableCustomAction.highlightCondition = customUnitTrigger.logicCondition;
-        configurableCustomAction.highlightText = LocalizedText.a(customUnitTrigger.action);
+        configurableCustomAction.highlightText = LocalizedText.fromLocaleString(customUnitTrigger.action);
         return configurableCustomAction;
     }
 
@@ -157,13 +157,13 @@ public class ConfigurableCustomAction extends UnitAction {
     @Override // com.corrodinggames.rts.game.units.UnitAction
     public String c(BaseUnit baseUnit) {
         if (a(baseUnit, 1) && this.highlightText != null) {
-            return this.highlightText.b(baseUnit);
+            return this.highlightText.formatForUnit(baseUnit);
         }
         if (a(baseUnit, 2) && this.highlightColor != null) {
-            return this.highlightColor.b(baseUnit);
+            return this.highlightColor.formatForUnit(baseUnit);
         }
         if (a(baseUnit, 3) && this.icon != null) {
-            return this.icon.b(baseUnit);
+            return this.icon.formatForUnit(baseUnit);
         }
         return null;
     }

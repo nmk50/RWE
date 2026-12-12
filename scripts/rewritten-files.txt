@@ -111,3 +111,9 @@ core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitTrigger.ja
 core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitActionHandler.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitTypeReference.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitProjectileReference.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/LocalizedText.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitDirectionConfig.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitEventData.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitAnimation.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/UnitCompatibilityReport.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitCondition.java
