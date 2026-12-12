@@ -1122,7 +1122,8 @@ public abstract class OrderableUnit extends UnitBase {
         }
     }
 
-    public void U() {
+    /* JADX INFO: renamed from: U */
+    public void logDebugInfo() {
         String unitTypeDescriptionShort;
         if (r() != null) {
             unitTypeDescriptionShort = r().getUnitTypeDescriptionShort();
@@ -1311,7 +1312,8 @@ public abstract class OrderableUnit extends UnitBase {
 
     /** 记录“单位已升级”到战争日志（只对本地玩家队伍）。 */
     /* JADX INFO: Access modifiers changed from: protected */
-    public void W() {
+    /* JADX INFO: renamed from: W */
+    public void logUnitUpgraded() {
         GameEngine gameEngine = GameEngine.getInstance();
         if (this.team == gameEngine.playerTeam) {
             gameEngine.gameUI.warLogDisplay.logUnitUpgraded(this);
@@ -1542,7 +1544,7 @@ public abstract class OrderableUnit extends UnitBase {
             }
             if (1 != 0) {
                 AbstractUnitAction abstractUnitActionA = validateActionId(unitCommand.actionId);
-                U();
+                logDebugInfo();
                 if (abstractUnitActionA == null) {
                     a("Failed to find action:" + unitCommand.actionId.getId());
                 } else {

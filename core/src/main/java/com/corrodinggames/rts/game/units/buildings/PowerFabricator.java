@@ -338,11 +338,11 @@ public class PowerFabricator extends FactoryWithQueue {
     public void a(Projectile projectile) {
         if (projectile.j.equals(upgradeToLevel2Action.getActionId())) {
             a(2);
-            W();
+            logUnitUpgraded();
         }
         if (projectile.j.equals(upgradeToLevel3Action.getActionId())) {
             a(3);
-            W();
+            logUnitUpgraded();
         }
     }
 

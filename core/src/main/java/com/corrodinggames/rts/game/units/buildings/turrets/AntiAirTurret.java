@@ -305,7 +305,7 @@ public class AntiAirTurret extends TurretFactory {
     public void a(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
         if (projectile.j.equals(upgradeToLevel2Action.getActionId())) {
             a(2);
-            W();
+            logUnitUpgraded();
         }
     }
 

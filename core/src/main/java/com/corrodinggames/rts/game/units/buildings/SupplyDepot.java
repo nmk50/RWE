@@ -197,7 +197,7 @@ public class SupplyDepot extends FactoryWithQueue {
     public void a(Projectile projectile) {
         if (projectile.j.equals(upgradeAction.getActionId())) {
             upgradeToTier2();
-            W();
+            logUnitUpgraded();
         }
     }
 

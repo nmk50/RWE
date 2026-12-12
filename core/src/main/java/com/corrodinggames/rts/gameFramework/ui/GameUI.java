@@ -1229,7 +1229,7 @@ public final class GameUI extends Serializable {
                             if (gameObject3 instanceof OrderableUnit) {
                                 OrderableUnit orderableUnit3 = (OrderableUnit) gameObject3;
                                 if (orderableUnit3.isSelected) {
-                                    orderableUnit3.U();
+                                    orderableUnit3.logDebugInfo();
                                 }
                             }
                         }

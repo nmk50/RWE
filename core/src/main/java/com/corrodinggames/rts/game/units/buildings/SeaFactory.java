@@ -105,7 +105,7 @@ public class SeaFactory extends FactoryWithQueue {
             PlayerTeam.b((BaseUnit) this);
             a(2);
             PlayerTeam.c(this);
-            W();
+            logUnitUpgraded();
             return;
         }
         super.a(projectile);

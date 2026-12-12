@@ -963,8 +963,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void U() {
-        super.U();
+    /* JADX INFO: renamed from: U */
+    public void logDebugInfo() {
+        super.logDebugInfo();
         for (int i = 0; i < this.unitConfig.turrets.length; i++) {
             UnitMovementData unitMovementData = this.movementLevels[i];
             GameEngine.log("Dir was:" + unitMovementData.targetX + " for name:" + this.unitConfig.turrets[i].name);
@@ -3334,7 +3335,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 }
                 z = true;
                 if (!customAction.getPrice().c()) {
-                    W();
+                    logUnitUpgraded();
                 }
             }
             UnitEventRuntime.enqueueActionCompleted(

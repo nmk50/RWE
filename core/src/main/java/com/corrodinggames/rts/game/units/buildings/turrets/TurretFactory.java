@@ -236,7 +236,7 @@ public class TurretFactory extends FactoryWithQueue {
         public void onConfirmed(BaseUnit unit) {
             TurretFactory turret = (TurretFactory) unit;
             turret.setTurretTypeInternal(GUN_TURRET_T2_TYPE);
-            turret.W();
+            turret.logUnitUpgraded();
         }
     }
 
@@ -306,7 +306,7 @@ public class TurretFactory extends FactoryWithQueue {
         public void onConfirmed(BaseUnit unit) {
             TurretFactory turret = (TurretFactory) unit;
             turret.setTurretTypeInternal(GUN_TURRET_T3_TYPE);
-            turret.W();
+            turret.logUnitUpgraded();
         }
     }
 
@@ -377,7 +377,7 @@ public class TurretFactory extends FactoryWithQueue {
         public void onConfirmed(BaseUnit unit) {
             TurretFactory turret = (TurretFactory) unit;
             turret.setTurretTypeInternal(ARTILLERY_TURRET_TYPE);
-            turret.W();
+            turret.logUnitUpgraded();
         }
     }
 
@@ -448,7 +448,7 @@ public class TurretFactory extends FactoryWithQueue {
         public void onConfirmed(BaseUnit unit) {
             TurretFactory turret = (TurretFactory) unit;
             turret.setTurretTypeInternal(FLAMETHROWER_TURRET_TYPE);
-            turret.W();
+            turret.logUnitUpgraded();
         }
     }
 
