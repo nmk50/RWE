@@ -1179,7 +1179,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             }
         }
         if (this.frameAnimationReverse && this.unitConfig.createdAnimation != null) {
-            this.animationController.a(this.unitConfig.createdAnimation, 7, true);
+            this.animationController.play(this.unitConfig.createdAnimation, 7, true);
         }
     }
 
@@ -1356,7 +1356,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 this.movementLevels[turretConfig.linkedTurretIndex].rotation = b(turretConfig.linkedTurretIndex) + t(turretConfig.linkedTurretIndex);
             }
         }
-        this.animationController.a(this.unitConfig.attackAnimation, 11, true);
+        this.animationController.play(this.unitConfig.attackAnimation, 11, true);
         b(turretConfig);
         a(baseUnit, -1.0f, -1.0f, i, (CustomProjectileTemplate) null, 0);
     }
@@ -1539,7 +1539,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         GameEngine gameEngine = GameEngine.getInstance();
         TurretConfig turretConfig = this.unitConfig.turrets[i];
         if (turretConfig.onShootPlayAnimation != null) {
-            this.animationController.a(turretConfig.onShootPlayAnimation.b(), 6, true);
+            this.animationController.play(turretConfig.onShootPlayAnimation.b(), 6, true);
         }
         if (turretConfig.onShootFreezeBodyMovementFor > 0.0f) {
             setBodyMovementFreezeTimer(turretConfig.onShootFreezeBodyMovementFor);
@@ -1811,13 +1811,13 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (!isAlive()) {
             if (this.buildProgress < 1.0f) {
                 if (customUnitConfig.underConstructionAnimation != null) {
-                    this.animationController.a(customUnitConfig.underConstructionAnimation, 8);
-                    this.animationController.a(f);
+                    this.animationController.play(customUnitConfig.underConstructionAnimation, 8);
+                    this.animationController.update(f);
                 } else if (customUnitConfig.underConstructionWithLinkedBuiltTimeAnimation != null) {
-                    this.animationController.a(customUnitConfig.underConstructionWithLinkedBuiltTimeAnimation, 99);
+                    this.animationController.play(customUnitConfig.underConstructionWithLinkedBuiltTimeAnimation, 99);
                     this.animationController.currentTime = this.buildProgress;
                     this.animationController.speedMultiplier = 0.0f;
-                    this.animationController.a(f);
+                    this.animationController.update(f);
                 }
             }
             Object[] objArrA2 = customUnitConfig.onCreateListeners.a();
@@ -1916,9 +1916,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             }
         }
         if (this.isMoving) {
-            this.animationController.a(customUnitConfig3.movingAnimation, 3);
+            this.animationController.play(customUnitConfig3.movingAnimation, 3);
         } else if (!this.animationController.animationPlaying || this.animationController.currentAnimation == customUnitConfig3.idleAnimation) {
-            this.animationController.a(customUnitConfig3.idleAnimation, 2);
+            this.animationController.play(customUnitConfig3.idleAnimation, 2);
         }
         if (customUnitConfig3.hasMovementEffects) {
             if (customUnitConfig3.splashEffect && gameEngine2.shouldDrawMediumDetailEffects) {
@@ -2204,14 +2204,14 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                         }
                     }
                     if (customActionDef.whenBuildingPlayAnimation != null && !z8) {
-                        this.animationController.a(customActionDef.whenBuildingPlayAnimation.b(), 10);
+                        this.animationController.play(customActionDef.whenBuildingPlayAnimation.b(), 10);
                     }
                     if (z8) {
                         this.factoryQueueManager.e = 0.0f;
                     }
                 }
                 if (customUnitConfig3.queuedUnitsAnimation != null && abstractUnitActionD.getUnitType() != null && this.factoryQueueManager.e >= customUnitConfig3.queuedUnitsAnimation.q) {
-                    this.animationController.a(customUnitConfig3.queuedUnitsAnimation, 5);
+                    this.animationController.play(customUnitConfig3.queuedUnitsAnimation, 5);
                 }
             }
             this.frameAnimationLooping = zL;
@@ -2229,7 +2229,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             CustomUnitConfig customUnitConfig4 = this.unitConfig;
             PlayerTeam.c(this);
         }
-        this.animationController.a(f);
+        this.animationController.update(f);
         b(f, z);
         CustomUnitConfig customUnitConfig5 = this.unitConfig;
     }
@@ -4543,7 +4543,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public void a(BaseUnit baseUnit, float f, int i) {
         if (this.unitConfig.repairAnimation != null) {
-            this.animationController.a(this.unitConfig.repairAnimation, 5);
+            this.animationController.play(this.unitConfig.repairAnimation, 5);
         }
         if (this.unitConfig.showActionsAndWaypoints) {
             this.turretTurnSpeed = Utility.moveTowardsZero(this.turretTurnSpeed, f);
@@ -4568,7 +4568,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public void b(BaseUnit baseUnit, float f, int i) {
         if (this.unitConfig.reclaimAnimation != null) {
-            this.animationController.a(this.unitConfig.reclaimAnimation, 5);
+            this.animationController.play(this.unitConfig.reclaimAnimation, 5);
         }
         if (this.unitConfig.hasReclaimEffect) {
             this.turretTurnSpeed = Utility.moveTowardsZero(this.turretTurnSpeed, f);

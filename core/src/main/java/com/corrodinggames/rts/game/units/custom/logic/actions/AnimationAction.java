@@ -62,25 +62,25 @@ public class AnimationAction extends LogicAction {
     /* JADX INFO: renamed from: a */
     public boolean doAction(CustomUnit customUnit, AbstractUnitAction abstractUnitAction, PointF pointF, BaseUnit baseUnit, int i) {
         if (this.finishPlayingLastAnimation) {
-            customUnit.animationController.b();
+            customUnit.animationController.fadeOutAndStop();
         }
         if (this.stopLastAnimation) {
-            customUnit.animationController.a();
+            customUnit.animationController.stop();
         }
         if (this.playAnimation != null) {
             int i2 = 15;
             if (this.playAnimationLowPriority) {
                 i2 = 4;
             }
-            customUnit.animationController.a(this.playAnimation.b(), i2, true);
+            customUnit.animationController.play(this.playAnimation.b(), i2, true);
         }
         if (this.playAnimationIfNotPlaying != null) {
             int i3 = 15;
             if (this.playAnimationLowPriority) {
                 i3 = 4;
             }
-            if (!customUnit.animationController.a(this.playAnimationIfNotPlaying.b())) {
-                customUnit.animationController.a(this.playAnimationIfNotPlaying.b(), i3, true);
+            if (!customUnit.animationController.isPlaying(this.playAnimationIfNotPlaying.b())) {
+                customUnit.animationController.play(this.playAnimationIfNotPlaying.b(), i3, true);
                 return true;
             }
             return true;

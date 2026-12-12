@@ -7,6 +7,7 @@ import com.corrodinggames.rts.gameFramework.utility.FastArrayList;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.e */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/e.class */
+/** 单位的动画状态机：当前动画、时间、混合和淡出。 */
 public final class CustomUnitAnimationController {
 
     /* JADX INFO: renamed from: a */
@@ -55,11 +56,13 @@ public final class CustomUnitAnimationController {
         this.unitInstance = customUnit;
     }
 
-    public void a(AnimationConfig animationConfig, int i) {
-        a(animationConfig, i, false);
+    /** 播放动画；不强制重播。 */
+    public void play(AnimationConfig animationConfig, int i) {
+        play(animationConfig, i, false);
     }
 
-    public void a(AnimationConfig animationConfig, int i, boolean z) {
+    /** 播放动画；z 为 true 时强制重播。 */
+    public void play(AnimationConfig animationConfig, int i, boolean z) {
         if (animationConfig == null || !animationConfig.a()) {
             return;
         }
@@ -74,7 +77,7 @@ public final class CustomUnitAnimationController {
             }
             this.currentAnimation = animationConfig;
             this.animationId = i;
-            c();
+            captureBlendBaseValues();
             this.forceLoop = z;
             if (z) {
                 this.forceInvisible = false;
@@ -99,22 +102,24 @@ public final class CustomUnitAnimationController {
         this.animationPlaying = true;
     }
 
-    public void a() {
+    /** 立即停止动画。 */
+    public void stop() {
         if (this.currentAnimation != null) {
-            b(true);
+            applyBlendValues(true);
         }
         this.animationPlaying = false;
         this.currentAnimation = null;
         this.animationId = -1;
     }
 
-    public void b() {
+    /** 淡出后停止动画。 */
+    public void fadeOutAndStop() {
         if (this.currentAnimation != null) {
             if (!this.forceVisible) {
                 float f = this.currentAnimation.i;
                 if (f > 0.0f) {
                     this.forceVisible = true;
-                    c();
+                    captureBlendBaseValues();
                     this.forceInvisible = false;
                     this.animationId = -1;
                     this.fadeMultiplier = 1.0f;
@@ -122,14 +127,15 @@ public final class CustomUnitAnimationController {
                     return;
                 }
             }
-            b(true);
+            applyBlendValues(true);
         }
         this.animationPlaying = false;
         this.currentAnimation = null;
         this.animationId = -1;
     }
 
-    public void a(float f) {
+    /** 每帧推进动画时间和混合值。 */
+    public void update(float f) {
         if (!this.animationPlaying) {
             return;
         }
@@ -143,27 +149,27 @@ public final class CustomUnitAnimationController {
         }
         this.currentTime += number * f;
         if (this.forceInvisible && !this.animationActive) {
-            b();
+            fadeOutAndStop();
         }
         this.animationActive = false;
         if (this.animationPlaying) {
             if (this.fadeMultiplier > 0.0f) {
                 this.fadeMultiplier -= this.fadeSpeed * f;
             } else if (this.forceVisible) {
-                b();
+                fadeOutAndStop();
                 return;
             }
             if (!this.forceVisible && this.currentAnimation != null) {
                 if (!this.currentAnimation.g) {
                     if (this.currentTime > this.currentAnimation.n) {
                         if (this.forceLoop) {
-                            a(false);
-                            b();
+                            triggerEvents(false);
+                            fadeOutAndStop();
                             if (!this.forceVisible) {
                                 return;
                             }
                         } else {
-                            a(false);
+                            triggerEvents(false);
                             this.currentTime = 0.0f;
                             this.speedMultiplier = 1.0f;
                         }
@@ -172,14 +178,14 @@ public final class CustomUnitAnimationController {
                         this.currentTime = this.currentAnimation.n;
                     }
                 } else if (this.currentTime > this.currentAnimation.n) {
-                    a(false);
+                    triggerEvents(false);
                     this.currentTime = this.currentAnimation.n;
                     this.speedMultiplier = -1.0f;
                 } else if (this.currentTime < 0.0f) {
                     this.currentTime = 0.0f;
                     this.speedMultiplier = 1.0f;
                     if (this.forceLoop) {
-                        b();
+                        fadeOutAndStop();
                         if (!this.forceVisible) {
                             return;
                         }
@@ -190,11 +196,12 @@ public final class CustomUnitAnimationController {
             if (this.forceVisible) {
                 z = true;
             }
-            b(z);
+            applyBlendValues(z);
         }
     }
 
-    void c() {
+    /** 记录本帧的混合基准值。 */
+    void captureBlendBaseValues() {
         FastArrayList fastArrayList = this.currentAnimation.l;
         if (this.baseBlendValues == null || this.baseBlendValues.length < fastArrayList.size()) {
             this.baseBlendValues = new float[fastArrayList.size()];
@@ -237,7 +244,8 @@ public final class CustomUnitAnimationController {
         }
     }
 
-    void a(boolean z) {
+    /** 触发到期的动画事件。 */
+    void triggerEvents(boolean z) {
         FastArrayList fastArrayList = this.currentAnimation.l;
         for (int i = 0; i < fastArrayList.size(); i++) {
             CustomUnitAnimationSet customUnitAnimationSet = (CustomUnitAnimationSet) fastArrayList.get(i);
@@ -247,7 +255,8 @@ public final class CustomUnitAnimationController {
         }
     }
 
-    void b(boolean z) {
+    /** 把动画值写入单位或腿部实例。 */
+    void applyBlendValues(boolean z) {
         float fB;
         FastArrayList fastArrayList = this.currentAnimation.l;
         for (int i = 0; i < fastArrayList.size(); i++) {
@@ -311,7 +320,8 @@ public final class CustomUnitAnimationController {
         }
     }
 
-    public boolean a(AnimationConfig animationConfig) {
+    /** 该动画是否正在播放。 */
+    public boolean isPlaying(AnimationConfig animationConfig) {
         return this.animationPlaying && this.currentAnimation == animationConfig;
     }
 }
