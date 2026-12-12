@@ -2035,17 +2035,17 @@ public abstract class BaseUnit extends SizedObject {
         OrderableUnit orderableUnit = baseUnit.parentEntity;
         baseUnit.transportContainer = null;
         baseUnit.parentEntity = null;
-        boolean zD = d(baseUnit, z);
+        boolean zD = canLoadUnit(baseUnit, z);
         baseUnit.transportContainer = baseUnit2;
         baseUnit.parentEntity = orderableUnit;
         return zD;
     }
 
-    public boolean d(BaseUnit baseUnit, boolean z) {
+    public boolean canLoadUnit(BaseUnit baseUnit, boolean z) {
         return false;
     }
 
-    public boolean e(BaseUnit baseUnit, boolean z) {
+    public boolean loadUnit(BaseUnit baseUnit, boolean z) {
         return false;
     }
 
@@ -2117,7 +2117,7 @@ public abstract class BaseUnit extends SizedObject {
         return 0.2f;
     }
 
-    public boolean y(BaseUnit baseUnit) {
+    public boolean isResourceNode(BaseUnit baseUnit) {
         boolean z = false;
         if (baseUnit.getResourceRate() > 0.0f) {
             z = true;

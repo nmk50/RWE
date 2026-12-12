@@ -3898,7 +3898,7 @@ public final class GameUI extends Serializable {
         for (BaseUnit baseUnit2 : this.selectedUnitsList) {
             if (baseUnit2 instanceof OrderableUnit) {
                 OrderableUnit orderableUnit = (OrderableUnit) baseUnit2;
-                if (orderableUnit.isSelected && orderableUnit != baseUnit && canControlUnit(orderableUnit) && baseUnit.d(orderableUnit, false)) {
+                if (orderableUnit.isSelected && orderableUnit != baseUnit && canControlUnit(orderableUnit) && baseUnit.canLoadUnit(orderableUnit, false)) {
                     return true;
                 }
             }
@@ -3914,7 +3914,7 @@ public final class GameUI extends Serializable {
         for (BaseUnit baseUnit2 : this.selectedUnitsList) {
             if (baseUnit2 instanceof OrderableUnit) {
                 OrderableUnit orderableUnit = (OrderableUnit) baseUnit2;
-                if (orderableUnit.isSelected && orderableUnit != baseUnit && canControlUnit(orderableUnit) && orderableUnit.d(baseUnit, false)) {
+                if (orderableUnit.isSelected && orderableUnit != baseUnit && canControlUnit(orderableUnit) && orderableUnit.canLoadUnit(baseUnit, false)) {
                     return true;
                 }
             }

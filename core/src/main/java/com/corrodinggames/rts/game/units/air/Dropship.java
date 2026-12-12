@@ -415,7 +415,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean d(BaseUnit baseUnit, boolean z) {
+    public boolean canLoadUnit(BaseUnit baseUnit, boolean z) {
         if (this.g || !HovercraftUnit.a(this.transportedUnits, 4, baseUnit) || baseUnit == this) {
             return false;
         }
@@ -426,8 +426,8 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e(BaseUnit baseUnit, boolean z) {
-        if (!d(baseUnit, z)) {
+    public boolean loadUnit(BaseUnit baseUnit, boolean z) {
+        if (!canLoadUnit(baseUnit, z)) {
             return false;
         }
         C(baseUnit);
@@ -441,7 +441,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.TransportUnitInterface
-    public void e(BaseUnit baseUnit) {
+    public void unloadUnit(BaseUnit baseUnit) {
         if (baseUnit.transportContainer == this) {
             this.transportedUnits.remove(baseUnit);
             baseUnit.transportContainer = null;

@@ -404,7 +404,7 @@ public class UnitSpawner {
                                                     var38.clearAllWaypoints();
                                                 }
 
-                                                if (!var35.e(var37, true)) {
+                                                if (!var35.loadUnit(var37, true)) {
                                                     GameEngine.logColored("transportedUnitsToTransfer failed for: " + var37.getUnitDebugName() + " to: " + var35.getUnitDebugName());
                                                     var37.removeFromGame();
                                                 }

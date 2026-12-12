@@ -627,7 +627,7 @@ public class MissionEngine extends Serializable {
                 for (final BaseUnit baseUnit3 : BaseUnit.bE) {
                     if (baseUnit3.canTransportUnits() && baseUnit != baseUnit3 && (baseUnit.team == PlayerTeam.TEAM_ALL || baseUnit3.team.d(baseUnit.team))) {
                         final float distanceSq = Utility.distanceSq(baseUnit3.posX, baseUnit3.posY, baseUnit.posX, baseUnit.posY);
-                        if (distanceSq >= float1 || !baseUnit3.d(baseUnit, true)) {
+                        if (distanceSq >= float1 || !baseUnit3.canLoadUnit(baseUnit, true)) {
                             continue;
                         }
                         baseUnit2 = baseUnit3;
@@ -637,7 +637,7 @@ public class MissionEngine extends Serializable {
                 if (baseUnit2 == null) {
                     continue;
                 }
-                baseUnit2.e(baseUnit, true);
+                baseUnit2.loadUnit(baseUnit, true);
             }
         }
         if (areaControlMap) {

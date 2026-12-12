@@ -107,7 +107,7 @@ public class TransportAction extends LogicAction {
                 }
             }
         }
-        if (this.transportTargetNow != null && (unit = this.transportTargetNow.readUnit(customUnit)) != null && unit.isHighlighted && customUnit.d(unit, true)) {
+        if (this.transportTargetNow != null && (unit = this.transportTargetNow.readUnit(customUnit)) != null && unit.isHighlighted && customUnit.canLoadUnit(unit, true)) {
             customUnit.loadTransportedUnit(customUnit);
             return true;
         }

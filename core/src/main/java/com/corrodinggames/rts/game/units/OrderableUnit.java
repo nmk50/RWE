@@ -1785,7 +1785,7 @@ public abstract class OrderableUnit extends UnitBase {
             command = null;
         }
         // 2) 目标不可见时仍推进路径点（保留原行为，不提前返回）
-        if (command != null && !d(command.targetUnit, false)) {
+        if (command != null && !canLoadUnit(command.targetUnit, false)) {
             advanceWaypoint();
         }
         if (command == null) {
@@ -1816,7 +1816,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
 
         // 4) 已在范围内：执行装载并推进命令
-        e(command.targetUnit, false);
+        loadUnit(command.targetUnit, false);
         advanceWaypoint();
     }
 
@@ -2234,7 +2234,7 @@ public abstract class OrderableUnit extends UnitBase {
             command = null;
         }
         // 2) 目标不可见时推进路径点（保留原行为，后续仍按旧命令处理）
-        if (command != null && !command.targetUnit.d(this, false)) {
+        if (command != null && !command.targetUnit.canLoadUnit(this, false)) {
             advanceWaypoint();
         }
         if (command == null) {
@@ -2294,7 +2294,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
 
         // 5) 进入范围：由目标单位执行装载
-        command.targetUnit.e(this, false);
+        command.targetUnit.loadUnit(this, false);
         advanceWaypoint();
     }
 
@@ -2571,7 +2571,7 @@ public abstract class OrderableUnit extends UnitBase {
         this.aO = false;
         updateUnitMovement();
         boolean targetDestroyed = false;
-        boolean awardsCredits = y(targetUnit);
+        boolean awardsCredits = isResourceNode(targetUnit);
         float reclaimDamagePerSecond = calculateUnitSpeed(targetUnit);
         boolean isResourceNode = targetUnit.getResourceRate() > 0.0f;
         UnitPrice repairOrReclaimPrice2 = getRepairOrReclaimPrice(targetUnit);
@@ -5858,7 +5858,7 @@ public abstract class OrderableUnit extends UnitBase {
                 return null;
             }
             // 已建成目标：按每秒伤害占最大生命的比例返还。
-            if (y(repairTarget)) {
+            if (isResourceNode(repairTarget)) {
                 float reclaimDamagePerSecond = calculateUnitSpeed(repairTarget);
                 UnitPrice rewardPrice = repairTarget.getBuildPrice();
                 UnitPrice reclaimPriceOverride = repairTarget.getReclaimPrice();
