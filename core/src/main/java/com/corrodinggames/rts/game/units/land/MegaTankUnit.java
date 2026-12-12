@@ -76,7 +76,7 @@ public class MegaTankUnit extends LandUnit {
         S(0);
         this.isAlive = false;
         gameEngine.soundEngine.playSound(SoundEngine.unitExplodeSound, 0.8f, this.posX, this.posY);
-        bq();
+        spawnScorchMark();
         return true;
     }
 

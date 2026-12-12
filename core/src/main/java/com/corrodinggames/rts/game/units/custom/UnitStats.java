@@ -331,9 +331,9 @@ public class UnitStats implements Cloneable {
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField, com.corrodinggames.rts.game.units.custom.CustomUnitDataField
         public void a(CustomUnit unit, double value) {
-            int previousSightRange = unit.s();
+            int previousSightRange = unit.getVisionRadiusTiles();
             super.a(unit, value);
-            if (unit.s() > previousSightRange && !unit.needsRecalculation) {
+            if (unit.getVisionRadiusTiles() > previousSightRange && !unit.needsRecalculation) {
                 unit.c(false);
             }
         }

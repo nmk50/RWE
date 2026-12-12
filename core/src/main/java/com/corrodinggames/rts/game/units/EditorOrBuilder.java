@@ -1770,7 +1770,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         S(0);
         this.isAlive = false;
         gameEngine.soundEngine.playSound(SoundEngine.unitExplodeSound, 0.8f, this.posX, this.posY);
-        bq();
+        spawnScorchMark();
         return true;
     }
 

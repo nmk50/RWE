@@ -110,7 +110,7 @@ public class AttachmentAction extends LogicAction {
                         if (this.unload) {
                             customUnit.canAttackTargetUnit((BaseUnit) orderableUnit, true, customUnit.transportedUnits.size() % 2 == 0);
                         } else {
-                            orderableUnit.bx();
+                            orderableUnit.detachFromParent();
                         }
                     }
                 }
@@ -189,7 +189,7 @@ public class AttachmentAction extends LogicAction {
         }
         if (this.disconnectFromParent) {
             if (customUnit.parentEntity != null) {
-                customUnit.bx();
+                customUnit.detachFromParent();
             }
             if (customUnit.transportContainer != null) {
                 if (customUnit.transportContainer instanceof TransportUnitInterface) {

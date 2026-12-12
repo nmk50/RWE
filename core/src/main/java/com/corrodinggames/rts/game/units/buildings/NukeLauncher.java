@@ -202,7 +202,7 @@ public class NukeLauncher extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public int bp() {
+    public int getBloodParticleCount() {
         return 20;
     }
 

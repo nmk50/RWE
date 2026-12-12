@@ -27,7 +27,7 @@ com.corrodinggames.rts.game.units.custom.logic.CustomAction	3c0821529220ad972154
 com.corrodinggames.rts.game.units.custom.logic.CustomActionDef	60bde56f0533a3018af8a6b371585453
 com.corrodinggames.rts.game.units.custom.logic.LogicAction	b3c62c9325dd793feed024d5d892f07a
 com.corrodinggames.rts.game.units.custom.logic.actions.AnimationAction	a27b172257881e474484f9c38b16be79
-com.corrodinggames.rts.game.units.custom.logic.actions.AttachmentAction	21c71019d388c25913203efe9c7dcff7
+com.corrodinggames.rts.game.units.custom.logic.actions.AttachmentAction	ff5084f1787c609b980c95798bde497a
 com.corrodinggames.rts.game.units.custom.logic.actions.ConvertResourceAction	ed28811452caddf40e49aa919059522f
 com.corrodinggames.rts.game.units.custom.logic.actions.MemoryAction	9b000c76d036b638a2dc44a8ef35f5a1
 com.corrodinggames.rts.game.units.custom.logic.actions.MessageAction	6495b1665aa5f26983e7be825bc34911

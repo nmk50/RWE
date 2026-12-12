@@ -1832,7 +1832,7 @@ public abstract class OrderableUnit extends UnitBase {
             boolean unloadedFromAttachment = false;
             AttachmentSlotDefinition attachmentSlot = getAttachmentData();
             if (attachmentSlot != null && attachmentSlot.H) {
-                bx();
+                detachFromParent();
                 unloadedFromAttachment = true;
             }
             if (!unloadedFromAttachment) {
@@ -2083,7 +2083,7 @@ public abstract class OrderableUnit extends UnitBase {
                 if (PathfindingUtils.a(this, target)) {
                     this.attackTarget = target;
                     this.turretRotation = 10.0f;
-                    M(-1);
+                    refreshTurretShadowJitter(-1);
                 }
             } else {
                 this.turretRotation = 10.0f;
@@ -2758,7 +2758,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (this.isPathingActive) {
             AttachmentSlotDefinition slot = getAttachmentData();
             if (slot != null && slot.H) {
-                bx();
+                detachFromParent();
             }
         } else if (this.pathRetryCount != 0) {
             this.pathRetryCount = (byte) 0;
@@ -3552,7 +3552,7 @@ public abstract class OrderableUnit extends UnitBase {
                     movement.speed = 0.0f;
                 }
                 a(baseUnit, i);
-                M(i);
+                refreshTurretShadowJitter(i);
                 movement.isOddShot = !movement.isOddShot;
                 return true;
             }
@@ -5080,7 +5080,8 @@ public abstract class OrderableUnit extends UnitBase {
         return this.rotationSpeed;
     }
 
-    public Vector3D bn() {
+    /* JADX INFO: renamed from: bn */
+    public Vector3D getMainTurretAimPoint() {
         // 主炮塔（无独立炮塔时为 0 号）的 3D 朝向点。
         int defaultTurretIndex = getDefaultTurretIndex();
         if (defaultTurretIndex == -1) {
@@ -5168,12 +5169,12 @@ public abstract class OrderableUnit extends UnitBase {
         return 0.6f;
     }
 
-    public void M(int turretIndex) {
+    public void refreshTurretShadowJitter(int turretIndex) {
         // -1 表示刷新所有炮塔的阴影抖动。
         if (turretIndex == -1) {
             int techLevel = getTechLevel();
             for (int level = 0; level < techLevel; level++) {
-                M(level);
+                refreshTurretShadowJitter(level);
             }
             return;
         }
@@ -5240,24 +5241,25 @@ public abstract class OrderableUnit extends UnitBase {
             }
             if (z) {
                 if (!isBioUnit()) {
-                    bo();
+                    spawnBloodParticles();
                 }
                 if (unitSize != UnitSize.buildingNoShockwaveOrSmoke && !isOverLiquid()) {
                     EffectEmitter.createDefaultFireEmitter(this.posX, this.posY);
                     EffectEmitter.createAlternateFireEmitter(this.posX, this.posY);
-                    bq();
+                    spawnScorchMark();
                 }
             }
         }
     }
 
 
-    public void bo() {
+    /* JADX INFO: renamed from: bo */
+    public void spawnBloodParticles() {
         // 按单位规模决定血液粒子的数量与缩放。
         GameEngine gameEngine = GameEngine.getInstance();
         float scaleFrom = 1.0f;
         float scaleTo = 1.0f;
-        int bloodParticleCount = bp();
+        int bloodParticleCount = getBloodParticleCount();
         if (bloodParticleCount >= 10) {
             scaleFrom = 1.2f;
             scaleTo = 1.4f;
@@ -5275,7 +5277,8 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
 
-    public int bp() {
+    /* JADX INFO: renamed from: bp */
+    public int getBloodParticleCount() {
         // 实验单位、飞行单位与普通单位的血液粒子数量不同。
         if (isExperimental()) {
             return 8;
@@ -5287,7 +5290,8 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
 
-    public void bq() {
+    /* JADX INFO: renamed from: bq */
+    public void spawnScorchMark() {
         // 液体表面不留焦痕。
         if (!isOverLiquid()) {
             ScorchMark.a(this.posX, this.posY);
@@ -5295,7 +5299,8 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
 
-    public int s() {
+    /* JADX INFO: renamed from: s */
+    public int getVisionRadiusTiles() {
         // 单位提供的视野半径（格）。
         return 15;
     }
@@ -5306,13 +5311,14 @@ public abstract class OrderableUnit extends UnitBase {
         // 被装载或挂在父实体上的单位不参与视野计算。
         GameEngine gameEngine = GameEngine.getInstance();
         int visibilityRange;
-        if (this.transportContainer == null && this.parentEntity == null && (visibilityRange = s()) > 0) {
+        if (this.transportContainer == null && this.parentEntity == null && (visibilityRange = getVisionRadiusTiles()) > 0) {
             gameEngine.tileMap.updateFogVisibilityForTeamsAtWorldPoint(this.posX, this.posY, visibilityRange, this.team, z);
         }
     }
 
 
-    public void br() {
+    /* JADX INFO: renamed from: br */
+    public void clearDebrisAroundFootprint() {
         // 以占地矩形（外扩 10 世界单位）清理范围内的残骸与树木。
         GameEngine gameEngine = GameEngine.getInstance();
         RectF footprint = new RectF();
@@ -5475,7 +5481,7 @@ public abstract class OrderableUnit extends UnitBase {
         // 传送门迁移中的单位不执行常规移除。
         if (this.pendingPortalTransfer != null) return;
         if (this.parentEntity != null) {
-            bx();
+            detachFromParent();
         }
         clearAllWaypoints();
         clearPathingState();
@@ -5499,7 +5505,7 @@ public abstract class OrderableUnit extends UnitBase {
         // 移除前先解除父实体挂载。
         if (this.pendingPortalTransfer != null) return;
         if (this.parentEntity != null) {
-            bx();
+            detachFromParent();
         }
         super.markDeadAndCleanup();
     }
@@ -5569,7 +5575,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (this.turretTurnSpeed == 0.0f) {
             this.turretTurnSpeed = 5.0f;
             if (isVisibleOnScreen()) {
-                Vector3D muzzlePoint = bn();
+                Vector3D muzzlePoint = getMainTurretAimPoint();
                 Effect spark = GameEngine.getInstance().effectManager.createEffectInternal(muzzlePoint.x, muzzlePoint.y, this.posZ + muzzlePoint.z, EffectType.custom, false, EffectQuality.low);
                 if (spark != null) {
                     // 落点在目标周围 16×16 内随机抖动。
@@ -5718,7 +5724,7 @@ public abstract class OrderableUnit extends UnitBase {
         m(building);
         if (building instanceof OrderableUnit) {
             OrderableUnit placedUnit = (OrderableUnit) building;
-            placedUnit.br();
+            placedUnit.clearDebrisAroundFootprint();
             if (building.isBuildingInstance()) {
                 gameEngine.pathfindingEngine.a(placedUnit);
             }
@@ -5739,7 +5745,8 @@ public abstract class OrderableUnit extends UnitBase {
         return false;
     }
 
-    public void bx() {
+    /* JADX INFO: renamed from: bx */
+    public void detachFromParent() {
         // 解除与父实体的挂载；父实体拒绝解除时强制清空。
         if (this.parentEntity == null) {
             return;

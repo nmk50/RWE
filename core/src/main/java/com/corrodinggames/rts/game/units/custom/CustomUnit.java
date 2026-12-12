@@ -820,9 +820,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void bq() {
+    public void spawnScorchMark() {
         if (!this.unitConfig.hideScorchMark) {
-            super.bq();
+            super.spawnScorchMark();
         }
     }
 
@@ -905,7 +905,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 }
             }
             if (this.unitConfig.isBug) {
-                for (int i = 0; i < bp(); i++) {
+                for (int i = 0; i < getBloodParticleCount(); i++) {
                     gameEngine.effectManager.createBloodEffect(this.posX, this.posY, this.posZ);
                 }
             }
@@ -941,7 +941,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                         gameEngine.effectManager.createSmallExplosion(this.posX, this.posY, this.posZ);
                     }
                 }
-                for (int i3 = 0; i3 < bp(); i3++) {
+                for (int i3 = 0; i3 < getBloodParticleCount(); i3++) {
                     gameEngine.effectManager.createBloodEffect2(this.posX, this.posY, this.posZ);
                 }
             }
@@ -2493,7 +2493,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     z2 = false;
                 }
                 if (z2 && customUnitConfig.turrets[customUnitConfig.mainNanoTurret.turretIndex].chargeEffectImage == null) {
-                    Vector3D vector3DBn = bn();
+                    Vector3D vector3DBn = getMainTurretAimPoint();
                     gameEngine.renderGraphicsEngine.k();
                     gameEngine.renderGraphicsEngine.b(vector3DBn.x - gameEngine.viewpointXSnapped, ((vector3DBn.y - vector3DBn.z) - gameEngine.viewpointYSnapped) - this.posZ);
                     gameEngine.renderGraphicsEngine.a(fE, fE);
@@ -3989,7 +3989,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public int s() {
+    public int getVisionRadiusTiles() {
         return this.y.fogOfWarSightRange;
     }
 
@@ -4159,7 +4159,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public int bp() {
+    public int getBloodParticleCount() {
         return this.unitConfig.numBitsOnDeath;
     }
 
@@ -4822,7 +4822,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (attachmentSlotDefinitionDn != null && attachmentSlotDefinitionDn.H) {
             UnitCommandType commandType = unitCommand.getCommandType();
             if (commandType == UnitCommandType.attackMove || commandType == UnitCommandType.move) {
-                bx();
+                detachFromParent();
             }
         }
     }

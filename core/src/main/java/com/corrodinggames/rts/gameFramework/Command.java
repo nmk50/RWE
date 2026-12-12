@@ -782,7 +782,7 @@ public class Command {
                     spawnedUnit.onUnitSpawned();
                     if (spawnedUnit instanceof OrderableUnit) {
                         OrderableUnit orderableUnit = (OrderableUnit) spawnedUnit;
-                        orderableUnit.br();
+                        orderableUnit.clearDebrisAroundFootprint();
                         if (spawnedUnit.isBuildingInstance()) {
                             gameEngine.pathfindingEngine.a(orderableUnit);
                         }

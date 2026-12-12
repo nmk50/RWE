@@ -317,12 +317,12 @@ public class CommandCenter extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public int s() {
+    public int getVisionRadiusTiles() {
         return 20;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public int bp() {
+    public int getBloodParticleCount() {
         return 35;
     }
 }

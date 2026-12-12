@@ -264,7 +264,7 @@ public class PowerFabricator extends FactoryWithQueue {
             effectCreateSmallExplosion.delayedStartTimer = 0.0f;
             effectCreateSmallExplosion.startColor = -14492382;
         }
-        bo();
+        spawnBloodParticles();
         return true;
     }
 
@@ -400,7 +400,7 @@ public class PowerFabricator extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public int bp() {
+    public int getBloodParticleCount() {
         return 12;
     }
 }

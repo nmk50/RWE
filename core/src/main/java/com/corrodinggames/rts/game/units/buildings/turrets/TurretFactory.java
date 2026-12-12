@@ -755,11 +755,11 @@ public class TurretFactory extends FactoryWithQueue {
 
     /** 攻击冷却相关：间隔过短（&lt;10）时忽略本次重置。 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void M(int turretIndex) {
+    public void refreshTurretShadowJitter(int turretIndex) {
         if (b(turretIndex) < 10.0f) {
             return;
         }
-        super.M(turretIndex);
+        super.refreshTurretShadowJitter(turretIndex);
     }
 
     /**

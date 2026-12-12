@@ -470,7 +470,7 @@ public final class GameViewUtils {
                 if (orderableUnit2.getAttachmentData() == null) {
                     GameEngine.log("Unload, attachment data is null");
                 }
-                orderableUnit2.bx();
+                orderableUnit2.detachFromParent();
             }
         }
     }

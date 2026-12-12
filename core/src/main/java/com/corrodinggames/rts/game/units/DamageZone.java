@@ -238,7 +238,7 @@ public class DamageZone extends DummyUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public int s() {
+    public int getVisionRadiusTiles() {
         return 0;
     }
 

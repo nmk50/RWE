@@ -156,7 +156,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
             OrderableUnit orderableUnit = (OrderableUnit) objArrA2[i2];
             if (orderableUnit != null) {
                 if (orderableUnit.isDead) {
-                    orderableUnit.bx();
+                    orderableUnit.detachFromParent();
                     objArrA2[i2] = null;
                 } else {
                     if (customUnit.transportContainer != null) {
@@ -259,7 +259,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
             OrderableUnit orderableUnit = (OrderableUnit) objArrA[i];
             if (orderableUnit != null) {
                 AttachmentSlotDefinition attachmentSlotDefinition = (AttachmentSlotDefinition) fastArrayList2.get(i);
-                orderableUnit.bx();
+                orderableUnit.detachFromParent();
                 objArrA[i] = null;
                 if (z && !attachmentSlotDefinition.v) {
                     orderableUnit.removeFromGame();

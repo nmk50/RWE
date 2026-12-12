@@ -217,7 +217,7 @@ public class BuilderUnit extends LandUnit implements UnitPathPoints {
             if (zIsCurrentCommandReclaim) {
                 paint = linePaintOver;
             }
-            Vector3D vector3DBn = orderableUnit.bn();
+            Vector3D vector3DBn = orderableUnit.getMainTurretAimPoint();
             for (PointF pointF : pointFArrB) {
                 float f2 = (currentRepairOrReclaimTarget.posX + pointF.x) - gameEngine.viewpointXSnapped;
                 float f3 = ((currentRepairOrReclaimTarget.posY - currentRepairOrReclaimTarget.posZ) + pointF.y) - gameEngine.viewpointYSnapped;
@@ -273,7 +273,7 @@ public class BuilderUnit extends LandUnit implements UnitPathPoints {
         if (!this.isDead) {
             float fE = this.movementLevels[0].speed / e(0);
             if (fE != 0.0f) {
-                Vector3D vector3DBn = bn();
+                Vector3D vector3DBn = getMainTurretAimPoint();
                 gameEngine.renderGraphicsEngine.i();
                 gameEngine.renderGraphicsEngine.b(vector3DBn.x - gameEngine.viewpointXSnapped, (vector3DBn.y - vector3DBn.z) - gameEngine.viewpointYSnapped);
                 gameEngine.renderGraphicsEngine.a(fE, fE);

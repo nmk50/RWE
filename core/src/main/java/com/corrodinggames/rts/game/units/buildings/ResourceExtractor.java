@@ -362,7 +362,7 @@ public class ResourceExtractor extends FactoryWithQueue {
 
     /** 死亡时产生的碎片数量（交给基类的爆裂逻辑） */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public int bp() {
+    public int getBloodParticleCount() {
         return 16;
     }
 
@@ -457,7 +457,7 @@ public class ResourceExtractor extends FactoryWithQueue {
             smallExplosion.startColor = -13378253;
         }
 
-        bo(); // 生成碎片
+        spawnBloodParticles(); // 生成碎片
         return false;
     }
 
