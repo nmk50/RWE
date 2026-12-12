@@ -288,7 +288,7 @@ public class CustomProjectileTemplate extends ProjectileTemplate {
             String string5 = iniFile.getString(str, str4 + "changedExplodeEffect", (String) null);
             if (string5 != null) {
                 unitFilter.spawnList = customUnitConfig.addConfigExtension(string5, (CustomUnitSpawnList) null);
-                if (unitFilter.spawnList != null && !unitFilter.spawnList.a()) {
+                if (unitFilter.spawnList != null && !unitFilter.spawnList.hasItems()) {
                     unitFilter.spawnList = null;
                 }
             }

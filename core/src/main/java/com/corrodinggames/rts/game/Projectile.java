@@ -1074,7 +1074,7 @@ public class Projectile extends PositionedObject {
                     alwaysVisibleTrail = true;
                 }
                 if (template.trailEffect != null) {
-                    template.trailEffect.a(this.posX, this.posY, this.posZ, this.renderAngle, this);
+                    template.trailEffect.spawn(this.posX, this.posY, this.posZ, this.renderAngle, this);
                 }
                 if (this.hasTrail && (trailEffect = gameEngine.effectManager.createEffectInternal(this.posX, this.posY, this.posZ, EffectType.custom, alwaysVisibleTrail, EffectQuality.low)) != null) {
                     if (this.posZ >= 0.0f) {
@@ -1232,7 +1232,7 @@ public class Projectile extends PositionedObject {
                     }
                 }
                 if (hitEffectSpawn != null && emitHitEffect) {
-                    hitEffectSpawn.a(hitEffectX, hitEffectY, hitEffectZ, this.renderAngle, this.targetUnit);
+                    hitEffectSpawn.spawn(hitEffectX, hitEffectY, hitEffectZ, this.renderAngle, this.targetUnit);
                 }
                 // 阶段 17：爆炸时生成子弹/单位，或卸下运输单位。
                 if (template.spawnProjectilesOnExplode != null) {
@@ -1288,7 +1288,7 @@ public class Projectile extends PositionedObject {
                                     secondaryEffect = template.explodeEffect;
                                 }
                                 if (secondaryEffect != null) {
-                                    secondaryEffect.a(effectX, effectY, effectZ, this.renderAngle, effectTarget);
+                                    secondaryEffect.spawn(effectX, effectY, effectZ, this.renderAngle, effectTarget);
                                 }
                             }
                     );

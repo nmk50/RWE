@@ -103,8 +103,8 @@ public final class CustomUnitAnimationSet {
         CustomUnitData customUnitData = null;
         for (CustomUnitData customUnitData2 : this.g) {
             if (customUnitData != null) {
-                customUnitData2.c = 1.0f / (customUnitData2.value - customUnitData.value);
-                customUnitData2.d = customUnitData2.b - customUnitData.b;
+                customUnitData2.inverseDuration = 1.0f / (customUnitData2.value - customUnitData.value);
+                customUnitData2.valueDelta = customUnitData2.frameValue - customUnitData.frameValue;
             }
             customUnitData = customUnitData2;
             this.maxTime = customUnitData2.value;
@@ -117,20 +117,20 @@ public final class CustomUnitAnimationSet {
         CustomUnitData[] customUnitDataArr = this.e;
         int length = customUnitDataArr.length;
         if (length == 1 || f <= customUnitDataArr[0].value) {
-            return customUnitDataArr[0].b;
+            return customUnitDataArr[0].frameValue;
         }
         if (f >= this.maxTime) {
-            return customUnitDataArr[length - 1].b;
+            return customUnitDataArr[length - 1].frameValue;
         }
         int i = 1;
         while (f > customUnitDataArr[i].value) {
             i++;
             if (i >= length) {
-                return customUnitDataArr[length - 1].b;
+                return customUnitDataArr[length - 1].frameValue;
             }
         }
         CustomUnitData customUnitData = customUnitDataArr[i - 1];
         CustomUnitData customUnitData2 = customUnitDataArr[i];
-        return customUnitData.b + (customUnitData2.d * (f - customUnitData.value) * customUnitData2.c);
+        return customUnitData.frameValue + (customUnitData2.valueDelta * (f - customUnitData.value) * customUnitData2.inverseDuration);
     }
 }

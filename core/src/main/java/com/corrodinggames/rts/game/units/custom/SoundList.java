@@ -8,6 +8,7 @@ import java.util.Iterator;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.bl */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/bl.class */
+/** 声音名字列表；按顺序轮换播放。 */
 public class SoundList {
 
     /* JADX INFO: renamed from: a */
@@ -16,22 +17,26 @@ public class SoundList {
     /* JADX INFO: renamed from: b */
     int playIndex;
 
-    public void a(float f) {
+    /** 设置所有声音的音量。 */
+    public void setVolume(float f) {
         Iterator it = this.soundList.iterator();
         while (it.hasNext()) {
             ((SoundEntry) it.next()).volume = f;
         }
     }
 
-    public boolean a() {
-        return a(0.0f, 0.0f, 1.0f, true);
+    /** 全局播放一个声音。 */
+    public boolean play() {
+        return play(0.0f, 0.0f, 1.0f, true);
     }
 
-    public boolean a(float f, float f2, float f3) {
-        return a(f, f2, f3, false);
+    /** 在位置播放一个声音。 */
+    public boolean play(float f, float f2, float f3) {
+        return play(f, f2, f3, false);
     }
 
-    public boolean a(float f, float f2, float f3, boolean z) {
+    /** 播放下一个声音并轮换索引。 */
+    public boolean play(float f, float f2, float f3, boolean z) {
         if (this.soundList.size() == 0) {
             return false;
         }
@@ -49,11 +54,13 @@ public class SoundList {
         return true;
     }
 
-    public static SoundList a(CustomUnitConfig customUnitConfig, String str) {
-        return a(customUnitConfig, str, (SoundList) null);
+    /** 解析声音列表；空值时沿用 fallback。 */
+    public static SoundList parse(CustomUnitConfig customUnitConfig, String str) {
+        return parse(customUnitConfig, str, (SoundList) null);
     }
 
-    public static SoundList a(CustomUnitConfig customUnitConfig, String str, SoundList soundList) {
+    /** 解析声音列表；文本为空时返回 fallback。 */
+    public static SoundList parse(CustomUnitConfig customUnitConfig, String str, SoundList soundList) {
         if ((str == null || str.equals(VariableScope.nullOrMissingString)) && soundList != null) {
             return soundList;
         }

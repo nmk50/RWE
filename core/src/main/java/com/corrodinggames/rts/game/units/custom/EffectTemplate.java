@@ -290,7 +290,7 @@ public class EffectTemplate {
         // 阶段 1：生成概率（未命中时走替代链，深度上限同样是 5）
         if (this.spawnChance < 1.0f && Utility.randomFloatInRange(0.0f, 1.0f) > this.spawnChance) {
             if (recursionDepth < 5 && this.ifSpawnFailsEmitEffects != null) {
-                this.ifSpawnFailsEmitEffects.a(worldX, worldY, worldZ, direction, parentObject, recursionDepth + 1, parentDepth);
+                this.ifSpawnFailsEmitEffects.spawn(worldX, worldY, worldZ, direction, parentObject, recursionDepth + 1, parentDepth);
             }
             return null;
         }
@@ -475,10 +475,10 @@ public class EffectTemplate {
             EffectManager.attachEffectToGameObject(effect, parentObject);
         }
         if (this.alsoPlaySound != null) {
-            this.alsoPlaySound.a(worldX, worldY, 1.0f);
+            this.alsoPlaySound.play(worldX, worldY, 1.0f);
         }
         if (recursionDepth < 5 && this.alsoEmitEffects != null) {
-            this.alsoEmitEffects.a(worldX, worldY, worldZ, baseDirection, parentObject, recursionDepth + 1, (short) 0);
+            this.alsoEmitEffects.spawn(worldX, worldY, worldZ, baseDirection, parentObject, recursionDepth + 1, (short) 0);
         }
         return effect;
     }
@@ -770,6 +770,6 @@ public class EffectTemplate {
         this.trailEffect = unitConfig.createSpawnList(ini.getString(section, "trailEffect", null));
         this.trailEffectRate = ini.getTime(section, "trailEffectRate", Float.valueOf(6.0f)).floatValue();
         this.ifSpawnFailsEmitEffects = unitConfig.createSpawnList(ini.getString(section, "ifSpawnFailsEmitEffects", null));
-        this.alsoPlaySound = SoundList.a(unitConfig, ini.getString(section, "alsoPlaySound", null), null);
+        this.alsoPlaySound = SoundList.parse(unitConfig, ini.getString(section, "alsoPlaySound", null), null);
     }
 }

@@ -72,15 +72,15 @@ public class AnimationAction extends LogicAction {
             if (this.playAnimationLowPriority) {
                 i2 = 4;
             }
-            customUnit.animationController.play(this.playAnimation.b(), i2, true);
+            customUnit.animationController.play(this.playAnimation.resolve(), i2, true);
         }
         if (this.playAnimationIfNotPlaying != null) {
             int i3 = 15;
             if (this.playAnimationLowPriority) {
                 i3 = 4;
             }
-            if (!customUnit.animationController.isPlaying(this.playAnimationIfNotPlaying.b())) {
-                customUnit.animationController.play(this.playAnimationIfNotPlaying.b(), i3, true);
+            if (!customUnit.animationController.isPlaying(this.playAnimationIfNotPlaying.resolve())) {
+                customUnit.animationController.play(this.playAnimationIfNotPlaying.resolve(), i3, true);
                 return true;
             }
             return true;

@@ -612,10 +612,10 @@ public class TurretConfig {
         }
 
         // 阶段 11：音效与火焰/光效
-        config.shootSound = SoundList.a(unitConfig, ini.getString(section, "shoot_sound", null), config.shootSound);
+        config.shootSound = SoundList.parse(unitConfig, ini.getString(section, "shoot_sound", null), config.shootSound);
         Float shootSoundVolume = ini.getFloat(section, "shoot_sound_vol", null);
         if (shootSoundVolume != null) {
-            config.shootSound.a(shootSoundVolume.floatValue());
+            config.shootSound.setVolume(shootSoundVolume.floatValue());
         }
         config.shootFlameEffect = unitConfig.addConfigExtension(ini.getString(section, "shoot_flame", null), config.shootFlameEffect);
         config.shootLightColor = ini.getColorAsInt(section, "shoot_light", config.shootLightColor);

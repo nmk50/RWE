@@ -2,17 +2,22 @@ package com.corrodinggames.rts.game.units.custom;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a.class */
+/** 动画关键帧：时间、数值和预计算的插值系数。 */
 class CustomUnitData implements Comparable<CustomUnitData> {
 
     /* JADX INFO: renamed from: a */
+    /** 关键帧时间。 */
     public float value;
-    public float b;
-    public float c;
-    public float d;
+    /** 关键帧数值。 */
+    public float frameValue;
+    /** 与上一帧时间差的倒数。 */
+    public float inverseDuration;
+    /** 与上一帧的数值差。 */
+    public float valueDelta;
 
     public CustomUnitData(float f, float f2) {
         this.value = f;
-        this.b = f2;
+        this.frameValue = f2;
     }
 
     @Override // java.lang.Comparable

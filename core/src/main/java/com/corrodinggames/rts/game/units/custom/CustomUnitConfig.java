@@ -1017,13 +1017,13 @@ public final class CustomUnitConfig implements UnitType {
         if (str != null) {
             CustomUnitAnimationReference customUnitAnimationReference2 = new CustomUnitAnimationReference(this);
             customUnitAnimationReference2.animationName = str;
-            customUnitAnimationReference2.a();
+            customUnitAnimationReference2.validate();
             return customUnitAnimationReference2;
         }
         if (customUnitAnimationReference != null) {
             CustomUnitAnimationReference customUnitAnimationReference3 = new CustomUnitAnimationReference(this);
             customUnitAnimationReference3.animationName = customUnitAnimationReference.animationName;
-            customUnitAnimationReference3.a();
+            customUnitAnimationReference3.validate();
             return customUnitAnimationReference3;
         }
         return null;
@@ -1163,7 +1163,7 @@ public final class CustomUnitConfig implements UnitType {
             return customUnitSpawnList;
         }
         CustomUnitSpawnList customUnitSpawnList2 = new CustomUnitSpawnList(this, str);
-        customUnitSpawnList2.c();
+        customUnitSpawnList2.resolveItems();
         return customUnitSpawnList2;
     }
 

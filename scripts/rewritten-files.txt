@@ -118,3 +118,8 @@ core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitAnimation.
 core/src/main/java/com/corrodinggames/rts/game/units/custom/UnitCompatibilityReport.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitCondition.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitAnimationController.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitData.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitAnimationReference.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitSpawnList.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/SoundList.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitAnimationSet.java

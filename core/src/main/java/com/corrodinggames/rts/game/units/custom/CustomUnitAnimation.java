@@ -52,7 +52,7 @@ class CustomUnitAnimation extends CustomUnitData {
         if (this.effect != null) {
             float f = customUnit.posX;
             float f2 = customUnit.posY;
-            this.effect.a(f + this.offsetX, f2 + this.offsetY, customUnit.posZ, customUnit.rotationSpeed, customUnit);
+            this.effect.spawn(f + this.offsetX, f2 + this.offsetY, customUnit.posZ, customUnit.rotationSpeed, customUnit);
         }
     }
 }

@@ -1554,9 +1554,9 @@ public class CustomUnitConfigParser {
                 customUnitConfig.updateUnitMemoryRate = iniFile.getTime("core", "updateUnitMemoryRate", Float.valueOf(60.0f)).floatValue();
                 customUnitConfig.resourceMaxConcurrentReclaimingThis = iniFile.getInt("core", "resourceMaxConcurrentReclaimingThis", (Integer) Integer.MAX_VALUE).intValue();
                 customUnitConfig.similarResourcesHaveTag = iniFile.getAnimationSet(customUnitConfig, "core", "similarResourcesHaveTag", (AnimationSet) null);
-                customUnitConfig.soundOnAttackOrder = SoundList.a(customUnitConfig, iniFile.getString("core", "soundOnAttackOrder", (String) null));
-                customUnitConfig.soundOnMoveOrder = SoundList.a(customUnitConfig, iniFile.getString("core", "soundOnMoveOrder", (String) null));
-                customUnitConfig.soundOnNewSelection = SoundList.a(customUnitConfig, iniFile.getString("core", "soundOnNewSelection", (String) null));
+                customUnitConfig.soundOnAttackOrder = SoundList.parse(customUnitConfig, iniFile.getString("core", "soundOnAttackOrder", (String) null));
+                customUnitConfig.soundOnMoveOrder = SoundList.parse(customUnitConfig, iniFile.getString("core", "soundOnMoveOrder", (String) null));
+                customUnitConfig.soundOnNewSelection = SoundList.parse(customUnitConfig, iniFile.getString("core", "soundOnNewSelection", (String) null));
                 String string8 = iniFile.getString("graphics", "drawLayer", (String) null);
                 if (string8 != null) {
                     if (string8.equals("experimentals")) {
@@ -1592,16 +1592,16 @@ public class CustomUnitConfigParser {
                 }
                 for (EffectTemplate effectTemplate2 : customUnitConfig.customEffects) {
                     if (effectTemplate2.alsoEmitEffects != null) {
-                        effectTemplate2.alsoEmitEffects.c();
+                        effectTemplate2.alsoEmitEffects.resolveItems();
                     }
                     if (effectTemplate2.alsoEmitEffectsOnDeath != null) {
-                        effectTemplate2.alsoEmitEffectsOnDeath.c();
+                        effectTemplate2.alsoEmitEffectsOnDeath.resolveItems();
                     }
                     if (effectTemplate2.ifSpawnFailsEmitEffects != null) {
-                        effectTemplate2.ifSpawnFailsEmitEffects.c();
+                        effectTemplate2.ifSpawnFailsEmitEffects.resolveItems();
                     }
                     if (effectTemplate2.trailEffect != null) {
-                        effectTemplate2.trailEffect.c();
+                        effectTemplate2.trailEffect.resolveItems();
                     }
                 }
                 customUnitConfig.splashEffect = iniFile.getBoolean("graphics", "splastEffect", (Boolean) false).booleanValue();
@@ -1612,14 +1612,14 @@ public class CustomUnitConfigParser {
                 String string9 = iniFile.getString("graphics", "movementEffect", (String) null);
                 if (string9 != null) {
                     customUnitConfig.movementEffect = customUnitConfig.addConfigExtension(string9, null);
-                    if (customUnitConfig.movementEffect != null && customUnitConfig.movementEffect.a()) {
+                    if (customUnitConfig.movementEffect != null && customUnitConfig.movementEffect.hasItems()) {
                         customUnitConfig.hasMovementEffects = true;
                     }
                 }
                 String string10 = iniFile.getString("graphics", "movementEffectReverse", (String) null);
                 if (string10 != null) {
                     customUnitConfig.movementEffectReverse = customUnitConfig.addConfigExtension(string10, (CustomUnitSpawnList) null);
-                    if (customUnitConfig.movementEffectReverse != null && customUnitConfig.movementEffectReverse.a()) {
+                    if (customUnitConfig.movementEffectReverse != null && customUnitConfig.movementEffectReverse.hasItems()) {
                         customUnitConfig.hasMovementEffects = true;
                     }
                 }
@@ -1629,14 +1629,14 @@ public class CustomUnitConfigParser {
                 String string11 = iniFile.getString("graphics", "repairEffect", (String) null);
                 if (string11 != null) {
                     customUnitConfig.repairEffect = customUnitConfig.addConfigExtension(string11, null);
-                    if (customUnitConfig.repairEffect != null && customUnitConfig.repairEffect.b()) {
+                    if (customUnitConfig.repairEffect != null && customUnitConfig.repairEffect.isPresent()) {
                         customUnitConfig.showActionsAndWaypoints = true;
                     }
                 }
                 String string12 = iniFile.getString("graphics", "repairEffectAtTarget", (String) null);
                 if (string12 != null) {
                     customUnitConfig.repairEffectAtTarget = customUnitConfig.addConfigExtension(string12, (CustomUnitSpawnList) null);
-                    if (customUnitConfig.repairEffectAtTarget != null && customUnitConfig.repairEffectAtTarget.b()) {
+                    if (customUnitConfig.repairEffectAtTarget != null && customUnitConfig.repairEffectAtTarget.isPresent()) {
                         customUnitConfig.showActionsAndWaypoints = true;
                     }
                 }
@@ -1644,14 +1644,14 @@ public class CustomUnitConfigParser {
                 String string13 = iniFile.getString("graphics", "reclaimEffect", (String) null);
                 if (string13 != null) {
                     customUnitConfig.reclaimEffect = customUnitConfig.addConfigExtension(string13, (CustomUnitSpawnList) null);
-                    if (customUnitConfig.reclaimEffect != null && customUnitConfig.reclaimEffect.b()) {
+                    if (customUnitConfig.reclaimEffect != null && customUnitConfig.reclaimEffect.isPresent()) {
                         customUnitConfig.hasReclaimEffect = true;
                     }
                 }
                 String string14 = iniFile.getString("graphics", "reclaimEffectAtTarget", (String) null);
                 if (string14 != null) {
                     customUnitConfig.reclaimEffectAtTarget = customUnitConfig.addConfigExtension(string14, (CustomUnitSpawnList) null);
-                    if (customUnitConfig.reclaimEffectAtTarget != null && customUnitConfig.reclaimEffectAtTarget.b()) {
+                    if (customUnitConfig.reclaimEffectAtTarget != null && customUnitConfig.reclaimEffectAtTarget.isPresent()) {
                         customUnitConfig.hasReclaimEffect = true;
                     }
                 }
@@ -1800,7 +1800,7 @@ public class CustomUnitConfigParser {
                 customUnitConfig.explodeOnDeathGroundCollision = iniFile.getBoolean("core", "explodeOnDeathGroundCollision", Boolean.valueOf(iniFile.getBoolean("core", "explodeOnDeathGroundCollosion", (Boolean) true).booleanValue())).booleanValue();
                 customUnitConfig.effectOnDeath = customUnitConfig.addConfigExtension(iniFile.getString("core", "effectOnDeath", (String) null), (CustomUnitSpawnList) null);
                 customUnitConfig.effectOnDeathIfUnbuilt = customUnitConfig.addConfigExtension(iniFile.getString("core", "effectOnDeathIfUnbuilt", (String) null), (CustomUnitSpawnList) null);
-                customUnitConfig.soundOnDeath = SoundList.a(customUnitConfig, iniFile.getString("core", "soundOnDeath", (String) null));
+                customUnitConfig.soundOnDeath = SoundList.parse(customUnitConfig, iniFile.getString("core", "soundOnDeath", (String) null));
                 customUnitConfig.effectOnDeathGroundCollision = customUnitConfig.addConfigExtension(iniFile.getString("core", "effectOnDeathGroundCollision", iniFile.getString("core", "effectOnDeathGroundCollosion", (String) null)), (CustomUnitSpawnList) null);
                 customUnitConfig.unitsSpawnedOnDeath = UnitSpawner.a(customUnitConfig, iniFile, "core", "unitsSpawnedOnDeath");
                 customUnitConfig.unitsSpawnedOnDeath_setToTeamOfLastAttacker = iniFile.getBoolean("core", "unitsSpawnedOnDeath_setToTeamOfLastAttacker", (Boolean) false).booleanValue();
@@ -2936,19 +2936,19 @@ public class CustomUnitConfigParser {
                 z4 = true;
             }
             if (string8 != null) {
-                customActionDef.playSoundAtUnit = SoundList.a(customUnitConfig, string8);
+                customActionDef.playSoundAtUnit = SoundList.parse(customUnitConfig, string8);
                 z4 = true;
             }
             if (string9 != null) {
-                customActionDef.playSoundGlobally = SoundList.a(customUnitConfig, string9);
+                customActionDef.playSoundGlobally = SoundList.parse(customUnitConfig, string9);
                 z4 = true;
             }
             if (string10 != null) {
-                customActionDef.playSoundToPlayer = SoundList.a(customUnitConfig, string10);
+                customActionDef.playSoundToPlayer = SoundList.parse(customUnitConfig, string10);
                 z4 = true;
             }
             if (string11 != null) {
-                customActionDef.playSoundToPlayerOnQueue = SoundList.a(customUnitConfig, string11);
+                customActionDef.playSoundToPlayerOnQueue = SoundList.parse(customUnitConfig, string11);
                 z4 = true;
             }
             if (logicBoolean3 != null) {

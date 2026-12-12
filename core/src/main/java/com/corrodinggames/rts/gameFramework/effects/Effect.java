@@ -409,7 +409,7 @@ public final class Effect {
             deathY += this.parentObject.posY;
             deathZ += this.parentObject.posZ;
         }
-        this.template.alsoEmitEffectsOnDeath.a(
+        this.template.alsoEmitEffectsOnDeath.spawn(
                 deathX, deathY, deathZ, this.rotation, this.parentObject, 0, this.emitRecursionDepth);
     }
 
@@ -692,7 +692,7 @@ public final class Effect {
                         trailY += this.parentObject.posY;
                         trailZ += this.parentObject.posZ;
                     }
-                    this.template.trailEffect.a(
+                    this.template.trailEffect.spawn(
                             trailX, trailY, trailZ, this.rotation, this.parentObject, 0, this.emitRecursionDepth);
                 }
             }

@@ -834,12 +834,12 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             gameEngine.pathfindingEngine.a(this);
         }
         if (this.buildProgress < 1.0f) {
-            if (this.unitConfig.effectOnDeathIfUnbuilt != null && this.unitConfig.effectOnDeathIfUnbuilt.b()) {
-                this.unitConfig.effectOnDeathIfUnbuilt.a(this.posX, this.posY, this.posZ, this.rotationSpeed, null);
+            if (this.unitConfig.effectOnDeathIfUnbuilt != null && this.unitConfig.effectOnDeathIfUnbuilt.isPresent()) {
+                this.unitConfig.effectOnDeathIfUnbuilt.spawn(this.posX, this.posY, this.posZ, this.rotationSpeed, null);
                 return false;
             }
-            if (this.unitConfig.effectOnDeath != null && this.unitConfig.effectOnDeath.b()) {
-                this.unitConfig.effectOnDeath.a(this.posX, this.posY, this.posZ, this.rotationSpeed, null);
+            if (this.unitConfig.effectOnDeath != null && this.unitConfig.effectOnDeath.isPresent()) {
+                this.unitConfig.effectOnDeath.spawn(this.posX, this.posY, this.posZ, this.rotationSpeed, null);
                 return false;
             }
             a(UnitSize.verysmall);
@@ -848,8 +848,8 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (!this.unitConfig.slowDeathFall) {
             S(0);
         }
-        if (this.unitConfig.effectOnDeath != null && this.unitConfig.effectOnDeath.b()) {
-            this.unitConfig.effectOnDeath.a(this.posX, this.posY, this.posZ, this.rotationSpeed, null);
+        if (this.unitConfig.effectOnDeath != null && this.unitConfig.effectOnDeath.isPresent()) {
+            this.unitConfig.effectOnDeath.spawn(this.posX, this.posY, this.posZ, this.rotationSpeed, null);
         }
         if (this.unitConfig.fireTurretAtSelfOnDeathIndex != -1) {
             a((BaseUnit) null, this.posX, this.posY, this.unitConfig.fireTurretAtSelfOnDeathIndex, (CustomProjectileTemplate) null, 0);
@@ -888,7 +888,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             PlayerTeam.c(fireUnit);
         }
         if (this.unitConfig.soundOnDeath != null) {
-            this.unitConfig.soundOnDeath.a(this.posX, this.posY, 1.0f);
+            this.unitConfig.soundOnDeath.play(this.posX, this.posY, 1.0f);
         }
         if (this.unitConfig.isBio) {
             if (this.unitConfig.soundOnDeath == null) {
@@ -1490,7 +1490,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         projectile.autoRetarget = customProjectileTemplate.autoTargetingOnDeadTarget;
         projectile.hasTrail = customProjectileTemplate.af;
         if (customProjectileTemplate.effectOnCreate != null) {
-            customProjectileTemplate.effectOnCreate.a(projectile.posX, projectile.posY, projectile.posZ, projectile.angle, projectile);
+            customProjectileTemplate.effectOnCreate.spawn(projectile.posX, projectile.posY, projectile.posZ, projectile.angle, projectile);
         }
         if (customProjectileTemplate.lightColor != -1) {
             boolean z = false;
@@ -1539,7 +1539,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         GameEngine gameEngine = GameEngine.getInstance();
         TurretConfig turretConfig = this.unitConfig.turrets[i];
         if (turretConfig.onShootPlayAnimation != null) {
-            this.animationController.play(turretConfig.onShootPlayAnimation.b(), 6, true);
+            this.animationController.play(turretConfig.onShootPlayAnimation.resolve(), 6, true);
         }
         if (turretConfig.onShootFreezeBodyMovementFor > 0.0f) {
             setBodyMovementFreezeTimer(turretConfig.onShootFreezeBodyMovementFor);
@@ -1615,10 +1615,10 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             gameEngine.effectManager.createLightEffect(vector3DD.x, vector3DD.y, this.posZ + vector3DD.z, turretConfig.shootLightColor.intValue());
         }
         if (turretConfig.shootFlameEffect != null) {
-            turretConfig.shootFlameEffect.a(vector3DD.x, vector3DD.y, this.posZ + vector3DD.z, this.movementLevels[i].targetX, this);
+            turretConfig.shootFlameEffect.spawn(vector3DD.x, vector3DD.y, this.posZ + vector3DD.z, this.movementLevels[i].targetX, this);
         }
         if (turretConfig.shootSound != null) {
-            turretConfig.shootSound.a(vector3DD.x, vector3DD.y, 1.0f + Utility.randomFloatInRange(-0.07f, 0.07f));
+            turretConfig.shootSound.play(vector3DD.x, vector3DD.y, 1.0f + Utility.randomFloatInRange(-0.07f, 0.07f));
         }
         if (this.unitConfig.stopTargetingAfterFiring) {
             this.attackTarget = null;
@@ -1757,8 +1757,8 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     }
                 }
                 if (this.frameAnimationDelay > 0.5d) {
-                    if (customUnitConfig.effectOnDeathGroundCollision != null && customUnitConfig.effectOnDeathGroundCollision.a()) {
-                        customUnitConfig.effectOnDeathGroundCollision.a(this.posX, this.posY, this.posZ, this.rotationSpeed, null);
+                    if (customUnitConfig.effectOnDeathGroundCollision != null && customUnitConfig.effectOnDeathGroundCollision.hasItems()) {
+                        customUnitConfig.effectOnDeathGroundCollision.spawn(this.posX, this.posY, this.posZ, this.rotationSpeed, null);
                     }
                     if (isOverLiquid()) {
                         if (customUnitConfig.explodeOnDeathGroundCollision) {
@@ -1946,14 +1946,14 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     this.frameAnimationSpeed = 0.0f;
                     if (this.rotation > 0.0f) {
                         if (customUnitConfig3.movementEffect != null) {
-                            customUnitConfig3.movementEffect.a(this.posX, this.posY, this.posZ, this.rotationSpeed, this);
+                            customUnitConfig3.movementEffect.spawn(this.posX, this.posY, this.posZ, this.rotationSpeed, this);
                         }
                     } else if (customUnitConfig3.movementEffectReverse != null) {
                         float f6 = this.rotationSpeed;
                         if (customUnitConfig3.movementEffectReverseFlipEffects) {
                             f6 += 180.0f;
                         }
-                        customUnitConfig3.movementEffectReverse.a(this.posX, this.posY, this.posZ, f6, this);
+                        customUnitConfig3.movementEffectReverse.spawn(this.posX, this.posY, this.posZ, f6, this);
                     }
                     if (customUnitConfig3.dustEffect && ((this.rotation > 0.0f || customUnitConfig3.dustEffectReverse) && !isOverWater())) {
                         int i4 = 0;
@@ -2204,7 +2204,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                         }
                     }
                     if (customActionDef.whenBuildingPlayAnimation != null && !z8) {
-                        this.animationController.play(customActionDef.whenBuildingPlayAnimation.b(), 10);
+                        this.animationController.play(customActionDef.whenBuildingPlayAnimation.resolve(), 10);
                     }
                     if (z8) {
                         this.factoryQueueManager.e = 0.0f;
@@ -2767,7 +2767,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         TurretConfig turretConfig = this.unitConfig.turrets[i];
         if (turretConfig.warmupStartEffect != null) {
             PointF pointFE = E(i);
-            turretConfig.warmupStartEffect.a(pointFE.x, pointFE.y, this.posZ, this.movementLevels[i].targetX, this);
+            turretConfig.warmupStartEffect.spawn(pointFE.x, pointFE.y, this.posZ, this.movementLevels[i].targetX, this);
         }
     }
 
@@ -3004,11 +3004,11 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 if (customAction.actionDef.playSoundToPlayerOnQueue != null) {
                     GameEngine gameEngine = GameEngine.getInstance();
                     if (this.team == gameEngine.playerTeam && !gameEngine.isMenuBackgroundMapActive()) {
-                        customAction.actionDef.playSoundToPlayerOnQueue.a();
+                        customAction.actionDef.playSoundToPlayerOnQueue.play();
                     }
                 }
                 if (customAction.actionDef.spawnEffectsOnQueue != null) {
-                    customAction.actionDef.spawnEffectsOnQueue.a(this.posX, this.posY, this.posZ, this.rotationSpeed, this);
+                    customAction.actionDef.spawnEffectsOnQueue.spawn(this.posX, this.posY, this.posZ, this.rotationSpeed, this);
                 }
             }
         }
@@ -3211,7 +3211,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 z = true;
             }
             if (customActionDef.spawnEffects != null) {
-                customActionDef.spawnEffects.a(this.posX, this.posY, this.posZ, this.rotationSpeed, this);
+                customActionDef.spawnEffects.spawn(this.posX, this.posY, this.posZ, this.rotationSpeed, this);
                 z = true;
             }
             if (customActionDef.spawnListAtActionTarget != null) {
@@ -3221,7 +3221,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                                     + " for spawnEffectsAtActionTarget needs a point but it is missing"
                     );
                 } else {
-                    customActionDef.spawnListAtActionTarget.a(
+                    customActionDef.spawnListAtActionTarget.spawn(
                             pointF.x,
                             pointF.y,
                             this.posZ,
@@ -3232,16 +3232,16 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 z = true;
             }
             if (customActionDef.playSoundAtUnit != null) {
-                customActionDef.playSoundAtUnit.a(this.posX, this.posY, 1.0f);
+                customActionDef.playSoundAtUnit.play(this.posX, this.posY, 1.0f);
                 z = true;
             }
             if (customActionDef.playSoundGlobally != null && !gameEngine.isMenuBackgroundMapActive()) {
-                customActionDef.playSoundGlobally.a();
+                customActionDef.playSoundGlobally.play();
                 z = true;
             }
             if (customActionDef.playSoundToPlayer != null) {
                 if (this.team == gameEngine.playerTeam && !gameEngine.isMenuBackgroundMapActive()) {
-                    customActionDef.playSoundToPlayer.a();
+                    customActionDef.playSoundToPlayer.play();
                 }
                 z = true;
             }
@@ -4259,13 +4259,13 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public boolean a(CommandType commandType) {
         if (commandType == CommandType.attack) {
-            return this.unitConfig.soundOnAttackOrder.a();
+            return this.unitConfig.soundOnAttackOrder.play();
         }
         if (commandType == CommandType.move) {
-            return this.unitConfig.soundOnMoveOrder.a();
+            return this.unitConfig.soundOnMoveOrder.play();
         }
         if (commandType == CommandType.newSelection) {
-            return this.unitConfig.soundOnNewSelection.a();
+            return this.unitConfig.soundOnNewSelection.play();
         }
         return false;
     }
@@ -4552,10 +4552,10 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 if (this.unitConfig.repairEffect != null) {
                     UnitMovementData unitMovementData = this.movementLevels[i];
                     PointF pointFE = E(i);
-                    this.unitConfig.repairEffect.a(pointFE.x, pointFE.y, this.posZ, unitMovementData.targetX, this);
+                    this.unitConfig.repairEffect.spawn(pointFE.x, pointFE.y, this.posZ, unitMovementData.targetX, this);
                 }
                 if (this.unitConfig.repairEffectAtTarget != null) {
-                    this.unitConfig.repairEffectAtTarget.a(baseUnit.posX, baseUnit.posY, baseUnit.posZ, baseUnit.rotationSpeed, baseUnit);
+                    this.unitConfig.repairEffectAtTarget.spawn(baseUnit.posX, baseUnit.posY, baseUnit.posZ, baseUnit.rotationSpeed, baseUnit);
                     return;
                 }
                 return;
@@ -4577,10 +4577,10 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 if (this.unitConfig.reclaimEffect != null) {
                     UnitMovementData unitMovementData = this.movementLevels[i];
                     PointF pointFE = E(i);
-                    this.unitConfig.reclaimEffect.a(pointFE.x, pointFE.y, this.posZ, unitMovementData.targetX, this);
+                    this.unitConfig.reclaimEffect.spawn(pointFE.x, pointFE.y, this.posZ, unitMovementData.targetX, this);
                 }
                 if (this.unitConfig.reclaimEffectAtTarget != null) {
-                    this.unitConfig.reclaimEffectAtTarget.a(baseUnit.posX, baseUnit.posY, baseUnit.posZ, baseUnit.rotationSpeed, baseUnit);
+                    this.unitConfig.reclaimEffectAtTarget.spawn(baseUnit.posX, baseUnit.posY, baseUnit.posZ, baseUnit.rotationSpeed, baseUnit);
                     return;
                 }
                 return;

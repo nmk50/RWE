@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.z */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/z.class */
+/** 效果名字列表；可以重复生成同一效果。 */
 public class CustomUnitSpawnList {
 
     /* JADX INFO: renamed from: a */
@@ -19,11 +20,13 @@ public class CustomUnitSpawnList {
     /* JADX INFO: renamed from: c */
     final /* synthetic */ CustomUnitConfig customUnitConfig;
 
-    public boolean a() {
+    /** 是否有可生成的效果。 */
+    public boolean hasItems() {
         return (this.spawnItems == null || this.spawnItems.length == 0) ? false : true;
     }
 
-    public boolean b() {
+    /** 是否已解析且非空。 */
+    public boolean isPresent() {
         return this.spawnItems != null && (this.spawnItems.length != 0 || this.spawnItems == CustomUnitConfig.noneSpawnItems);
     }
 
@@ -33,7 +36,8 @@ public class CustomUnitSpawnList {
         customUnitConfig.spawnLists.add(this);
     }
 
-    public void c() throws ConfigParseException {
+    /** 解析名字列表，支持 * 数量。 */
+    public void resolveItems() throws ConfigParseException {
         if (this.rawSpawnListString == null || this.rawSpawnListString.equals(VariableScope.nullOrMissingString)) {
             this.spawnItems = CustomUnitConfig.emptySpawnItems;
             return;
@@ -58,11 +62,13 @@ public class CustomUnitSpawnList {
         this.spawnItems = (EffectTemplate[]) arrayList.toArray(CustomUnitConfig.emptySpawnItems);
     }
 
-    public Effect a(float f, float f2, float f3, float f4, GameObject gameObject) {
-        return a(f, f2, f3, f4, gameObject, 0, (short) 0);
+    /** 在位置生成效果。 */
+    public Effect spawn(float f, float f2, float f3, float f4, GameObject gameObject) {
+        return spawn(f, f2, f3, f4, gameObject, 0, (short) 0);
     }
 
-    public Effect a(float f, float f2, float f3, float f4, GameObject gameObject, int i, short s) {
+    /** 生成效果并返回第一个非空结果。 */
+    public Effect spawn(float f, float f2, float f3, float f4, GameObject gameObject, int i, short s) {
         Effect effect = null;
         for (EffectTemplate effectTemplate : this.spawnItems) {
             Effect effectA = effectTemplate.a(f, f2, f3, f4, gameObject, i, s);
