@@ -376,8 +376,8 @@ public class Tree extends NaturalUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void n() {
-        super.n();
+    public void onAddedToGame() {
+        super.onAddedToGame();
         this.rotationSpeed = Utility.normalizeAngle((this.posY * 5.0f) + (this.posX * 3.0f), false);
         if (this.treeType == 0) {
             this.frameIndex = ((int) ((this.posY * 5.0f) + (this.posX * 3.0f))) % 1;

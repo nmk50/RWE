@@ -1379,12 +1379,12 @@ public abstract class BaseUnit extends SizedObject {
             if (this.team == gameEngine.playerTeam || gameEngine.gameUI.canControlUnit(this)) {
                 if (gameEngine.settingsEngine.showUnitWaypoints && gameEngine.selectedWaypointDrawCount <= 40) {
                     gameEngine.selectedWaypointDrawCount++;
-                    O();
+                    drawWaypoints();
                 }
                 drawRallyPoint();
             }
             if (GameViewUtils.a(this)) {
-                cb();
+                drawRangeIndicators();
             }
         }
     }
@@ -1393,7 +1393,7 @@ public abstract class BaseUnit extends SizedObject {
     public void drawRallyPoint() {
     }
 
-    public void O() {
+    public void drawWaypoints() {
         GameEngine gameEngine = GameEngine.getInstance();
         UnitCommand unitCommand = null;
         UnitCommand unitCommand2 = null;
@@ -1463,7 +1463,7 @@ public abstract class BaseUnit extends SizedObject {
         }
     }
 
-    public void cb() {
+    public void drawRangeIndicators() {
     }
 
     @Override // com.corrodinggames.rts.gameFramework.GameObject
@@ -1803,7 +1803,7 @@ public abstract class BaseUnit extends SizedObject {
         }
     }
 
-    public void n() {
+    public void onAddedToGame() {
     }
 
     public boolean onDeath() {

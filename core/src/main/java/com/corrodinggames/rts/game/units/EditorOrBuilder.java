@@ -3040,7 +3040,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void O() {
+    public void drawWaypoints() {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

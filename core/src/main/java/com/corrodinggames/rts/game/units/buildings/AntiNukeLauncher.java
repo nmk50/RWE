@@ -431,11 +431,11 @@ public class AntiNukeLauncher extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void O() {
+    public void drawWaypoints() {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void cb() {
+    public void drawRangeIndicators() {
         GameViewUtils.a((BaseUnit) this, 990.0f, false, true);
     }
 

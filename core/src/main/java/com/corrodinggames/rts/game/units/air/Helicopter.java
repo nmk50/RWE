@@ -127,8 +127,8 @@ public class Helicopter extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void n() {
-        super.n();
+    public void onAddedToGame() {
+        super.onAddedToGame();
         this.posZ = 20.0f;
         this.rotorSpeed = 0.5f;
     }

@@ -300,8 +300,8 @@ public class FireUnit extends NaturalUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void n() {
-        super.n();
+    public void onAddedToGame() {
+        super.onAddedToGame();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

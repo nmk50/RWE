@@ -4079,7 +4079,7 @@ public final class GameUI extends Serializable {
             if (fM > 30.0f) {
                 GameViewUtils.a((BaseUnit) orderableUnit, fM, true, true);
             }
-            orderableUnit.cb();
+            orderableUnit.drawRangeIndicators();
             if (!z2) {
                 orderableUnit.drawPlacementOverlay(-1);
             }

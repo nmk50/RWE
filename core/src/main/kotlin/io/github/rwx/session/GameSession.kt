@@ -1586,7 +1586,7 @@ abstract class GameSession {
                 unit.currentHealth = (unit.maxHealth * transfer.healthFraction.coerceIn(0.01f, 1.0f))
                     .coerceIn(1.0f, unit.maxHealth)
                 unit.isActive = true
-                unit.n()
+                unit.onAddedToGame()
                 PlayerTeam.c(unit)
                 GameObject.dL()
                 engine.unitSpatialIndex?.a(unit)

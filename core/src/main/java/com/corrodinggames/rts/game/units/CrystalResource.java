@@ -133,8 +133,8 @@ public class CrystalResource extends BaseBuilding {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void n() {
-        super.n();
+    public void onAddedToGame() {
+        super.onAddedToGame();
         this.animationTimer = ((this.posY * 5.0f) + (this.posX * 3.0f)) % 1.0f;
     }
 

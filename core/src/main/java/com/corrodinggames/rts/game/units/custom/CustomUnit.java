@@ -3562,7 +3562,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void cb() {
+    public void drawRangeIndicators() {
         boolean z = false;
         if ((this.y.maxAttackRange > 70.0f && this.unitConfig.canAttack && this.unitConfig.showRangeUIGuide == null) || (this.unitConfig.showRangeUIGuide != null && this.unitConfig.showRangeUIGuide.booleanValue())) {
             GameViewUtils.a((BaseUnit) this, getAttackRange(), true);

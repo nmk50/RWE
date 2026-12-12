@@ -183,7 +183,7 @@ public final class MapTile {
                     missileShip.isBuilder = "builder".equalsIgnoreCase(property2) || "builder".equalsIgnoreCase(property3);
                     missileShip.isTargetable = "commandCenter".equalsIgnoreCase(property2) || "commandCenter".equalsIgnoreCase(property3);
                     missileShip.isActive = true;
-                    missileShip.n();
+                    missileShip.onAddedToGame();
                     PlayerTeam.c(missileShip);
                     GameObject.dL();
                     return null;

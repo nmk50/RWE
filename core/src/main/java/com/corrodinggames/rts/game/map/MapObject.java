@@ -216,7 +216,7 @@ public class MapObject {
                     baseUnitA.isBuilder = "builder".equalsIgnoreCase(property) || "builder".equalsIgnoreCase(property2);
                     baseUnitA.isTargetable = "commandCenter".equalsIgnoreCase(property) || "commandCenter".equalsIgnoreCase(property2);
                     baseUnitA.isActive = true;
-                    baseUnitA.n();
+                    baseUnitA.onAddedToGame();
                     PlayerTeam.c(baseUnitA);
                     GameObject.dL();
                     return;
