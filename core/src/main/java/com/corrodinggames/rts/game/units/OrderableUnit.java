@@ -389,7 +389,7 @@ public abstract class OrderableUnit extends UnitBase {
     /* JADX INFO: renamed from: A */
     public abstract float getMaxTurnSpeed();
 
-    public abstract float c(int i);
+    public abstract float getTurretTurnSpeed(int i);
 
     /* JADX INFO: renamed from: z */
     public abstract float getMoveSpeed();
@@ -1490,7 +1490,7 @@ public abstract class OrderableUnit extends UnitBase {
 
         float turnAcceleration = w(level);
         if (turnAcceleration <= 0.0f) {
-            float step = Utility.rotateTowardsAngle(movement.targetX, targetAngle, c(level) * turnDelta);
+            float step = Utility.rotateTowardsAngle(movement.targetX, targetAngle, getTurretTurnSpeed(level) * turnDelta);
             a(level, step);
             return remainingAngle - step;
         }
@@ -1504,7 +1504,7 @@ public abstract class OrderableUnit extends UnitBase {
                     movement.velocityX, directionSign * velocityLimit, velocityLimit * turnDelta);
         } else {
             movement.velocityX = Utility.distanceSq(
-                    movement.velocityX, directionSign * c(level), turnAcceleration * turnDelta);
+                    movement.velocityX, directionSign * getTurretTurnSpeed(level), turnAcceleration * turnDelta);
         }
 
         float applied = movement.velocityX * turnDelta;
@@ -2097,7 +2097,7 @@ public abstract class OrderableUnit extends UnitBase {
                 if (useVelocityExtendedRange()) {
                     effectiveRange -= 2.0f;
                 }
-                if (e(0) > 5.0f) {
+                if (getTurretWarmup(0) > 5.0f) {
                     effectiveRange -= 3.0f;
                 }
             }
@@ -2494,10 +2494,10 @@ public abstract class OrderableUnit extends UnitBase {
             this.isActing = true;
             unitStateTracker.stateFlag1 = true;
             UnitMovementData actionData = this.movementLevels[turretIndex];
-            if (actionData.speed < e(turretIndex)) {
+            if (actionData.speed < getTurretWarmup(turretIndex)) {
                 actionData.speed += f;
             } else {
-                actionData.speed = e(turretIndex);
+                actionData.speed = getTurretWarmup(turretIndex);
                 actionReady = true;
             }
         }
@@ -3499,7 +3499,7 @@ public abstract class OrderableUnit extends UnitBase {
         for (int level = 0; level < techLevel; level++) {
             UnitMovementData movement = this.movementLevels[level];
             if (!keepWeaponSpeed && movement.speed != 0.0f) {
-                movement.speed = Utility.moveTowardsZero(movement.speed, f(level) * f);
+                movement.speed = Utility.moveTowardsZero(movement.speed, getTurretWarmupCooldownRate(level) * f);
             }
         }
     }
@@ -3518,16 +3518,16 @@ public abstract class OrderableUnit extends UnitBase {
             movement.targetX = this.movementLevels[linkedTurretIndex].targetX;
         }
         // 阶段 2：武器转速先升到上限，蓄满后可开火。
-        boolean turretReady = s(i);
+        boolean turretReady = isTurretWarmupNoReset(i);
         boolean hasShot = false;
         if (turretReady) {
-            if (movement.speed < e(i)) {
+            if (movement.speed < getTurretWarmup(i)) {
                 if (movement.speed == 0.0f) {
                     b(baseUnit, i);
                 }
                 movement.speed += f;
             } else {
-                movement.speed = e(i);
+                movement.speed = getTurretWarmup(i);
             }
             hasShot = true;
         }
@@ -3538,7 +3538,7 @@ public abstract class OrderableUnit extends UnitBase {
                 return false;
             }
             if (!turretReady) {
-                if (movement.speed < e(i)) {
+                if (movement.speed < getTurretWarmup(i)) {
                     if (movement.speed == 0.0f) {
                         b(baseUnit, i);
                     }
@@ -3548,7 +3548,7 @@ public abstract class OrderableUnit extends UnitBase {
                 }
             }
             if (hasShot) {
-                movement.rotation = getAttackDelay(i) + t(i);
+                movement.rotation = getAttackDelay(i) + getTurretWarmupShootDelayTransfer(i);
                 if (!turretReady) {
                     movement.speed = 0.0f;
                 }
@@ -4691,7 +4691,7 @@ public abstract class OrderableUnit extends UnitBase {
         return z;
     }
 
-    public float p(int i) {
+    public float getTurretImageScale(int i) {
         return 1.0f;
     }
 
@@ -4914,7 +4914,7 @@ public abstract class OrderableUnit extends UnitBase {
                         UnitStatistics entry = new UnitStatistics();
                         entry.a = damageType;
                         entry.b = range;
-                        entry.c = this.e(level);
+                        entry.c = this.getTurretWarmup(level);
                         statistics.add(entry);
                     }
                 }
@@ -4928,19 +4928,19 @@ public abstract class OrderableUnit extends UnitBase {
         return true;
     }
 
-    public float e(int i) {
+    public float getTurretWarmup(int i) {
         return 0.0f;
     }
 
-    public boolean s(int i) {
+    public boolean isTurretWarmupNoReset(int i) {
         return false;
     }
 
-    public float t(int i) {
+    public float getTurretWarmupShootDelayTransfer(int i) {
         return 0.0f;
     }
 
-    public float f(int i) {
+    public float getTurretWarmupCooldownRate(int i) {
         return 4.0f;
     }
 

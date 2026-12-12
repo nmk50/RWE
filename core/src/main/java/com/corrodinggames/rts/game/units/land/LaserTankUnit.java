@@ -136,7 +136,7 @@ public class LaserTankUnit extends LandUnit {
             return 1.0f - (this.movementLevels[0].rotation / getAttackDelay(0));
         }
         if (this.movementLevels[0].speed != 0.0f) {
-            return this.movementLevels[0].speed / e(0);
+            return this.movementLevels[0].speed / getTurretWarmup(0);
         }
         return super.getSecondaryBarProgress();
     }
@@ -158,7 +158,7 @@ public class LaserTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float e(int i) {
+    public float getTurretWarmup(int i) {
         return 80.0f;
     }
 
@@ -180,7 +180,7 @@ public class LaserTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i) {
+    public float getTurretTurnSpeed(int i) {
         return 3.0f;
     }
 
@@ -193,7 +193,7 @@ public class LaserTankUnit extends LandUnit {
         GameEngine gameEngine = GameEngine.getInstance();
         GameViewUtils.a((OrderableUnit) this);
         if (!this.isDead) {
-            float fE = this.movementLevels[0].speed / e(0);
+            float fE = this.movementLevels[0].speed / getTurretWarmup(0);
             if (fE != 0.0f) {
                 PointF pointFE = E(0);
                 gameEngine.renderGraphicsEngine.i();

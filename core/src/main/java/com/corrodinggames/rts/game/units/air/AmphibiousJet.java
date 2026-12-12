@@ -279,7 +279,7 @@ public class AmphibiousJet extends AirUnit {
         if (!this.isDead) {
             for (int turretIndex = 0; turretIndex < getTechLevel(); turretIndex++) {
                 if (turretIndex != ds()) {
-                    float turnSpeed = this.movementLevels[turretIndex].speed / e(turretIndex);
+                    float turnSpeed = this.movementLevels[turretIndex].speed / getTurretWarmup(turretIndex);
                     if (turnSpeed != 0.0f) {
                         GameEngine gameEngine = GameEngine.getInstance();
                         PointF turretPoint = E(turretIndex);
@@ -601,12 +601,12 @@ public class AmphibiousJet extends AirUnit {
 
     /** 炮塔转速（机身位与吊舱位共用）：25 + 10×index */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float e(int turretIndex) {
+    public float getTurretWarmup(int turretIndex) {
         return 25 + (turretIndex * 10);
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float f(int turretIndex) {
+    public float getTurretWarmupCooldownRate(int turretIndex) {
         return 0.2f;
     }
 
@@ -636,7 +636,7 @@ public class AmphibiousJet extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int turretIndex) {
+    public float getTurretTurnSpeed(int turretIndex) {
         return 4.0f;
     }
 

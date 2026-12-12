@@ -180,7 +180,7 @@ public class MammothTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i) {
+    public float getTurretTurnSpeed(int i) {
         return 2.5f;
     }
 
@@ -210,7 +210,7 @@ public class MammothTank extends LandUnit {
             return false;
         }
         GameViewUtils.a((OrderableUnit) this);
-        GameViewUtils.a(this, e, this.movementLevels[0].speed / e(0), 0);
+        GameViewUtils.a(this, e, this.movementLevels[0].speed / getTurretWarmup(0), 0);
         return true;
     }
 
@@ -232,7 +232,7 @@ public class MammothTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float e(int i) {
+    public float getTurretWarmup(int i) {
         return 60.0f;
     }
 }

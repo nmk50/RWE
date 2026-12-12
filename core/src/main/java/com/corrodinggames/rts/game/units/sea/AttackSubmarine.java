@@ -244,7 +244,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float e(int i2) {
+    public float getTurretWarmup(int i2) {
         return 10.0f;
     }
 
@@ -269,7 +269,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i2) {
+    public float getTurretTurnSpeed(int i2) {
         return 2.5f;
     }
 

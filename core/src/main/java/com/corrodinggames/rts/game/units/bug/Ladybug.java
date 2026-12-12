@@ -152,7 +152,7 @@ public class Ladybug extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i) {
+    public float getTurretTurnSpeed(int i) {
         return 99.0f;
     }
 

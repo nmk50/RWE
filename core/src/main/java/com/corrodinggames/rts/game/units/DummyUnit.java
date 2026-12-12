@@ -61,12 +61,12 @@ public abstract class DummyUnit extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float e(int i) {
+    public float getTurretWarmup(int i) {
         return 0.0f;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float f(int i) {
+    public float getTurretWarmupCooldownRate(int i) {
         return 0.0f;
     }
 
@@ -108,7 +108,7 @@ public abstract class DummyUnit extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i) {
+    public float getTurretTurnSpeed(int i) {
         return 99.0f;
     }
 

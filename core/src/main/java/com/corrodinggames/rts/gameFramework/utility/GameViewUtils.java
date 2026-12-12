@@ -197,7 +197,7 @@ public final class GameViewUtils {
         if (textureD == null) {
             return;
         }
-        float fP = orderableUnit.p(i);
+        float fP = orderableUnit.getTurretImageScale(i);
         Paint renderPaint = orderableUnit.getRenderPaint();
         GameEngine gameEngine = GameEngine.getInstance();
         Vector3D vector3DF = orderableUnit.F(i);

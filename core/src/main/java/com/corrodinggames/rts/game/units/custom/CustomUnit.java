@@ -1354,7 +1354,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (turretConfig.linkedTurretIndex != -1) {
             TurretConfig turretConfig3 = this.unitConfig.turrets[turretConfig.linkedTurretIndex];
             if (!turretConfig3.canShoot && turretConfig3.p != 0.0f) {
-                this.movementLevels[turretConfig.linkedTurretIndex].rotation = getAttackDelay(turretConfig.linkedTurretIndex) + t(turretConfig.linkedTurretIndex);
+                this.movementLevels[turretConfig.linkedTurretIndex].rotation = getAttackDelay(turretConfig.linkedTurretIndex) + getTurretWarmupShootDelayTransfer(turretConfig.linkedTurretIndex);
             }
         }
         this.animationController.play(this.unitConfig.attackAnimation, 11, true);
@@ -2320,7 +2320,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i) {
+    public float getTurretTurnSpeed(int i) {
         TurretConfig turretConfig = this.unitConfig.turrets[i];
         if (turretConfig.turnSpeed != null) {
             return turretConfig.turnSpeed.floatValue();
@@ -2355,7 +2355,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float p(int i) {
+    public float getTurretImageScale(int i) {
         return this.unitConfig.turretImageScale;
     }
 
@@ -2483,7 +2483,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             CustomUnitLegController.a(this, f, true, false);
         }
         if (canMove() && customUnitConfig.mainNanoTurret != null && !z) {
-            float fE = this.movementLevels[customUnitConfig.mainNanoTurret.turretIndex].speed / e(customUnitConfig.mainNanoTurret.turretIndex);
+            float fE = this.movementLevels[customUnitConfig.mainNanoTurret.turretIndex].speed / getTurretWarmup(customUnitConfig.mainNanoTurret.turretIndex);
             if (fE != 0.0f) {
                 boolean z2 = true;
                 boolean zY = isCurrentCommandReclaim();
@@ -2509,7 +2509,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (customUnitConfig.hasTurretChargeEffectImage && !z) {
             int techLevel = getTechLevel();
             for (int i4 = 0; i4 < techLevel; i4++) {
-                float fE2 = this.movementLevels[i4].speed / e(i4);
+                float fE2 = this.movementLevels[i4].speed / getTurretWarmup(i4);
                 TurretConfig turretConfig = customUnitConfig.turrets[i4];
                 if (turretConfig != null && fE2 != 0.0f && turretConfig.chargeEffectImage != null) {
                     GameViewUtils.a(this, turretConfig.chargeEffectImage, fE2, i4);
@@ -2732,22 +2732,22 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float e(int i) {
+    public float getTurretWarmup(int i) {
         return this.unitConfig.turrets[i].warmup;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float f(int i) {
+    public float getTurretWarmupCooldownRate(int i) {
         return this.unitConfig.turrets[i].warmupCallDownRate;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean s(int i) {
+    public boolean isTurretWarmupNoReset(int i) {
         return this.unitConfig.turrets[i].warmupNoReset;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float t(int i) {
+    public float getTurretWarmupShootDelayTransfer(int i) {
         TurretConfig turretConfig = this.unitConfig.turrets[i];
         if (turretConfig.warmupShootDelayTransfer == 0.0f || turretConfig.warmup == 0.0f) {
             return 0.0f;
@@ -2920,7 +2920,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         }
         if (this.movementLevels[i].rotation > 0.0f && turretConfig.p != 0.0f) {
             float f3 = 0.0f;
-            float fB = (getAttackDelay(i) + t(i)) - this.movementLevels[i].rotation;
+            float fB = (getAttackDelay(i) + getTurretWarmupShootDelayTransfer(i)) - this.movementLevels[i].rotation;
             if (fB < turretConfig.q) {
                 f3 = (fB / turretConfig.q) * turretConfig.p;
             } else if (fB < turretConfig.q + turretConfig.r) {
@@ -3524,7 +3524,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 return 1.0f - (this.movementLevels[this.unitConfig.currentTurretIndex].rotation / getAttackDelay(this.unitConfig.currentTurretIndex));
             }
             if (this.unitConfig.warmupBarTurretIndex != -1 && this.movementLevels[this.unitConfig.warmupBarTurretIndex].speed != 0.0f) {
-                return this.movementLevels[this.unitConfig.warmupBarTurretIndex].speed / e(this.unitConfig.warmupBarTurretIndex);
+                return this.movementLevels[this.unitConfig.warmupBarTurretIndex].speed / getTurretWarmup(this.unitConfig.warmupBarTurretIndex);
             }
         }
         return super.getSecondaryBarProgress();

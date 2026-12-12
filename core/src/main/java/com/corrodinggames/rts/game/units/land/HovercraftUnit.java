@@ -372,7 +372,7 @@ public class HovercraftUnit extends HoverLandUnit implements TransportUnitInterf
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i2) {
+    public float getTurretTurnSpeed(int i2) {
         return 99.0f;
     }
 

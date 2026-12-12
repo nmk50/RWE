@@ -147,14 +147,14 @@ public class AntiAirTurret extends TurretFactory {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float e(int i) {
+    public float getTurretWarmup(int i) {
         if (!this.isUpgraded) {
-            return super.e(i);
+            return super.getTurretWarmup(i);
         }
         if (i == 2) {
             return 25.0f;
         }
-        return super.e(i);
+        return super.getTurretWarmup(i);
     }
 
     @Override
@@ -242,7 +242,7 @@ public class AntiAirTurret extends TurretFactory {
     /* JADX INFO: renamed from: s */
     public void updateTurretRotation(float f) {
         if (this.movementLevels[0].a()) {
-            this.movementLevels[0].targetX += c(0) * f * 0.1f;
+            this.movementLevels[0].targetX += getTurretTurnSpeed(0) * f * 0.1f;
         }
     }
 
@@ -254,7 +254,7 @@ public class AntiAirTurret extends TurretFactory {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory, com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i) {
+    public float getTurretTurnSpeed(int i) {
         return 6.0f;
     }
 

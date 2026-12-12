@@ -254,12 +254,12 @@ public class BuilderUnit extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float e(int i) {
+    public float getTurretWarmup(int i) {
         return 30.0f;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float f(int i) {
+    public float getTurretWarmupCooldownRate(int i) {
         return 1.3f;
     }
 
@@ -271,7 +271,7 @@ public class BuilderUnit extends LandUnit implements UnitPathPoints {
         }
         GameEngine gameEngine = GameEngine.getInstance();
         if (!this.isDead) {
-            float fE = this.movementLevels[0].speed / e(0);
+            float fE = this.movementLevels[0].speed / getTurretWarmup(0);
             if (fE != 0.0f) {
                 Vector3D vector3DBn = getMainTurretAimPoint();
                 gameEngine.renderGraphicsEngine.i();
@@ -328,7 +328,7 @@ public class BuilderUnit extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i) {
+    public float getTurretTurnSpeed(int i) {
         return 99.0f;
     }
 

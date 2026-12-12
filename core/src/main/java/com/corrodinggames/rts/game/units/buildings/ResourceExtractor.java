@@ -565,7 +565,7 @@ public class ResourceExtractor extends FactoryWithQueue {
     /** 同上：炮塔偏移/角度桩函数 */
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i) {
+    public float getTurretTurnSpeed(int i) {
         return 0.0f;
     }
 

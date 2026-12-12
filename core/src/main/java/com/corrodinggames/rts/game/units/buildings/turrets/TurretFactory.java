@@ -711,7 +711,7 @@ public class TurretFactory extends FactoryWithQueue {
     /** 待机回转速度。 */
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int turretIndex) {
+    public float getTurretTurnSpeed(int turretIndex) {
         return this.turretImplementation.getTurretRestingRotationSpeed(turretIndex);
     }
 

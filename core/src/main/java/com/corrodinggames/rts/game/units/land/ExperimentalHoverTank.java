@@ -227,7 +227,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
                 this.chargedProjectile = null;
             }
         }
-        float fB = getAttackDelay(i) + e(i) + 5.0f;
+        float fB = getAttackDelay(i) + getTurretWarmup(i) + 5.0f;
         if (this.chargedProjectile != null) {
             this.chargedProjectile.lifeTimer = fB;
             return;
@@ -258,7 +258,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float e(int i) {
+    public float getTurretWarmup(int i) {
         return 8.0f;
     }
 
@@ -285,7 +285,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float c(int i) {
+    public float getTurretTurnSpeed(int i) {
         return 1.5f;
     }
 
