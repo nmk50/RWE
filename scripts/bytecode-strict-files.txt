@@ -59,3 +59,4 @@ core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitAnimationR
 core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitSpawnList.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/SoundList.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitAnimationSet.java
+core/src/main/java/com/corrodinggames/rts/game/units/actions/UnitInfoAction.java

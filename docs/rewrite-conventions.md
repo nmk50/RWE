@@ -68,10 +68,12 @@
 ## 四、覆盖方法族的安全做法
 
 1. 先找全继承关系，包括匿名类和内部类。`scripts/action-family-impact.py` 会解析源码继承链。
-2. 先改声明，再编译。编译器会列出所有剩余的调用点。
-3. 按接收者类型和参数个数分类替换。不要用全仓库的裸字符串替换。
-4. 注意 Kotlin 源码：`core/src/main/kotlin` 也会调用 Java 方法。
-5. 改完再跑一次影响面统计，确认该签名的调用点归零。
+2. 用 `scripts/rename-plan.py plan <类名>` 看短方法和调用点数量。
+3. 写一个映射文件（TSV：声明旧正则、声明新文本、调用旧正则、调用新文本），
+   用 `scripts/rename-plan.py decl` 改声明。
+4. 编译，把错误输出存成文件，用 `scripts/rename-plan.py fix` 只改报错的行。
+5. 重复第 4 步直到编译通过，再用 `scripts/rename-plan.py check` 确认旧名字归零。
+6. 注意 Kotlin 源码：`core/src/main/kotlin` 也会调用 Java 方法。
 
 ## 五、验证顺序（每个提交都要跑）
 
@@ -161,3 +163,4 @@ CI 没有原版 classes，所以用两份入库基线：
 | `scripts/run-differential-smoke.sh` | 差分冒烟；`--golden` 供 CI 使用 |
 | `scripts/coverage-report.py` | 按包统计覆盖率 |
 | `scripts/action-family-impact.py` | 统计一个继承族的方法调用点 |
+| `scripts/rename-plan.py` | 映射文件驱动的改名：plan / decl / fix / check |

@@ -1,3 +1,4 @@
+com.corrodinggames.rts.game.units.actions.UnitInfoAction	bdc07dc1ceb2dff4a3fa4f60f374d499
 com.corrodinggames.rts.game.units.custom.CustomUnitActionHandler	7d125f720438526be15cb29b75cd15dd
 com.corrodinggames.rts.game.units.custom.CustomUnitAnimation	7503e52623417130308660cd5b077294
 com.corrodinggames.rts.game.units.custom.CustomUnitAnimationController	c6f8b4ede1f7219ea469962f553e18a4

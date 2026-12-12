@@ -23,6 +23,7 @@ CI 拿不到 `/tmp/rwx-orig-*` 里的原版 classes，所以用两份入库的�
 | `bytecode-baseline.py --check` | `scripts/bytecode-baseline.txt` | 归一化字节码哈希；严格清单里的类有任何方法体、成员或签名变化就失败 |
 | `run-differential-smoke.sh --golden` | `tests/differential-smoke.golden.txt` | 只跑重写版，与记录的 14 个场景轨迹逐行比对 |
 | `coverage-report.py` | 无（只打印） | 按包统计文件数、剩余标记、已入清单数和短名文件数 |
+| `rename-plan.py` | 无 | 统计短方法影响面、按映射文件改声明、按编译错误修调用点 |
 
 重写批次完成后，如果严格清单里的类确实变了，要同时更新基线：
 

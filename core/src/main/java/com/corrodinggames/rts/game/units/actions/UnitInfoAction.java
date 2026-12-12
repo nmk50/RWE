@@ -59,7 +59,8 @@ public class UnitInfoAction extends AbstractUnitAction {
         return false;
     }
 
-    public OrderableUnit K() {
+    /** 当前选中的可操作单位；没有则 null。 */
+    public OrderableUnit getSelectedOrderableUnit() {
         GameEngine gameEngine = GameEngine.getInstance();
         BaseUnit[] baseUnitArrA = gameEngine.gameUI.selectedUnitsList.a();
         int size = gameEngine.gameUI.selectedUnitsList.size();
@@ -75,9 +76,10 @@ public class UnitInfoAction extends AbstractUnitAction {
         return null;
     }
 
-    public boolean L() {
+    /** 选中单位属于玩家或编辑器时才显示信息。 */
+    public boolean canShowUnitInfo() {
         GameEngine gameEngine = GameEngine.getInstance();
-        OrderableUnit orderableUnitK = K();
+        OrderableUnit orderableUnitK = getSelectedOrderableUnit();
         if (orderableUnitK != null) {
             return (orderableUnitK instanceof EditorOrBuilder) || gameEngine.playerTeam == orderableUnitK.team;
         }
@@ -85,11 +87,11 @@ public class UnitInfoAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        /** 多选时显示的名称，括号里是激活数量总和。 */
-public String getMultiSelectDisplayName() {
+    /** 多选时显示的名称，括号里是激活数量总和。 */
+    public String getMultiSelectDisplayName() {
         String strA = "UnitInfo";
         GameEngine gameEngine = GameEngine.getInstance();
-        OrderableUnit orderableUnitK = K();
+        OrderableUnit orderableUnitK = getSelectedOrderableUnit();
         if (orderableUnitK != null) {
             if (orderableUnitK instanceof EditorOrBuilder) {
                 return "Editor";
@@ -130,7 +132,7 @@ public String getMultiSelectDisplayName() {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: s */
     public boolean isWaitingForTarget() {
-        if (!this.showInfo || !L()) {
+        if (!this.showInfo || !canShowUnitInfo()) {
             return true;
         }
         return false;
@@ -155,7 +157,7 @@ public String getMultiSelectDisplayName() {
     /* JADX INFO: renamed from: a */
     public String getDescription() {
         OrderableUnit orderableUnitK;
-        if (!this.showInfo && (orderableUnitK = K()) != null) {
+        if (!this.showInfo && (orderableUnitK = getSelectedOrderableUnit()) != null) {
             String strA = GameInterfaceRenderer.clearMessageIfSame(orderableUnitK, false, true, false);
             if (0 != 0) {
                 DebugGameOutputStream debugGameOutputStream = new DebugGameOutputStream();
