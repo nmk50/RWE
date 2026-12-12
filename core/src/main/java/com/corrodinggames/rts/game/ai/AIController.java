@@ -1622,7 +1622,7 @@ public final class AIController extends PlayerTeam {
                     }
                     if (baseUnit4.r().p()) {
                         i8++;
-                        if (AbstractUnitAction.isActionIdSpecified(baseUnit4.cm())) {
+                        if (AbstractUnitAction.isActionIdSpecified(baseUnit4.getHighPriorityActionId())) {
                             i9++;
                         }
                     }
@@ -1653,7 +1653,7 @@ public final class AIController extends PlayerTeam {
                 for (BaseUnit baseUnit6 : BaseUnit.bE) {
                     if (baseUnit6.team == this && (baseUnit6 instanceof OrderableUnit)) {
                         OrderableUnit orderableUnit5 = (OrderableUnit) baseUnit6;
-                        ActionId actionIdCm = orderableUnit5.cm();
+                        ActionId actionIdCm = orderableUnit5.getHighPriorityActionId();
                         if (AbstractUnitAction.isActionIdSpecified(actionIdCm)) {
                             float fCn = orderableUnit5.getAiUpgradePriority();
                             if (fCn < 0.0f) {

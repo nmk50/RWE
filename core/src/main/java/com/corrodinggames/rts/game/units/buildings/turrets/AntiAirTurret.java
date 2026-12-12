@@ -311,7 +311,7 @@ public class AntiAirTurret extends TurretFactory {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory, com.corrodinggames.rts.game.units.BaseUnit
-    public ActionId cm() {
+    public ActionId getHighPriorityActionId() {
         if (!this.isUpgraded) {
             return upgradeToLevel2Action.getActionId();
         }

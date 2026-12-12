@@ -430,7 +430,7 @@ public class NukeLauncher extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public ActionId cm() {
+    public ActionId getHighPriorityActionId() {
         return AbstractUnitAction.NONE_ACTION_ID;
     }
 

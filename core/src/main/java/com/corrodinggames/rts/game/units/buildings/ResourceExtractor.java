@@ -588,7 +588,7 @@ public class ResourceExtractor extends FactoryWithQueue {
 
     /** 当前可执行的升级动作（给底部动作栏/快捷键用） */
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public ActionId cm() {
+    public ActionId getHighPriorityActionId() {
         if (this.extractorLevel == 1) {
             return upgradeToLevel2Action.getActionId();
         }

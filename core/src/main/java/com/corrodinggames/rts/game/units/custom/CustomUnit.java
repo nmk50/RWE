@@ -4010,7 +4010,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public Rect cc() {
+    public Rect getFootprintBounds() {
         return this.unitConfig.footprint;
     }
 
@@ -4021,7 +4021,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public Rect cd() {
+    public Rect getFootprintSize() {
         return this.unitConfig.constructionFootprint;
     }
 
@@ -4101,7 +4101,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public ActionId cm() {
+    public ActionId getHighPriorityActionId() {
         ArrayList arrayListDC = dC();
         if (arrayListDC.size() > 0) {
             return ((AbstractUnitAction) arrayListDC.get(0)).getActionId();
@@ -4842,12 +4842,12 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean dl() {
+    public boolean isLowHpFireDisabled() {
         return this.unitConfig.disableLowHpFire;
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean dm() {
+    public boolean isLowHpSmokeDisabled() {
         return this.unitConfig.disableLowHpSmoke;
     }
 

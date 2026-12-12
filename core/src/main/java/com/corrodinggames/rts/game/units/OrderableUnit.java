@@ -1721,7 +1721,7 @@ public abstract class OrderableUnit extends UnitBase {
                     z = true;
                 }
                 float f2 = 21.0f;
-                if (unitCommand.targetUnit.cc().a()) {
+                if (unitCommand.targetUnit.getFootprintBounds().a()) {
                     f2 = 11.0f;
                 }
                 if (this.blockedRecoveryTime > 0.0f) {
@@ -1742,7 +1742,7 @@ public abstract class OrderableUnit extends UnitBase {
                 this.pathTargetY = targetY;
                 this.pathTargetRadius = 0;
                 if (unitCommand.targetUnit.bI()) {
-                    Rect rectCc = unitCommand.targetUnit.cc();
+                    Rect rectCc = unitCommand.targetUnit.getFootprintBounds();
                     this.pathTargetRadius = Utility.min(rectCc.c() / 2, rectCc.b() / 2) + 1;
                 }
                 if (this.repathCooldown > 90.0f) {
@@ -2251,7 +2251,7 @@ public abstract class OrderableUnit extends UnitBase {
                 inLoadRange = true;
             }
             float loadRadius = 21.0f;
-            if (transport.cc().a()) {
+            if (transport.getFootprintBounds().a()) {
                 loadRadius = 11.0f;
             }
             if (this.blockedRecoveryTime > 0.0f) {
@@ -5313,7 +5313,7 @@ public abstract class OrderableUnit extends UnitBase {
         // 以占地矩形（外扩 10 世界单位）清理范围内的残骸与树木。
         GameEngine gameEngine = GameEngine.getInstance();
         RectF footprint = new RectF();
-        footprint.a(cd());
+        footprint.a(getFootprintSize());
         footprint.b *= gameEngine.tileMap.tileWorldSizeY;
         footprint.d *= gameEngine.tileMap.tileWorldSizeY;
         footprint.a *= gameEngine.tileMap.tileWorldSizeX;
@@ -5370,7 +5370,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
         // 阶段 4：非资源建筑逐格检查地形与建造限制。
         if (!r().p()) {
-            Rect footprintTiles = cd();
+            Rect footprintTiles = getFootprintSize();
             Point originTile = a(gameEngine.tileMap, tempPoint1);
             int originTileX = originTile.worldX;
             int originTileY = originTile.worldY;
@@ -5394,7 +5394,7 @@ public abstract class OrderableUnit extends UnitBase {
         GameEngine gameEngine = GameEngine.getInstance();
         // 只有非资源建筑绘制占地网格。
         if (!r().p()) {
-            Rect footprintTiles = cd();
+            Rect footprintTiles = getFootprintSize();
             Point originTile = a(gameEngine.tileMap, tempPoint2);
             int originTileX = originTile.worldX;
             int originTileY = originTile.worldY;

@@ -152,12 +152,12 @@ public abstract class BaseBuilding extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public Rect cd() {
+    public Rect getFootprintSize() {
         return this.buildingVelocityRect;
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public Rect cc() {
+    public Rect getFootprintBounds() {
         return this.buildingTargetRect;
     }
 

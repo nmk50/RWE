@@ -347,7 +347,7 @@ public class PowerFabricator extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public ActionId cm() {
+    public ActionId getHighPriorityActionId() {
         if (this.buildingAnimationState == 1) {
             return upgradeToLevel2Action.getActionId();
         }

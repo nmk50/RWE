@@ -2202,7 +2202,7 @@ public enum UnitTypeEnum implements UnitType {
     /* JADX INFO: renamed from: a */
     private static int getUnitCountByUnit(OrderableUnit orderableUnit) {
         AbstractUnitAction abstractUnitActionA;
-        ActionId actionIdCm = orderableUnit.cm();
+        ActionId actionIdCm = orderableUnit.getHighPriorityActionId();
         if (actionIdCm != null && (abstractUnitActionA = orderableUnit.validateActionId(actionIdCm)) != null) {
             return abstractUnitActionA.getCostAmount();
         }

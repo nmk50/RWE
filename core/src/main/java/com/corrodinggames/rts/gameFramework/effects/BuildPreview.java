@@ -413,7 +413,7 @@ public class BuildPreview {
         if (isBuildMode && this.fadeInProgress < 1.0f) {
             BaseUnit prototype = BaseUnit.getPrototypeForUnitType(this.unitType);
             Rect footprintTiles;
-            if (prototype != null && prototype.bI() && (footprintTiles = prototype.cd()) != null) {
+            if (prototype != null && prototype.bI() && (footprintTiles = prototype.getFootprintSize()) != null) {
                 tempRectF4.a(footprintTiles);
                 tempRectF4.b *= gameEngine.tileMap.tileWorldSizeY;
                 tempRectF4.d *= gameEngine.tileMap.tileWorldSizeY;

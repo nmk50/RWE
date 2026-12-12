@@ -1530,17 +1530,17 @@ public abstract class BaseUnit extends SizedObject {
         return true;
     }
 
-    public Rect cc() {
+    public Rect getFootprintBounds() {
         return dw;
     }
 
-    public Rect cd() {
+    public Rect getFootprintSize() {
         return dw;
     }
 
     /* JADX INFO: renamed from: ce */
     public Rect getDisplayFootprint() {
-        return cc();
+        return getFootprintBounds();
     }
 
     public Texture v() {
@@ -1640,7 +1640,7 @@ public abstract class BaseUnit extends SizedObject {
             this.damageEffectTimer += f;
             this.damageEffectDurationTimer += f;
             this.damageEffectTimer2 += f;
-            if (this.damageEffectTimer > 10.0f && this.damageEffectDurationTimer < 300.0f && !dl()) {
+            if (this.damageEffectTimer > 10.0f && this.damageEffectDurationTimer < 300.0f && !isLowHpFireDisabled()) {
                 this.damageEffectTimer = 0.0f;
                 if (this.shouldDraw && gameEngine.shouldDrawMediumDetailEffects && (effectCreateEffectInternal = gameEngine.effectManager.createEffectInternal(this.posX, this.posY, this.posZ, EffectType.custom, false, EffectQuality.verylow)) != null) {
                     EffectEmitter.setupAlternateFireEffect(effectCreateEffectInternal, true);
@@ -1653,7 +1653,7 @@ public abstract class BaseUnit extends SizedObject {
                     effectCreateEffectInternal.posY += Utility.randomFloatInRange(-4.0f, 4.0f);
                 }
             }
-            if (this.damageEffectTimer2 > 30.0f && this.damageEffectDurationTimer < 600.0f && !dm()) {
+            if (this.damageEffectTimer2 > 30.0f && this.damageEffectDurationTimer < 600.0f && !isLowHpSmokeDisabled()) {
                 this.damageEffectTimer2 = 0.0f;
                 gameEngine.effectManager.setOnlyOnScreen();
                 Effect effectCreateEffectInternal2 = gameEngine.effectManager.createEffectInternal(this.posX, this.posY, this.posZ, EffectType.custom, false, EffectQuality.verylow);
@@ -1972,7 +1972,7 @@ public abstract class BaseUnit extends SizedObject {
     /* JADX INFO: renamed from: ck */
     public boolean isUpgradeable() {
         if (bI()) {
-            return AbstractUnitAction.isActionIdSpecified(cm());
+            return AbstractUnitAction.isActionIdSpecified(getHighPriorityActionId());
         }
         return false;
     }
@@ -1982,7 +1982,7 @@ public abstract class BaseUnit extends SizedObject {
         return false;
     }
 
-    public ActionId cm() {
+    public ActionId getHighPriorityActionId() {
         return AbstractUnitAction.NONE_ACTION_ID;
     }
 
@@ -2290,7 +2290,7 @@ public abstract class BaseUnit extends SizedObject {
         return (((0 * 31) + ((int) getPushMass())) * 31) + ((int) this.maxHealth);
     }
 
-    public int cL() {
+    public int getUpgradeCost() {
         return r().b(getUpgradeLevel());
     }
 
@@ -2546,7 +2546,7 @@ public abstract class BaseUnit extends SizedObject {
         tileMap.setCursorTileIndexFromTileIndex((int) (((this.posX - getTileOffsetX()) + 1.0f) * tileMap.tileScaleX), (int) (((this.posY - getTileOffsetY()) + 1.0f) * tileMap.tileScaleY));
         float f = tileMap.cursorTileX;
         float f2 = tileMap.cursorTileY;
-        Rect rectCd = cd();
+        Rect rectCd = getFootprintSize();
         rectF.a(f + (rectCd.a * tileMap.tileWorldSizeX), f2 + (rectCd.b * tileMap.tileWorldSizeY), f + ((rectCd.c + 1) * tileMap.tileWorldSizeX), f2 + ((rectCd.d + 1) * tileMap.tileWorldSizeY));
         return rectF;
     }
@@ -2604,11 +2604,11 @@ public abstract class BaseUnit extends SizedObject {
         return false;
     }
 
-    public boolean dl() {
+    public boolean isLowHpFireDisabled() {
         return isBioUnit();
     }
 
-    public boolean dm() {
+    public boolean isLowHpSmokeDisabled() {
         return isBioUnit();
     }
 

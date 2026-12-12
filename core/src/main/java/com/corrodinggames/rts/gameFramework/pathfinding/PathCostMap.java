@@ -229,7 +229,7 @@ public final class PathCostMap {
         if (referenceUnit != null) {
             Utility.copyByteArray(previousClearance, this.j);
             tileMap.setCursorTileIndexFromWorldPoint(referenceUnit.posX, referenceUnit.posY);
-            Rect bounds = referenceUnit.cc();
+            Rect bounds = referenceUnit.getFootprintBounds();
             short unitTileX = (short) tileMap.cursorTileX;
             short unitTileY = (short) tileMap.cursorTileY;
             startX = (short) (unitTileX - 5 + bounds.a);
@@ -528,7 +528,7 @@ public final class PathCostMap {
                 Point tilePoint = unit.a(tileMap, this.n);
                 int centerTileX = tilePoint.worldX;
                 int centerTileY = tilePoint.worldY;
-                Rect bounds = this.a.equals(UnitMovementType.BUILDING) ? unit.cd() : unit.cc();
+                Rect bounds = this.a.equals(UnitMovementType.BUILDING) ? unit.getFootprintSize() : unit.getFootprintBounds();
 
                 for (int tileX = centerTileX + bounds.a; tileX <= centerTileX + bounds.c; tileX++) {
                     for (int tileY = centerTileY + bounds.b; tileY <= centerTileY + bounds.d; tileY++) {

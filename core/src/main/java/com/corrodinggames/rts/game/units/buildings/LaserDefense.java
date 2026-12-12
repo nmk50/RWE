@@ -407,7 +407,7 @@ public class LaserDefense extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public ActionId cm() {
+    public ActionId getHighPriorityActionId() {
         if (!this.isUpgraded) {
             return upgradeAction.getActionId();
         }

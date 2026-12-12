@@ -853,7 +853,7 @@ public class TurretFactory extends FactoryWithQueue {
 
     /** 炮塔实现的内部编号（用于外观/音效选择）。 */
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public int cL() {
+    public int getUpgradeCost() {
         return this.turretImplementation.d();
     }
 
@@ -877,7 +877,7 @@ public class TurretFactory extends FactoryWithQueue {
 
     /** 界面左上角默认动作：T1 显示"升级 T2"，T2 显示"升级 T3"。 */
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public ActionId cm() {
+    public ActionId getHighPriorityActionId() {
         if (getTurretTechLevel() == 1) {
             return upgradeToT2Action.getActionId();
         }

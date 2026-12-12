@@ -216,7 +216,7 @@ public class SupplyDepot extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public ActionId cm() {
+    public ActionId getHighPriorityActionId() {
         if (this.depotLevel == 1) {
             return upgradeAction.getActionId();
         }

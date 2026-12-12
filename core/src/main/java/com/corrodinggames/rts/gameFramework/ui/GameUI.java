@@ -2495,7 +2495,7 @@ public final class GameUI extends Serializable {
                         final float posX = y.posX;
                         final float posY = y.posY;
                         int n6 = 0;
-                        if (Utility.abs(posX - this.cameraShakeX) < y.cd().b() * instance.tileMap.tileWorldSizeX * 2.0f + 3 * instance.tileMap.tileWorldSizeX && Utility.abs(posY - this.cameraShakeY) < y.cd().c() * instance.tileMap.tileWorldSizeY * 2.0f + 3 * instance.tileMap.tileWorldSizeY) {
+                        if (Utility.abs(posX - this.cameraShakeX) < y.getFootprintSize().b() * instance.tileMap.tileWorldSizeX * 2.0f + 3 * instance.tileMap.tileWorldSizeX && Utility.abs(posY - this.cameraShakeY) < y.getFootprintSize().c() * instance.tileMap.tileWorldSizeY * 2.0f + 3 * instance.tileMap.tileWorldSizeY) {
                             this.cameraShakeIntensity = posX - this.cameraShakeX;
                             this.cameraShakeDecay = posY - this.cameraShakeY;
                             if (Utility.abs(this.cameraShakeIntensity) > Utility.abs(this.cameraShakeDecay)) {
@@ -2504,7 +2504,7 @@ public final class GameUI extends Serializable {
                                 this.cameraShakeIntensity = 0.0f;
                             }
                         }
-                        if (y.cd().c() > y.cd().b() + 1) {
+                        if (y.getFootprintSize().c() > y.getFootprintSize().b() + 1) {
                             this.cameraShakeDecay = 0.0f;
                         }
                         this.cameraShakeX = posX;
@@ -2774,7 +2774,7 @@ public final class GameUI extends Serializable {
         boolean z7 = false;
         if ((!z || baseUnit.t()) && !selectedUnitsTeam.c(baseUnit.team)) {
             if (baseUnit.bI()) {
-                if (baseUnit.cc().a()) {
+                if (baseUnit.getFootprintBounds().a()) {
                     z7 = true;
                 }
             } else if (!baseUnit.isAlive) {

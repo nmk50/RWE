@@ -406,7 +406,7 @@ public class AntiNukeLauncher extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public ActionId cm() {
+    public ActionId getHighPriorityActionId() {
         if (this.antiNukeCount < 4) {
             return buildAntiNukeAction.getActionId();
         }
