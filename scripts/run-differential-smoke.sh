@@ -7,12 +7,20 @@
 # 用法:
 #   ORIG_CLASSES=/path/to/orig/classes NEW_CLASSES=/path/to/new/classes \
 #     scripts/run-differential-smoke.sh
+#   scripts/run-differential-smoke.sh --golden   # 只跑重写版，与金标轨迹比对（CI 使用）
+#   scripts/run-differential-smoke.sh --record   # 只跑重写版，重新记录金标轨迹
 #
 # 默认原版目录从 /tmp/rwx-orig-dir.txt 读取（该文件记录临时编译目录）。
+# --golden / --record 不需要原版 classes。
 set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
+
+mode=""
+case "${1:-}" in
+  --golden|--record) mode=$1 ;;
+esac
 
 orig=${ORIG_CLASSES:-}
 if [ -z "$orig" ] && [ -f /tmp/rwx-orig-dir.txt ]; then
@@ -50,10 +58,12 @@ fi
 export ORIG_EXTRA_CLASSES="${ORIG_EXTRA_CLASSES:-$orig_extra}"
 export NEW_EXTRA_CLASSES="${NEW_EXTRA_CLASSES:-$new_extra}"
 
-[ -n "$orig" ] && [ -d "$orig" ] || {
-  echo "run-differential-smoke: 找不到原版 classes，请设置 ORIG_CLASSES" >&2
-  exit 2
-}
+if [ -z "$mode" ]; then
+  [ -n "$orig" ] && [ -d "$orig" ] || {
+    echo "run-differential-smoke: 找不到原版 classes，请设置 ORIG_CLASSES" >&2
+    exit 2
+  }
+fi
 [ -d "$new" ] || {
   echo "run-differential-smoke: 找不到重写版 classes: $new" >&2
   exit 2
@@ -74,9 +84,18 @@ out=cache/differential-smoke
 rm -rf "$out"
 mkdir -p "$out"
 
-echo "差分冒烟：原版=$orig"
-echo "差分冒烟：重写=$new"
+if [ -n "$mode" ]; then
+  echo "差分冒烟：重写=$new（金标模式 $mode）"
+else
+  echo "差分冒烟：原版=$orig"
+  echo "差分冒烟：重写=$new"
+fi
 "$javac_bin" -d "$out" tests/DifferentialSmoke.java || exit 2
-"$java_bin" -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 \
-  -cp "$out" DifferentialSmoke "$orig" "$new"
+if [ -n "$mode" ]; then
+  "$java_bin" -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 \
+    -cp "$out" DifferentialSmoke "$mode" "$new"
+else
+  "$java_bin" -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 \
+    -cp "$out" DifferentialSmoke "$orig" "$new"
+fi
 exit $?

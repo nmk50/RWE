@@ -12,6 +12,33 @@ JAVA_HOME=<jdk25> bash scripts/check.sh
 - `MATCH=1`：启用整局差分；`MATCH_TICKS` 指定 tick 数，默认 2400。
 - `SKIP_COMPILE=1`、`SKIP_REFERENCE=1`：跳过编译或原版构建。
 
+## CI 里跑的门禁（不需要原版 classes）
+
+CI 拿不到 `/tmp/rwx-orig-*` 里的原版 classes，所以用两份入库的基线：
+
+| 脚本 | 基线文件 | 作用 |
+| --- | --- | --- |
+| `bytecode-baseline.py --check` | `scripts/bytecode-baseline.txt` | 归一化字节码哈希；严格清单里的类有任何方法体、成员或签名变化就失败 |
+| `run-differential-smoke.sh --golden` | `tests/differential-smoke.golden.txt` | 只跑重写版，与记录的 14 个场景轨迹逐行比对 |
+| `coverage-report.py` | 无（只打印） | 按包统计文件数、剩余标记、已入清单数和短名文件数 |
+
+重写批次完成后，如果严格清单里的类确实变了，要同时更新基线：
+
+```bash
+python3 scripts/bytecode-baseline.py --write
+bash scripts/run-differential-smoke.sh --record
+```
+
+只有在原版差分和字节码门禁都通过之后，才更新这两个基线。否则基线会记录错误行为。
+
+覆盖率报告：
+
+```bash
+python3 scripts/coverage-report.py            # 文本表格
+python3 scripts/coverage-report.py --markdown # Markdown 表格，可直接贴进 issue
+python3 scripts/coverage-report.py --top 20   # 只看剩余标记最多的包
+```
+
 ## 字节码分析（输出只在本地）
 
 这些脚本生成的文件已在 `.gitignore` 中，不入库，需要时重新生成：

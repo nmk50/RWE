@@ -5,9 +5,14 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 原版 / 重写版差分冒烟测试。
@@ -26,29 +31,59 @@ public final class DifferentialSmoke {
     private static ClassLoader rewrittenLoader;
     private static int scenarioCount;
 
+    /** 金标轨迹文件：CI 在没有原版 classes 时用它检查行为是否变化。 */
+    private static final String GOLDEN_PATH = "tests/differential-smoke.golden.txt";
+
     public static void main(String[] args) throws Exception {
+        if (args.length == 2 && (args[0].equals("--golden") || args[0].equals("--record"))) {
+            boolean record = args[0].equals("--record");
+            rewrittenLoader = newLoader(new File(args[1]), System.getenv().getOrDefault("NEW_EXTRA_CLASSES", ""));
+            StringBuilder trace = new StringBuilder();
+            for (Map.Entry<String, Scenario> entry : scenarios().entrySet()) {
+                scenarioCount++;
+                List<String> lines = entry.getValue().run(rewrittenLoader, false);
+                for (int i = 0; i < lines.size(); i++) {
+                    trace.append(entry.getKey()).append('\t').append(i).append('\t').append(lines.get(i)).append('\n');
+                }
+            }
+            String text = trace.toString();
+            if (record) {
+                Files.write(Paths.get(GOLDEN_PATH), text.getBytes(StandardCharsets.UTF_8));
+                System.out.printf("differential-smoke: 已记录 %d 个场景到 %s%n", scenarioCount, GOLDEN_PATH);
+                return;
+            }
+            List<String> expected = Files.readAllLines(Paths.get(GOLDEN_PATH), StandardCharsets.UTF_8);
+            List<String> actual = text.lines().toList();
+            if (expected.equals(actual)) {
+                System.out.printf("differential-smoke: %d 个场景与金标一致%n", scenarioCount);
+                return;
+            }
+            System.out.println("[FAIL] 金标轨迹不一致");
+            int max = Math.max(expected.size(), actual.size());
+            int shown = 0;
+            for (int i = 0; i < max && shown < 10; i++) {
+                String left = i < expected.size() ? expected.get(i) : "<缺少>";
+                String right = i < actual.size() ? actual.get(i) : "<缺少>";
+                if (!left.equals(right)) {
+                    System.out.println("  - " + left);
+                    System.out.println("  + " + right);
+                    shown++;
+                }
+            }
+            System.exit(1);
+        }
         if (args.length != 2) {
             System.err.println("用法: DifferentialSmoke <原版classes目录> <重写版classes目录>");
+            System.err.println("      DifferentialSmoke --record|--golden <重写版classes目录>");
             System.exit(2);
         }
         originalLoader = newLoader(new File(args[0]), System.getenv().getOrDefault("ORIG_EXTRA_CLASSES", ""));
         rewrittenLoader = newLoader(new File(args[1]), System.getenv().getOrDefault("NEW_EXTRA_CLASSES", ""));
 
         int failures = 0;
-        failures += compare("FastArrayList", DifferentialSmoke::fastArrayList);
-        failures += compare("TransactionalArrayList", DifferentialSmoke::transactionalArrayList);
-        failures += compare("DirectAccessPathNodeArrayList", DifferentialSmoke::directAccessPathNodeArrayList);
-        failures += compare("GameObjectArrayList(empty)", DifferentialSmoke::gameObjectArrayListEmpty);
-        failures += compare("FastArrayList(edge)", DifferentialSmoke::fastArrayListEdge);
-        failures += compare("FastArrayListIterator", DifferentialSmoke::fastArrayListIterator);
-        failures += compare("TransactionalArrayList(iterator)", DifferentialSmoke::transactionalArrayListIterator);
-        failures += compare("GameObjectArrayList", DifferentialSmoke::gameObjectArrayList);
-        failures += compare("DirectAccessPathNodeArrayList(edge)", DifferentialSmoke::directAccessPathNodeArrayListEdge);
-        failures += compare("UnitList", DifferentialSmoke::unitList);
-        failures += compare("StringUtils", DifferentialSmoke::stringUtils);
-        failures += compare("IniFile", DifferentialSmoke::iniFile);
-        failures += compare("StatHistory", DifferentialSmoke::statHistory);
-        failures += compare("ListOperation", DifferentialSmoke::listOperation);
+        for (Map.Entry<String, Scenario> entry : scenarios().entrySet()) {
+            failures += compare(entry.getKey(), entry.getValue());
+        }
         // LogicString 的基类 LogicBoolean 在静态初始化时会构造 PlayerTeam/BaseUnit，
         // 需要完整的 GameEngine 实例；这类场景留给后续的无头冒烟/回放测试。
         System.out.println("[SKIP] LogicString：基类静态初始化需要 GameEngine 实例");
@@ -68,6 +103,26 @@ public final class DifferentialSmoke {
             }
         }
         return new URLClassLoader(urls.toArray(new URL[0]), ClassLoader.getPlatformClassLoader());
+    }
+
+    /** 按固定顺序列出全部场景；普通差分与金标模式共用。 */
+    private static Map<String, Scenario> scenarios() {
+        Map<String, Scenario> map = new LinkedHashMap<>();
+        map.put("FastArrayList", DifferentialSmoke::fastArrayList);
+        map.put("TransactionalArrayList", DifferentialSmoke::transactionalArrayList);
+        map.put("DirectAccessPathNodeArrayList", DifferentialSmoke::directAccessPathNodeArrayList);
+        map.put("GameObjectArrayList(empty)", DifferentialSmoke::gameObjectArrayListEmpty);
+        map.put("FastArrayList(edge)", DifferentialSmoke::fastArrayListEdge);
+        map.put("FastArrayListIterator", DifferentialSmoke::fastArrayListIterator);
+        map.put("TransactionalArrayList(iterator)", DifferentialSmoke::transactionalArrayListIterator);
+        map.put("GameObjectArrayList", DifferentialSmoke::gameObjectArrayList);
+        map.put("DirectAccessPathNodeArrayList(edge)", DifferentialSmoke::directAccessPathNodeArrayListEdge);
+        map.put("UnitList", DifferentialSmoke::unitList);
+        map.put("StringUtils", DifferentialSmoke::stringUtils);
+        map.put("IniFile", DifferentialSmoke::iniFile);
+        map.put("StatHistory", DifferentialSmoke::statHistory);
+        map.put("ListOperation", DifferentialSmoke::listOperation);
+        return map;
     }
 
     private interface Scenario {

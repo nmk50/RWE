@@ -44,6 +44,15 @@ jobs:
           SEMANTIC: '1'
         run: bash scripts/verify-api-rewritten.sh
 
+      - name: Check rewritten bytecode baseline
+        run: python3 scripts/bytecode-baseline.py --check
+
+      - name: Differential smoke against golden trace
+        run: bash scripts/run-differential-smoke.sh --golden
+
+      - name: Rewrite coverage report
+        run: python3 scripts/coverage-report.py
+
   build-desktop:
     name: Desktop ${{ matrix.platform_id }}
     runs-on: ${{ matrix.runner }}
