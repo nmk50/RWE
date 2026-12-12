@@ -23,6 +23,7 @@ core/src/main/java/com/corrodinggames/rts/game/units/custom/price/UnitPrice.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/Command.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/GameEngine.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/MusicManager.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayWriter.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/SettingsEngine.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/effects/BuildPreview.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/effects/CloudRenderer.java

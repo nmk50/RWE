@@ -162,7 +162,7 @@ public class ReplayEngine {
             if (replayWriter == null) {
                 GameEngine.logWarningAndStack("Failed to record chat message, replay might have already stopped");
             } else {
-                replayWriter.a(replayCommand);
+                replayWriter.enqueueCommand(replayCommand);
             }
         }
     }
@@ -180,7 +180,7 @@ public class ReplayEngine {
             if (replayWriter == null) {
                 GameEngine.logWarningAndStack("Failed to save resync, replay might have already stopped");
             } else {
-                replayWriter.a(replayCommand);
+                replayWriter.enqueueCommand(replayCommand);
             }
         }
     }
@@ -201,7 +201,7 @@ public class ReplayEngine {
             ReplayCommand replayCommand = new ReplayCommand();
             replayCommand.command = command.cloneCommand();
             replayCommand.tick = i;
-            replayWriter.a(replayCommand);
+            replayWriter.enqueueCommand(replayCommand);
             this.checksumCounter++;
             if (this.checksumCounter > 5) {
                 this.checksumCounter = 0;
@@ -209,7 +209,7 @@ public class ReplayEngine {
                 ReplayCommand replayCommand2 = new ReplayCommand();
                 replayCommand2.checksum = f();
                 replayCommand2.tick = gameEngine.currentTick;
-                replayWriter.a(replayCommand2);
+                replayWriter.enqueueCommand(replayCommand2);
             }
         }
     }
@@ -242,7 +242,7 @@ public class ReplayEngine {
             }
             replayCommand.checksumData = gameOutputStream.toByteArray();
             replayCommand.tick = gameEngine.currentTick;
-            this.replayWriter.a(replayCommand);
+            this.replayWriter.enqueueCommand(replayCommand);
         }
     }
 
@@ -252,7 +252,7 @@ public class ReplayEngine {
             try {
                 try {
                     if (this.replayWriter != null) {
-                        this.replayWriter.a();
+                        this.replayWriter.stop();
                         try {
                             this.writerThread.join();
                         } catch (InterruptedException e2) {
