@@ -69,7 +69,7 @@ public class GunTurretT2 extends TurretImplementation {
     /* JADX INFO: renamed from: c */
     public PointF getTurretType(final int integer) {
         final PointF b = this.turretFactory.E(integer);
-        float n = this.turretFactory.E() ? this.turretFactory.rotationSpeed : this.turretFactory.movementLevels[integer].targetX;
+        float n = this.turretFactory.isFixedFiring() ? this.turretFactory.rotationSpeed : this.turretFactory.movementLevels[integer].targetX;
         n += ((this.turretFactory.turretType == 1) ? -90 : 90);
         final PointF pointF = b;
         pointF.x += Utility.fastCos(n) * 4.0f;

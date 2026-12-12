@@ -170,7 +170,7 @@ public class MammothTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float B() {
+    public float getTurnAcceleration() {
         return 0.5f;
     }
 
@@ -191,7 +191,7 @@ public class MammothTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 0.08f;
     }
 

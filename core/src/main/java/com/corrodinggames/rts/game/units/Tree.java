@@ -249,7 +249,7 @@ public class Tree extends NaturalUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean Q() {
+    public boolean isSubmerged() {
         return false;
     }
 

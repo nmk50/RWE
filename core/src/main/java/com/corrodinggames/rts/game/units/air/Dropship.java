@@ -201,7 +201,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.MovableUnit, com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean I() {
+    public boolean isMovable() {
         return true;
     }
 
@@ -346,7 +346,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean E() {
+    public boolean isFixedFiring() {
         return false;
     }
 
@@ -357,7 +357,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 0.05f;
     }
 

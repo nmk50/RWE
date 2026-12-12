@@ -119,7 +119,7 @@ public class MissileShip extends WaterUnit {
     public void a(BaseUnit baseUnit, int i) {
         GameEngine gameEngine = GameEngine.getInstance();
         PointF pointFE = E(i);
-        if (!baseUnit.Q()) {
+        if (!baseUnit.isSubmerged()) {
             Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y, this.posZ, i);
             PointF pointFK = getShadowOffsetForLevel(i);
             projectileA.trackOffsetX = pointFK.x;
@@ -178,7 +178,7 @@ public class MissileShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float B() {
+    public float getTurnAcceleration() {
         return 0.2f;
     }
 
@@ -194,7 +194,7 @@ public class MissileShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 0.1f;
     }
 

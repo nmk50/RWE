@@ -297,7 +297,7 @@ public abstract class BaseBuilding extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean I() {
+    public boolean isMovable() {
         return false;
     }
 
@@ -312,7 +312,7 @@ public abstract class BaseBuilding extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean Q() {
+    public boolean isSubmerged() {
         return false;
     }
 

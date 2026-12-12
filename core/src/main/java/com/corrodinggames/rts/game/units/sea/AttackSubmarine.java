@@ -86,7 +86,7 @@ public class AttackSubmarine extends WaterUnit {
     // com.corrodinggames.rts.game.units.sea.WaterUnit, com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.PositionedObject, com.corrodinggames.rts.gameFramework.GameObject
     public void a(GameInputStream gameInputStream) throws IOException {
         this.a = gameInputStream.readBoolean();
-        this.b = !Q();
+        this.b = !isSubmerged();
         if (gameInputStream.getProtocolVersion() >= 21) {
             this.c = gameInputStream.readFloat();
         }
@@ -162,7 +162,7 @@ public class AttackSubmarine extends WaterUnit {
     @Override // com.corrodinggames.rts.game.units.sea.WaterUnit
     /* JADX INFO: renamed from: K */
     public boolean shouldCreateSmokeEffect() {
-        if (!Q()) {
+        if (!isSubmerged()) {
             return true;
         }
         return false;
@@ -206,12 +206,12 @@ public class AttackSubmarine extends WaterUnit {
         }
         this.posZ = Utility.distanceSq(this.posZ, f3, this.c * f2);
         boolean z = false;
-        if (this.b && Q()) {
+        if (this.b && isSubmerged()) {
             this.b = false;
             L();
             z = true;
         }
-        if (!this.b && !Q()) {
+        if (!this.b && !isSubmerged()) {
             this.b = true;
             L();
             z = true;
@@ -232,7 +232,7 @@ public class AttackSubmarine extends WaterUnit {
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public float getAttackRange() {
-        if (!Q()) {
+        if (!isSubmerged()) {
             return 250.0f;
         }
         return 180.0f;
@@ -251,7 +251,7 @@ public class AttackSubmarine extends WaterUnit {
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     /* JADX INFO: renamed from: z */
     public float getMoveSpeed() {
-        if (!Q()) {
+        if (!isSubmerged()) {
             return 0.8f;
         }
         return 0.45f;
@@ -264,7 +264,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float B() {
+    public float getTurnAcceleration() {
         return 0.06f;
     }
 
@@ -285,7 +285,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 0.1f;
     }
 
@@ -301,13 +301,13 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.MovableUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public boolean Q() {
+    public boolean isSubmerged() {
         return this.posZ < -1.0f;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public boolean ah() {
-        if (!Q()) {
+        if (!isSubmerged()) {
             return true;
         }
         return false;
@@ -316,7 +316,7 @@ public class AttackSubmarine extends WaterUnit {
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     /* JADX INFO: renamed from: ae */
     public boolean canAttackSubmergedUnits() {
-        if (!Q()) {
+        if (!isSubmerged()) {
             return false;
         }
         return true;
@@ -325,7 +325,7 @@ public class AttackSubmarine extends WaterUnit {
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     /* JADX INFO: renamed from: af */
     public boolean canAttackFlyingUnits() {
-        if (!Q()) {
+        if (!isSubmerged()) {
             return true;
         }
         return false;
@@ -334,7 +334,7 @@ public class AttackSubmarine extends WaterUnit {
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     /* JADX INFO: renamed from: ag */
     public boolean canAttackSurfaceUnits() {
-        if (!Q()) {
+        if (!isSubmerged()) {
             return true;
         }
         return true;
@@ -347,7 +347,7 @@ public class AttackSubmarine extends WaterUnit {
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public void a(BaseUnit baseUnit, int i2) {
-        if (!Q()) {
+        if (!isSubmerged()) {
             PointF pointFE = E(i2);
             Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y, this.posZ, i2);
             PointF pointFK = getShadowOffsetForLevel(i2);

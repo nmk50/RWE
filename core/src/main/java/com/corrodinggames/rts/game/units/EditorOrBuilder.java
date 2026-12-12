@@ -1879,7 +1879,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float B() {
+    public float getTurnAcceleration() {
         return 9.35f;
     }
 
@@ -1901,7 +1901,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 0.1f;
     }
 
@@ -2985,7 +2985,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean E() {
+    public boolean isFixedFiring() {
         return true;
     }
 
@@ -3018,7 +3018,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.MovableUnit, com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean I() {
+    public boolean isMovable() {
         return false;
     }
 

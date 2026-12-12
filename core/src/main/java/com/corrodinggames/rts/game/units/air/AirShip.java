@@ -84,7 +84,7 @@ public class AirShip extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.MovableUnit, com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean I() {
+    public boolean isMovable() {
         return true;
     }
 
@@ -152,7 +152,7 @@ public class AirShip extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float B() {
+    public float getTurnAcceleration() {
         return 0.4f;
     }
 
@@ -172,7 +172,7 @@ public class AirShip extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean E() {
+    public boolean isFixedFiring() {
         return false;
     }
 
@@ -188,7 +188,7 @@ public class AirShip extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 0.16f;
     }
 

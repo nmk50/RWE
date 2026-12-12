@@ -378,7 +378,7 @@ public abstract class OrderableUnit extends UnitBase {
 
     public abstract Texture d(int i);
 
-    public abstract boolean I();
+    public abstract boolean isMovable();
 
     /* JADX INFO: renamed from: m */
     public abstract float getAttackRange();
@@ -536,7 +536,7 @@ public abstract class OrderableUnit extends UnitBase {
         for (int i3 = 0; i3 < size; i3++) {
             if (baseUnitArrA[i3] instanceof OrderableUnit) {
                 OrderableUnit orderableUnit = (OrderableUnit) baseUnitArrA[i3];
-                if ((orderableUnit.movementActiveThisFrame || orderableUnit.collisionActive) && orderableUnit.I() && orderableUnit.nextCollisionQueryTick <= i) {
+                if ((orderableUnit.movementActiveThisFrame || orderableUnit.collisionActive) && orderableUnit.isMovable() && orderableUnit.nextCollisionQueryTick <= i) {
                     orderableUnit.collisionActive = false;
                     orderableUnit.movementActiveThisFrame = true;
                     if (orderableUnit.isMoving) {
@@ -570,7 +570,7 @@ public abstract class OrderableUnit extends UnitBase {
         for (int i6 = 0; i6 < size; i6++) {
             if (baseUnitArrA[i6] instanceof OrderableUnit) {
                 OrderableUnit orderableUnit2 = (OrderableUnit) baseUnitArrA[i6];
-                if (orderableUnit2.movementActiveThisFrame && (b = orderableUnit2.nearbyCollisionSize) > 0 && orderableUnit2.I()) {
+                if (orderableUnit2.movementActiveThisFrame && (b = orderableUnit2.nearbyCollisionSize) > 0 && orderableUnit2.isMovable()) {
                     if (!orderableUnit2.collisionActive) {
                         orderableUnit2.collisionActive = true;
                     }
@@ -775,7 +775,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
         this.attackMode = (AttackMode) gameInputStream.readEnumOrdinalOrNull(AttackMode.class);
         if (this.attackMode == AttackMode.outOfRange) {
-            if (!I()) {
+            if (!isMovable()) {
                 this.attackMode = AttackMode.onlyInRange;
             }
             if (gameInputStream.getProtocolVersion() < 74) {
@@ -956,7 +956,7 @@ public abstract class OrderableUnit extends UnitBase {
         // 6) 车体移动：普通移动直接位移，滑动移动用加速度逼近目标速度
         boolean sliding = isSlidingMovement();
         boolean hasVelocity = this.velocityX != 0.0f || this.velocityY != 0.0f;
-        if ((this.rotation != 0.0f || hasVelocity) && I()) {
+        if ((this.rotation != 0.0f || hasVelocity) && isMovable()) {
             float moveAngle = this.rotationSpeed;
             float moveSpeed = getMoveSpeed();
             if (isIgnoreMoveOrders()) {
@@ -986,7 +986,7 @@ public abstract class OrderableUnit extends UnitBase {
                     targetVelocityX = Utility.fastCos(moveAngle) * moveSpeed * this.rotation;
                     targetVelocityY = Utility.fastSin(moveAngle) * moveSpeed * this.rotation;
                 } else {
-                    acceleration = D() * 1.41f;
+                    acceleration = getMoveDecelerationSpeed() * 1.41f;
                     targetVelocityX = 0.0f;
                     targetVelocityY = 0.0f;
                 }
@@ -1024,7 +1024,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
 
         // 8) 统一应用位置变化（含地形阻挡/卡住恢复）
-        if (this.movementActiveThisFrame && I() && this.parentEntity == null) {
+        if (this.movementActiveThisFrame && isMovable() && this.parentEntity == null) {
             applyPositionChange(delta, gameEngine, nextPosX, nextPosY);
         }
 
@@ -1329,7 +1329,7 @@ public abstract class OrderableUnit extends UnitBase {
      * 返回尚未转完的角度（0 表示已对齐）。
      */
     public float rotateTowardWorldPoint(float turnDelta, float targetWorldX, float targetWorldY) {
-        if (E()) {
+        if (isFixedFiring()) {
             if (isBuildingInstance()) {
                 return 0.0f;
             }
@@ -1406,7 +1406,7 @@ public abstract class OrderableUnit extends UnitBase {
             return 0.0f;
         }
         if (this.bodyMovementFreezeTimer <= 0.0f) {
-            float turnAcceleration = B();
+            float turnAcceleration = getTurnAcceleration();
             if (turnAcceleration <= 0.0f) {
                 float maxStep = (deltaAngle > 0.0f ? 1.0f : -1.0f)
                         * getMaxTurnSpeed() * turnDelta;
@@ -2092,7 +2092,7 @@ public abstract class OrderableUnit extends UnitBase {
 
             // 3) 有效射程略小于交战距离，避免在边缘反复进出
             float effectiveRange = engagementRange;
-            if (!E()) {
+            if (!isFixedFiring()) {
                 effectiveRange -= 1.0f;
                 if (useVelocityExtendedRange()) {
                     effectiveRange -= 2.0f;
@@ -2992,7 +2992,7 @@ public abstract class OrderableUnit extends UnitBase {
 
     /* JADX INFO: renamed from: a */
     private void updateMovementStateFromCommand(GameEngine gameEngine, float f, UnitCommand unitCommand, UnitStateTracker unitStateTracker) {
-        boolean canMoveNow = I();
+        boolean canMoveNow = isMovable();
         // 阶段 1：提交待处理路径结果；运输父单位失效时解除挂载。
         if (this.aU != null) {
             applyPendingPathResult(gameEngine);
@@ -3117,7 +3117,7 @@ public abstract class OrderableUnit extends UnitBase {
             }
             // 阶段 2：转向目标方向。忽略移动命令的单位（如正在开火）只记录目标朝向。
             float facingDelta = 179.0f;
-            if (this.attackTarget != null && E() && isIgnoreMoveOrders() && !useVelocityExtendedRange()) {
+            if (this.attackTarget != null && isFixedFiring() && isIgnoreMoveOrders() && !useVelocityExtendedRange()) {
                 this.targetRotation = bearingToSteerPoint;
             } else if (this.bodyMovementFreezeTimer <= 0.0f) {
                 facingDelta = rotateToward(f, bearingToSteerPoint, true, sharpFormationTurn);
@@ -3186,10 +3186,10 @@ public abstract class OrderableUnit extends UnitBase {
             }
             // 阶段 5：单节点路径的进站微调，避免高速冲过终点。
             if (isSinglePathNode && throttle != 0.0f) {
-                if (distanceSqToSteerPoint < 324.0f && D() < 0.13f && getMoveSpeed() > 1.0f) {
+                if (distanceSqToSteerPoint < 324.0f && getMoveDecelerationSpeed() < 0.13f && getMoveSpeed() > 1.0f) {
                     throttle = 0.5f * throttle;
                 }
-                if (distanceSqToSteerPoint < 169.0f && D() < 0.15f && getMoveSpeed() > 0.9f) {
+                if (distanceSqToSteerPoint < 169.0f && getMoveDecelerationSpeed() < 0.15f && getMoveSpeed() > 0.9f) {
                     throttle = 0.5f * throttle;
                 }
                 if (moveSpeed > 5.0f) {
@@ -3262,7 +3262,7 @@ public abstract class OrderableUnit extends UnitBase {
                 this.rotation = Utility.distanceSq(this.rotation, throttle, getMoveAccelerationSpeed() * f);
             }
             if (this.rotation > throttle) {
-                this.rotation = Utility.distanceSq(this.rotation, throttle, D() * f);
+                this.rotation = Utility.distanceSq(this.rotation, throttle, getMoveDecelerationSpeed() * f);
             }
         }
         this.isMoving = unitStateTracker.stateFlag2 && z;
@@ -3440,7 +3440,7 @@ public abstract class OrderableUnit extends UnitBase {
                                 float bearingToTarget = Utility.getAngleBetweenPoints(turretOrigin.x, turretOrigin.y, targetPoint.x, targetPoint.y);
                                 // 独立炮塔：先按炮塔自身角度对准；非默认炮塔再校验车体朝向。
                                 if (getLinkedTurretIndex(level) == -1 && level != defaultTurretIndex) {
-                                    if (!E()) {
+                                    if (!isFixedFiring()) {
                                         movement.a(70);
                                         movement.targetY = movement.targetX;
                                         float turretFacingDelta = 179.0f;
@@ -3631,7 +3631,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (baseUnit.i()) {
             return canAttackFlyingUnits();
         }
-        if (baseUnit.Q()) {
+        if (baseUnit.isSubmerged()) {
             return canAttackSubmergedUnits();
         }
         if (!ah() && !baseUnit.isTouchingWater()) {
@@ -4811,7 +4811,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (attachmentSlotDefinitionDn != null && !attachmentSlotDefinitionDn.O) {
             return false;
         }
-        return I();
+        return isMovable();
     }
 
     public boolean aS() {
@@ -4958,7 +4958,7 @@ public abstract class OrderableUnit extends UnitBase {
         return -1;
     }
 
-    public float B() {
+    public float getTurnAcceleration() {
         return -1.0f;
     }
 
@@ -4974,7 +4974,7 @@ public abstract class OrderableUnit extends UnitBase {
         return getTurretTurnSpeedAcceleration(i);
     }
 
-    public boolean E() {
+    public boolean isFixedFiring() {
         return false;
     }
 
@@ -5026,7 +5026,7 @@ public abstract class OrderableUnit extends UnitBase {
         return 99.0f;
     }
 
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 99.0f;
     }
 
@@ -5104,7 +5104,7 @@ public abstract class OrderableUnit extends UnitBase {
         UnitMovementData movement = this.movementLevels[turretIndex];
         float muzzleDistance = getTurretBarrelY(turretIndex);
         // 忽略移动命令的单位（建筑/开火中）用当前车体朝向，否则用炮塔目标角。
-        float facingAngle = E() ? this.rotationSpeed : movement.targetX;
+        float facingAngle = isFixedFiring() ? this.rotationSpeed : movement.targetX;
         PointF turretOrigin = G(turretIndex);
         tempPointF2.a(turretOrigin.x + (Utility.fastCos(facingAngle) * muzzleDistance), turretOrigin.y + (Utility.fastSin(facingAngle) * muzzleDistance));
         return tempPointF2;
@@ -5539,7 +5539,7 @@ public abstract class OrderableUnit extends UnitBase {
     public PointF getMovementDeltaOffset(float f) {
         float deltaX = 0.0f;
         float deltaY = 0.0f;
-        if (I() && this.blockedRecoveryTime == 0.0f) {
+        if (isMovable() && this.blockedRecoveryTime == 0.0f) {
             if (isSlidingMovement()) {
                 // 滑行单位直接用速度分量。
                 deltaX = this.velocityX * f;

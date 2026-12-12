@@ -837,7 +837,7 @@ public class BaseZone extends AIStrategyNode {
                 continue;
             }
             OrderableUnit candidate = (OrderableUnit) baseUnit;
-            if (!AIUnitActionUtils.isIdleOrReclaiming(candidate) || (requireMovable && !candidate.I())) {
+            if (!AIUnitActionUtils.isIdleOrReclaiming(candidate) || (requireMovable && !candidate.isMovable())) {
                 continue;
             }
             this.lastTimeBuilt++;
@@ -900,7 +900,7 @@ public class BaseZone extends AIStrategyNode {
             }
             OrderableUnit harvester = (OrderableUnit) baseUnit;
             boolean idle = AIUnitActionUtils.isIdle(harvester);
-            if (!idle || (requireMovable && !harvester.I()) || (target != null && !harvester.h(target, true))) {
+            if (!idle || (requireMovable && !harvester.isMovable()) || (target != null && !harvester.h(target, true))) {
                 continue;
             }
 

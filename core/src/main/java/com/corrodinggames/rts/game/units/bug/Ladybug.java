@@ -169,7 +169,7 @@ public class Ladybug extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 0.12f;
     }
 
@@ -191,7 +191,7 @@ public class Ladybug extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean E() {
+    public boolean isFixedFiring() {
         return true;
     }
 }

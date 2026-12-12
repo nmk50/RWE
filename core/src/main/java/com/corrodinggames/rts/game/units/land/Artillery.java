@@ -165,7 +165,7 @@ public class Artillery extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float B() {
+    public float getTurnAcceleration() {
         return 0.05f;
     }
 
@@ -187,7 +187,7 @@ public class Artillery extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean E() {
+    public boolean isFixedFiring() {
         return true;
     }
 
@@ -203,7 +203,7 @@ public class Artillery extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 0.12f;
     }
 

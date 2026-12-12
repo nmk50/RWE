@@ -485,7 +485,7 @@ public abstract class BaseUnit extends SizedObject {
 
     public abstract boolean i();
 
-    public abstract boolean Q();
+    public abstract boolean isSubmerged();
 
     /* JADX INFO: renamed from: aj */
     public abstract boolean canUnitAttack();
@@ -1110,7 +1110,7 @@ public abstract class BaseUnit extends SizedObject {
         int group = 1;
         if (i()) {
             group = 3;
-        } else if (Q()) {
+        } else if (isSubmerged()) {
             group = 2;
         }
         if (this.transportContainer != null || !this.isAlive) {

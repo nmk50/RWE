@@ -561,7 +561,7 @@ public final class PathCostMap {
             BaseUnit unit = allUnits[unitIndex];
             // 只处理静止、非树木、未被运输类单位
             if (unit.isAlive && !unit.isBuildingInstance() && !unit.isMoving && !(unit instanceof Tree)
-                    && !unit.isDead && !unit.i() && unit.transportContainer == null && !unit.Q()) {
+                    && !unit.isDead && !unit.i() && unit.transportContainer == null && !unit.isSubmerged()) {
 
                 int radiusTiles = 2;
                 tileMap.setCursorTileIndexFromWorldPoint(unit.posX, unit.posY);

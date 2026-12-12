@@ -213,7 +213,7 @@ public class Command {
             return;
         }
         for (OrderableUnit orderableUnit : formationGroup.a(targetX, targetY, this.unitCommand.isQueued)) {
-            if (orderableUnit.isCurrentTileBlocked() || !orderableUnit.I()
+            if (orderableUnit.isCurrentTileBlocked() || !orderableUnit.isMovable()
                     || (this.isQueued && orderableUnit.getCurrentWaypoint() != null)) {
                 continue;
             }

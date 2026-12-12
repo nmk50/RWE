@@ -140,7 +140,7 @@ public class TankDestroyer extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 0.12f;
     }
 

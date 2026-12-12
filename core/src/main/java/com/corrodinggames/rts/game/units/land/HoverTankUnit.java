@@ -122,7 +122,7 @@ public class HoverTankUnit extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean E() {
+    public boolean isFixedFiring() {
         return false;
     }
 
@@ -167,7 +167,7 @@ public class HoverTankUnit extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return 0.09f;
     }
 
@@ -223,7 +223,7 @@ public class HoverTankUnit extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float B() {
+    public float getTurnAcceleration() {
         return 0.5f;
     }
 }

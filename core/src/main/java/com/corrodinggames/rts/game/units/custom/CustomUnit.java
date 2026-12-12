@@ -601,7 +601,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.MovableUnit, com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean I() {
+    public boolean isMovable() {
         if (this.unitConfig.isBuildingUnit || this.frameAnimationLooping || this.parentEntity != null) {
             return false;
         }
@@ -644,7 +644,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.MovableUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public boolean Q() {
+    public boolean isSubmerged() {
         return this.posZ <= -1.0f;
     }
 
@@ -1324,7 +1324,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             }
             return true;
         }
-        if (baseUnit.Q()) {
+        if (baseUnit.isSubmerged()) {
             if (turretConfig.canAttackUnderwaterUnits != null) {
                 return turretConfig.canAttackUnderwaterUnits.read(this);
             }
@@ -2344,7 +2344,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float B() {
+    public float getTurnAcceleration() {
         return this.unitConfig.turnAcceleration;
     }
 
@@ -2571,7 +2571,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float D() {
+    public float getMoveDecelerationSpeed() {
         return this.unitConfig.moveDecelerationSpeed;
     }
 
@@ -2647,7 +2647,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (baseUnit.i()) {
             return canAttackFlyingUnits();
         }
-        if (baseUnit.Q()) {
+        if (baseUnit.isSubmerged()) {
             return canAttackSubmergedUnits();
         }
         if (!ah() && !baseUnit.isTouchingWater()) {
@@ -2657,7 +2657,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean E() {
+    public boolean isFixedFiring() {
         return this.unitConfig.isFixedFiring;
     }
 
@@ -4510,7 +4510,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (turretConfig.barrelOffsetXOnOddShots != 0.0f && unitMovementData.isOddShot) {
             f2 += turretConfig.barrelOffsetXOnOddShots;
         }
-        float f3 = E() ? this.rotationSpeed : unitMovementData.targetX;
+        float f3 = isFixedFiring() ? this.rotationSpeed : unitMovementData.targetX;
         Vector3D vector3DF = F(i);
         float fFastCos = Utility.fastCos(f3);
         float fFastSin = Utility.fastSin(f3);

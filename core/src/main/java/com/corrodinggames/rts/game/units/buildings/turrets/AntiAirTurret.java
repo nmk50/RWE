@@ -163,7 +163,7 @@ public class AntiAirTurret extends TurretFactory {
         if (!this.isUpgraded || i == 0) {
             return super.E(i);
         }
-        float f = E() ? this.rotationSpeed : this.movementLevels[i].targetX;
+        float f = isFixedFiring() ? this.rotationSpeed : this.movementLevels[i].targetX;
         PointF pointFG = G(i);
         float f2 = f + (i == 1 ? -30.0f : 30.0f);
         tempPointF2.a(pointFG.x + (Utility.fastCos(f2) * 10.0f), pointFG.y + (Utility.fastSin(f2) * 10.0f));
@@ -259,7 +259,7 @@ public class AntiAirTurret extends TurretFactory {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float B() {
+    public float getTurnAcceleration() {
         return 1.0f;
     }
 

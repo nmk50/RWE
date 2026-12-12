@@ -1397,7 +1397,7 @@ public final class AIController extends PlayerTeam {
                     if (commandOrAttackTarget != null && orderableUnit.isWithinEngagementRange(commandOrAttackTarget)) {
                         z = !commandOrAttackTarget.isTouchingWater();
                     }
-                    boolean z2 = !orderableUnit.Q();
+                    boolean z2 = !orderableUnit.isSubmerged();
                     if (z && z != z2) {
                         issueCommand(orderableUnit, AttackSubmarine.j.getActionId());
                     }
@@ -1409,9 +1409,9 @@ public final class AIController extends PlayerTeam {
                     boolean z3 = true;
                     BaseUnit commandOrAttackTarget2 = orderableUnit.getCommandOrAttackTarget();
                     if (commandOrAttackTarget2 != null && orderableUnit.isWithinEngagementRange(commandOrAttackTarget2)) {
-                        z3 = !commandOrAttackTarget2.Q();
+                        z3 = !commandOrAttackTarget2.isSubmerged();
                     }
-                    boolean z4 = !orderableUnit.Q();
+                    boolean z4 = !orderableUnit.isSubmerged();
                     if (z3 && z3 != z4) {
                         issueCommand(orderableUnit, AmphibiousJet.y.getActionId());
                     }
