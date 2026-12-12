@@ -2082,16 +2082,16 @@ public abstract class BaseUnit extends SizedObject {
     }
 
     public float f(UnitType unitType) {
-        return unitType.a(this) + y();
+        return unitType.getExtraBuildRange(this) + y();
     }
 
     /* JADX INFO: renamed from: u */
     public int getRepairRange(BaseUnit baseUnit) {
-        return y() + baseUnit.r().a(this);
+        return y() + baseUnit.r().getExtraBuildRange(this);
     }
 
     public int v(BaseUnit baseUnit) {
-        return y() + baseUnit.r().a(this);
+        return y() + baseUnit.r().getExtraBuildRange(this);
     }
 
     public boolean w(BaseUnit baseUnit) {

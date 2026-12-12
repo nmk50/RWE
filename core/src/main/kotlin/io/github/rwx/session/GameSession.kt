@@ -1578,7 +1578,7 @@ abstract class GameSession {
                 val unitType = PortalUnitTypeIds.resolve(transfer.unitTypeId)
                     ?: return@forEachIndexed
                 val team = PlayerTeam.k(transfer.teamId) ?: return@forEachIndexed
-                val unit = unitType.a()
+                val unit = unitType.createUnitInstance()
                 unit.posX = spawnX + ((index % 4) - 1.5f) * 28.0f
                 unit.posY = spawnY + ((index / 4) - 0.5f) * 28.0f
                 unit.h(transfer.direction)

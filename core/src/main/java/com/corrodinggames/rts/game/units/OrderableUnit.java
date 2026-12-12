@@ -2296,7 +2296,7 @@ public abstract class OrderableUnit extends UnitBase {
 
     /* JADX INFO: renamed from: a_ */
     public float getRepairProgressRate(BaseUnit baseUnit) {
-        float fD = baseUnit.r().D();
+        float fD = baseUnit.r().getBuildSpeed();
         if (baseUnit.getUpgradeLevel() == 2) {
             fD *= 0.5f;
         }

@@ -288,7 +288,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: N */
     public ArrayList getAvailableActions() {
-        return r().a(getUpgradeLevel());
+        return r().getSpecialActions(getUpgradeLevel());
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
@@ -308,7 +308,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public float f(UnitType unitType) {
         int iY = y();
-        int iA = unitType.a(this);
+        int iA = unitType.getExtraBuildRange(this);
         if (iA == 0 && unitType.isPlaceOnlyOnResPool()) {
             iA = 110;
         }

@@ -75,7 +75,7 @@ public class QueueUnitAction extends PopupQueueAction {
     @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
         /** 每 tick 推进的队列进度。 */
 public float getProgressPerTick() {
-        return this.unitType.D();
+        return this.unitType.getBuildSpeed();
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction

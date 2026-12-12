@@ -195,7 +195,7 @@ public class MapObject {
                 } else {
                     UnitType unitTypeByName = UnitTypeEnum.getUnitTypeByName(property);
                     if (unitTypeByName != null) {
-                        baseUnitA = unitTypeByName.a();
+                        baseUnitA = unitTypeByName.createUnitInstance();
                     } else {
                         throw new MapLoadException("Could not find unit type of:" + property + " at x:" + this.x + ", y:" + this.y);
                     }

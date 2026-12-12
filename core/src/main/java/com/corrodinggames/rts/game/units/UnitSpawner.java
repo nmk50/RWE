@@ -202,7 +202,7 @@ public class UnitSpawner extends LandUnit implements UnitPathPoints {
             z = false;
         }
         if (z) {
-            BaseUnit baseUnitA = unitType.a();
+            BaseUnit baseUnitA = unitType.createUnitInstance();
             baseUnitA.posX = Utility.getDeterministicRandomInt((GameObject) this, 200, ((int) gameEngine.tileMap.getWorldWidth()) - 200, 2 + this.updateCount + this.spawnedCount);
             baseUnitA.posY = Utility.getDeterministicRandomInt((GameObject) this, 200, ((int) gameEngine.tileMap.getWorldHeight()) - 200, 3 + this.updateCount + this.spawnedCount + (this.spawnedCount * 9));
             try {

@@ -293,7 +293,7 @@ public abstract class BaseBuilding extends OrderableUnit {
         if (unitType == null) {
             throw new RuntimeException("type is null");
         }
-        return unitType.a();
+        return unitType.createUnitInstance();
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit

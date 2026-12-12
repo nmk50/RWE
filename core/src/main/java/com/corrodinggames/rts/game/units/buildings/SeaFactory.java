@@ -158,7 +158,7 @@ public class SeaFactory extends FactoryWithQueue {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: N */
     public ArrayList getAvailableActions() {
-        return r().a(getUpgradeLevel());
+        return r().getSpecialActions(getUpgradeLevel());
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

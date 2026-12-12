@@ -17,12 +17,14 @@ public interface UnitType {
     /* JADX INFO: renamed from: w */
     boolean isLocked();
 
-    BaseUnit a();
+    /* JADX INFO: renamed from: a */
+    BaseUnit createUnitInstance();
 
     /* JADX INFO: renamed from: d */
     SelectUnitTypeAction getSelectAction();
 
-    int c();
+    /* JADX INFO: renamed from: c */
+    int getUnitCost();
 
     /* JADX INFO: renamed from: b */
     int getUnitCostAtLevel(int i);
@@ -42,7 +44,8 @@ public interface UnitType {
     /* JADX INFO: renamed from: y */
     boolean hasCreditResourceCost();
 
-    float D();
+    /* JADX INFO: renamed from: D */
+    float getBuildSpeed();
 
     /* JADX INFO: renamed from: g */
     int getTechLevel();
@@ -79,9 +82,11 @@ public interface UnitType {
     /* JADX INFO: renamed from: i */
     String getUnitTypeDescriptionShort();
 
-    void h();
+    /* JADX INFO: renamed from: h */
+    void refreshActions();
 
-    ArrayList<AbstractUnitAction> a(int i);
+    /* JADX INFO: renamed from: a */
+    ArrayList<AbstractUnitAction> getSpecialActions(int i);
 
     /* JADX INFO: renamed from: v */
     String getTypeId();
@@ -89,5 +94,6 @@ public interface UnitType {
     /* JADX INFO: renamed from: x */
     AnimationSet getAnimationSet();
 
-    int a(BaseUnit baseUnit);
+    /* JADX INFO: renamed from: a */
+    int getExtraBuildRange(BaseUnit baseUnit);
 }

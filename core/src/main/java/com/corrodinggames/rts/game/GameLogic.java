@@ -831,7 +831,7 @@ public class GameLogic extends GameEngine {
                                 if (iIntValue == 2) {
                                     for (int i7 = 0; i7 <= 2; i7++) {
                                         if (i7 != 1) {
-                                            BaseUnit baseUnitA = UnitTypeEnum.builder.a();
+                                            BaseUnit baseUnitA = UnitTypeEnum.builder.createUnitInstance();
                                             baseUnitA.setUnitTeam(playerTeamK3);
                                             baseUnitA.posX = (fFloatValue - 50.0f) + (i7 * 50);
                                             baseUnitA.posY = fFloatValue2;
@@ -839,7 +839,7 @@ public class GameLogic extends GameEngine {
                                         }
                                     }
                                     for (int i8 = 0; i8 <= 2; i8++) {
-                                        BaseUnit baseUnitA2 = UnitTypeEnum.heavyTank.a();
+                                        BaseUnit baseUnitA2 = UnitTypeEnum.heavyTank.createUnitInstance();
                                         baseUnitA2.setUnitTeam(playerTeamK3);
                                         baseUnitA2.posX = (fFloatValue - 50.0f) + (i8 * 50);
                                         baseUnitA2.posY = fFloatValue2 + 50.0f;
@@ -851,7 +851,7 @@ public class GameLogic extends GameEngine {
                                         if (unitTypeByName == null) {
                                             NetworkEngine.reportDesync("Could not find: combatEngineer on network.setup.startingUnits==3");
                                         } else {
-                                            BaseUnit baseUnitA3 = unitTypeByName.a();
+                                            BaseUnit baseUnitA3 = unitTypeByName.createUnitInstance();
                                             baseUnitA3.setUnitTeam(playerTeamK3);
                                             baseUnitA3.posX = (fFloatValue - 50.0f) + (i9 * 50);
                                             baseUnitA3.posY = fFloatValue2 + 50.0f;
@@ -863,7 +863,7 @@ public class GameLogic extends GameEngine {
                                     if (unitTypeByName2 == null) {
                                         NetworkEngine.reportDesync("Could not find: experimentalSpider on network.setup.startingUnits==5");
                                     } else {
-                                        BaseUnit baseUnitA4 = unitTypeByName2.a();
+                                        BaseUnit baseUnitA4 = unitTypeByName2.createUnitInstance();
                                         baseUnitA4.setUnitTeam(playerTeamK3);
                                         baseUnitA4.posX = fFloatValue;
                                         baseUnitA4.posY = fFloatValue2;
@@ -877,7 +877,7 @@ public class GameLogic extends GameEngine {
                                     if (customUnitConfigC == null) {
                                         NetworkEngine.reportDesync("Could not find starting unit on startingUnits==" + iIntValue);
                                     } else {
-                                        BaseUnit baseUnitA5 = customUnitConfigC.a();
+                                        BaseUnit baseUnitA5 = customUnitConfigC.createUnitInstance();
                                         baseUnitA5.setUnitTeam(playerTeamK3);
                                         baseUnitA5.posX = fFloatValue;
                                         baseUnitA5.posY = fFloatValue2;

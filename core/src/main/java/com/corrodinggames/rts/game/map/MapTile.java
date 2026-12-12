@@ -158,7 +158,7 @@ public final class MapTile {
                 } else {
                     UnitType unitTypeByName = UnitTypeEnum.getUnitTypeByName(property2);
                     if (unitTypeByName != null) {
-                        missileShip = unitTypeByName.a();
+                        missileShip = unitTypeByName.createUnitInstance();
                     }
                     if (missileShip == null && "scoutShip".equalsIgnoreCase(property2)) {
                         missileShip = new MissileShip(false);

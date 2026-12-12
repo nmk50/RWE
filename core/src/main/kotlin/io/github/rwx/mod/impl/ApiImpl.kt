@@ -94,7 +94,7 @@ class ApiImpl private constructor(
                     "JVM mod ${manifest.id}: native unit factory returned the wrong type for ${definition.id}"
                 }
                 val nativeBuildTargets = (1..3)
-                    .flatMap { techLevel -> nativeType.a(techLevel) }
+                    .flatMap { techLevel -> nativeType.getSpecialActions(techLevel) }
                     .mapNotNull { action -> action.unitType?.getUnitTypeDescriptionShort() }
                     .toSet()
                 val expectedBuildTargets = definition.iniSections.asSequence()

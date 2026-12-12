@@ -303,7 +303,7 @@ public class UnitSpawner {
                             }
 
                             if (var12 < var15.maxSpawnLimit) {
-                                BaseUnit var35 = var32.a();
+                                BaseUnit var35 = var32.createUnitInstance();
                                 if (var15.neutralTeam) {
                                     var24 = PlayerTeam.TEAM_ALL;
                                 }

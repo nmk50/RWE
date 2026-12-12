@@ -131,7 +131,7 @@ public class FactoryQueueManager {
     }
 
     public BaseUnit a(UnitType unitType, float f, boolean z, float f2) {
-        BaseUnit baseUnitA = unitType.a();
+        BaseUnit baseUnitA = unitType.createUnitInstance();
         baseUnitA.posX = this.a.posX;
         baseUnitA.posY = this.a.posY + 5.0f;
         baseUnitA.rotationSpeed = 90.0f + f2;

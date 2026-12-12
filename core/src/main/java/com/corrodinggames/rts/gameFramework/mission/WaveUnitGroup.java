@@ -69,7 +69,7 @@ class WaveUnitGroup {
         }
         for (WaveUnitEntry entry : this.entries) {
             for (int i = 0; i < entry.count; i++) {
-                BaseUnit unit = entry.unitType.a();
+                BaseUnit unit = entry.unitType.createUnitInstance();
                 unit.posX = centerX + Utility.getDeterministicRandomIntInRange(-85, 85, randomIndex);
                 unit.posY = centerY + Utility.getDeterministicRandomIntInRange(-85, 85, randomIndex + 1);
                 unit.rotationSpeed = Utility.getDeterministicRandomIntInRange(

@@ -767,7 +767,7 @@ public class Command {
                             && gameEngine.playerTeam.getUnitCount(false, false) == 0) {
                         ownPlayerHasNoUnits = true;
                     }
-                    BaseUnit spawnedUnit = buildUnitType.a();
+                    BaseUnit spawnedUnit = buildUnitType.createUnitInstance();
                     spawnedUnit.posX = this.unitCommand.getTargetX();
                     spawnedUnit.posY = this.unitCommand.getTargetY();
                     if (this.team != null) {

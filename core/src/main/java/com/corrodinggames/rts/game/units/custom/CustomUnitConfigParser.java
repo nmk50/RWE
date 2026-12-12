@@ -609,7 +609,7 @@ public class CustomUnitConfigParser {
         AbstractUnitAction placeBuildingAction;
         GameEngine gameEngine = GameEngine.getInstance();
         try {
-            unitType.h();
+            unitType.refreshActions();
             if (unitType instanceof CustomUnitConfig) {
                 CustomUnitConfig customUnitConfig = (CustomUnitConfig) unitType;
                 if (customUnitConfig.aiUpgradedFrom != null) {
@@ -639,7 +639,7 @@ public class CustomUnitConfigParser {
                         customUnitTrigger.runOnce = true;
                         boolean z = false;
                         for (int i = customUnitConfig2.techLevel; i <= 3; i++) {
-                            ArrayList arrayListA = unitType.a(i);
+                            ArrayList arrayListA = unitType.getSpecialActions(i);
                             if (customUnitConfig2.isBuildingUnit || customUnitTrigger.enabled) {
                                 placeBuildingAction = new PlaceBuildingAction(customUnitConfig2);
                             } else {
@@ -680,7 +680,7 @@ public class CustomUnitConfigParser {
                 for (CustomActionDef customActionDef : customUnitConfig4.customActionDefs) {
                     if (customActionDef.stringId != null && customActionDef.stringId.equalsIgnoreCase("setRally")) {
                         for (int i2 = 1; i2 <= 3; i2++) {
-                            ArrayList arrayListA2 = unitType.a(i2);
+                            ArrayList arrayListA2 = unitType.getSpecialActions(i2);
                             SetRallyAction setRallyAction = new SetRallyAction();
                             if (customActionDef.pos != -999.0f) {
                                 setRallyAction.sortOrder = customActionDef.pos;
@@ -691,7 +691,7 @@ public class CustomUnitConfigParser {
                         }
                     } else if (customActionDef.stringId != null && customActionDef.stringId.equalsIgnoreCase("reclaim")) {
                         for (int i3 = 1; i3 <= 3; i3++) {
-                            ArrayList arrayListA3 = unitType.a(i3);
+                            ArrayList arrayListA3 = unitType.getSpecialActions(i3);
                             ReclaimTargetAction reclaimTargetAction = new ReclaimTargetAction(true);
                             if (customActionDef.pos != -999.0f) {
                                 reclaimTargetAction.sortOrder = customActionDef.pos;
@@ -701,7 +701,7 @@ public class CustomUnitConfigParser {
                         }
                     } else if (customActionDef.stringId != null && customActionDef.stringId.equalsIgnoreCase("repair")) {
                         for (int i4 = 1; i4 <= 3; i4++) {
-                            ArrayList arrayListA4 = unitType.a(i4);
+                            ArrayList arrayListA4 = unitType.getSpecialActions(i4);
                             RepairTargetAction repairTargetAction = new RepairTargetAction();
                             if (customActionDef.pos != -999.0f) {
                                 repairTargetAction.sortOrder = customActionDef.pos;
@@ -720,7 +720,7 @@ public class CustomUnitConfigParser {
                             throw new ConfigParseException("'Target' required for action:" + customActionDef.getDisplayName());
                         }
                         for (int i5 = 1; i5 <= 3; i5++) {
-                            ArrayList arrayListA5 = unitType.a(i5);
+                            ArrayList arrayListA5 = unitType.getSpecialActions(i5);
                             if (customActionDef.actionType == BuildType.build) {
                                 if (unitTypeByName2.isBuildingUnit() || customActionDef.forceNano) {
                                     customAction = new PlaceBuildingAction(unitTypeByName2, customActionDef.techLevel, null);
@@ -756,7 +756,7 @@ public class CustomUnitConfigParser {
                 CustomUnitConfig customUnitConfig5 = (CustomUnitConfig) unitType;
                 customUnitConfig5.canBuildUnits = false;
                 for (int i6 = 1; i6 <= 3; i6++) {
-                    for (AbstractUnitAction abstractUnitAction : unitType.a(i6)) {
+                    for (AbstractUnitAction abstractUnitAction : unitType.getSpecialActions(i6)) {
                         if (!(abstractUnitAction instanceof CustomAction) && abstractUnitAction.getUnitType() != null) {
                             customUnitConfig5.canBuildUnits = true;
                         }
@@ -769,7 +769,7 @@ public class CustomUnitConfigParser {
             }
             boolean z5 = gameEngine.isInGameOrLobby() && gameEngine.networkEngine.roomSettings.useDisplayedCostAsResourceCost;
             for (int i7 = 1; i7 <= 3; i7++) {
-                for (AbstractUnitAction abstractUnitAction2 : unitType.a(i7)) {
+                for (AbstractUnitAction abstractUnitAction2 : unitType.getSpecialActions(i7)) {
                     if (abstractUnitAction2.unitAction instanceof ActionWithCost) {
                         GameEngine.logErrorColored("=== ChainedActionConfig already on: " + unitType.getUnitTypeDescriptionShort() + " action:" + abstractUnitAction2.getDisplayName());
                         abstractUnitAction2.unitAction = ((ActionWithCost) abstractUnitAction2.unitAction).wrappedAction;

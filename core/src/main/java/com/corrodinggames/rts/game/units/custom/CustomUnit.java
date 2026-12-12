@@ -2238,7 +2238,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: u */
     public int getRepairRange(BaseUnit baseUnit) {
-        int iA = baseUnit.r().a(this);
+        int iA = baseUnit.r().getExtraBuildRange(this);
         if (this.unitConfig.nanoRangeForRepair != -1) {
             if (this.unitConfig.nanoRangeForRepairIsMelee) {
                 int i = (int) (this.unitConfig.nanoRangeForRepair + this.radius);
@@ -2950,9 +2950,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     /* JADX INFO: renamed from: N */
     public ArrayList getAvailableActions() {
         if (this.factoryUnitConfig != null) {
-            return this.factoryUnitConfig.a(getUpgradeLevel());
+            return this.factoryUnitConfig.getSpecialActions(getUpgradeLevel());
         }
-        return this.unitConfig.a(getUpgradeLevel());
+        return this.unitConfig.getSpecialActions(getUpgradeLevel());
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
@@ -3118,7 +3118,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public int v(BaseUnit baseUnit) {
-        int iA = baseUnit.r().a(this);
+        int iA = baseUnit.r().getExtraBuildRange(this);
         if (this.unitConfig.nanoRangeForReclaim != -1) {
             if (this.unitConfig.nanoRangeForReclaimIsMelee) {
                 int i = (int) (this.unitConfig.nanoRangeForReclaim + this.radius);
@@ -3299,7 +3299,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     GameEngine.logColored(getUnitShortName() + ": converting unit: " + abstractUnitAction.getActionIdString());
                 }
                 if (!(unitTypeC instanceof CustomUnitConfig)) {
-                    BaseUnit baseUnitA = unitTypeC.a();
+                    BaseUnit baseUnitA = unitTypeC.createUnitInstance();
                     baseUnitA.posX = this.posX;
                     baseUnitA.posY = this.posY;
                     if (!baseUnitA.bI()) {

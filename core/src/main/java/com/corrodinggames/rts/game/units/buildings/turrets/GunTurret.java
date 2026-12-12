@@ -30,7 +30,7 @@ class GunTurret extends TurretImplementation {
 
     @Override // com.corrodinggames.rts.game.units.buildings.turrets.TurretImplementation
     public int d() {
-        return UnitTypeEnum.turret.c();
+        return UnitTypeEnum.turret.getUnitCost();
     }
 
     @Override // com.corrodinggames.rts.game.units.buildings.turrets.TurretImplementation

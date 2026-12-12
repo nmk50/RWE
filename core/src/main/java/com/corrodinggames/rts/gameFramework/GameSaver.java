@@ -662,7 +662,7 @@ public class GameSaver {
                                         z14 = true;
                                     }
                                 } else {
-                                    effectEmitter = unitTypeEnum.a();
+                                    effectEmitter = unitTypeEnum.createUnitInstance();
                                 }
                             } else if (b == 3) {
                                 String utf2 = gameInputStream.readUTF();
@@ -687,7 +687,7 @@ public class GameSaver {
                                         GameEngine.logColored("replacement not a custom unit:" + unitTypeC.getUnitTypeDescriptionShort());
                                     }
                                 }
-                                effectEmitter = customUnitConfigFindConfigByName.a();
+                                effectEmitter = customUnitConfigFindConfigByName.createUnitInstance();
                             } else if (b == 2) {
                                 byte b2 = gameInputStream.readByte();
                                 if (b2 == 1) {

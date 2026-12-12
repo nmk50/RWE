@@ -28,7 +28,7 @@ class FlamethrowerTurret extends TurretImplementation {
 
     @Override // com.corrodinggames.rts.game.units.buildings.turrets.TurretImplementation
     public int d() {
-        return UnitTypeEnum.turret.c() + TurretFactory.upgradeToFlamethrowerAction.getCostAmount();
+        return UnitTypeEnum.turret.getUnitCost() + TurretFactory.upgradeToFlamethrowerAction.getCostAmount();
     }
 
     @Override // com.corrodinggames.rts.game.units.buildings.turrets.TurretImplementation

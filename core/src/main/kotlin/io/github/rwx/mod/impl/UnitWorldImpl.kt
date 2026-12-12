@@ -138,7 +138,7 @@ private class EngineUnitWorldBackend : UnitWorldBackend {
     override fun spawn(request: UnitSpawnRequest): UnitRuntimeRef? {
         val nativeType = nativeUnits[request.unitId] ?: return null
         val team = PlayerTeam.k(request.teamId) ?: return null
-        val unit = nativeType.a()
+        val unit = nativeType.createUnitInstance()
         unit.posX = request.position.x
         unit.posY = request.position.y
         unit.posZ = request.position.height

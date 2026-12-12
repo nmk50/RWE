@@ -1294,7 +1294,7 @@ public final class CustomUnitConfig implements UnitType {
             if (spawnPointType != null) {
                 if (spawnPointType == SpawnPointType.emptyResourcePools_asNeutral || spawnPointType == SpawnPointType.emptyOrOccupiedResourcePools_asNeutral) {
                     for (Point point : gameEngine.tileMap.unitObjects) {
-                        BaseUnit baseUnitA = customUnitConfig.a();
+                        BaseUnit baseUnitA = customUnitConfig.createUnitInstance();
                         baseUnitA.setUnitTeam(PlayerTeam.TEAM_ALL);
                         gameEngine.tileMap.setCursorTileIndexFromTileIndex(point.worldX, point.worldY);
                         baseUnitA.posX = gameEngine.tileMap.cursorTileX;
@@ -1309,7 +1309,7 @@ public final class CustomUnitConfig implements UnitType {
                     }
                 } else if (spawnPointType == SpawnPointType.mapCenter_asNeutral || spawnPointType == SpawnPointType.mapCenter_eachActiveTeam) {
                     if (spawnPointType == SpawnPointType.mapCenter_asNeutral) {
-                        BaseUnit baseUnitA2 = customUnitConfig.a();
+                        BaseUnit baseUnitA2 = customUnitConfig.createUnitInstance();
                         baseUnitA2.setUnitTeam(PlayerTeam.TEAM_ALL);
                         gameEngine.tileMap.updateCursorTileIndexFromWorldPoint(gameEngine.tileMap.getWorldWidth() / 2.0f, gameEngine.tileMap.getWorldHeight() / 2.0f);
                         baseUnitA2.posX = gameEngine.tileMap.cursorTileX;
@@ -1321,7 +1321,7 @@ public final class CustomUnitConfig implements UnitType {
                     if (spawnPointType == SpawnPointType.mapCenter_eachActiveTeam) {
                         for (PlayerTeam playerTeam : PlayerTeam.getTeams()) {
                             if (playerTeam.getUnitCount(true, false) > 0) {
-                                BaseUnit baseUnitA3 = customUnitConfig.a();
+                                BaseUnit baseUnitA3 = customUnitConfig.createUnitInstance();
                                 baseUnitA3.setUnitTeam(playerTeam);
                                 gameEngine.tileMap.updateCursorTileIndexFromWorldPoint(gameEngine.tileMap.getWorldWidth() / 2.0f, gameEngine.tileMap.getWorldHeight() / 2.0f);
                                 baseUnitA3.posX = gameEngine.tileMap.cursorTileX;
@@ -1337,7 +1337,7 @@ public final class CustomUnitConfig implements UnitType {
                         if (playerTeam2.getUnitCount(true, false) > 0) {
                             PointF pointF = new PointF();
                             GameViewUtils.a(playerTeam2, pointF);
-                            BaseUnit baseUnitA4 = customUnitConfig.a();
+                            BaseUnit baseUnitA4 = customUnitConfig.createUnitInstance();
                             baseUnitA4.setUnitTeam(playerTeam2);
                             gameEngine.tileMap.updateCursorTileIndexFromWorldPoint(pointF.x, pointF.y);
                             baseUnitA4.posX = gameEngine.tileMap.cursorTileX;
@@ -1459,7 +1459,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public BaseUnit a() {
+    public BaseUnit createUnitInstance() {
         return a(false, this);
     }
 
@@ -1469,7 +1469,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public int c() {
+    public int getUnitCost() {
         return this.price.a();
     }
 
@@ -1494,7 +1494,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public float D() {
+    public float getBuildSpeed() {
         return this.buildSpeed;
     }
 
@@ -1543,7 +1543,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public void h() {
+    public void refreshActions() {
         this.actionIdCache = null;
         this.specialActionLists = new UnitContainer[3];
         for (int i = 1; i <= 3; i++) {
@@ -1580,7 +1580,7 @@ public final class CustomUnitConfig implements UnitType {
 
     @Override // com.corrodinggames.rts.game.units.UnitType
     public int getUnitCostAtLevel(int i) {
-        return c();
+        return getUnitCost();
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
@@ -1794,7 +1794,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public ArrayList<AbstractUnitAction> a(int i) {
+    public ArrayList<AbstractUnitAction> getSpecialActions(int i) {
         if (this.specialActionLists == null) {
             GameEngine gameEngine = GameEngine.getInstance();
             throw new RuntimeException("specialActionLists==null for:" + this.name + " t:" + i + " networked:" + gameEngine.isNetworkConnected() + " replay:" + gameEngine.replayEngine.j() + " sandbox:" + gameEngine.isGameStarted + " active: " + activeConfigs.contains(this));
@@ -1818,7 +1818,7 @@ public final class CustomUnitConfig implements UnitType {
 
     /* JADX INFO: renamed from: r */
     public void rebuildActionIdCache() {
-        ArrayList arrayListA = a(this.techLevel);
+        ArrayList arrayListA = getSpecialActions(this.techLevel);
         if (arrayListA.size() > 4) {
             this.actionIdCache = new HashMap();
             int size = arrayListA.size();
@@ -1849,7 +1849,7 @@ public final class CustomUnitConfig implements UnitType {
         if (this.actionIdCache != null) {
             return (AbstractUnitAction) this.actionIdCache.get(actionId);
         }
-        ArrayList arrayListA = a(this.techLevel);
+        ArrayList arrayListA = getSpecialActions(this.techLevel);
         int size = arrayListA.size();
         for (int i = 0; i < size; i++) {
             AbstractUnitAction abstractUnitAction = (AbstractUnitAction) arrayListA.get(i);
@@ -1914,7 +1914,7 @@ public final class CustomUnitConfig implements UnitType {
 
     /* JADX INFO: renamed from: h */
     public AbstractUnitAction findCustomActionByDisplayName(String str) {
-        for (AbstractUnitAction abstractUnitAction : a(this.techLevel)) {
+        for (AbstractUnitAction abstractUnitAction : getSpecialActions(this.techLevel)) {
             if (abstractUnitAction instanceof CustomAction) {
                 CustomAction customAction = (CustomAction) abstractUnitAction;
                 if (customAction.actionDef.displayName.equalsIgnoreCase(str)) {
@@ -2000,7 +2000,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public int a(BaseUnit baseUnit) {
+    public int getExtraBuildRange(BaseUnit baseUnit) {
         int i = 0;
         if (this.extraBuildRangeWhenBuildingThis > 0.0f) {
             return (int) this.extraBuildRangeWhenBuildingThis;

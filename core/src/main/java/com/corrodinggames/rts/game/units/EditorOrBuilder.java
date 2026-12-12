@@ -2878,7 +2878,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                             i3++;
                             UnitType unitTypeR = baseUnit2.r();
                             for (int i4 = -25; i4 < 25; i4++) {
-                                BaseUnit baseUnitA = unitTypeR.a();
+                                BaseUnit baseUnitA = unitTypeR.createUnitInstance();
                                 baseUnitA.posX = baseUnit2.posX + (i4 * 0.5f) + 1.0f;
                                 baseUnitA.posY = baseUnit2.posY + (i4 * 0.5f) + 1.0f;
                                 baseUnitA.setUnitTeam(baseUnit2.team);
