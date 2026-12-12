@@ -654,7 +654,7 @@ public class CustomUnitConfigParser {
                                     z2 = true;
                                 }
                                 if (!z2) {
-                                    placeBuildingAction.unitAction = ConfigurableCustomAction.a(customUnitTrigger);
+                                    placeBuildingAction.unitAction = ConfigurableCustomAction.fromTrigger(customUnitTrigger);
                                 } else if (!z) {
                                     z = true;
                                     customUnitConfig2.logWarningToMod("builtFrom isLocked currently cannot be used when targeting old-style unit:" + unitType.getUnitTypeDescriptionShort());
@@ -724,10 +724,10 @@ public class CustomUnitConfigParser {
                             if (customActionDef.actionType == BuildType.build) {
                                 if (unitTypeByName2.isBuildingUnit() || customActionDef.forceNano) {
                                     customAction = new PlaceBuildingAction(unitTypeByName2, customActionDef.techLevel, null);
-                                    customAction.unitAction = ConfigurableCustomAction.a(customActionDef);
+                                    customAction.unitAction = ConfigurableCustomAction.fromActionDef(customActionDef);
                                 } else {
                                     customAction = new QueueUnitAction(unitTypeByName2);
-                                    customAction.unitAction = ConfigurableCustomAction.a(customActionDef);
+                                    customAction.unitAction = ConfigurableCustomAction.fromActionDef(customActionDef);
                                 }
                             } else if (customActionDef.actionType == BuildType.convert) {
                                 customAction = new CustomAction(customActionDef, CustomUnitConfig.a(unitTypeByName2));

@@ -6,6 +6,7 @@ import com.corrodinggames.rts.game.units.custom.price.UnitPrice;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.b */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/b.class */
+/** 带费用的动作接口。 */
 public class ActionWithCost extends UnitAction {
 
     /* JADX INFO: renamed from: b */

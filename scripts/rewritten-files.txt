@@ -88,3 +88,9 @@ core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/UnitSe
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/ResourceUnitSearchCallback.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/UnitStatsAction.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/WaypointAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/LogicAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/ConfigurableCustomAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/CustomAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/ActionWithCost.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/BuildType.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/ActionType.java

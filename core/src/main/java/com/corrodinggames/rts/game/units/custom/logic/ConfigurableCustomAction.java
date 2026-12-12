@@ -12,6 +12,7 @@ import com.corrodinggames.rts.gameFramework.ui.LagHidingManager;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.c */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/c.class */
+/** 带逻辑条件的界面动作：高亮、锁定、图标、是否可用和费用。 */
 public class ConfigurableCustomAction extends UnitAction {
 
     /* JADX INFO: renamed from: b */
@@ -50,7 +51,8 @@ public class ConfigurableCustomAction extends UnitAction {
     /* JADX INFO: renamed from: m */
     public UnitPrice resourceCost;
 
-    public static UnitAction a(CustomActionDef customActionDef) {
+    /** 从动作配置构造界面动作；没有条件时返回共享的空动作。 */
+    public static UnitAction fromActionDef(CustomActionDef customActionDef) {
         boolean z = false;
         if (customActionDef.isLocked != null && customActionDef.isLocked != LogicBoolean.falseBoolean) {
             z = true;
@@ -92,7 +94,8 @@ public class ConfigurableCustomAction extends UnitAction {
         return configurableCustomAction;
     }
 
-    public static UnitAction a(CustomUnitTrigger customUnitTrigger) {
+    /** 从触发配置构造界面动作。 */
+    public static UnitAction fromTrigger(CustomUnitTrigger customUnitTrigger) {
         boolean z = false;
         if (customUnitTrigger.logicCondition != null && customUnitTrigger.logicCondition != LogicBoolean.falseBoolean) {
             z = true;

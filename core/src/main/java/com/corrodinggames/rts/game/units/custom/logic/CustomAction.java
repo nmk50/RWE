@@ -18,6 +18,7 @@ import com.corrodinggames.rts.gameFramework.ui.LagHidingManager;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.g */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/g.class */
+/** 自定义单位的一次动作，读取 CustomActionDef 并回答界面与 AI 的查询。 */
 public class CustomAction extends PopupQueueAction {
     public CustomActionDef actionDef;
     public UnitTypeReference unitTypeReference;
@@ -114,13 +115,14 @@ public class CustomAction extends PopupQueueAction {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: g */
     public boolean isNotAvailable(BaseUnit baseUnit) {
-        if (a(baseUnit, -1)) {
+        if (isLocked(baseUnit, -1)) {
             return true;
         }
         return super.isNotAvailable(baseUnit);
     }
 
-    public boolean a(BaseUnit baseUnit, int i) {
+    /** 按类别检查锁定条件：1 = 高亮，2 = 颜色，3 = 图标，-1 = 全部。 */
+    public boolean isLocked(BaseUnit baseUnit, int i) {
         if (this.actionDef.isLocked != null && (i == -1 || i == 1)) {
             if (!(baseUnit instanceof CustomUnit)) {
                 GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.r().getUnitTypeDescriptionShort() + " is not a custom unit");
@@ -158,13 +160,13 @@ public class CustomAction extends PopupQueueAction {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: j */
     public String getIcon(BaseUnit baseUnit) {
-        if (a(baseUnit, 1) && this.actionDef.isLockedMessage != null) {
+        if (isLocked(baseUnit, 1) && this.actionDef.isLockedMessage != null) {
             return this.actionDef.isLockedMessage.b(baseUnit);
         }
-        if (a(baseUnit, 2) && this.actionDef.isLockedAltMessage != null) {
+        if (isLocked(baseUnit, 2) && this.actionDef.isLockedAltMessage != null) {
             return this.actionDef.isLockedAltMessage.b(baseUnit);
         }
-        if (a(baseUnit, 3) && this.actionDef.isLockedAlt2Message != null) {
+        if (isLocked(baseUnit, 3) && this.actionDef.isLockedAlt2Message != null) {
             return this.actionDef.isLockedAlt2Message.b(baseUnit);
         }
         return super.getIcon(baseUnit);
