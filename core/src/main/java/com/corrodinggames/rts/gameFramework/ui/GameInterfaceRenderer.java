@@ -2226,8 +2226,8 @@ public class GameInterfaceRenderer extends Serializable {
         }
         if (baseUnit instanceof OrderableUnit) {
             OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
-            if (orderableUnit.bd() != 0.0f && !z3) {
-                str2 = str2 + "Energy: " + Utility.padString(baseUnit.currentEnergy) + "/" + Utility.padString(orderableUnit.bd()) + str;
+            if (orderableUnit.getMaxEnergy() != 0.0f && !z3) {
+                str2 = str2 + "Energy: " + Utility.padString(baseUnit.currentEnergy) + "/" + Utility.padString(orderableUnit.getMaxEnergy()) + str;
             }
             float moveSpeed = orderableUnit.getMoveSpeed();
             if (!orderableUnit.canExecuteMovementCommands()) {

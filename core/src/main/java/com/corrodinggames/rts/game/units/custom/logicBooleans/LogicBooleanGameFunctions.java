@@ -871,7 +871,7 @@ public class LogicBooleanGameFunctions {
 
         @Override // com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean.AbstractNumberBoolean
         public float getMaxValue(OrderableUnit orderableUnit) {
-            return orderableUnit.bd();
+            return orderableUnit.getMaxEnergy();
         }
     }
 
@@ -889,7 +889,7 @@ public class LogicBooleanGameFunctions {
 
         @Override // com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean.AbstractNumberBoolean
         public float getMaxValue(OrderableUnit orderableUnit) {
-            return orderableUnit.bd();
+            return orderableUnit.getMaxEnergy();
         }
     }
 
@@ -974,7 +974,7 @@ public class LogicBooleanGameFunctions {
 
         @Override // com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean.AbstractNumberBoolean
         public float getValue(OrderableUnit orderableUnit) {
-            return orderableUnit.bd();
+            return orderableUnit.getMaxEnergy();
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean.AbstractNumberBoolean

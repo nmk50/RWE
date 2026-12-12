@@ -2778,7 +2778,7 @@ public abstract class OrderableUnit extends UnitBase {
             this.isSecondaryRecharging = true;
         }
         if (this.isSecondaryRecharging) {
-            if (this.currentEnergy < ((double) bd()) * 0.6d || (f < 40000.0f && this.currentEnergy < bd())) {
+            if (this.currentEnergy < ((double) getMaxEnergy()) * 0.6d || (f < 40000.0f && this.currentEnergy < getMaxEnergy())) {
                 this.pathTargetX += Utility.fastCos(this.navigationAngle + 180.0f) * 600.0f;
                 this.pathTargetY += Utility.fastSin(this.navigationAngle + 180.0f) * 600.0f;
             } else {
@@ -4677,7 +4677,7 @@ public abstract class OrderableUnit extends UnitBase {
     public boolean isRenderAntiAliasEnabled() {
         GameEngine gameEngine = GameEngine.getInstance();
         boolean z = gameEngine.settingsEngine.renderAntiAlias;
-        if (!dk()) {
+        if (!isImageSmoothingWhenZoomedIn()) {
             z = false;
             if (gameEngine.zoom < 1.0f) {
                 z = true;
@@ -4999,7 +4999,7 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public float bd() {
+    public float getMaxEnergy() {
         return 0.0f;
     }
 

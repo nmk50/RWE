@@ -391,7 +391,7 @@ public class LaserDefense extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public float bd() {
+    public float getMaxEnergy() {
         return 1.0f;
     }
 

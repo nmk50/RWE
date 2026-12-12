@@ -1581,7 +1581,7 @@ public class MissionEngine extends Serializable {
 
         for (int var5 = BaseUnit.bE.size(); var4 < var5; var4++) {
             BaseUnit var6 = var3[var4];
-            if (var6.team == PlayerTeam.TEAM_ALL && var6 instanceof OrderableUnit && var6.isAlive() && !var6.o()) {
+            if (var6.team == PlayerTeam.TEAM_ALL && var6 instanceof OrderableUnit && var6.isAlive() && !var6.isStayNeutral()) {
                 int var7 = 0;
 
                 for (int var8 = BaseUnit.bE.size(); var7 < var8; var7++) {

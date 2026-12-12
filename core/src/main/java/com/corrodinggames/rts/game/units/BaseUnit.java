@@ -1478,7 +1478,7 @@ public abstract class BaseUnit extends SizedObject {
         }
         if (this.isSelected || z) {
             GameEngine gameEngine = GameEngine.getInstance();
-            if (dp()) {
+            if (isShowSelectionIndicator()) {
                 float f2 = this.posX - gameEngine.viewpointXSnapped;
                 float f3 = (this.posY - gameEngine.viewpointYSnapped) - this.posZ;
                 PlayerTeam playerTeam = gameEngine.playerTeam;
@@ -2338,11 +2338,12 @@ public abstract class BaseUnit extends SizedObject {
         return dE;
     }
 
-    public boolean o() {
+    /* JADX INFO: renamed from: o */
+    public boolean isStayNeutral() {
         return false;
     }
 
-    public boolean p() {
+    public boolean isCreateNeutral() {
         return false;
     }
 
@@ -2352,7 +2353,7 @@ public abstract class BaseUnit extends SizedObject {
     }
 
     public void f(PlayerTeam playerTeam) {
-        if (p()) {
+        if (isCreateNeutral()) {
             setUnitTeam(PlayerTeam.TEAM_ALL);
         } else {
             setUnitTeam(playerTeam);
@@ -2593,7 +2594,8 @@ public abstract class BaseUnit extends SizedObject {
         return null;
     }
 
-    public float bd() {
+    /* JADX INFO: renamed from: bd */
+    public float getMaxEnergy() {
         return 0.0f;
     }
 
@@ -2605,7 +2607,7 @@ public abstract class BaseUnit extends SizedObject {
     public void restoreBorrowedResources() {
     }
 
-    public boolean dk() {
+    public boolean isImageSmoothingWhenZoomedIn() {
         return false;
     }
 
@@ -2680,7 +2682,8 @@ public abstract class BaseUnit extends SizedObject {
         return this.radius;
     }
 
-    public boolean dp() {
+    /* JADX INFO: renamed from: dp */
+    public boolean isShowSelectionIndicator() {
         return true;
     }
 

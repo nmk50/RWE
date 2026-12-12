@@ -3789,12 +3789,12 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean o() {
+    public boolean isStayNeutral() {
         return this.unitConfig.stayNeutral;
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean p() {
+    public boolean isCreateNeutral() {
         return this.unitConfig.createNeutral;
     }
 
@@ -3878,7 +3878,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public float bd() {
+    public float getMaxEnergy() {
         return this.y.maxEnergy;
     }
 
@@ -4837,7 +4837,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean dk() {
+    public boolean isImageSmoothingWhenZoomedIn() {
         return this.unitConfig.imageSmoothingWhenZoomedIn;
     }
 
@@ -4943,7 +4943,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean dp() {
+    public boolean isShowSelectionIndicator() {
         return this.unitConfig.showSelectionIndicator;
     }
 

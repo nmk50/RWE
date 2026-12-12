@@ -139,12 +139,12 @@ public class CrystalResource extends BaseBuilding {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean o() {
+    public boolean isStayNeutral() {
         return true;
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean p() {
+    public boolean isCreateNeutral() {
         return true;
     }
 

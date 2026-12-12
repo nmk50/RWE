@@ -373,7 +373,7 @@ public abstract class BaseBuilding extends OrderableUnit {
         }
         // 阶段 3：抗锯齿开关（缩放小于 1 时强制开启）。
         boolean antiAlias = gameEngine.settingsEngine.renderAntiAlias;
-        if (!dk()) {
+        if (!isImageSmoothingWhenZoomedIn()) {
             antiAlias = false;
             if (gameEngine.zoom < 1.0f) {
                 antiAlias = true;

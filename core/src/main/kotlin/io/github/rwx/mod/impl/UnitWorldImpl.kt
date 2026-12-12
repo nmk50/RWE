@@ -199,7 +199,7 @@ private class EngineUnitWorldBackend : UnitWorldBackend {
             shield = shield,
             maxShield = unitEnergyMax,
             energy = currentEnergy,
-            maxEnergy = orderableUnit?.bd() ?: 0f,
+            maxEnergy = orderableUnit?.getMaxEnergy() ?: 0f,
             armor = (this as? CustomUnit)?.y?.armour ?: unitArmor,
             constructionProgress = buildProgress,
             radius = radius,

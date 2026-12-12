@@ -426,8 +426,8 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (baseUnit.currentEnergy < 0.0f) {
             baseUnit.currentEnergy = 0.0f;
         }
-        if (baseUnit.currentEnergy > baseUnit.bd()) {
-            baseUnit.currentEnergy = baseUnit.bd();
+        if (baseUnit.currentEnergy > baseUnit.getMaxEnergy()) {
+            baseUnit.currentEnergy = baseUnit.getMaxEnergy();
         }
         if (baseUnit.shield < 0.0f) {
             baseUnit.shield = 0.0f;
