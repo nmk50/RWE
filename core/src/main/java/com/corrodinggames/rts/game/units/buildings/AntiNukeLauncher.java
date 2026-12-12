@@ -388,8 +388,8 @@ public class AntiNukeLauncher extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.BaseUnit
-    public float bV() {
-        return super.bV();
+    public float getBuildProgressBar() {
+        return super.getBuildProgressBar();
     }
 
     /* JADX INFO: renamed from: M */

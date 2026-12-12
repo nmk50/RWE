@@ -767,11 +767,11 @@ public class TurretFactory extends FactoryWithQueue {
      */
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.BaseUnit
-    public float bV() {
+    public float getBuildProgressBar() {
         if (this.movementLevels[0].rotation > 0.0f && this.turretImplementation.isSameType(ARTILLERY_TURRET_TYPE)) {
             return 1.0f - (this.movementLevels[0].rotation / b(0));
         }
-        return super.bV();
+        return super.getBuildProgressBar();
     }
 
     /** 炮塔是否能攻击地面单位。 */

@@ -329,8 +329,8 @@ public class NukeLauncher extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.BaseUnit
-    public float bV() {
-        return super.bV();
+    public float getBuildProgressBar() {
+        return super.getBuildProgressBar();
     }
 
     public void a(float f, float f2) {

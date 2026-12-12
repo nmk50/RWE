@@ -142,11 +142,11 @@ public abstract class FactoryWithQueue extends BaseBuilding implements FactoryQu
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public float bV() {
+    public float getBuildProgressBar() {
         if (isAlive() && !this.queueManager.a()) {
             return this.queueManager.e;
         }
-        return super.bV();
+        return super.getBuildProgressBar();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

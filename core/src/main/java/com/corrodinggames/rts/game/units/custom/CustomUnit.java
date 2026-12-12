@@ -3503,11 +3503,11 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public float bV() {
+    public float getBuildProgressBar() {
         if (isAlive() && !this.factoryQueueManager.a() && this.unitConfig.showQueueBar) {
             return this.factoryQueueManager.e;
         }
-        return super.bV();
+        return super.getBuildProgressBar();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

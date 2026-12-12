@@ -1631,7 +1631,7 @@ public class GameInterfaceRenderer extends Serializable {
                         UnitTypeEnum.drawUnit(as, float3, float2, 0.0f, 0.0f, baseUnit.team, float4, float5, false, false, unitCommand.getQueueSize(), showingNotEnoughResources);
                         if (showingNotEnoughResources != null) {
                             final float n28 = showingNotEnoughResources.x();
-                            final float bv = showingNotEnoughResources.bV();
+                            final float bv = showingNotEnoughResources.getBuildProgressBar();
                             if (bv != -1.0f && unitCommand.shouldShowUnitProgressBar(baseUnit)) {
                                 final int n29 = 120;
                                 final int n30 = Utility.packArgb(200, 0, 0, 150);

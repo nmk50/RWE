@@ -1186,7 +1186,7 @@ public abstract class BaseUnit extends SizedObject {
     }
 
     /** 建造进度；父单位尚未建成时返回 -1（不显示子单位进度条）。 */
-    public float bV() {
+    public float getBuildProgressBar() {
         if (this.buildProgress >= 1.0f) {
             return -1.0f;
         }
@@ -1233,7 +1233,7 @@ public abstract class BaseUnit extends SizedObject {
         }
         boolean z2 = false;
         int transportedUnitsWeight = getTransportedUnitsWeight();
-        if (bV() >= 0.0f) {
+        if (getBuildProgressBar() >= 0.0f) {
             z2 = true;
         }
         if (getSecondaryBarProgress() >= 0.0f) {
@@ -1350,9 +1350,9 @@ public abstract class BaseUnit extends SizedObject {
             f8 += 2;
             i = 4;
         }
-        if (bV() >= 0.0f) {
+        if (getBuildProgressBar() >= 0.0f) {
             int i5 = i + 1;
-            dr.a(f4 - f3, f5 + f6 + i5 + f8, (f4 - f3) + (f7 * bV()), f5 + f6 + i5 + i + f8);
+            dr.a(f4 - f3, f5 + f6 + i5 + f8, (f4 - f3) + (f7 * getBuildProgressBar()), f5 + f6 + i5 + i + f8);
             gameEngine.renderGraphicsEngine.a(dr, GameViewUtils.a(200, 0, 0, 150, Paint.Style.FILL));
             dr.a(f4 - f3, f5 + f6 + i5 + f8, (f4 - f3) + f7, f5 + f6 + i5 + i + f8);
             gameEngine.renderGraphicsEngine.a(dr, GameViewUtils.a(120, 0, 0, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE, Paint.Style.STROKE));
