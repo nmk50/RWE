@@ -290,7 +290,8 @@ public class CustomActionDef {
     /* JADX INFO: renamed from: aN */
     public com.corrodinggames.rts.game.units.custom.logic.ActionType aiUse = com.corrodinggames.rts.game.units.custom.logic.ActionType.auto;
 
-    public String a() {
+    /** 返回显示名：有本地化文本时用文本，否则用配置的 displayName。 */
+    public String getDisplayName() {
         if (this.text != null) {
             return this.text.b();
         }

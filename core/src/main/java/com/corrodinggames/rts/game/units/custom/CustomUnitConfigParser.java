@@ -717,7 +717,7 @@ public class CustomUnitConfigParser {
                                 throw new ConfigParseException("Could not find canBuild target:" + customActionDef.stringId);
                             }
                         } else if (customActionDef.actionType != BuildType.convert) {
-                            throw new ConfigParseException("'Target' required for action:" + customActionDef.a());
+                            throw new ConfigParseException("'Target' required for action:" + customActionDef.getDisplayName());
                         }
                         for (int i5 = 1; i5 <= 3; i5++) {
                             ArrayList arrayListA5 = unitType.a(i5);

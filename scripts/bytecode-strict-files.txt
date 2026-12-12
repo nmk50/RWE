@@ -9,3 +9,4 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/utility/GameObjectArrayL
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicString.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/MapTrigger.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/MissionEngine.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/CustomActionDef.java
