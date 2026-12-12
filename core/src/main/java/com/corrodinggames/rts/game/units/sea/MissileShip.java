@@ -167,7 +167,7 @@ public class MissileShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float bc() {
+    public float getReverseSpeedPercentage() {
         return 1.0f;
     }
 

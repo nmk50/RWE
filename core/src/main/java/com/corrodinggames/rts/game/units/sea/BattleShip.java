@@ -167,13 +167,13 @@ public class BattleShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float bc() {
+    public float getReverseSpeedPercentage() {
         return 1.0f;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float C(int i) {
-        if (this.isRotating && bc() > 0.95d) {
+    public float getTurretRestAngle(int i) {
+        if (this.isRotating && getReverseSpeedPercentage() > 0.95d) {
             if (i == 0) {
                 return this.rotationSpeed + 140.0f;
             }
@@ -248,9 +248,9 @@ public class BattleShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF G(int i) {
+    public PointF getTurretMuzzlePosition(int i) {
         float f;
-        PointF pointFG = super.G(i);
+        PointF pointFG = super.getTurretMuzzlePosition(i);
         float f2 = pointFG.x;
         float f3 = pointFG.y;
         if (i == 0) {
@@ -279,17 +279,17 @@ public class BattleShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float H(int i) {
+    public float getTurretRecoilDistance(int i) {
         return -2.0f;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float I(int i) {
+    public float getTurretRecoilInTime(int i) {
         return 4.0f;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float J(int i) {
+    public float getTurretRecoilOutTime(int i) {
         return 12.0f;
     }
 }

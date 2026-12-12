@@ -159,7 +159,7 @@ public class MammothTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float bc() {
+    public float getReverseSpeedPercentage() {
         return 1.0f;
     }
 

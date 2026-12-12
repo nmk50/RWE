@@ -224,7 +224,7 @@ public class RepairBay extends BaseBuilding implements UnitPathPoints {
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public PointF E(int i) {
-        PointF pointFG = G(i);
+        PointF pointFG = getTurretMuzzlePosition(i);
         tempPointF2.a(pointFG.x + 0.0f, pointFG.y - 33.0f);
         return tempPointF2;
     }

@@ -269,7 +269,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float bc() {
+    public float getReverseSpeedPercentage() {
         return 1.0f;
     }
 
@@ -355,7 +355,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF G(int i) {
+    public PointF getTurretMuzzlePosition(int i) {
         tempPointF3.a(this.posX, this.posY);
         return tempPointF3;
     }

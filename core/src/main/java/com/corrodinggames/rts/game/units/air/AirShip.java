@@ -162,7 +162,7 @@ public class AirShip extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean bm() {
+    public boolean isTurretRotateWithBody() {
         return false;
     }
 

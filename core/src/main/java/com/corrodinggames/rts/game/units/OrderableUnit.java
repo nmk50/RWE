@@ -929,7 +929,7 @@ public abstract class OrderableUnit extends UnitBase {
                 movement.velocityY = Utility.moveTowardsZero(movement.velocityY, delta);
                 continue;
             }
-            float restAngle = C(level);
+            float restAngle = getTurretRestAngle(level);
             if (b(level, delta) && movement.targetX != restAngle) {
                 if (Utility.abs(Utility.rotateTowardsAngle(movement.targetX, restAngle, 360.0f)) < 0.5f) {
                     movement.velocityY = 20.0f;
@@ -1343,7 +1343,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (turretIndex == -1) {
             turretIndex = 0;
         }
-        PointF turretPosition = G(turretIndex);
+        PointF turretPosition = getTurretMuzzlePosition(turretIndex);
         float targetAngle = Utility.getAngleBetweenPoints(
                 turretPosition.x, turretPosition.y, targetWorldX, targetWorldY);
         this.movementLevels[turretIndex].a(70);
@@ -1355,7 +1355,7 @@ public abstract class OrderableUnit extends UnitBase {
     public float faceTowardPosition(float turnDelta, float targetAngle) {
         boolean stopWhenAligned = false;
         boolean allowReverse = false;
-        if (this.isRotating && bb()) {
+        if (this.isRotating && canReverse()) {
             stopWhenAligned = true;
             allowReverse = true;
         }
@@ -1444,7 +1444,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (this.rotationSpeed < -180.0f) {
             this.rotationSpeed += 360.0f;
         }
-        if (bm()) {
+        if (isTurretRotateWithBody()) {
             int techLevel = getTechLevel();
             for (int level = 0; level < techLevel; level++) {
                 UnitMovementData movement = this.movementLevels[level];
@@ -1464,7 +1464,7 @@ public abstract class OrderableUnit extends UnitBase {
     public void setTurretBaseAngle(float baseAngle) {
         int techLevel = getTechLevel();
         for (int level = 0; level < techLevel; level++) {
-            this.movementLevels[level].targetX = baseAngle + B(level);
+            this.movementLevels[level].targetX = baseAngle + getTurretIdleDirectionOffset(level);
         }
     }
 
@@ -3101,7 +3101,7 @@ public abstract class OrderableUnit extends UnitBase {
             float bearingToSteerPoint = Utility.getAngleBetweenPoints(this.posX, this.posY, steerX, ((steerY - this.posY) * getMoveYAxisScalingInverse()) + this.posY);
             // 编队越紧密（bc() 越大），允许的转向越激进。
             boolean sharpFormationTurn = false;
-            float formationFactor = bc();
+            float formationFactor = getReverseSpeedPercentage();
             if (formationFactor > 0.95f) {
                 sharpFormationTurn = true;
             } else if (formationFactor > 0.87d) {
@@ -3249,7 +3249,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
         // 阶段 9：把油门写入 rotation（倒车取负，冰冻时归零）。
         if (this.isRotating && !isIgnoreMoveOrders()) {
-            throttle = (-throttle) * bc();
+            throttle = (-throttle) * getReverseSpeedPercentage();
         }
         if (this.bodyMovementFreezeTimer > 0.0f) {
             throttle = 0.0f;
@@ -3402,7 +3402,7 @@ public abstract class OrderableUnit extends UnitBase {
             // 阶段 2：冷却期间炮塔回正；归零后才允许重新索敌。
             this.turretRotation = Utility.moveTowardsZero(this.turretRotation, f);
             this.targetTurretRotation = Utility.moveTowardsZero(this.targetTurretRotation, f);
-            if ((this.attackTarget == null || targetOutOfRange) && this.turretRotation == 0.0f && bf()) {
+            if ((this.attackTarget == null || targetOutOfRange) && this.turretRotation == 0.0f && isPassiveTargetingEnabled()) {
                 // 用单位坐标做抖动，错开同屏单位的索敌帧。
                 this.turretRotation = 20.0f + (this.posX % 5.0f) + (this.posY % 5.0f);
                 queryNearbyCollisionUnits(gameEngine, f, getTargetSearchRange(false));
@@ -3433,7 +3433,7 @@ public abstract class OrderableUnit extends UnitBase {
                             } else if (!a(level, turretTarget, false, !isPrimaryTarget)) {
                                 movement.targetUnit = null;
                             } else {
-                                PointF turretOrigin = G(level);
+                                PointF turretOrigin = getTurretMuzzlePosition(level);
                                 PointF targetPoint = getShadowOffsetForLevel(level);
                                 targetPoint.x += turretTarget.posX;
                                 targetPoint.y += turretTarget.posY;
@@ -4502,7 +4502,7 @@ public abstract class OrderableUnit extends UnitBase {
         tileMap.setCursorTileIndexFromWorldPoint(this.posX, this.posY);
         // 阶段 1：写入起点、转向速度、终点与寻路参数。
         boolean useRotation = false;
-        if (bb() || this.isRotating) {
+        if (canReverse() || this.isRotating) {
             useRotation = true;
         }
         path.a(getMovementType(), (short) tileMap.cursorTileX, (short) tileMap.cursorTileY, Float.valueOf(this.rotationSpeed), useRotation);
@@ -4992,11 +4992,11 @@ public abstract class OrderableUnit extends UnitBase {
         return 1.0f;
     }
 
-    public boolean bb() {
-        return bc() > 0.95f;
+    public boolean canReverse() {
+        return getReverseSpeedPercentage() > 0.95f;
     }
 
-    public float bc() {
+    public float getReverseSpeedPercentage() {
         return 0.6f;
     }
 
@@ -5009,11 +5009,11 @@ public abstract class OrderableUnit extends UnitBase {
         return UnitBehaviorType.normal;
     }
 
-    public boolean bf() {
+    public boolean isPassiveTargetingEnabled() {
         return true;
     }
 
-    public boolean bg() {
+    public boolean joinsGroupFormations() {
         return true;
     }
 
@@ -5054,7 +5054,7 @@ public abstract class OrderableUnit extends UnitBase {
         return 1;
     }
 
-    public boolean bm() {
+    public boolean isTurretRotateWithBody() {
         return true;
     }
 
@@ -5067,16 +5067,16 @@ public abstract class OrderableUnit extends UnitBase {
         return 99999.0f;
     }
 
-    public float A(int i) {
+    public float getTurretMinRangeSquared(int i) {
         return -1.0f;
     }
 
-    public float B(int i) {
+    public float getTurretIdleDirectionOffset(int i) {
         return 0.0f;
     }
 
-    public float C(int i) {
-        if (this.isRotating && bb()) {
+    public float getTurretRestAngle(int i) {
+        if (this.isRotating && canReverse()) {
             return this.rotationSpeed + 180.0f;
         }
         return this.rotationSpeed;
@@ -5105,27 +5105,27 @@ public abstract class OrderableUnit extends UnitBase {
         float muzzleDistance = getTurretBarrelY(turretIndex);
         // 忽略移动命令的单位（建筑/开火中）用当前车体朝向，否则用炮塔目标角。
         float facingAngle = isFixedFiring() ? this.rotationSpeed : movement.targetX;
-        PointF turretOrigin = G(turretIndex);
+        PointF turretOrigin = getTurretMuzzlePosition(turretIndex);
         tempPointF2.a(turretOrigin.x + (Utility.fastCos(facingAngle) * muzzleDistance), turretOrigin.y + (Utility.fastSin(facingAngle) * muzzleDistance));
         return tempPointF2;
     }
 
 
     public Vector3D F(int i) {
-        bi.a(G(i));
+        bi.a(getTurretMuzzlePosition(i));
         bi.z = 0.0f;
         return bi;
     }
 
-    public PointF G(int turretIndex) {
+    public PointF getTurretMuzzlePosition(int turretIndex) {
         UnitMovementData movement = this.movementLevels[turretIndex];
         float turretX = this.posX;
         float turretY = this.posY;
-        float recoilDistance = H(turretIndex);
+        float recoilDistance = getTurretRecoilDistance(turretIndex);
         // 后坐力偏移按 I（后坐时间）/ J（回落时间）做梯形插值。
         if (movement.rotation != 0.0f && recoilDistance != 0.0f) {
-            float recoilInTime = I(turretIndex);
-            float recoilOutTime = J(turretIndex);
+            float recoilInTime = getTurretRecoilInTime(turretIndex);
+            float recoilOutTime = getTurretRecoilOutTime(turretIndex);
             float recoilOffset = 0.0f;
             float recoilProgress = getAttackDelay(turretIndex) - movement.rotation;
             if (recoilProgress < recoilInTime) {
@@ -5143,15 +5143,15 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
 
-    public float H(int i) {
+    public float getTurretRecoilDistance(int i) {
         return 0.0f;
     }
 
-    public float I(int i) {
+    public float getTurretRecoilInTime(int i) {
         return 4.0f;
     }
 
-    public float J(int i) {
+    public float getTurretRecoilOutTime(int i) {
         return 6.0f;
     }
 

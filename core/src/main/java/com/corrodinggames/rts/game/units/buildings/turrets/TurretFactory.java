@@ -462,7 +462,7 @@ public class TurretFactory extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float H(int index) {
+    public float getTurretRecoilDistance(int index) {
         return this.turretImplementation.getTurretOffset(index);
     }
 
@@ -747,8 +747,8 @@ public class TurretFactory extends FactoryWithQueue {
 
     /** 炮口位置：在基类结果上抬 5 像素。 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF G(int turretIndex) {
-        tempPointF3.a(super.G(turretIndex));
+    public PointF getTurretMuzzlePosition(int turretIndex) {
+        tempPointF3.a(super.getTurretMuzzlePosition(turretIndex));
         tempPointF3.b(0.0f, -5.0f);
         return tempPointF3;
     }
@@ -811,7 +811,7 @@ public class TurretFactory extends FactoryWithQueue {
     void drawTurret() {
         GameEngine gameEngine = GameEngine.getInstance();
         Texture topTexture = d(0);
-        PointF muzzlePosition = G(0);
+        PointF muzzlePosition = getTurretMuzzlePosition(0);
         gameEngine.renderGraphicsEngine.a(
                 topTexture,
                 muzzlePosition.x - GameEngine.getInstance().viewpointXSnapped,

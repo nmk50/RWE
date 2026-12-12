@@ -219,7 +219,7 @@ public class HeavyTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float bc() {
+    public float getReverseSpeedPercentage() {
         return 1.0f;
     }
 
@@ -294,17 +294,17 @@ public class HeavyTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float H(int i) {
+    public float getTurretRecoilDistance(int i) {
         return -2.0f;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float I(int i) {
+    public float getTurretRecoilInTime(int i) {
         return 4.0f;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float J(int i) {
+    public float getTurretRecoilOutTime(int i) {
         return 12.0f;
     }
 

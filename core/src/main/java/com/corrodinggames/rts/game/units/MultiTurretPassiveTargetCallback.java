@@ -82,7 +82,7 @@ public class MultiTurretPassiveTargetCallback extends FilteredUnitCallback {
             }
             float fDistanceSq = Utility.distanceSq(orderableUnit.posX, orderableUnit.posY, baseUnit.posX, baseUnit.posY);
             for (int i = 0; i < this.turretCount; i++) {
-                if (this.isTurretSelectable[i] && orderableUnit.a(i, baseUnit, true, false) && fDistanceSq < this.bestDistanceSqByTurret[i] && fDistanceSq > orderableUnit.A(i)) {
+                if (this.isTurretSelectable[i] && orderableUnit.a(i, baseUnit, true, false) && fDistanceSq < this.bestDistanceSqByTurret[i] && fDistanceSq > orderableUnit.getTurretMinRangeSquared(i)) {
                     this.bestDistanceSqByTurret[i] = fDistanceSq;
                     orderableUnit.movementLevels[i].targetUnit = baseUnit;
                 }

@@ -238,7 +238,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF G(int i2) {
+    public PointF getTurretMuzzlePosition(int i2) {
         tempPointF3.a(this.posX + (Utility.fastCos(this.rotationSpeed) * 8.0f), this.posY + (Utility.fastSin(this.rotationSpeed) * 8.0f));
         return tempPointF3;
     }

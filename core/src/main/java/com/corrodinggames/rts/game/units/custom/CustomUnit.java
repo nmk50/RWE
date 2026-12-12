@@ -971,7 +971,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             GameEngine.log("Dir was:" + unitMovementData.targetX + " for name:" + this.unitConfig.turrets[i].name);
             GameEngine.log("lockDelay:" + unitMovementData.velocityY + " shootCooldown:" + unitMovementData.rotation);
             GameEngine.log("updateAndShouldResetTurret:" + b(i, 0.0f));
-            float fC = C(i);
+            float fC = getTurretRestAngle(i);
             GameEngine.log("idleDir:" + fC);
             GameEngine.log("diffDir:" + Utility.rotateTowardsAngle(unitMovementData.targetX, fC, 360.0f));
         }
@@ -1048,7 +1048,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             }
         } else {
             for (int i5 = 0; i5 < customUnitConfig.turrets.length; i5++) {
-                this.movementLevels[i5].a(this.rotationSpeed + B(i5));
+                this.movementLevels[i5].a(this.rotationSpeed + getTurretIdleDirectionOffset(i5));
             }
         }
         if (this.unitConfig.imageFloatingPointSize) {
@@ -2393,7 +2393,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         PointF pointF = H;
         CustomUnitConfig customUnitConfig = this.unitConfig;
         if (customUnitConfig.lockBodyRotationWithMainTurret && this.movementLevels[customUnitConfig.mainTurretIndex].rotation != 0.0f && customUnitConfig.mainTurret.p != 0.0f) {
-            pointF.a(G(customUnitConfig.mainTurretIndex));
+            pointF.a(getTurretMuzzlePosition(customUnitConfig.mainTurretIndex));
             pointF.b(-this.posX, -this.posY);
             return pointF;
         }
@@ -2673,17 +2673,17 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float A(int i) {
+    public float getTurretMinRangeSquared(int i) {
         return this.unitConfig.turrets[i].limitingMinRangeSquared;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float B(int i) {
+    public float getTurretIdleDirectionOffset(int i) {
         return this.unitConfig.turrets[i].idleDir;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float C(int i) {
+    public float getTurretRestAngle(int i) {
         float f;
         float f2;
         TurretConfig turretConfig = this.unitConfig.turrets[i];
@@ -2692,7 +2692,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         } else {
             f = this.rotationSpeed;
         }
-        if (this.isRotating && bc() > 0.95d) {
+        if (this.isRotating && getReverseSpeedPercentage() > 0.95d) {
             f2 = f + turretConfig.idleDirReversing;
         } else {
             f2 = f + turretConfig.idleDir;
@@ -2704,7 +2704,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean bm() {
+    public boolean isTurretRotateWithBody() {
         return this.unitConfig.turretRotateWithBody;
     }
 
@@ -2890,7 +2890,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF G(int i) {
+    public PointF getTurretMuzzlePosition(int i) {
         Vector3D vector3DA = a(i, false);
         K.x = vector3DA.x;
         K.y = vector3DA.y;
@@ -3888,7 +3888,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean bf() {
+    public boolean isPassiveTargetingEnabled() {
         if (this.unitConfig.disablePassiveTargeting) {
             return false;
         }
@@ -3909,12 +3909,12 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean bg() {
+    public boolean joinsGroupFormations() {
         return this.unitConfig.joinsGroupFormations;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float bc() {
+    public float getReverseSpeedPercentage() {
         return this.unitConfig.reverseSpeedPercentage;
     }
 
@@ -4041,7 +4041,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 } else if (!turretConfig.shouldResetTurret) {
                     fC = unitMovementData.targetY;
                 } else {
-                    fC = C(i);
+                    fC = getTurretRestAngle(i);
                 }
                 unitMovementData.idleSweepTimer += f;
                 float f2 = f * turretConfig.idleSweepSpeed;
@@ -4183,17 +4183,17 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float H(int i) {
+    public float getTurretRecoilDistance(int i) {
         return this.unitConfig.turrets[i].p;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float I(int i) {
+    public float getTurretRecoilInTime(int i) {
         return this.unitConfig.turrets[i].q;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float J(int i) {
+    public float getTurretRecoilOutTime(int i) {
         return this.unitConfig.turrets[i].r;
     }
 

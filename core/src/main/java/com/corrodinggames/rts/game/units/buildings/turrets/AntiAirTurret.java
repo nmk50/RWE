@@ -164,7 +164,7 @@ public class AntiAirTurret extends TurretFactory {
             return super.E(i);
         }
         float f = isFixedFiring() ? this.rotationSpeed : this.movementLevels[i].targetX;
-        PointF pointFG = G(i);
+        PointF pointFG = getTurretMuzzlePosition(i);
         float f2 = f + (i == 1 ? -30.0f : 30.0f);
         tempPointF2.a(pointFG.x + (Utility.fastCos(f2) * 10.0f), pointFG.y + (Utility.fastSin(f2) * 10.0f));
         return tempPointF2;

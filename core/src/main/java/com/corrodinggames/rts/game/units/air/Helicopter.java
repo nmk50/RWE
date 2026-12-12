@@ -207,7 +207,7 @@ public class Helicopter extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float bc() {
+    public float getReverseSpeedPercentage() {
         return 0.1f;
     }
 

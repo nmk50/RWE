@@ -355,9 +355,9 @@ public class AmphibiousJet extends AirUnit {
      * 炮口位置：机身位直接交给基类，吊舱位在吊舱中心再沿朝向前推 5 像素。
      */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF G(int turretIndex) {
+    public PointF getTurretMuzzlePosition(int turretIndex) {
         if (turretIndex == ds()) {
-            return super.G(turretIndex);
+            return super.getTurretMuzzlePosition(turretIndex);
         }
         float bodyAngle = getRenderRotation(false) - 90.0f;
         PointF podPoint = a(turretIndex, false);
