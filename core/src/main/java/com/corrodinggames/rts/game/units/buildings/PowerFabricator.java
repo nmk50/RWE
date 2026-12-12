@@ -384,7 +384,7 @@ public class PowerFabricator extends FactoryWithQueue {
         }
         this.buildingAnimationState = i;
         PlayerTeam.c(this);
-        S();
+        refreshTextures();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

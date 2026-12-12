@@ -1419,7 +1419,7 @@ public final class AIController extends PlayerTeam {
                         issueCommand(orderableUnit, AmphibiousJet.z.getActionId());
                     }
                 }
-                if (orderableUnit.be() == UnitBehaviorType.bomber && orderableUnit.hasNoCurrentWaypoint() && orderableUnit.getCommandOrAttackTarget() != null) {
+                if (orderableUnit.getBehaviorType() == UnitBehaviorType.bomber && orderableUnit.hasNoCurrentWaypoint() && orderableUnit.getCommandOrAttackTarget() != null) {
                     Command commandNewCommandForTeam = GameEngine.getInstance().commandController.newCommandForTeam(this);
                     commandNewCommandForTeam.addUnitToCommand(orderableUnit);
                     commandNewCommandForTeam.setAttackTarget(orderableUnit.getCommandOrAttackTarget());

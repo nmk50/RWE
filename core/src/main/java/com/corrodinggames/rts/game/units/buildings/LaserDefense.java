@@ -433,7 +433,7 @@ public class LaserDefense extends FactoryWithQueue {
             this.maxHealth += 900.0f;
             this.currentHealth += 900.0f;
         }
-        S();
+        refreshTextures();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

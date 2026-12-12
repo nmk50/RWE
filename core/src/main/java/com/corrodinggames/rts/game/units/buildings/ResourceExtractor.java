@@ -357,7 +357,7 @@ public class ResourceExtractor extends FactoryWithQueue {
         // 建造预览的落点矩形：宽 0、高 -1（贴地的一条线）
         this.buildingTargetRect.a(0, -1, 0, 0);
         this.buildingVelocityRect.a(this.buildingTargetRect);
-        S();
+        refreshTextures();
     }
 
     /** 死亡时产生的碎片数量（交给基类的爆裂逻辑） */
@@ -371,8 +371,8 @@ public class ResourceExtractor extends FactoryWithQueue {
      * <p>构造、升级、读档后都会调用。
      */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void S() {
-        super.S();
+    public void refreshTextures() {
+        super.refreshTextures();
         if (this.isDead) {
             this.overlayTexture = null;
         } else {
@@ -641,7 +641,7 @@ public class ResourceExtractor extends FactoryWithQueue {
 
         this.extractorLevel = level;
         PlayerTeam.c(this);
-        S();
+        refreshTextures();
     }
 
     // ==================================================================

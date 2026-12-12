@@ -264,14 +264,14 @@ public class AntiAirTurret extends TurretFactory {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean u(int i) {
+    public boolean isTurretActive(int i) {
         if (!this.isUpgraded) {
-            return super.u(i);
+            return super.isTurretActive(i);
         }
         if (i == 0) {
             return false;
         }
-        return super.u(i);
+        return super.isTurretActive(i);
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit

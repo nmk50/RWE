@@ -130,7 +130,7 @@ public class SeaFactory extends FactoryWithQueue {
         } else if (i == 2 && this.buildingAnimationState == 1) {
             this.buildingAnimationState = 2;
         }
-        S();
+        refreshTextures();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

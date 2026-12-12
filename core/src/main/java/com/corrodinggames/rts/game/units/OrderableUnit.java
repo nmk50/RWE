@@ -584,27 +584,27 @@ public abstract class OrderableUnit extends UnitBase {
     /* JADX INFO: renamed from: b */
     public void setUnitTeam(PlayerTeam playerTeam) {
         super.setUnitTeam(playerTeam);
-        S();
+        refreshTextures();
     }
 
     /** 重新解析基础/阴影纹理（换队、升级或外观变化后调用）。 */
-    public void S() {
+    public void refreshTextures() {
         this.baseTexture = d();
         this.shadowTexture = k();
     }
 
     /** 子类可覆写的炮塔横向偏移；默认 0。 */
-    public float h(int turretIndex) {
+    public float getTurretOffsetX(int turretIndex) {
         return 0.0f;
     }
 
     /** 子类可覆写的炮塔纵向偏移；默认 0。 */
-    public float i(int turretIndex) {
+    public float getTurretOffsetY(int turretIndex) {
         return 0.0f;
     }
 
     /** 子类可覆写的特殊炮塔纹理；默认无。 */
-    public Texture T() {
+    public Texture getSpecialTurretTexture() {
         return null;
     }
 
@@ -737,7 +737,7 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
     /** 向所有移动层广播一个参数值（例如统一转向速度）。 */
-    public final void j(int value) {
+    public final void broadcastMovementLevelValue(int value) {
         int techLevel = getTechLevel();
         for (int level = 0; level < techLevel; level++) {
             this.movementLevels[level].a(value);
@@ -872,7 +872,7 @@ public abstract class OrderableUnit extends UnitBase {
                 }
             }
         }
-        S();
+        refreshTextures();
         if (this.isDead) {
             this.ew = true;
         }
@@ -1380,7 +1380,7 @@ public abstract class OrderableUnit extends UnitBase {
         this.targetRotation = targetAngle;
         if (Utility.abs(this.rotationSpeed - targetAngle) < 0.01f) {
             if (stopWhenAligned && this.isRotating) {
-                j(25);
+                broadcastMovementLevelValue(25);
                 this.isRotating = false;
             }
             return 0.0f;
@@ -1391,11 +1391,11 @@ public abstract class OrderableUnit extends UnitBase {
                 deltaAngle = Utility.rotateTowardsAngle(
                         this.rotationSpeed, targetAngle + 180.0f, 360.0f);
                 if (!this.isRotating) {
-                    j(25);
+                    broadcastMovementLevelValue(25);
                     this.isRotating = true;
                 }
             } else if (this.isRotating) {
-                j(25);
+                broadcastMovementLevelValue(25);
                 this.isRotating = false;
             }
         }
@@ -1457,7 +1457,8 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
     /** 把每个移动层的目标角设为 {@code baseAngle + 该层偏移}。 */
-    public void j(float baseAngle) {
+    /* JADX INFO: renamed from: j */
+    public void setTurretBaseAngle(float baseAngle) {
         int techLevel = getTechLevel();
         for (int level = 0; level < techLevel; level++) {
             this.movementLevels[level].targetX = baseAngle + B(level);
@@ -2040,7 +2041,7 @@ public abstract class OrderableUnit extends UnitBase {
      * 进入射程时会取消路径以避免继续移动。
      */
     private void updateAttackTargetState(float delta, BaseUnit target, UnitStateTracker state, boolean fromMoveCommand) {
-        UnitBehaviorType behavior = be();
+        UnitBehaviorType behavior = getBehaviorType();
         float targetX = target.posX;
         float targetY = target.posY;
         float distanceSq = Utility.distanceSq(this.posX, this.posY, targetX, targetY);
@@ -2144,7 +2145,7 @@ public abstract class OrderableUnit extends UnitBase {
     private void updateAttackCommand(float delta, UnitCommand command, UnitStateTracker state) {
         GameEngine engine = GameEngine.getInstance();
 
-        if (be() == UnitBehaviorType.bomber) {
+        if (getBehaviorType() == UnitBehaviorType.bomber) {
             // 1a) 轰炸机：目标无效且没有待处理搜索时，重新搜索一次
             if (command != null && isInvalidOrFriendlyTarget(command.targetUnit)
                     && !this.isTargetSearchPending) {
@@ -3470,10 +3471,10 @@ public abstract class OrderableUnit extends UnitBase {
                         UnitMovementData movement = this.movementLevels[level];
                         BaseUnit turretTarget = movement.targetUnit;
                         if (turretTarget != null) {
-                            if (u(level) && movement.rotation == 0.0f) {
+                            if (isTurretActive(level) && movement.rotation == 0.0f) {
                                 keepWeaponSpeed = true;
                             }
-                            if (u(level)) {
+                            if (isTurretActive(level)) {
                                 advanceMovementLevelTowardTarget(f, turretTarget, level);
                             }
                         }
@@ -4939,7 +4940,7 @@ public abstract class OrderableUnit extends UnitBase {
         return 4.0f;
     }
 
-    public boolean u(int turretIndex) {
+    public boolean isTurretActive(int turretIndex) {
         // 共用炮塔跟随主炮塔的激活状态。
         int linkedTurretIndex = getLinkedTurretIndex(turretIndex);
         if (linkedTurretIndex == -1) {
@@ -5000,7 +5001,7 @@ public abstract class OrderableUnit extends UnitBase {
         return 0.0f;
     }
 
-    public UnitBehaviorType be() {
+    public UnitBehaviorType getBehaviorType() {
         return UnitBehaviorType.normal;
     }
 

@@ -1257,7 +1257,7 @@ public class Projectile extends PositionedObject {
                             if (unloadedUnit instanceof OrderableUnit) {
                                 OrderableUnit orderableUnit = (OrderableUnit) unloadedUnit;
                                 orderableUnit.clearAllWaypoints();
-                                orderableUnit.j(unloadedUnit.rotationSpeed);
+                                orderableUnit.setTurretBaseAngle(unloadedUnit.rotationSpeed);
                                 if (unloadedUnit instanceof CustomUnit) {
                                     ((CustomUnit) unloadedUnit).dF();
                                 }

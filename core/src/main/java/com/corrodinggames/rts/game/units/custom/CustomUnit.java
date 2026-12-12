@@ -712,12 +712,12 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float h(int i) {
+    public float getTurretOffsetX(int i) {
         return this.unitConfig.turrets[i].imageDrawOffsetX;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float i(int i) {
+    public float getTurretOffsetY(int i) {
         return this.unitConfig.turrets[i].imageDrawOffsetY;
     }
 
@@ -789,7 +789,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             if (baseUnit instanceof OrderableUnit) {
                 OrderableUnit orderableUnit2 = (OrderableUnit) baseUnit;
                 if (!z4) {
-                    orderableUnit2.j(baseUnit.rotationSpeed);
+                    orderableUnit2.setTurretBaseAngle(baseUnit.rotationSpeed);
                 }
                 if (!this.unitConfig.transportUnitsKeepWaypoints.read(this)) {
                     orderableUnit2.clearAllWaypoints();
@@ -1102,7 +1102,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (this.team == null) {
             this.baseTexture = this.unitConfig.baseTexture;
         } else {
-            S();
+            refreshTextures();
         }
         if (this.unitConfig.isBuildingUnit && z) {
             this.rotationSpeed = -90.0f;
@@ -2516,7 +2516,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 }
             }
         }
-        if (!z && this.shield > 0.0f && this.energy == 0.0f && (textureT = T()) != null) {
+        if (!z && this.shield > 0.0f && this.energy == 0.0f && (textureT = getSpecialTurretTexture()) != null) {
             if (!customUnitConfig.shieldDisplayOnlyDeflection) {
                 fClamp = 0.0f + 0.09f + ((this.shield / this.unitEnergyMax) * 0.4f) + ((Utility.clamp(this.unitShieldMax, 50.0f) / 50.0f) * 0.5f);
             } else {
@@ -2560,7 +2560,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture T() {
+    public Texture getSpecialTurretTexture() {
         return this.unitConfig.shieldTexture;
     }
 
@@ -2773,11 +2773,11 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean u(int i) {
+    public boolean isTurretActive(int i) {
         if (!a(this.unitConfig.turrets[i])) {
             return false;
         }
-        return super.u(i);
+        return super.isTurretActive(i);
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
@@ -3330,7 +3330,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     if (unitCombatAnimation != null) {
                         a(unitCombatAnimation, true);
                     }
-                    S();
+                    refreshTextures();
                     this.factoryQueueManager.e();
                     this.lastConvertedStamp = GameEngine.getInstance().gameTimeMillis;
                     PlayerTeam.c(this);
@@ -3883,7 +3883,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public UnitBehaviorType be() {
+    public UnitBehaviorType getBehaviorType() {
         return this.unitConfig.attackMovementType;
     }
 

@@ -108,7 +108,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture T() {
+    public Texture getSpecialTurretTexture() {
         return d;
     }
 
@@ -329,7 +329,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
             GameViewUtils.a(this, MammothTank.e, fClamp, 0);
         }
         GameEngine gameEngine = GameEngine.getInstance();
-        if (!this.isDead && this.shield > 0.0f && this.energy == 0.0f && (textureT = T()) != null) {
+        if (!this.isDead && this.shield > 0.0f && this.energy == 0.0f && (textureT = getSpecialTurretTexture()) != null) {
             this.paint.a((int) ((0.09f + ((this.shield / this.unitEnergyMax) * 0.4f) + ((Utility.clamp(this.unitShieldMax, 50.0f) / 50.0f) * 0.5f)) * 255.0f), 255, 255, 255);
             gameEngine.renderGraphicsEngine.a(textureT, this.posX - gameEngine.viewpointXSnapped, (this.posY - gameEngine.viewpointYSnapped) - this.posZ, getRenderRotation(false) - 90.0f, this.paint);
             return true;

@@ -209,7 +209,7 @@ public final class GameViewUtils {
             graphicsEngine.a(fP, fP, f2, f3);
         }
         graphicsEngine.a(orderableUnit.movementLevels[i].targetX + 90.0f, f2, f3);
-        graphicsEngine.b(textureD, (f2 - textureD.t) - orderableUnit.h(i), (f3 - textureD.u) - orderableUnit.i(i), renderPaint);
+        graphicsEngine.b(textureD, (f2 - textureD.t) - orderableUnit.getTurretOffsetX(i), (f3 - textureD.u) - orderableUnit.getTurretOffsetY(i), renderPaint);
         graphicsEngine.l();
     }
 

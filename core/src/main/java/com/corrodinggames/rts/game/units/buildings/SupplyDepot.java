@@ -211,7 +211,7 @@ public class SupplyDepot extends FactoryWithQueue {
     public void upgradeToTier2() {
         if (this.depotLevel == 1) {
             this.depotLevel = 2;
-            S();
+            refreshTextures();
         }
     }
 

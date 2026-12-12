@@ -95,8 +95,8 @@ public class LandFactory extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void S() {
-        super.S();
+    public void refreshTextures() {
+        super.refreshTextures();
         if (this.isDead) {
             this.overlayTexture = null;
         } else {
@@ -157,7 +157,7 @@ public class LandFactory extends FactoryWithQueue {
         } else if (i == 2 && !this.isUpgraded) {
             this.isUpgraded = true;
         }
-        S();
+        refreshTextures();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

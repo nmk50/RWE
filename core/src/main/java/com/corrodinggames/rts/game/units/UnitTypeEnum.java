@@ -2022,7 +2022,7 @@ public enum UnitTypeEnum implements UnitType {
         if (!zBI) {
             baseUnitCanAttack.rotationSpeed = f3;
             if (baseUnitCanAttack instanceof OrderableUnit) {
-                ((OrderableUnit) baseUnitCanAttack).j(f3);
+                ((OrderableUnit) baseUnitCanAttack).setTurretBaseAngle(f3);
             }
         } else {
             baseUnitCanAttack.rotationSpeed = -90.0f;
@@ -2113,7 +2113,7 @@ public enum UnitTypeEnum implements UnitType {
         }
         if (baseUnitCanAttack instanceof OrderableUnit) {
             OrderableUnit orderableUnit2 = (OrderableUnit) baseUnitCanAttack;
-            orderableUnit2.j(0.0f);
+            orderableUnit2.setTurretBaseAngle(0.0f);
             orderableUnit2.a(1);
         }
         baseUnitCanAttack.isUnitInvulnerable = false;
@@ -2356,7 +2356,7 @@ public enum UnitTypeEnum implements UnitType {
         if (!baseUnitFindTurretPosition.isBuildingInstance()) {
             baseUnitFindTurretPosition.rotationSpeed = f3;
             if (baseUnitFindTurretPosition instanceof OrderableUnit) {
-                ((OrderableUnit) baseUnitFindTurretPosition).j(f3);
+                ((OrderableUnit) baseUnitFindTurretPosition).setTurretBaseAngle(f3);
             }
         }
         boolean zCanPlaceAtCurrentPosition = true;

@@ -105,7 +105,7 @@ public class FactoryQueueManager {
         }
         if (baseUnit instanceof OrderableUnit) {
             OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
-            orderableUnit.j(90.0f);
+            orderableUnit.setTurretBaseAngle(90.0f);
             if (orderableUnit.getMoveSpeed() < 0.75d) {
                 baseUnit.spawnExitLockTimer += 30.0f;
             }

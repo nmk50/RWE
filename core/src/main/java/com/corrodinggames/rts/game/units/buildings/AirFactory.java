@@ -167,7 +167,7 @@ public class AirFactory extends FactoryWithQueue {
         } else if (i == 2 && this.factoryLevel == 1) {
             this.factoryLevel = 2;
         }
-        S();
+        refreshTextures();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
