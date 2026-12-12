@@ -3679,7 +3679,7 @@ public abstract class OrderableUnit extends UnitBase {
                 // queueSize == -1 表示不限制队列长度。
                 if (attachedUnitType == unitType && (queueSize == -1 || queueSize == action.getQueueSize())) {
                     lastMatchingAction = action;
-                    if (action.b(this) && action.canAfford((BaseUnit) this, false)) {
+                    if (action.isAvailableWithoutQueue(this) && action.canAfford((BaseUnit) this, false)) {
                         return action;
                     }
                 }
@@ -3691,7 +3691,7 @@ public abstract class OrderableUnit extends UnitBase {
     /* JADX INFO: renamed from: b */
     public boolean canUseActionForUnitType(UnitType unitType, boolean z) {
         AbstractUnitAction action = findActionForUnitType(unitType, z);
-        if (action == null || action.isNotAvailable(this) || !action.b(this)) {
+        if (action == null || action.isNotAvailable(this) || !action.isAvailableWithoutQueue(this)) {
             return false;
         }
         return true;
@@ -3902,7 +3902,7 @@ public abstract class OrderableUnit extends UnitBase {
                     }
                     return false;
                 }
-                if (!buildAction.b(this)) {
+                if (!buildAction.isAvailableWithoutQueue(this)) {
                     if (logRejection) {
                         GameEngine.logColored("Builder '" + r().getUnitTypeDescriptionShort() + "' tried to queue a unavailable building:" + buildAction.getActionIdString());
                     }
@@ -5622,7 +5622,7 @@ public abstract class OrderableUnit extends UnitBase {
                 GameEngine.logColored("Builder '" + r().getUnitTypeDescriptionShort() + "' tried to build a locked building:" + buildAction.getActionIdString());
                 return bn.a();
             }
-            if (!buildAction.b(this) && !buildAction.isActivated(this)) {
+            if (!buildAction.isAvailableWithoutQueue(this) && !buildAction.isActivated(this)) {
                 GameEngine.logColored("Builder '" + r().getUnitTypeDescriptionShort() + "' tried to build a unavailable building:" + buildAction.getActionIdString() + " (add isLocked:false to fix)");
                 return bn.a();
             }

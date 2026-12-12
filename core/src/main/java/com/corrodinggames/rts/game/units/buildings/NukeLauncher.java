@@ -134,7 +134,7 @@ public class NukeLauncher extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 3.0E-4f;
         }
 

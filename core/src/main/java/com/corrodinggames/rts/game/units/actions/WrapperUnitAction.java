@@ -169,9 +169,10 @@ public class WrapperUnitAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public String d() {
+        /** 多选时显示的名称，括号里是激活数量总和。 */
+public String getMultiSelectDisplayName() {
         K();
-        String strD = this.wrappedAction.d();
+        String strD = this.wrappedAction.getMultiSelectDisplayName();
         L();
         return strD;
     }
@@ -375,8 +376,9 @@ public class WrapperUnitAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public void c(BaseUnit baseUnit) {
-        this.wrappedAction.c(this.unit);
+        /** 动作被移除或取消时的回调。 */
+public void onRemoved(BaseUnit baseUnit) {
+        this.wrappedAction.onRemoved(this.unit);
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
@@ -425,11 +427,12 @@ public class WrapperUnitAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public boolean b(BaseUnit baseUnit) {
+        /** 可用性判定，不含队列因素。 */
+public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
         if (!this.actionFilter.isAvailable(this, baseUnit)) {
             return false;
         }
-        return this.wrappedAction.b(this.unit);
+        return this.wrappedAction.isAvailableWithoutQueue(this.unit);
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction

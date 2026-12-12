@@ -562,7 +562,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public String d() {
+        public String getMultiSelectDisplayName() {
             String str = "Freeze AI";
             GameEngine.getInstance();
             EditorOrBuilder editorOrBuilderL = EditorOrBuilder.L();
@@ -600,7 +600,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public String d() {
+        public String getMultiSelectDisplayName() {
             String str = "Ally";
             EditorOrBuilder editorOrBuilderL = EditorOrBuilder.L();
             if (editorOrBuilderL != null) {
@@ -631,7 +631,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public String d() {
+        public String getMultiSelectDisplayName() {
             String str;
             if (!GameEngine.getInstance().replayEngine.k()) {
                 str = "Start Recording";
@@ -718,7 +718,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public String d() {
+        public String getMultiSelectDisplayName() {
             String str;
             if (!GameEngine.getInstance().replayEngine.j()) {
                 str = "Start Playback";
@@ -737,7 +737,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit baseUnit) {
+        public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
             EditorOrBuilder editorOrBuilderL = EditorOrBuilder.L();
             return (editorOrBuilderL == null || editorOrBuilderL.lastSavedReplayPath == null) ? false : true;
         }
@@ -862,7 +862,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public String d() {
+        public String getMultiSelectDisplayName() {
             String str = "Freeze AI";
             EditorOrBuilder editorOrBuilderL = EditorOrBuilder.L();
             if (editorOrBuilderL != null && editorOrBuilderL.freezeAllAIs) {
@@ -1106,7 +1106,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit baseUnit) {
+        public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
             return GameEngine.getInstance().isDebugTempMode;
         }
     };
@@ -1125,7 +1125,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit baseUnit) {
+        public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
             return GameEngine.getInstance().isDebugTempMode;
         }
     };
@@ -1589,7 +1589,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit baseUnit) {
+        public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
             return EditorOrBuilder.isAreaEditorAvailable();
         }
     };
@@ -1619,10 +1619,10 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
             if (editorTab == EditorTab.search && abstractUnitAction == EditorOrBuilder.y) {
                 return true;
             }
-            if (abstractUnitAction == EditorOrBuilder.B && !EditorOrBuilder.B.b(baseUnit)) {
+            if (abstractUnitAction == EditorOrBuilder.B && !EditorOrBuilder.B.isAvailableWithoutQueue(baseUnit)) {
                 return false;
             }
-            if (abstractUnitAction == EditorOrBuilder.C && !EditorOrBuilder.C.b(baseUnit)) {
+            if (abstractUnitAction == EditorOrBuilder.C && !EditorOrBuilder.C.isAvailableWithoutQueue(baseUnit)) {
                 return false;
             }
             if (EditorOrBuilder.isAreaEditorAction(abstractUnitAction) && !EditorOrBuilder.isAreaEditorAvailable()) {

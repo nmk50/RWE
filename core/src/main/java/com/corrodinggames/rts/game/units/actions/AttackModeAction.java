@@ -79,7 +79,8 @@ public class AttackModeAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public void c(BaseUnit baseUnit) {
+        /** 动作被移除或取消时的回调。 */
+public void onRemoved(BaseUnit baseUnit) {
         GameEngine gameEngine = GameEngine.getInstance();
         AttackMode attackModeA = a(r());
         Command commandCreateCommandForTeam = gameEngine.commandController.createCommandForTeam(baseUnit.team);
@@ -135,12 +136,14 @@ public class AttackModeAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public boolean b(BaseUnit baseUnit) {
+        /** 可用性判定，不含队列因素。 */
+public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
         return true;
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public String d() {
+        /** 多选时显示的名称，括号里是激活数量总和。 */
+public String getMultiSelectDisplayName() {
         return getDisplayName();
     }
 

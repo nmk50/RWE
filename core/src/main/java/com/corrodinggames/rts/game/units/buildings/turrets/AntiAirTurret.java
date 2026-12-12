@@ -62,7 +62,7 @@ public class AntiAirTurret extends TurretFactory {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 0.001f;
         }
 
@@ -77,7 +77,7 @@ public class AntiAirTurret extends TurretFactory {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit baseUnit) {
+        public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
             if (((TurretFactory) baseUnit).isUpgraded) {
                 return false;
             }

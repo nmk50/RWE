@@ -110,11 +110,12 @@ public class FilteredUnitAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public boolean b(BaseUnit baseUnit) {
+        /** 可用性判定，不含队列因素。 */
+public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
         if (!this.b.isAvailable(this, baseUnit)) {
             return false;
         }
-        return this.a.b(baseUnit);
+        return this.a.isAvailableWithoutQueue(baseUnit);
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
@@ -153,8 +154,9 @@ public class FilteredUnitAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public String d() {
-        return this.a.d();
+        /** 多选时显示的名称，括号里是激活数量总和。 */
+public String getMultiSelectDisplayName() {
+        return this.a.getMultiSelectDisplayName();
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction

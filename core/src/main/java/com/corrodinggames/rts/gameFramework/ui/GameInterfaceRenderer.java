@@ -1683,7 +1683,7 @@ public class GameInterfaceRenderer extends Serializable {
                     b11 = true;
                 }
                 if (b5) {
-                    final String d = unitCommand.d();
+                    final String d = unitCommand.getMultiSelectDisplayName();
                     if (a2) {
                         this.gameEngine.renderGraphicsEngine.a(this.lockIconTexture, (float) (this.zoomButtonRect.a + 25), this.zoomButtonRect.g(), null);
                     }
@@ -1935,7 +1935,7 @@ public class GameInterfaceRenderer extends Serializable {
                         this.gameEngine.tileMap.noop();
                     } else if (unitCommand.getActionType() == ActionType.directToAction) {
                         UnitActionTimer.startTimer(baseUnit, unitCommand, false, false);
-                        unitCommand.c(baseUnit);
+                        unitCommand.onRemoved(baseUnit);
                     } else {
                         if (unitCommand.getActionType() != ActionType.infoOnly) {
                             throw new RuntimeException("unknown gui action:" + unitCommand.getActionType());
@@ -2153,7 +2153,7 @@ public class GameInterfaceRenderer extends Serializable {
         String str2 = VariableScope.nullOrMissingString;
         if (abstractUnitAction instanceof PopupQueueAction) {
             PopupQueueAction popupQueueAction = (PopupQueueAction) abstractUnitAction;
-            if (popupQueueAction.K() < 1.0f) {
+            if (popupQueueAction.getProgressPerTick() < 1.0f) {
                 GameEngine gameEngine = GameEngine.getInstance();
                 float f = -1.0f;
                 BaseUnit[] baseUnitArrA = gameEngine.gameUI.selectedUnitsList.a();
@@ -2167,7 +2167,7 @@ public class GameInterfaceRenderer extends Serializable {
                 if (f == -1.0f) {
                     f = 1.0f;
                 }
-                str2 = str2 + Utility.formatSeconds((1.0f / ((popupQueueAction.K() * f) * 60.0f)) + 1.0E-4f) + str;
+                str2 = str2 + Utility.formatSeconds((1.0f / ((popupQueueAction.getProgressPerTick() * f) * 60.0f)) + 1.0E-4f) + str;
             }
         }
         return Utility.removeSuffix(str2, str);

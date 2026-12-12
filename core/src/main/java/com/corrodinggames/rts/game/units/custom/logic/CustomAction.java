@@ -182,16 +182,17 @@ public class CustomAction extends PopupQueueAction {
             }
             return this.actionDef.isVisible.read(customUnit);
         }
-        return super.b(baseUnit);
+        return super.isAvailableWithoutQueue(baseUnit);
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public boolean b(BaseUnit baseUnit) {
+        /** 可用性判定，不含队列因素。 */
+public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
         CustomUnit customUnit = (CustomUnit) baseUnit;
         if (this.actionDef.isVisible != null) {
             return this.actionDef.isVisible.read(customUnit);
         }
-        return super.b(baseUnit);
+        return super.isAvailableWithoutQueue(baseUnit);
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
@@ -227,8 +228,9 @@ public class CustomAction extends PopupQueueAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public String d() {
-        return super.d();
+        /** 多选时显示的名称，括号里是激活数量总和。 */
+public String getMultiSelectDisplayName() {
+        return super.getMultiSelectDisplayName();
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
@@ -323,7 +325,8 @@ public class CustomAction extends PopupQueueAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-    public float K() {
+        /** 每 tick 推进的队列进度。 */
+public float getProgressPerTick() {
         if (this.actionDef.buildSpeed >= 1.0f) {
             return 1000.0f;
         }
@@ -495,7 +498,8 @@ public class CustomAction extends PopupQueueAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public void a(OrderableUnit orderableUnit) {
+        /** 作用于单位时的回调。 */
+public void onUnitClicked(OrderableUnit orderableUnit) {
         if (this.actionDef.addResources != null) {
             LagHidingManager.removeResourcesFromSnapshot(orderableUnit, this.actionDef.addResources);
         }

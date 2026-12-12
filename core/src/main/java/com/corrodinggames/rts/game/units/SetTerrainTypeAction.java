@@ -17,7 +17,8 @@ class SetTerrainTypeAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public boolean b(BaseUnit baseUnit) {
+        /** 可用性判定，不含队列因素。 */
+public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
         EditorOrBuilder editorOrBuilderL = EditorOrBuilder.L();
         return editorOrBuilderL == null || editorOrBuilderL.G == EditorTab.terrain;
     }
@@ -94,7 +95,8 @@ class SetTerrainTypeAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public boolean a(float f, float f2) {
+        /** 目标点是否命中该动作的可用区域。 */
+public boolean isPointInActionArea(float f, float f2) {
         return true;
     }
 

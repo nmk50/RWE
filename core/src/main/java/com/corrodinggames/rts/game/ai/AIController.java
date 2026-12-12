@@ -1702,7 +1702,7 @@ public final class AIController extends PlayerTeam {
                                         if (abstractUnitActionA.getActionType() == ActionType.targetGround) {
                                             z4 = true;
                                         }
-                                        if (!abstractUnitActionA.b(orderableUnit5)) {
+                                        if (!abstractUnitActionA.isAvailableWithoutQueue(orderableUnit5)) {
                                             z4 = true;
                                         }
                                         if (!abstractUnitActionA.canAfford((BaseUnit) orderableUnit5, false)) {
@@ -1750,7 +1750,7 @@ public final class AIController extends PlayerTeam {
     /* JADX INFO: renamed from: a */
     public boolean issueUnitAction(OrderableUnit orderableUnit, AbstractUnitAction abstractUnitAction) {
         GameEngine gameEngine = GameEngine.getInstance();
-        if (abstractUnitAction.b(orderableUnit) && abstractUnitAction.canAfford((BaseUnit) orderableUnit, false)) {
+        if (abstractUnitAction.isAvailableWithoutQueue(orderableUnit) && abstractUnitAction.canAfford((BaseUnit) orderableUnit, false)) {
             Command commandNewCommandForTeam = gameEngine.commandController.newCommandForTeam(this);
             commandNewCommandForTeam.addUnitToCommand(orderableUnit);
             commandNewCommandForTeam.setActionId(abstractUnitAction.getQueueId());
@@ -1762,7 +1762,7 @@ public final class AIController extends PlayerTeam {
     /* JADX INFO: renamed from: a */
     public boolean pathCheck(OrderableUnit orderableUnit, AbstractUnitAction abstractUnitAction, PointF pointF, BaseUnit baseUnit) {
         GameEngine gameEngine = GameEngine.getInstance();
-        if (abstractUnitAction.b(orderableUnit) && abstractUnitAction.canAfford((BaseUnit) orderableUnit, false)) {
+        if (abstractUnitAction.isAvailableWithoutQueue(orderableUnit) && abstractUnitAction.canAfford((BaseUnit) orderableUnit, false)) {
             Command commandNewCommandForTeam = gameEngine.commandController.newCommandForTeam(this);
             commandNewCommandForTeam.addUnitToCommand(orderableUnit);
             commandNewCommandForTeam.setActionTarget(abstractUnitAction.getQueueId(), pointF, baseUnit);

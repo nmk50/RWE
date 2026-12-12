@@ -2010,7 +2010,7 @@ public abstract class BaseUnit extends SizedObject {
     public final int getAvailableActionCount() {
         int i = 0;
         for (AbstractUnitAction abstractUnitAction : getAvailableActions()) {
-            if (abstractUnitAction.b(this) || abstractUnitAction.isWaitingForTarget()) {
+            if (abstractUnitAction.isAvailableWithoutQueue(this) || abstractUnitAction.isWaitingForTarget()) {
                 i++;
             }
         }

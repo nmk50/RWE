@@ -983,7 +983,7 @@ public class BaseZone extends AIStrategyNode {
                     + unitType.getUnitTypeDescriptionShort());
         }
 
-        if (!buildAction.b(builder) || !buildAction.canAfford((BaseUnit) builder, false)) {
+        if (!buildAction.isAvailableWithoutQueue(builder) || !buildAction.canAfford((BaseUnit) builder, false)) {
             // 不可用/买不起：两条分支都返回 true（本次尝试算"已处理"），
             // 只有"路径不可达"时才记下价格，供收获机以后改目标
             if (!this.aiController.isPathPossibleBetweenPoints(buildAction.getPrice(), builder)) {
@@ -1069,7 +1069,7 @@ public class BaseZone extends AIStrategyNode {
             if (action != null
                     && (queue.dy() || !allowBusyQueue)                 // 队列有空位，或调用方不要求
                     && !action.isAiDisabled(candidate)
-                    && action.b(factory)
+                    && action.isAvailableWithoutQueue(factory)
                     && action.canAfford((BaseUnit) factory, false)
                     && (!(candidate instanceof CommandCenter) || unitType.m() || getNumberOfExtractors() <= 2
                         || this.isUnderAttack || !allowBusyQueue)
@@ -1121,7 +1121,7 @@ public class BaseZone extends AIStrategyNode {
             GameEngine.log("AI", "buildUnit: action is null!");
             return false;
         }
-        if (!action.b(factory)) {
+        if (!action.isAvailableWithoutQueue(factory)) {
             GameEngine.log("AI", "buildUnit: isAvailable==false");
             return false;
         }

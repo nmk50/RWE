@@ -918,7 +918,7 @@ public class Command {
                 if (action == null) {
                     CommandController.logWithRateLimit("Could not find specialAction:" + this.actionId.getId()
                             + " on " + orderableUnit.r().getUnitTypeDescriptionShort());
-                } else if (!action.b(orderableUnit)) {
+                } else if (!action.isAvailableWithoutQueue(orderableUnit)) {
                     CommandController.logWithRateLimit("!isAvailable specialAction:" + this.actionId.getId()
                             + " on " + orderableUnit.r().getUnitTypeDescriptionShort() + " (action being skipped)");
                     if (CommandController.DEBUG_TRACE_ENABLED) {

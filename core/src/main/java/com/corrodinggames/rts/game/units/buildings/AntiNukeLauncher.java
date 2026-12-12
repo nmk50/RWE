@@ -142,7 +142,7 @@ public class AntiNukeLauncher extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 7.0E-4f;
         }
 

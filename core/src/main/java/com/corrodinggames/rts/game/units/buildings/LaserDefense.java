@@ -88,7 +88,7 @@ public class LaserDefense extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 3.0E-4f;
         }
 
@@ -103,7 +103,7 @@ public class LaserDefense extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit baseUnit) {
+        public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
             if (((LaserDefense) baseUnit).isUpgraded) {
                 return false;
             }

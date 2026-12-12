@@ -234,7 +234,7 @@ private class EngineUnitWorldBackend : UnitWorldBackend {
                 unitTypeId = unitType?.v(),
                 unitTypeIsBuilding = unitType?.isBuildingUnit() ?: false,
                 queueSize = action.queueSize,
-                available = cooldownRemainingTicks == 0 && !action.isNotAvailable(this) && action.b(this),
+                available = cooldownRemainingTicks == 0 && !action.isNotAvailable(this) && action.isAvailableWithoutQueue(this),
                 queued = action.isQueuable,
                 active = action.isActivated(this),
                 stockpileCount = (action as? CustomAction)

@@ -43,7 +43,8 @@ public abstract class PopupQueueAction extends AbstractUnitAction {
         return f;
     }
 
-    public float K() {
+        /** 每 tick 推进的队列进度。 */
+public float getProgressPerTick() {
         return 0.01f;
     }
 

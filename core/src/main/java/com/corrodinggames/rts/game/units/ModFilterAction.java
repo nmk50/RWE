@@ -21,7 +21,8 @@ class ModFilterAction extends NoneAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public boolean b(BaseUnit baseUnit) {
+        /** 可用性判定，不含队列因素。 */
+public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
         EditorOrBuilder editorOrBuilderL = EditorOrBuilder.L();
         return editorOrBuilderL == null || editorOrBuilderL.G == EditorTab.modded;
     }
@@ -46,7 +47,8 @@ class ModFilterAction extends NoneAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public String d() {
+        /** 多选时显示的名称，括号里是激活数量总和。 */
+public String getMultiSelectDisplayName() {
         if (!this.isInfoOnly) {
             if (this.isPrevious) {
                 return "<-";

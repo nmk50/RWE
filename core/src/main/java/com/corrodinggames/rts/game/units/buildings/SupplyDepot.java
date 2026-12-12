@@ -74,7 +74,7 @@ public class SupplyDepot extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 4.0E-4f;
         }
 

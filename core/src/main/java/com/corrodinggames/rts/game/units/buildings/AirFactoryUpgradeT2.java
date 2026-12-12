@@ -38,7 +38,8 @@ class AirFactoryUpgradeT2 extends PopupQueueAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-    public float K() {
+        /** 每 tick 推进的队列进度。 */
+public float getProgressPerTick() {
         return 4.0E-4f;
     }
 

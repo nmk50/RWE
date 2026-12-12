@@ -134,7 +134,7 @@ public class ResourceExtractor extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 6.0E-4f;
         }
 
@@ -192,7 +192,7 @@ public class ResourceExtractor extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 3.0E-4f;
         }
 

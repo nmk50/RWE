@@ -22,7 +22,7 @@ com.corrodinggames.rts.game.units.custom.logic.ActionType	ec3ae1f6eb3f14bf3c3f18
 com.corrodinggames.rts.game.units.custom.logic.ActionWithCost	45fa694ccc4e5a9e9e611f455bccf3f3
 com.corrodinggames.rts.game.units.custom.logic.BuildType	2d2cb13599e6675efb6bbe06f5312d5f
 com.corrodinggames.rts.game.units.custom.logic.ConfigurableCustomAction	f108cd1f1ffbfa089dca0e21b0f710c1
-com.corrodinggames.rts.game.units.custom.logic.CustomAction	59f91cd53d6f32d061f55197fffeb7bb
+com.corrodinggames.rts.game.units.custom.logic.CustomAction	3c0821529220ad972154243e50e26211
 com.corrodinggames.rts.game.units.custom.logic.CustomActionDef	60bde56f0533a3018af8a6b371585453
 com.corrodinggames.rts.game.units.custom.logic.LogicAction	b3c62c9325dd793feed024d5d892f07a
 com.corrodinggames.rts.game.units.custom.logic.actions.AnimationAction	a27b172257881e474484f9c38b16be79

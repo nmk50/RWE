@@ -200,7 +200,7 @@ public class TurretFactory extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 0.001f;
         }
 
@@ -215,7 +215,7 @@ public class TurretFactory extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit unit) {
+        public boolean isAvailableWithoutQueue(BaseUnit unit) {
             return ((TurretFactory) unit).getTurretTechLevel() == 1;
         }
 
@@ -271,7 +271,7 @@ public class TurretFactory extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 3.0E-4f;
         }
 
@@ -285,7 +285,7 @@ public class TurretFactory extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit unit) {
+        public boolean isAvailableWithoutQueue(BaseUnit unit) {
             return ((TurretFactory) unit).turretImplementation instanceof GunTurretT2;
         }
 
@@ -341,7 +341,7 @@ public class TurretFactory extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 4.0E-4f;
         }
 
@@ -356,7 +356,7 @@ public class TurretFactory extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit unit) {
+        public boolean isAvailableWithoutQueue(BaseUnit unit) {
             return ((TurretFactory) unit).getTurretTechLevel() == 1;
         }
 
@@ -412,7 +412,7 @@ public class TurretFactory extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.PopupQueueAction
-        public float K() {
+        public float getProgressPerTick() {
             return 0.002f;
         }
 
@@ -427,7 +427,7 @@ public class TurretFactory extends FactoryWithQueue {
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit unit) {
+        public boolean isAvailableWithoutQueue(BaseUnit unit) {
             return ((TurretFactory) unit).getTurretTechLevel() == 1;
         }
 

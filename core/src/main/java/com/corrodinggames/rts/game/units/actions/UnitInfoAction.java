@@ -85,7 +85,8 @@ public class UnitInfoAction extends AbstractUnitAction {
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-    public String d() {
+        /** 多选时显示的名称，括号里是激活数量总和。 */
+public String getMultiSelectDisplayName() {
         String strA = "UnitInfo";
         GameEngine gameEngine = GameEngine.getInstance();
         OrderableUnit orderableUnitK = K();

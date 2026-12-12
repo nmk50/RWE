@@ -68,7 +68,7 @@ public class HovercraftUnit extends HoverLandUnit implements TransportUnitInterf
 
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit baseUnit) {
+        public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
             return ((TransportUnitInterface) baseUnit).j();
         }
     };
@@ -93,7 +93,7 @@ public class HovercraftUnit extends HoverLandUnit implements TransportUnitInterf
         }
 
         @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
-        public boolean b(BaseUnit baseUnit) {
+        public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
             return canAfford(baseUnit, false);
         }
     };

@@ -162,7 +162,7 @@ public class FactoryQueueManager {
             throw new RuntimeException("item.uIndex==null??");
         }
         projectile.launchDelay = 1;
-        projectile.b = popupQueueAction.K();
+        projectile.b = popupQueueAction.getProgressPerTick();
         projectile.c = popupQueueAction.getPrice();
         projectile.d = popupQueueAction.getAdditionalCost();
         projectile.e = popupQueueAction.getAnimationSet();
@@ -312,7 +312,7 @@ public class FactoryQueueManager {
                 projectile2.m = 1.0f;
                 AbstractUnitAction abstractUnitActionA = this.a.validateActionId(projectile2.j);
                 if (abstractUnitActionA != null && abstractUnitActionA.usesExtraLagHidingInUI()) {
-                    abstractUnitActionA.a(this.a);
+                    abstractUnitActionA.onUnitClicked(this.a);
                 }
             }
         }
@@ -433,7 +433,7 @@ public class FactoryQueueManager {
         if (abstractUnitAction instanceof PopupQueueAction) {
             PopupQueueAction popupQueueAction = (PopupQueueAction) abstractUnitAction;
             if (!z) {
-                if (abstractUnitAction.canAfford((BaseUnit) this.a, false) && abstractUnitAction.b(this.a)) {
+                if (abstractUnitAction.canAfford((BaseUnit) this.a, false) && abstractUnitAction.isAvailableWithoutQueue(this.a)) {
                     if ((!popupQueueAction.isHighPriority() || this.a.team.getNonBuildingUnitCountIncludingQueued() < this.a.team.getUnitCap()) && popupQueueAction.getPrice().c(this.a)) {
                         return a(popupQueueAction, false, pointF, baseUnit);
                     }

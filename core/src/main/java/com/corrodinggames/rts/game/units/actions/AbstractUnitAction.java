@@ -224,7 +224,8 @@ public abstract class AbstractUnitAction implements Comparable<AbstractUnitActio
     /**
      * 多选时用的显示名：取第一个可排序单位的名称，并把所有单位的激活数量求和后附在括号里。
      */
-    public String d() {
+        /** 多选时显示的名称，括号里是激活数量总和。 */
+public String getMultiSelectDisplayName() {
         String displayName = null;
         GameEngine gameEngine = GameEngine.getInstance();
         int totalActiveCount = 0;
@@ -414,7 +415,7 @@ public abstract class AbstractUnitAction implements Comparable<AbstractUnitActio
     /** 动作当前是否可用。 */
     /* JADX INFO: renamed from: r */
     public boolean isAvailable(BaseUnit baseUnit) {
-        return b(baseUnit);
+        return isAvailableWithoutQueue(baseUnit);
     }
 
     /** 动作是否处于激活/已选状态。 */
@@ -424,7 +425,8 @@ public abstract class AbstractUnitAction implements Comparable<AbstractUnitActio
     }
 
     /** 可用性判定（委托给行为钩子，不含队列因素）。 */
-    public boolean b(BaseUnit baseUnit) {
+        /** 可用性判定，不含队列因素。 */
+public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
         return this.unitAction.a(baseUnit, false);
     }
 
@@ -599,7 +601,8 @@ public abstract class AbstractUnitAction implements Comparable<AbstractUnitActio
     }
 
     /** 动作被移除/取消时的回调（默认无动作）。 */
-    public void c(BaseUnit baseUnit) {
+        /** 动作被移除或取消时的回调。 */
+public void onRemoved(BaseUnit baseUnit) {
     }
 
     /** 建造速度倍率。 */
@@ -663,11 +666,13 @@ public abstract class AbstractUnitAction implements Comparable<AbstractUnitActio
     }
 
     /** 作用于单位时的回调（默认无动作）。 */
-    public void a(OrderableUnit orderableUnit) {
+        /** 作用于单位时的回调。 */
+public void onUnitClicked(OrderableUnit orderableUnit) {
     }
 
     /** 目标点是否命中该动作的可用区域（默认不命中）。 */
-    public boolean a(float worldX, float worldY) {
+        /** 目标点是否命中该动作的可用区域。 */
+public boolean isPointInActionArea(float worldX, float worldY) {
         return false;
     }
 
