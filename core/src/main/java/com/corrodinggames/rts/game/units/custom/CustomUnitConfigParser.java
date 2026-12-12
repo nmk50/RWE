@@ -2634,9 +2634,9 @@ public class CustomUnitConfigParser {
         String string9 = iniFile.getString(str, str2 + "playSoundGlobally", (String) null);
         String string10 = iniFile.getString(str, str2 + "playSoundToPlayer", (String) null);
         String string11 = iniFile.getString(str, str2 + "playSoundToPlayerOnQueue", (String) null);
-        TransportAction.a(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
-        AttachmentAction.a(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
-        MemoryAction.a(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
+        TransportAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
+        AttachmentAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
+        MemoryAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         ResourceAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         SpawnUnitAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         WaypointAction.a(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);

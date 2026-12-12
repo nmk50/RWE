@@ -13,6 +13,7 @@ import io.github.rwx.geometry.PointF;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.o */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/o.class */
+/** 装卸运输单位：加入、删除、开始卸下或立即强制卸下。 */
 public class TransportAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -36,7 +37,7 @@ public class TransportAction extends LogicAction {
     /* JADX INFO: renamed from: g */
     public LogicBoolean transportTargetNow;
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
         UnitSpawner unitSpawnerA = UnitSpawner.a(customUnitConfig, iniFile, str, str2 + "addUnitsIntoTransport");
         int iIntValue = iniFile.getInt(str, str2 + "deleteNumUnitsFromTransport", (Integer) 0).intValue();
         AnimationSet animationSetA = AnimationTag.a(iniFile.getString(str, "deleteNumUnitsFromTransport_onlyWithTags", (String) null), (AnimationSet) null);

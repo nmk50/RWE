@@ -12,6 +12,7 @@ import com.corrodinggames.rts.gameFramework.utility.FastArrayList;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.n */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/n.class */
+/** 按标签、队伍和范围收集资源单位。 */
 public class ResourceUnitSearchCallback extends FilteredUnitCallback {
 
     /* JADX INFO: renamed from: a */

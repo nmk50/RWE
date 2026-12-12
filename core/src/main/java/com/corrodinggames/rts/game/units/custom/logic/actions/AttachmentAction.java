@@ -22,6 +22,7 @@ import java.util.Iterator;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.e */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/e.class */
+/** 挂载点操作：新增、删除、断开或卸下附着单位。 */
 public class AttachmentAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -42,7 +43,7 @@ public class AttachmentAction extends LogicAction {
     /* JADX INFO: renamed from: f */
     public boolean disconnectFromParent;
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
         UnitSpawner unitSpawnerA = UnitSpawner.a(customUnitConfig, iniFile, str, str2 + "attachments_addNewUnits");
         int iIntValue = iniFile.getInt(str, str2 + "attachments_deleteNumUnits", (Integer) 0).intValue();
         boolean zBooleanValue = iniFile.getBoolean(str, str2 + "attachments_disconnect", (Boolean) false).booleanValue();

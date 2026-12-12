@@ -17,3 +17,8 @@ core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/Conver
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/ResourceAction.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/MessageAction.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/AnimationAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/TransportAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/AttachmentAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/MemoryAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/UnitSearchCallback.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/ResourceUnitSearchCallback.java

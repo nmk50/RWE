@@ -16,6 +16,7 @@ import java.util.Iterator;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.h */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/h.class */
+/** 写入单位内存、交换自定义目标、设置目标或收缩数组。 */
 public class MemoryAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -33,7 +34,7 @@ public class MemoryAction extends LogicAction {
     /* JADX INFO: renamed from: e */
     VariableScope.MemoryNames shrinkArrays;
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
         boolean zBooleanValue = iniFile.getBoolean(str, str2 + "swapCustomTarget1And2", (Boolean) false).booleanValue();
         LogicBoolean logicBoolean = iniFile.getInt(customUnitConfig, str, str2 + "setCustomTarget1", null);
         LogicBoolean logicBoolean2 = iniFile.getInt(customUnitConfig, str, str2 + "setCustomTarget2", null);
@@ -88,13 +89,14 @@ public class MemoryAction extends LogicAction {
             customUnit.unitTarget3 = VariableScope.getSafeUnitReferenceForStorage(this.setCustomTarget2.readUnit(customUnit));
         }
         if (this.shrinkArrays != null) {
-            a(customUnit, this.shrinkArrays);
+            shrinkArrays(customUnit, this.shrinkArrays);
             return true;
         }
         return true;
     }
 
-    public static void a(CustomUnit customUnit, VariableScope.MemoryNames memoryNames) {
+    /** 收缩给定名称列表里的数组内存。 */
+    public static void shrinkArrays(CustomUnit customUnit, VariableScope.MemoryNames memoryNames) {
         if (customUnit.unitVariables == null) {
             return;
         }

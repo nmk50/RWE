@@ -13,6 +13,7 @@ import com.corrodinggames.rts.gameFramework.utility.GameViewUtils;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.c */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/c.class */
+/** 按标签、队伍、完工状态和可达性筛选单位，可收集多个结果。 */
 public class UnitSearchCallback extends FilteredUnitCallback {
 
     /* JADX INFO: renamed from: a */
