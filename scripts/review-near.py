@@ -20,6 +20,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DEBT = ROOT / "docs" / "bytecode-debt.tsv"
 TRIAGE = ROOT / "docs" / "near-triage.tsv"
 OUT = ROOT / "docs" / "bytecode-near-review.tsv"
+if not TRIAGE.exists():
+    raise SystemExit(
+        "review-near: docs/near-triage.tsv is generated; run scripts/triage-near.py first"
+    )
 
 SPECIAL = {
     # ---- instruction-sequence changes (risk=other) ----

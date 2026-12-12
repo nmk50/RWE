@@ -11,6 +11,9 @@ build/
 /run-smoke.log
 # 字节码分析原始转储，由 scripts/dump-near.py 生成
 /docs/near-raw.md
+# 字节码分析中间产物，由 scripts/triage-near.py 生成
+/docs/near-changes.md
+/docs/near-triage.tsv
 
 ### IntelliJ IDEA ###
 .idea/
