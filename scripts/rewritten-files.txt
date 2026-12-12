@@ -94,3 +94,12 @@ core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/CustomAction.j
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/ActionWithCost.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/BuildType.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/ActionType.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/BooleanParseException.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/CompareJoinerBoolean.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicBoolean.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicBooleanActionFilter.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicBooleanGameFunctions.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicBooleanLoader.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicNumberFunction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/UnitReference.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/VariableScope.java
