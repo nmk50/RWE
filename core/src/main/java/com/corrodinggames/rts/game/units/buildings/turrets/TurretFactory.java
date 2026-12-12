@@ -704,7 +704,7 @@ public class TurretFactory extends FactoryWithQueue {
     /** 攻击间隔。 */
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int turretIndex) {
+    public float getAttackDelay(int turretIndex) {
         return this.turretImplementation.getAttackDelay(turretIndex);
     }
 
@@ -735,7 +735,7 @@ public class TurretFactory extends FactoryWithQueue {
 
     /** 单发伤害。 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float q(int turretIndex) {
+    public float getDamage(int turretIndex) {
         return this.turretImplementation.getAttackDamage(turretIndex);
     }
 
@@ -756,7 +756,7 @@ public class TurretFactory extends FactoryWithQueue {
     /** 攻击冷却相关：间隔过短（&lt;10）时忽略本次重置。 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public void refreshTurretShadowJitter(int turretIndex) {
-        if (b(turretIndex) < 10.0f) {
+        if (getAttackDelay(turretIndex) < 10.0f) {
             return;
         }
         super.refreshTurretShadowJitter(turretIndex);
@@ -769,7 +769,7 @@ public class TurretFactory extends FactoryWithQueue {
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.BaseUnit
     public float getBuildProgressBar() {
         if (this.movementLevels[0].rotation > 0.0f && this.turretImplementation.isSameType(ARTILLERY_TURRET_TYPE)) {
-            return 1.0f - (this.movementLevels[0].rotation / b(0));
+            return 1.0f - (this.movementLevels[0].rotation / getAttackDelay(0));
         }
         return super.getBuildProgressBar();
     }

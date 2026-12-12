@@ -2288,7 +2288,7 @@ public enum UnitTypeEnum implements UnitType {
                         }
                         String str4 = (((str3 + formatStringWithFloat("Hp", orderableUnit.maxHealth)) + formatStringWithFloat("Speed", orderableUnit.getMoveSpeed())) + formatStringWithFloat("Turn speed", orderableUnit.getMaxTurnSpeed())) + formatStringWithFloat("Mass", orderableUnit.getPushMass());
                         if (orderableUnit.canAttack()) {
-                            str4 = (str4 + formatStringWithFloat("Shoot Delay", orderableUnit.b(0))) + formatStringWithFloat("Attack Range", orderableUnit.getAttackRange());
+                            str4 = (str4 + formatStringWithFloat("Shoot Delay", orderableUnit.getAttackDelay(0))) + formatStringWithFloat("Attack Range", orderableUnit.getAttackRange());
                             float f = 0.0f;
                             float f2 = 0.0f;
                             float f3 = 0.0f;

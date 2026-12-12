@@ -244,7 +244,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i2) {
+    public float getAttackDelay(int i2) {
         return 120 - (i2 * 28);
     }
 

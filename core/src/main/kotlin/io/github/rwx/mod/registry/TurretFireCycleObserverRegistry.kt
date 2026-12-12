@@ -158,7 +158,7 @@ object TurretFireCycleObserverRegistry : OwnedRegistry {
         variantId: String,
     ) {
         val movement = unit.movementLevels[turretIndex]
-        val reloadDelay = unit.b(turretIndex)
+        val reloadDelay = unit.getAttackDelay(turretIndex)
         val age = reloadDelay - movement.rotation
         val isActive = !unit.isDestroyed &&
                 turret.postFireDuration > 0f &&

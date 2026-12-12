@@ -116,7 +116,7 @@ public class Gunship extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float q(int i) {
+    public float getDamage(int i) {
         return 35.0f;
     }
 
@@ -128,7 +128,7 @@ public class Gunship extends AirUnit {
         projectileA.trackOffsetX = pointFK.x;
         projectileA.trackOffsetY = pointFK.y;
         projectileA.color = ArgbColor.a(255, 150, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE, 40);
-        projectileA.damage = q(i);
+        projectileA.damage = getDamage(i);
         projectileA.targetUnit = baseUnit;
         projectileA.lifeTimer = 80.0f;
         projectileA.speed = 4.0f;
@@ -145,7 +145,7 @@ public class Gunship extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i) {
+    public float getAttackDelay(int i) {
         return 40.0f;
     }
 

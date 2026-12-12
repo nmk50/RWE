@@ -137,7 +137,7 @@ public class Artillery extends LandUnit {
     /* JADX INFO: renamed from: bW */
     public float getSecondaryBarProgress() {
         if (this.movementLevels[0].rotation > 0.0f) {
-            return 1.0f - (this.movementLevels[0].rotation / b(0));
+            return 1.0f - (this.movementLevels[0].rotation / getAttackDelay(0));
         }
         return super.getSecondaryBarProgress();
     }
@@ -148,7 +148,7 @@ public class Artillery extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i) {
+    public float getAttackDelay(int i) {
         return 240.0f;
     }
 

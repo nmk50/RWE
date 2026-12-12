@@ -108,7 +108,7 @@ public class LaserTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float q(int i) {
+    public float getDamage(int i) {
         return 450.0f;
     }
 
@@ -116,7 +116,7 @@ public class LaserTankUnit extends LandUnit {
     public void a(BaseUnit baseUnit, int i) {
         PointF pointFE = E(i);
         Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y);
-        projectileA.damage = q(i);
+        projectileA.damage = getDamage(i);
         projectileA.targetUnit = baseUnit;
         projectileA.lifeTimer = 8.0f;
         projectileA.persistsAfterExplosion = true;
@@ -133,7 +133,7 @@ public class LaserTankUnit extends LandUnit {
     /* JADX INFO: renamed from: bW */
     public float getSecondaryBarProgress() {
         if (this.movementLevels[0].rotation > 0.0f) {
-            return 1.0f - (this.movementLevels[0].rotation / b(0));
+            return 1.0f - (this.movementLevels[0].rotation / getAttackDelay(0));
         }
         if (this.movementLevels[0].speed != 0.0f) {
             return this.movementLevels[0].speed / e(0);
@@ -153,7 +153,7 @@ public class LaserTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i) {
+    public float getAttackDelay(int i) {
         return 450.0f;
     }
 

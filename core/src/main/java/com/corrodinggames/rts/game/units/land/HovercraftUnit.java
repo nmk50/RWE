@@ -333,7 +333,7 @@ public class HovercraftUnit extends HoverLandUnit implements TransportUnitInterf
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i2) {
+    public float getAttackDelay(int i2) {
         return 100.0f;
     }
 

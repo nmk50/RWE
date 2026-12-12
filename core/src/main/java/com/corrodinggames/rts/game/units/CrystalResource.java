@@ -119,7 +119,7 @@ public class CrystalResource extends BaseBuilding {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i) {
+    public float getAttackDelay(int i) {
         return 0.0f;
     }
 

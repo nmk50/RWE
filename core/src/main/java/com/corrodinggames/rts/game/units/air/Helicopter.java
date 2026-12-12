@@ -193,7 +193,7 @@ public class Helicopter extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i) {
+    public float getAttackDelay(int i) {
         return 60.0f;
     }
 

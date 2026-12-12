@@ -126,7 +126,7 @@ public class BattleShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float q(int i) {
+    public float getDamage(int i) {
         return 65.0f;
     }
 
@@ -137,7 +137,7 @@ public class BattleShip extends WaterUnit {
         PointF pointFK = getShadowOffsetForLevel(i);
         projectileA.trackOffsetX = pointFK.x;
         projectileA.trackOffsetY = pointFK.y;
-        projectileA.damage = q(i);
+        projectileA.damage = getDamage(i);
         projectileA.targetUnit = baseUnit;
         projectileA.lifeTimer = 80.0f;
         projectileA.renderScale = 2.0f;
@@ -263,7 +263,7 @@ public class BattleShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i) {
+    public float getAttackDelay(int i) {
         return 120 - (i * 28);
     }
 

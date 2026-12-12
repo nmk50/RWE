@@ -211,7 +211,7 @@ object RenderRegistry : OwnedRegistry {
                 val variantId = turret.postFireRendererVariant ?: return@forEachIndexed
                 val renderer = postFireRenderers[rendererId] ?: return@forEachIndexed
                 val movement = unit.movementLevels[turretIndex]
-                val age = unit.b(turretIndex) - movement.rotation
+                val age = unit.getAttackDelay(turretIndex) - movement.rotation
                 if (unit.isDestroyed ||
                     turret.postFireDuration <= 0f ||
                     movement.rotation <= 0f ||

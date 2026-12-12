@@ -383,7 +383,8 @@ public abstract class OrderableUnit extends UnitBase {
     /* JADX INFO: renamed from: m */
     public abstract float getAttackRange();
 
-    public abstract float b(int i);
+    /* JADX INFO: renamed from: b */
+    public abstract float getAttackDelay(int i);
 
     /* JADX INFO: renamed from: A */
     public abstract float getMaxTurnSpeed();
@@ -3279,7 +3280,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (this.attackTarget != null && !this.attackTarget.isDead) {
             int techLevel = getTechLevel();
             for (int i = 0; i < techLevel; i++) {
-                if (this.movementLevels[i].targetUnit != null && r(i)) {
+                if (this.movementLevels[i].targetUnit != null && canTurretShoot(i)) {
                     return true;
                 }
             }
@@ -3530,7 +3531,7 @@ public abstract class OrderableUnit extends UnitBase {
             }
             hasShot = true;
         }
-        if (movement.rotation == 0.0f && r(i)) {
+        if (movement.rotation == 0.0f && canTurretShoot(i)) {
             // 阶段 3：目标不可攻击时炮塔回退，否则蓄满后开火并切换奇偶射。
             if (!a(i, baseUnit, false, false)) {
                 movement.rotation = -10.0f;
@@ -3547,7 +3548,7 @@ public abstract class OrderableUnit extends UnitBase {
                 }
             }
             if (hasShot) {
-                movement.rotation = b(i) + t(i);
+                movement.rotation = getAttackDelay(i) + t(i);
                 if (!turretReady) {
                     movement.speed = 0.0f;
                 }
@@ -3597,7 +3598,7 @@ public abstract class OrderableUnit extends UnitBase {
         int linkedTurretIndex;
         int techLevel = getTechLevel();
         for (int i = 0; i < techLevel; i++) {
-            if (r(i) && a(i, baseUnit, false, false) && ((linkedTurretIndex = getLinkedTurretIndex(i)) == -1 || a(linkedTurretIndex, baseUnit, false, false))) {
+            if (canTurretShoot(i) && a(i, baseUnit, false, false) && ((linkedTurretIndex = getLinkedTurretIndex(i)) == -1 || a(linkedTurretIndex, baseUnit, false, false))) {
                 return true;
             }
         }
@@ -3610,7 +3611,7 @@ public abstract class OrderableUnit extends UnitBase {
         int linkedTurretIndex;
         int techLevel = getTechLevel();
         for (int i = 0; i < techLevel; i++) {
-            if (r(i) && a(i, baseUnit, true, false) && ((linkedTurretIndex = getLinkedTurretIndex(i)) == -1 || a(linkedTurretIndex, baseUnit, true, false))) {
+            if (canTurretShoot(i) && a(i, baseUnit, true, false) && ((linkedTurretIndex = getLinkedTurretIndex(i)) == -1 || a(linkedTurretIndex, baseUnit, true, false))) {
                 return true;
             }
         }
@@ -4864,7 +4865,7 @@ public abstract class OrderableUnit extends UnitBase {
         return false;
     }
 
-    public float q(int i) {
+    public float getDamage(int i) {
         return 0.0f;
     }
 
@@ -4875,8 +4876,8 @@ public abstract class OrderableUnit extends UnitBase {
         for (int level = 0; level < techLevel; level++) {
             if (level < this.movementLevels.length) {
                 UnitMovementData movement = this.movementLevels[level];
-                if (movement.rotation > b(level)) {
-                    movement.rotation = b(level);
+                if (movement.rotation > getAttackDelay(level)) {
+                    movement.rotation = getAttackDelay(level);
                 }
             }
         }
@@ -4890,9 +4891,9 @@ public abstract class OrderableUnit extends UnitBase {
         if (this.canAttack()) {
             int techLevel = this.getTechLevel();
             for (int level = 0; level < techLevel; level++) {
-                float damageType = this.q(level);
+                float damageType = this.getDamage(level);
                 if (damageType != 0.0F) {
-                    float range = this.b(level);
+                    float range = this.getAttackDelay(level);
                     // 9000 是“无限射程”哨兵值，展示时归零。
                     if (range == 9000.0F) {
                         range = 0.0F;
@@ -4923,7 +4924,7 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
 
-    public boolean r(int i) {
+    public boolean canTurretShoot(int i) {
         return true;
     }
 
@@ -5126,7 +5127,7 @@ public abstract class OrderableUnit extends UnitBase {
             float recoilInTime = I(turretIndex);
             float recoilOutTime = J(turretIndex);
             float recoilOffset = 0.0f;
-            float recoilProgress = b(turretIndex) - movement.rotation;
+            float recoilProgress = getAttackDelay(turretIndex) - movement.rotation;
             if (recoilProgress < recoilInTime) {
                 recoilOffset = (recoilProgress / recoilInTime) * recoilDistance;
             } else if (recoilProgress < recoilOutTime + recoilInTime) {
@@ -5520,7 +5521,7 @@ public abstract class OrderableUnit extends UnitBase {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public int computeMassHealthHash() {
         // 由移动速度/转向速度/射程/炮塔角/加速度派生的哈希，用于比较单位配置。
-        return (((((((((((0 * 31) + super.computeMassHealthHash()) * 31) + ((int) (getMoveSpeed() * 100.0f))) * 31) + ((int) (getMaxTurnSpeed() * 100.0f))) * 31) + ((int) (getAttackRange() * 100.0f))) * 31) + ((int) b(0))) * 31) + ((int) (getMoveAccelerationSpeed() * 100.0f));
+        return (((((((((((0 * 31) + super.computeMassHealthHash()) * 31) + ((int) (getMoveSpeed() * 100.0f))) * 31) + ((int) (getMaxTurnSpeed() * 100.0f))) * 31) + ((int) (getAttackRange() * 100.0f))) * 31) + ((int) getAttackDelay(0))) * 31) + ((int) (getMoveAccelerationSpeed() * 100.0f));
     }
 
 

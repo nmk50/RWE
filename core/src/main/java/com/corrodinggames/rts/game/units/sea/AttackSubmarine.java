@@ -239,7 +239,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i2) {
+    public float getAttackDelay(int i2) {
         return 170.0f;
     }
 
@@ -341,7 +341,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float q(int i2) {
+    public float getDamage(int i2) {
         return 42.0f;
     }
 

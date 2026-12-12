@@ -139,7 +139,7 @@ public class AntiAirTurret extends TurretFactory {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory, com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i) {
+    public float getAttackDelay(int i) {
         if (!this.isUpgraded) {
             return 80.0f;
         }
@@ -293,7 +293,7 @@ public class AntiAirTurret extends TurretFactory {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean r(int i) {
+    public boolean canTurretShoot(int i) {
         if (!this.isUpgraded && i > 1) {
             return false;
         }

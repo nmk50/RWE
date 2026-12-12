@@ -155,7 +155,7 @@ public class HeavyTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float q(int i) {
+    public float getDamage(int i) {
         return 50.0f;
     }
 
@@ -169,7 +169,7 @@ public class HeavyTankUnit extends LandUnit {
             projectileA.trackOffsetX = pointFK.x;
             projectileA.trackOffsetY = pointFK.y;
             projectileA.color = ArgbColor.a(SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_TERRESTRIAL_ANALOG, 150, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE, 40);
-            projectileA.damage = q(i);
+            projectileA.damage = getDamage(i);
             projectileA.targetUnit = baseUnit;
             projectileA.lifeTimer = 60.0f;
             projectileA.speed = 4.0f;
@@ -186,7 +186,7 @@ public class HeavyTankUnit extends LandUnit {
         pointFE2.a(this.posX, this.posY);
         Projectile projectileA2 = Projectile.a(this, this.posX, this.posY);
         projectileA2.color = ArgbColor.a(255, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE, 50);
-        projectileA2.damage = q(i);
+        projectileA2.damage = getDamage(i);
         projectileA2.targetUnit = baseUnit;
         projectileA2.lifeTimer = 190.0f;
         projectileA2.speed = 0.5f;
@@ -208,7 +208,7 @@ public class HeavyTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i) {
+    public float getAttackDelay(int i) {
         return 70.0f;
     }
 

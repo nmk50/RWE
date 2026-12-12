@@ -549,7 +549,7 @@ public class AmphibiousJet extends AirUnit {
 
     /** 单发伤害：机身位 0，吊舱位 45 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float q(int turretIndex) {
+    public float getDamage(int turretIndex) {
         if (turretIndex == ds()) {
             return 0.0f;
         }
@@ -568,7 +568,7 @@ public class AmphibiousJet extends AirUnit {
         PointF muzzle = E(turretIndex);
         Projectile projectile = Projectile.a(this, muzzle.x, muzzle.y, this.posZ, turretIndex);
         projectile.color = ArgbColor.a(255, 247, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_EISU, 129);
-        projectile.damage = q(turretIndex);
+        projectile.damage = getDamage(turretIndex);
         projectile.targetUnit = baseUnit;
         projectile.lifeTimer = 10.0f;
         projectile.speed = 4.0f;
@@ -595,7 +595,7 @@ public class AmphibiousJet extends AirUnit {
 
     /** 索敌半径 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int turretIndex) {
+    public float getAttackDelay(int turretIndex) {
         return 110.0f;
     }
 

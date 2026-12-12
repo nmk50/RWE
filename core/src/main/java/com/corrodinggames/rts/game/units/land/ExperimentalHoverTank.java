@@ -207,7 +207,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float q(int i) {
+    public float getDamage(int i) {
         return 0.0f;
     }
 
@@ -227,7 +227,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
                 this.chargedProjectile = null;
             }
         }
-        float fB = b(i) + e(i) + 5.0f;
+        float fB = getAttackDelay(i) + e(i) + 5.0f;
         if (this.chargedProjectile != null) {
             this.chargedProjectile.lifeTimer = fB;
             return;
@@ -253,7 +253,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float b(int i) {
+    public float getAttackDelay(int i) {
         return 8.0f;
     }
 
