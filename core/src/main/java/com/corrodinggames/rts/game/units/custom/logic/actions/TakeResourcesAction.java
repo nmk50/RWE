@@ -231,7 +231,7 @@ public class TakeResourcesAction extends LogicAction {
                 }
             }
             if (this.takeResources_triggerActionForEach != null && baseUnit5 != null) {
-                this.takeResources_triggerActionForEach.a(customUnit, new PointF(baseUnit5.posX, baseUnit5.posY), baseUnit5, i + 1, i3);
+                this.takeResources_triggerActionForEach.triggerActions(customUnit, new PointF(baseUnit5.posX, baseUnit5.posY), baseUnit5, i + 1, i3);
                 i3++;
             }
             z = true;
@@ -250,10 +250,10 @@ public class TakeResourcesAction extends LogicAction {
         }
         if (z) {
             if (this.takeResources_triggerActionIfAnyCollected != null) {
-                this.takeResources_triggerActionIfAnyCollected.a(customUnit, pointF, baseUnit, i + 1, 0);
+                this.takeResources_triggerActionIfAnyCollected.triggerActions(customUnit, pointF, baseUnit, i + 1, 0);
             }
         } else if (this.takeResources_triggerActionIfNoneCollected != null) {
-            this.takeResources_triggerActionIfNoneCollected.a(customUnit, pointF, baseUnit, i + 1, 0);
+            this.takeResources_triggerActionIfNoneCollected.triggerActions(customUnit, pointF, baseUnit, i + 1, 0);
         }
         fastArrayList.clear();
         return true;

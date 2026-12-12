@@ -102,7 +102,7 @@ public abstract class UnitReference extends LogicBoolean implements Cloneable {
         }
         UnitTypeReference unitTypeReferenceReloadAllCustomUnits = customUnitConfig.createUnitTypeReference(strTrim, str3, str2);
         if (unitTypeReferenceReloadAllCustomUnits != null) {
-            unitTypeReferenceReloadAllCustomUnits.f = true;
+            unitTypeReferenceReloadAllCustomUnits.required = true;
         }
         return new UnitReferenceOrUnitType(unitTypeReferenceReloadAllCustomUnits);
     }
@@ -1093,7 +1093,7 @@ public abstract class UnitReference extends LogicBoolean implements Cloneable {
         public BaseUnit getUnitOrSharedUnit(BaseUnit baseUnit) {
             BaseUnit baseUnit2;
             if (this.unitType != null) {
-                return BaseUnit.getPrototypeForUnitType(this.unitType.c());
+                return BaseUnit.getPrototypeForUnitType(this.unitType.getUnitType());
             }
             if (this.unitReference != null && (baseUnit2 = this.unitReference.get(baseUnit)) != null) {
                 return baseUnit2;
@@ -1112,7 +1112,7 @@ public abstract class UnitReference extends LogicBoolean implements Cloneable {
         public UnitType getTypeOrNull(BaseUnit baseUnit) {
             BaseUnit baseUnit2;
             if (this.unitType != null) {
-                return this.unitType.c();
+                return this.unitType.getUnitType();
             }
             if (this.unitReference != null && (baseUnit2 = this.unitReference.get(baseUnit)) != null) {
                 return baseUnit2.r();

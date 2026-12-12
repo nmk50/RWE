@@ -39,3 +39,11 @@ core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicB
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicNumberFunction.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/UnitReference.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/VariableScope.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/UnitTypeReference.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/LanguagePart.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/LocaleString.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/SpawnConfig.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitTrigger.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitActionHandler.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitTypeReference.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnitProjectileReference.java

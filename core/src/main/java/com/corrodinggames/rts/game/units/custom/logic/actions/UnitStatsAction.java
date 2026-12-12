@@ -230,7 +230,7 @@ public class UnitStatsAction extends LogicAction {
             if (this.addActionCooldownApplyToActions == null) {
                 SpecialActionBlockEffect.a(customUnit, abstractUnitAction.getActionId(), (int) this.addActionCooldownTime);
             } else {
-                Iterator it = this.addActionCooldownApplyToActions.a().iterator();
+                Iterator it = this.addActionCooldownApplyToActions.getActions().iterator();
                 while (it.hasNext()) {
                     SpecialActionBlockEffect.a(customUnit, ((AbstractUnitAction) it.next()).getActionId(), (int) this.addActionCooldownTime);
                 }

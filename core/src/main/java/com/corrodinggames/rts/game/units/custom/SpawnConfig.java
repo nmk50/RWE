@@ -5,6 +5,7 @@ import com.corrodinggames.rts.game.units.custom.price.UnitPrice;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.bq */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/bq.class */
+/** 一次生成单位的配置：类型、队伍、位置、概率和数量。 */
 public class SpawnConfig {
 
     /* JADX INFO: renamed from: a */

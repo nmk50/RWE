@@ -12,15 +12,15 @@ public class CustomUnitProjectileReference extends CustomUnitTypeReference {
 
     @Override
     // com.corrodinggames.rts.game.units.custom.CustomUnitTypeReference, com.corrodinggames.rts.game.units.custom.UnitTypeReference
-    public void a() {
+    public void resolve() {
     }
 
     @Override // com.corrodinggames.rts.game.units.custom.UnitTypeReference
-    public void b() throws ConfigParseException {
-        super.a();
-        this.projectile = c().findProjectileTemplateByName(this.projectileName);
+    public void resolveDependencies() throws ConfigParseException {
+        super.resolve();
+        this.projectile = getUnitType().findProjectileTemplateByName(this.projectileName);
         if (this.projectile == null) {
-            throw new ConfigParseException("Could not find projectile:" + this.projectileName + " on unit target:" + d() + " used on:" + this.configKey + " in section:" + this.sectionName);
+            throw new ConfigParseException("Could not find projectile:" + this.projectileName + " on unit target:" + getDisplayName() + " used on:" + this.configKey + " in section:" + this.sectionName);
         }
     }
 

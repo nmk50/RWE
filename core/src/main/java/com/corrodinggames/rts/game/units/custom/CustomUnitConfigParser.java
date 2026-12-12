@@ -621,7 +621,7 @@ public class CustomUnitConfigParser {
                 }
                 Iterator it = customUnitConfig.unitTypeReferences.iterator();
                 while (it.hasNext()) {
-                    ((UnitTypeReference) it.next()).a();
+                    ((UnitTypeReference) it.next()).resolve();
                 }
                 if (customUnitConfig.isPickableStartingUnit) {
                     CustomUnitConfig.configsById.add(customUnitConfig);
@@ -764,7 +764,7 @@ public class CustomUnitConfigParser {
                 }
                 Iterator it4 = customUnitConfig5.unitTypeReferences.iterator();
                 while (it4.hasNext()) {
-                    ((UnitTypeReference) it4.next()).b();
+                    ((UnitTypeReference) it4.next()).resolveDependencies();
                 }
             }
             boolean z5 = gameEngine.isInGameOrLobby() && gameEngine.networkEngine.roomSettings.useDisplayedCostAsResourceCost;
@@ -869,7 +869,7 @@ public class CustomUnitConfigParser {
             if (var19.actionHandlers != null && var19.actionHandlers.size() > 0) {
                 for (CustomUnitActionHandler var29 : var19.actionHandlers) {
                     try {
-                        var29.b(var19);
+                        var29.linkActions(var19);
                     } catch (ConfigParseException var9) {
                         reportUnitLoadErrorForType(var19.getUnitTypeDescriptionShort(), var9, var19);
                     }
@@ -2412,7 +2412,7 @@ public class CustomUnitConfigParser {
                 if (customUnitConfig.actionHandlers != null && customUnitConfig.actionHandlers.size() > 0) {
                     Iterator it6 = customUnitConfig.actionHandlers.iterator();
                     while (it6.hasNext()) {
-                        ((CustomUnitActionHandler) it6.next()).a(customUnitConfig);
+                        ((CustomUnitActionHandler) it6.next()).preload(customUnitConfig);
                     }
                 }
                 if (customUnitConfig.configProcessors.size > 0) {

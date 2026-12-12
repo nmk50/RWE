@@ -1608,7 +1608,7 @@ public final class CustomUnitConfig implements UnitType {
         customUnitProjectileReference.sectionName = str3;
         customUnitProjectileReference.unitTypeName = "(known unit:)" + getUnitTypeDescriptionShort();
         customUnitProjectileReference.unitType = this;
-        customUnitProjectileReference.e = true;
+        customUnitProjectileReference.resolved = true;
         customUnitProjectileReference.projectileName = str;
         this.unitTypeReferences.add(customUnitProjectileReference);
         return customUnitProjectileReference;
@@ -1636,7 +1636,7 @@ public final class CustomUnitConfig implements UnitType {
         UnitTypeReference unitTypeReference = new UnitTypeReference();
         unitTypeReference.configKey = "known";
         unitTypeReference.unitType = unitType;
-        unitTypeReference.e = true;
+        unitTypeReference.resolved = true;
         return unitTypeReference;
     }
 

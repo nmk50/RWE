@@ -1545,7 +1545,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             setBodyMovementFreezeTimer(turretConfig.onShootFreezeBodyMovementFor);
         }
         if (turretConfig.onShootTriggerActions != null) {
-            turretConfig.onShootTriggerActions.a(this, new PointF(f, f2), baseUnit, i2 + 1, 0);
+            turretConfig.onShootTriggerActions.triggerActions(this, new PointF(f, f2), baseUnit, i2 + 1, 0);
         }
         if (customProjectileTemplate == null) {
             customProjectileTemplate2 = this.unitConfig.projectileTemplatesById[turretConfig.a(this)];
@@ -2150,7 +2150,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     CustomActionDef customActionDef = customAction.actionDef;
                     boolean z8 = false;
                     zL = customAction.L();
-                    if (customActionDef.whenBuildingTemporarilyConvertTo != null && (unitTypeC = customActionDef.whenBuildingTemporarilyConvertTo.c()) != null && (unitTypeC instanceof CustomUnitConfig)) {
+                    if (customActionDef.whenBuildingTemporarilyConvertTo != null && (unitTypeC = customActionDef.whenBuildingTemporarilyConvertTo.getUnitType()) != null && (unitTypeC instanceof CustomUnitConfig)) {
                         z6 = true;
                         if (unitTypeC != customUnitConfig3) {
                             if (this.factoryUnitConfig != null) {
@@ -3137,7 +3137,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             if (customActionDef.whenBuildingTriggerAction != null) {
                 ec.x = this.posX;
                 ec.y = this.posY;
-                customActionDef.whenBuildingTriggerAction.a(this, ec, null, 0, 0);
+                customActionDef.whenBuildingTriggerAction.triggerActions(this, ec, null, 0, 0);
             }
         }
     }
@@ -3276,20 +3276,20 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                         }
                     }
                     for (int i4 = 0; i4 < number; i4++) {
-                        customAction.actionDef.alsoTriggerAction.a(this, pointF3, unit2, i + 1, i4);
+                        customAction.actionDef.alsoTriggerAction.triggerActions(this, pointF3, unit2, i + 1, i4);
                     }
                 }
                 z = true;
             }
             if (customAction.actionDef.alsoQueueAction != null) {
                 if (customActionDef.alsoTriggerOrQueueActionCondition == null || customActionDef.alsoTriggerOrQueueActionCondition.read(this)) {
-                    customAction.actionDef.alsoQueueAction.a(this, pointF3, unit2);
+                    customAction.actionDef.alsoQueueAction.queueActions(this, pointF3, unit2);
                 }
                 z = true;
             }
             UnitType unitTypeC = null;
             if (customActionDef.convertTo != null) {
-                unitTypeC = customActionDef.convertTo.c();
+                unitTypeC = customActionDef.convertTo.getUnitType();
             }
             if (unitTypeC != null) {
                 if (GameEngine.isReplayDebugMode) {

@@ -4,6 +4,7 @@ import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.p */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/p.class */
+/** 自定义单位触发器配置：条件、延迟、动作和是否只运行一次。 */
 public class CustomUnitTrigger {
 
     /* JADX INFO: renamed from: a */

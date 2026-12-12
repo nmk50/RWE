@@ -73,7 +73,7 @@ public class UnitSpawner {
                 if (customUnitConfig != null) {
                     customUnitConfig.unitTypeReferences.add(unitTypeReference);
                 } else {
-                    unitTypeReference.a();
+                    unitTypeReference.resolve();
                 }
                 SpawnConfig spawnConfig = new SpawnConfig(unitTypeReference);
                 if (unitSpawner.spawnQueue == null) {
@@ -279,7 +279,7 @@ public class UnitSpawner {
                         var16.debugLogUnitCountsByType();
                     }
                 } else {
-                    UnitType var32 = var15.unitType.c();
+                    UnitType var32 = var15.unitType.getUnitType();
                     if (var32 != null) {
                         for (int var23 = 0; var23 < var15.spawnCount; var23++) {
                             var13++;

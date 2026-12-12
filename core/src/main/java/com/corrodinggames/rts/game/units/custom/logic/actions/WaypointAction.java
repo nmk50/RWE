@@ -227,14 +227,14 @@ public class WaypointAction extends LogicAction {
         } else if (this.waypointType == UnitCommandType.touchTarget && baseUnit != null) {
             unitCommandAp.setTouchTargetUnit(baseUnit);
         } else if (this.waypointType == UnitCommandType.build) {
-            unitCommandAp.setBuildCommand(f, f2, this.waypointUnitType.c(), 1);
+            unitCommandAp.setBuildCommand(f, f2, this.waypointUnitType.getUnitType(), 1);
         } else {
             customUnit.advanceWaypoint();
         }
         unitCommandAp.maxWayPointSurvivingTime = this.waypointMaxTime;
         unitCommandAp.isForceMove = true;
         if (this.triggerActionIfMatched != null) {
-            this.triggerActionIfMatched.a(customUnit, new PointF(unitCommandAp.getTargetX(), unitCommandAp.getTargetY()), unitCommandAp.getTargetUnit(), i + 1, 0);
+            this.triggerActionIfMatched.triggerActions(customUnit, new PointF(unitCommandAp.getTargetX(), unitCommandAp.getTargetY()), unitCommandAp.getTargetUnit(), i + 1, 0);
         }
         return unitCommandAp;
     }
@@ -255,7 +255,7 @@ public class WaypointAction extends LogicAction {
                     return true;
                 }
                 if (this.triggerActionIfFailed != null) {
-                    this.triggerActionIfFailed.a(customUnit, pointF, baseUnit, i + 1, 0);
+                    this.triggerActionIfFailed.triggerActions(customUnit, pointF, baseUnit, i + 1, 0);
                     return true;
                 }
                 return true;
@@ -263,7 +263,7 @@ public class WaypointAction extends LogicAction {
             if (this.positionFromAction) {
                 if (pointF == null) {
                     if (this.triggerActionIfFailed != null) {
-                        this.triggerActionIfFailed.a(customUnit, pointF, baseUnit, i + 1, 0);
+                        this.triggerActionIfFailed.triggerActions(customUnit, pointF, baseUnit, i + 1, 0);
                         return true;
                     }
                     return true;
@@ -305,7 +305,7 @@ public class WaypointAction extends LogicAction {
                 GameEngine.getInstance().unitSpatialIndex.a(customUnit.posX, customUnit.posY, this.randomUnitMaxRange, customUnit, 0.0f, sharedSearchCallback);
                 if (sharedSearchCallback.collectedUnits.size() == 0) {
                     if (this.triggerActionIfFailed != null) {
-                        this.triggerActionIfFailed.a(customUnit, pointF, baseUnit, i + 1, 0);
+                        this.triggerActionIfFailed.triggerActions(customUnit, pointF, baseUnit, i + 1, 0);
                         return true;
                     }
                     return true;
@@ -330,7 +330,7 @@ public class WaypointAction extends LogicAction {
             GameEngine.getInstance().unitSpatialIndex.a(customUnit.posX, customUnit.posY, this.nearestUnitMaxRange, customUnit, 0.0f, sharedSearchCallback);
             if (sharedSearchCallback.foundUnit == null) {
                 if (this.triggerActionIfFailed != null) {
-                    this.triggerActionIfFailed.a(customUnit, pointF, baseUnit, i + 1, 0);
+                    this.triggerActionIfFailed.triggerActions(customUnit, pointF, baseUnit, i + 1, 0);
                     return true;
                 }
                 return true;

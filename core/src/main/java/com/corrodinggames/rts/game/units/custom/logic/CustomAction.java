@@ -358,14 +358,14 @@ public class CustomAction extends PopupQueueAction {
         if (this.unitTypeReference == null) {
             return null;
         }
-        return this.unitTypeReference.c();
+        return this.unitTypeReference.getUnitType();
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: y */
     public UnitType getAttachedUnitType() {
         if (this.actionDef.guiBuildUnit != null) {
-            return this.actionDef.guiBuildUnit.c();
+            return this.actionDef.guiBuildUnit.getUnitType();
         }
         return null;
     }
@@ -374,7 +374,7 @@ public class CustomAction extends PopupQueueAction {
     /* JADX INFO: renamed from: E */
     public UnitType getAiConsiderSameAsBuildingUnitType() {
         if (this.actionDef.aiConsiderSameAsBuilding != null) {
-            return this.actionDef.aiConsiderSameAsBuilding.c();
+            return this.actionDef.aiConsiderSameAsBuilding.getUnitType();
         }
         return null;
     }

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.bb */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/bb.class */
+/** 按当前语言解析的文本，带缓存。 */
 public class LocaleString {
 
     /* JADX INFO: renamed from: a */
@@ -70,7 +71,7 @@ public class LocaleString {
     public void replaceAll(String str, String str2) {
         if (this.localizedItems != null) {
             for (LanguagePart languagePart : this.localizedItems) {
-                languagePart.a(str, str2);
+                languagePart.replaceAll(str, str2);
             }
         } else {
             GameEngine.logColored("LocaleString: replaceAll with null strings");
