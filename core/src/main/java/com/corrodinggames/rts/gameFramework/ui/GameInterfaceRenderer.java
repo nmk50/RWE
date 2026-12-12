@@ -2255,7 +2255,7 @@ public class GameInterfaceRenderer extends Serializable {
                     str2 = str3 + str;
                 }
             }
-            float fM = orderableUnit.m();
+            float fM = orderableUnit.getAttackRange();
             if (!orderableUnit.canAttack()) {
                 fM = 0.0f;
             }

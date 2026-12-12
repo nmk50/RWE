@@ -136,7 +136,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead) {
             return d;
         }
@@ -144,7 +144,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return f;
     }
 
@@ -231,7 +231,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         if (!Q()) {
             return 250.0f;
         }
@@ -412,6 +412,6 @@ public class AttackSubmarine extends WaterUnit {
     @Override // com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.GameObject
     public void e(float f2) {
         super.e(f2);
-        GameViewUtils.a(this, m());
+        GameViewUtils.a(this, getAttackRange());
     }
 }

@@ -392,7 +392,7 @@ public class ResourceExtractor extends FactoryWithQueue {
      * 死亡 → 残骸；无队伍 → 中立配色（数组最后一格）；否则按队伍颜色索引取对应等级的贴图。
      */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead) {
             return deadTexture;
         }
@@ -410,7 +410,7 @@ public class ResourceExtractor extends FactoryWithQueue {
 
     /** 没有独立炮塔贴图 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return null;
     }
 
@@ -551,7 +551,7 @@ public class ResourceExtractor extends FactoryWithQueue {
     /** 炮塔相关参数全部为 0（没有炮塔） */
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         return 0.0f;
     }
 

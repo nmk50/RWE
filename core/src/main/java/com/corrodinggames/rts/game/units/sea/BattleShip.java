@@ -63,7 +63,7 @@ public class BattleShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead) {
             return battleShipTexture;
         }
@@ -76,7 +76,7 @@ public class BattleShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return battleShipShadowTexture;
     }
 
@@ -156,7 +156,7 @@ public class BattleShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         return 240.0f;
     }
 
@@ -275,7 +275,7 @@ public class BattleShip extends WaterUnit {
     @Override // com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.GameObject
     public void e(float f) {
         super.e(f);
-        GameViewUtils.a(this, m());
+        GameViewUtils.a(this, getAttackRange());
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit

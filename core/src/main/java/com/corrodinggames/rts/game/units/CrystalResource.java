@@ -31,7 +31,7 @@ public class CrystalResource extends BaseBuilding {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         return texture;
     }
 
@@ -103,7 +103,7 @@ public class CrystalResource extends BaseBuilding {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return null;
     }
 
@@ -114,7 +114,7 @@ public class CrystalResource extends BaseBuilding {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         return 0.0f;
     }
 

@@ -13,12 +13,12 @@ public abstract class DummyUnit extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         return BuilderUnit.builderTexture_dead;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return null;
     }
 
@@ -81,7 +81,7 @@ public abstract class DummyUnit extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         return 30.0f;
     }
 

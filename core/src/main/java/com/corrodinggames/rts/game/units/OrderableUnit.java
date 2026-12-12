@@ -371,15 +371,17 @@ public abstract class OrderableUnit extends UnitBase {
     /* JADX INFO: renamed from: aE */
     public static final GamePaint defaultTeamPaint = new GamePaint();
 
-    public abstract Texture d();
+    public abstract Texture getBaseTexture();
 
-    public abstract Texture k();
+    /* JADX INFO: renamed from: k */
+    public abstract Texture getShadowTexture();
 
     public abstract Texture d(int i);
 
     public abstract boolean I();
 
-    public abstract float m();
+    /* JADX INFO: renamed from: m */
+    public abstract float getAttackRange();
 
     public abstract float b(int i);
 
@@ -589,8 +591,8 @@ public abstract class OrderableUnit extends UnitBase {
 
     /** 重新解析基础/阴影纹理（换队、升级或外观变化后调用）。 */
     public void refreshTextures() {
-        this.baseTexture = d();
-        this.shadowTexture = k();
+        this.baseTexture = getBaseTexture();
+        this.shadowTexture = getShadowTexture();
     }
 
     /** 子类可覆写的炮塔横向偏移；默认 0。 */
@@ -3036,7 +3038,7 @@ public abstract class OrderableUnit extends UnitBase {
                     }
                     // 空军/惯性单位在目标点偏移时也要重算路径。
                     if (this.repathCooldown == 0.0f && (isAirborne() || useVelocityExtendedRange())) {
-                        float repathTolerance = m() - 1.0f;
+                        float repathTolerance = getAttackRange() - 1.0f;
                         if (Utility.abs(this.lastPathTargetX - this.pathTargetX) > repathTolerance || Utility.abs(this.lastPathTargetY - this.pathTargetY) > repathTolerance) {
                             needsRepath = true;
                         }
@@ -3757,7 +3759,7 @@ public abstract class OrderableUnit extends UnitBase {
     /* JADX INFO: renamed from: b */
     public float getTargetSearchRange(boolean z) {
         float passiveTargetSearchRangeBonus;
-        float fM = m();
+        float fM = getAttackRange();
         UnitCommand currentWaypoint = getCurrentWaypoint();
         if (currentWaypoint != null && (currentWaypoint.commandType == UnitCommandType.attackMove || currentWaypoint.commandType == UnitCommandType.patrol || currentWaypoint.commandType == UnitCommandType.guard)) {
             if (currentWaypoint.commandType == UnitCommandType.patrol) {
@@ -4827,9 +4829,9 @@ public abstract class OrderableUnit extends UnitBase {
     /* JADX INFO: renamed from: o */
     public float getEngagementRange(BaseUnit baseUnit) {
         if (useVelocityExtendedRange() && baseUnit != null) {
-            return m() + this.radius + baseUnit.radius;
+            return getAttackRange() + this.radius + baseUnit.radius;
         }
-        return m();
+        return getAttackRange();
     }
 
     /* JADX INFO: renamed from: p */
@@ -4842,7 +4844,7 @@ public abstract class OrderableUnit extends UnitBase {
 
     /* JADX INFO: renamed from: aU */
     public float getBasePathingRange() {
-        return m();
+        return getAttackRange();
     }
 
     /* JADX INFO: renamed from: q */
@@ -5511,7 +5513,7 @@ public abstract class OrderableUnit extends UnitBase {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public int computeMassHealthHash() {
         // 由移动速度/转向速度/射程/炮塔角/加速度派生的哈希，用于比较单位配置。
-        return (((((((((((0 * 31) + super.computeMassHealthHash()) * 31) + ((int) (getMoveSpeed() * 100.0f))) * 31) + ((int) (getMaxTurnSpeed() * 100.0f))) * 31) + ((int) (m() * 100.0f))) * 31) + ((int) b(0))) * 31) + ((int) (getMoveAccelerationSpeed() * 100.0f));
+        return (((((((((((0 * 31) + super.computeMassHealthHash()) * 31) + ((int) (getMoveSpeed() * 100.0f))) * 31) + ((int) (getMaxTurnSpeed() * 100.0f))) * 31) + ((int) (getAttackRange() * 100.0f))) * 31) + ((int) b(0))) * 31) + ((int) (getMoveAccelerationSpeed() * 100.0f));
     }
 
 

@@ -69,7 +69,7 @@ public class SeaFactory extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead) {
             return deadFactoryTexture;
         }
@@ -83,7 +83,7 @@ public class SeaFactory extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return null;
     }
 

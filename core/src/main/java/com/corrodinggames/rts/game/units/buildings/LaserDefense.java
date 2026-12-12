@@ -190,7 +190,7 @@ public class LaserDefense extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead) {
             return deadTexture;
         }
@@ -204,7 +204,7 @@ public class LaserDefense extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return null;
     }
 
@@ -246,7 +246,7 @@ public class LaserDefense extends FactoryWithQueue {
             } else {
                 f2 = 0.05f;
             }
-            if (attackTarget(this, this.laserOriginPoint.x, this.laserOriginPoint.y, this.posZ, m(), f2)) {
+            if (attackTarget(this, this.laserOriginPoint.x, this.laserOriginPoint.y, this.posZ, getAttackRange(), f2)) {
                 this.laserEffectTimer = 3.0f;
             }
             if (this.currentEnergy < 0.0f) {
@@ -333,7 +333,7 @@ public class LaserDefense extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         if (!this.isUpgraded) {
             return 160.0f;
         }
@@ -445,7 +445,7 @@ public class LaserDefense extends FactoryWithQueue {
     @Override // com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.GameObject
     public void e(float f) {
         super.e(f);
-        GameViewUtils.a(this, m());
+        GameViewUtils.a(this, getAttackRange());
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

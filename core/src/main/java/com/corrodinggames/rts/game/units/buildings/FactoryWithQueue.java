@@ -217,7 +217,7 @@ public abstract class FactoryWithQueue extends BaseBuilding implements FactoryQu
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         return 0.0f;
     }
 

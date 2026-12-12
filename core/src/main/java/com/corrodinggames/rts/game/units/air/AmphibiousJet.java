@@ -396,7 +396,7 @@ public class AmphibiousJet extends AirUnit {
 
     /** 机体贴图：死亡用残骸图，否则按队伍色 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead) {
             return a;
         }
@@ -404,7 +404,7 @@ public class AmphibiousJet extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return c;
     }
 
@@ -586,7 +586,7 @@ public class AmphibiousJet extends AirUnit {
 
     /** 射程：水面形态 100，飞行形态 170 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         if (b()) {
             return 100.0f;
         }
@@ -781,6 +781,6 @@ public class AmphibiousJet extends AirUnit {
     @Override // com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.GameObject
     public void e(float deltaMs) {
         super.e(deltaMs);
-        GameViewUtils.a(this, m());
+        GameViewUtils.a(this, getAttackRange());
     }
 }

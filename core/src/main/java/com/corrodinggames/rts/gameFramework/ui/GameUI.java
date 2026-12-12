@@ -4075,7 +4075,7 @@ public final class GameUI extends Serializable {
             orderableUnit.d(0.0f);
             orderableUnit.c(0.0f);
             orderableUnit.a(0.0f, false);
-            float fM = orderableUnit.m();
+            float fM = orderableUnit.getAttackRange();
             if (fM > 30.0f) {
                 GameViewUtils.a((BaseUnit) orderableUnit, fM, true, true);
             }

@@ -1674,7 +1674,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead) {
             return BuilderUnit.builderTexture_dead;
         }
@@ -1682,7 +1682,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return null;
     }
 
@@ -1857,7 +1857,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         return 30.0f;
     }
 

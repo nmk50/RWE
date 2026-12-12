@@ -44,7 +44,7 @@ public class ExperimentalTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead) {
             return a;
         }
@@ -52,7 +52,7 @@ public class ExperimentalTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return c;
     }
 
@@ -198,7 +198,7 @@ public class ExperimentalTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         return 310.0f;
     }
 
@@ -346,7 +346,7 @@ public class ExperimentalTank extends LandUnit {
     @Override // com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.GameObject
     public void e(float f) {
         super.e(f);
-        GameViewUtils.a(this, m());
+        GameViewUtils.a(this, getAttackRange());
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

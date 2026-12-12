@@ -675,7 +675,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead && this.unitConfig.image_wreak != null) {
             return this.unitConfig.image_wreak;
         }
@@ -683,7 +683,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return this.unitConfig.shadowTexture;
     }
 
@@ -1607,7 +1607,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (z && customProjectileTemplate2.reuseAcrossTurrets) {
             projectileA.lifeTimer = reusedRemainingLife;
         }
-        customProjectileTemplate2.a(this, projectileA, baseUnit, f, f2, m());
+        customProjectileTemplate2.a(this, projectileA, baseUnit, f, f2, getAttackRange());
         if (!z && customProjectileTemplate2.R == 0.0f && customProjectileTemplate2.S == 0.0f) {
             projectileA.trackOffsetX = shadowTexture.x;
             projectileA.trackOffsetY = shadowTexture.y;
@@ -1658,7 +1658,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         return this.y.maxAttackRange;
     }
 
@@ -3565,7 +3565,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     public void cb() {
         boolean z = false;
         if ((this.y.maxAttackRange > 70.0f && this.unitConfig.canAttack && this.unitConfig.showRangeUIGuide == null) || (this.unitConfig.showRangeUIGuide != null && this.unitConfig.showRangeUIGuide.booleanValue())) {
-            GameViewUtils.a((BaseUnit) this, m(), true);
+            GameViewUtils.a((BaseUnit) this, getAttackRange(), true);
             z = true;
         } else if (this.unitConfig.isBuildingUnit && this.y.nanoRange > 50 && !this.unitConfig.canAttack) {
             GameViewUtils.a((BaseUnit) this, this.y.nanoRange, true);

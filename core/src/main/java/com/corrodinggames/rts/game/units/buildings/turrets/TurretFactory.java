@@ -563,7 +563,7 @@ public class TurretFactory extends FactoryWithQueue {
 
     /** 底座纹理：废墟 / 中立 / 队伍配色。 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead) {
             return deadTexture;
         }
@@ -575,7 +575,7 @@ public class TurretFactory extends FactoryWithQueue {
 
     /** 炮塔工厂没有履带类贴图。 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return null;
     }
 
@@ -697,7 +697,7 @@ public class TurretFactory extends FactoryWithQueue {
     /** 攻击射程。 */
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         return this.turretImplementation.getAttackRange();
     }
 
@@ -920,6 +920,6 @@ public class TurretFactory extends FactoryWithQueue {
     @Override // com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.GameObject
     public void e(float delta) {
         super.e(delta);
-        GameViewUtils.a(this, m());
+        GameViewUtils.a(this, getAttackRange());
     }
 }

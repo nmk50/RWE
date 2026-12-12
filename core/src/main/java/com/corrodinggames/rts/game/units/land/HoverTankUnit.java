@@ -40,7 +40,7 @@ public class HoverTankUnit extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d() {
+    public Texture getBaseTexture() {
         if (this.isDead) {
             return b;
         }
@@ -48,7 +48,7 @@ public class HoverTankUnit extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture k() {
+    public Texture getShadowTexture() {
         return d;
     }
 
@@ -127,7 +127,7 @@ public class HoverTankUnit extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float m() {
+    public float getAttackRange() {
         return 140.0f;
     }
 
