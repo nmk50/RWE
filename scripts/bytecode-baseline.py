@@ -75,16 +75,13 @@ DROP = re.compile(r"^(LineNumberTable|LocalVariableTable|LocalVariableTypeTable|
                   r"RuntimeVisible|RuntimeInvisible|Compiled from)")
 
 
-def normalize(javap, fqcn):
-    result = subprocess.run(
-        [javap, "-p", "-c", "-s", "-classpath", str(CLASSES), fqcn],
-        capture_output=True, text=True, errors="replace",
-    )
-    if result.returncode != 0 or not result.stdout.strip():
-        raise SystemExit(f"bytecode-baseline: javap 失败: {fqcn}")
+def normalize_text(stdout, fqcn):
+    """把单个类的 javap 输出归一化。与旧 normalize 的处理逻辑逐字一致。"""
+    if not stdout.strip():
+        raise SystemExit(f"bytecode-baseline: javap 输出为空: {fqcn}")
     lines = []
     skip_table = False
-    for raw in result.stdout.splitlines():
+    for raw in stdout.splitlines():
         line = raw.rstrip()
         stripped = line.strip()
         if not stripped:
@@ -108,10 +105,59 @@ def normalize(javap, fqcn):
     return "\n".join(lines)
 
 
+def javap_batches(javap, names):
+    """一次 javap 反编译所有类，按 Compiled from 边界切分成 {类名: 输出文本}。
+
+    Windows 下每次启动 JVM 约 0.2-0.5s，逐类调用会让门禁耗时随类数线性增长；
+    批量调用把 JVM 启动次数从 N 降到 1。切分依据是 javap 输出的 `Compiled from`
+    行，其后紧跟的类声明行给出全限定类名。
+    """
+    if not names:
+        return {}
+    # 分批以避免命令行长度超限（Windows 约 32K 字符）。
+    batches = []
+    current, size = [], 0
+    for name in names:
+        if current and size + len(name) + 1 > 16000:
+            batches.append(current)
+            current, size = [], 0
+        current.append(name)
+        size += len(name) + 1
+    if current:
+        batches.append(current)
+
+    result = {}
+    for batch in batches:
+        proc = subprocess.run(
+            [javap, "-p", "-c", "-s", "-classpath", str(CLASSES)] + batch,
+            capture_output=True, text=True, errors="replace",
+        )
+        cur_name, chunks = None, []
+        for line in proc.stdout.splitlines():
+            if line.startswith("Compiled from "):
+                if cur_name is not None:
+                    result[cur_name] = "\n".join(chunks)
+                cur_name, chunks = None, [line]
+                continue
+            if cur_name is None and line and not line[0].isspace():
+                # 顶格的类声明行，例如 "public final class com.foo.Bar<T> extends ... {"
+                m = re.search(r"\b(?:class|interface|enum)\s+([\w.$]+)", line)
+                if m:
+                    cur_name = m.group(1)
+            chunks.append(line)
+        if cur_name is not None:
+            result[cur_name] = "\n".join(chunks)
+    return result
+
+
 def build(javap):
+    names = class_names(javap)
+    outputs = javap_batches(javap, names)
     entries = {}
-    for name in class_names(javap):
-        body = normalize(javap, name)
+    for name in names:
+        if name not in outputs:
+            raise SystemExit(f"bytecode-baseline: javap 输出缺少类: {name}")
+        body = normalize_text(outputs[name], name)
         digest = hashlib.sha256(body.encode("utf-8")).hexdigest()[:32]
         entries[name] = digest
     return entries

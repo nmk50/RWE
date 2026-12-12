@@ -64,13 +64,44 @@ fi
   exit 2
 }
 
-tmp=$(mktemp -d)
+# 缓存目录放在工作区内：Windows 原生 awk 无法写 /tmp/...（MSYS 路径）。
+# 用 PID 命名避免并发冲突，退出时清理。
+tmp="cache/.bdiff-$$"
+mkdir -p "$tmp"
 trap 'rm -rf "$tmp"' EXIT
 
-normalize() {
-  "$javap_bin" -p -c -s -classpath "$1" "$2" 2>/dev/null | awk -v slots="${SLOTS:-0}" -v symbols="${SYMBOLS:-0}" -v nonames="${NONAMES:-0}" '
+# 批量 javap：一次 JVM 反编译全部类，原始输出存成大文件。
+# Windows 下每次 JVM 启动约 0.2-0.5s，逐类调用会让门禁耗时随类数线性增长。
+batch_javap() {
+  local cp=$1 outfile=$2
+  shift 2
+  local batch=() count=0
+  flush_batch() {
+    [ ${#batch[@]} -eq 0 ] && return
+    "$javap_bin" -p -c -s -classpath "$cp" "${batch[@]}" 2>/dev/null |
+      tr -d '\r' >> "$outfile"
+    batch=(); count=0
+  }
+  : > "$outfile"
+  local name
+  for name in "$@"; do
+    batch+=("$name")
+    count=$((count + ${#name} + 1))
+    [ "$count" -ge 16000 ] && flush_batch
+  done
+  flush_batch
+}
+
+batch_javap "$orig_dir" "$tmp/orig.raw" "${classes[@]}"
+batch_javap "$new_dir" "$tmp/new.raw" "${classes[@]}"
+
+# 对原始大文件做一次归一化，输出以 "@@CLASS <fqcn>" 分段的单一文件。
+# 类边界由 javap 的顶格类声明行识别；一次 awk 处理全部类，避免 N 次 awk 启动。
+normalize_all() {
+  local raw=$1 out=$2
+  awk -v slots="${SLOTS:-0}" -v symbols="${SYMBOLS:-0}" -v nonames="${NONAMES:-0}" '
     BEGIN { sw=0 }
-    /^Compiled from/ { next }
+    /^Compiled from/ { wantname=1; next }
     /^[^ \t]/ {
       if ($0 ~ /^}/) next
       cls=""
@@ -78,7 +109,9 @@ normalize() {
         cls=substr($0, RSTART+RLENGTH)
         sub(/[ <].*/, "", cls)
       }
+      print "@@CLASS " cls
       print "CLASS " $0
+      wantname=0
       next
     }
     /^  [^ ]/ {
@@ -116,7 +149,7 @@ normalize() {
       }
       if (ins ~ /^invokedynamic/) sub(/,[ \t]*[0-9]+[ \t]*$/, "", ins)
       split(ins, a, /[ \t]+/)
-      if (a[1] ~ /^(if|goto|jsr)/) sub(/[0-9]+[ \t]*$/, "T", ins)
+      if (a[1] ~ /^(if|goto|jsr)/) sub(/[0-9]+$/, "T", ins)
       if (slots==1) {
         if (a[1] ~ /^(i|a|l|f|d)(load|store)$/ || a[1]=="ret") ins=a[1] " S"
         else if (a[1]=="iinc") ins="iinc S, " a[3]
@@ -132,110 +165,43 @@ normalize() {
       next
     }
     /^ +} *$/ { if (sw) { sw=0; next } }
-  '
+  ' "$raw" > "$out"
 }
 
-status=0
-overall_methods=0
-overall_diff=0
-overall_allowed=0
-overall_missing=0
-overall_extra=0
-overall_fields=0
+normalize_all "$tmp/orig.raw" "$tmp/orig.norm"
+normalize_all "$tmp/new.raw" "$tmp/new.norm"
 
-for cls in "${classes[@]}"; do
-  normalize "$orig_dir" "$cls" > "$tmp/orig.txt"
-  normalize "$new_dir" "$cls" > "$tmp/new.txt"
-
-  if [ -n "${DUMP_DIR:-}" ]; then
-    mkdir -p "$DUMP_DIR"
-    safe=${cls//\$/_}
-    cp "$tmp/orig.txt" "$DUMP_DIR/$safe.orig.txt"
-    cp "$tmp/new.txt" "$DUMP_DIR/$safe.new.txt"
-  fi
-
-  if [ ! -s "$tmp/orig.txt" ]; then
-    echo "class $cls"
-    echo "  [错误] 原版中找不到该类"
-    status=1
-    continue
-  fi
-
-  awk -v cls="$cls" -v allowfile="$allow_file" '
-    BEGIN {
-      if (allowfile != "") {
-        while ((getline line < allowfile) > 0) {
-          if (line ~ /^[ \t]*#/ || line ~ /^[ \t]*$/) continue
-          gsub(/[ \t\r]+$/, "", line)
-          p=index(line, "#")
-          if (p > 1) allowed[substr(line, 1, p-1) "#" substr(line, p+1)]=1
-        }
-        close(allowfile)
-      }
-    }
-    FILENAME==ARGV[1] {
-      if ($0 ~ /^MEMBER /) {
-        rec=substr($0, 8)
-        sep=index(rec, " :: ")
-        h=substr(rec, 1, sep-1)
-        disp[h]=substr(rec, sep+4)
-        cur=h
-        if (substr(h,1,1)=="M") { bmethod[h]=1; bmcount++ } else { bfield[h]=1 }
-        next
-      }
-      if ($0 ~ /^  /) { bblock[cur]=bblock[cur] $0 "\n"; next }
-      next
-    }
+# 从归一化大文件中提取单个类的段（保持与旧 normalize 输出一致）。
+extract_class() {
+  local norm=$1 cls=$2
+  awk -v want="@@CLASS $cls" '
     {
-      if ($0 ~ /^MEMBER /) {
-        rec=substr($0, 8)
-        sep=index(rec, " :: ")
-        h=substr(rec, 1, sep-1)
-        cdisp[h]=substr(rec, sep+4)
-        cur=h
-        if (substr(h,1,1)=="M") { cmethod[h]=1; cmcount++ } else { cfield[h]=1 }
+      if ($0 ~ /^@@CLASS /) {
+        if (on) exit
+        on = ($0 == want)
         next
       }
-      if ($0 ~ /^  /) { cblock[cur]=cblock[cur] $0 "\n"; next }
-      next
+      if (on) print
     }
-    END {
-      d=0; m=0; e=0; fd=0
-      for (h in bmethod) {
-        if (!(h in cmethod)) { m++; print "  MISSING " disp[h] }
-        else if (bblock[h] != cblock[h]) {
-          split(h, hp, " ")
-          k2 = cls "#" hp[2] hp[3]
-          if (k2 in allowed) { al++; print "  ALLOWED " disp[h] }
-          else { d++; print "  DIFF " disp[h] }
-        }
-      }
-      for (h in cmethod) if (!(h in bmethod)) { e++; print "  EXTRA " cdisp[h] }
-      for (f in bfield) if (!(f in cfield)) fd++
-      for (f in cfield) if (!(f in bfield)) fd++
-      printf "SUMMARY %d %d %d %d %d %d\n", bmcount+0, d, m, e, fd, al
-    }
-  ' "$tmp/orig.txt" "$tmp/new.txt" > "$tmp/report.txt"
+  ' "$norm"
+}
 
-  summary=$(grep '^SUMMARY ' "$tmp/report.txt" | head -1)
-  read -r _ tm td tmiss textra tfields tallowed <<< "$summary"
-  overall_methods=$((overall_methods + tm))
-  overall_diff=$((overall_diff + td))
-  overall_allowed=$((overall_allowed + tallowed))
-  overall_missing=$((overall_missing + tmiss))
-  overall_extra=$((overall_extra + textra))
-  overall_fields=$((overall_fields + tfields))
+normalize() {
+  extract_class "$1" "$2"
+}
 
-  echo "class $cls"
-  grep -v '^SUMMARY ' "$tmp/report.txt" | sed 's/^/  /'
-  echo "  方法总数=$tm 字节码差异=$td 允许=$tallowed 缺失=$tmiss 新增=$textra 字段差异=$tfields"
-  if [ "$td" -gt 0 ]; then
-    status=1
-  elif [ "${ALLOW_RENAMES:-0}" != "1" ] && { [ "$tmiss" -gt 0 ] || [ "$textra" -gt 0 ] || [ "$tfields" -gt 0 ]; }; then
-    status=1
-  fi
-done
+# 批量 diff：Python 一次处理所有类，复刻原 awk 判定逻辑。
+allow_args=()
+[ -n "$allow_file" ] && allow_args=(--allow "$allow_file")
+[ "${ALLOW_RENAMES:-0}" = "1" ] && allow_args+=(--allow-renames)
 
-echo
-echo "合计: 方法 $overall_methods / 字节码差异 $overall_diff / 允许 $overall_allowed / 缺失 $overall_missing / 新增 $overall_extra / 字段差异 $overall_fields"
-exit $status
+if [ -n "${DUMP_DIR:-}" ]; then
+  mkdir -p "$DUMP_DIR"
+  cp "$tmp/orig.norm" "$DUMP_DIR/orig.norm.txt"
+  cp "$tmp/new.norm" "$DUMP_DIR/new.norm.txt"
+fi
+
+printf '%s\n' "${classes[@]}" > "$tmp/classes.txt"
+python3 "$(cd "$(dirname "$0")" && pwd)/bytecode-diff-core.py" "$tmp/orig.norm" "$tmp/new.norm" \
+  --classes "$tmp/classes.txt" "${allow_args[@]}"
+exit $?
