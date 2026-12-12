@@ -86,3 +86,5 @@ core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/Attach
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/MemoryAction.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/UnitSearchCallback.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/ResourceUnitSearchCallback.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/UnitStatsAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/WaypointAction.java

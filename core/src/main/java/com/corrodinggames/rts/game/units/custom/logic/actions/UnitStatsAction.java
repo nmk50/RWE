@@ -19,6 +19,7 @@ import java.util.Iterator;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.j */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/j.class */
+/** 修改单位属性：删除、换队、旋转、高度、传送、建造进度和动作冷却。 */
 public class UnitStatsAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -74,7 +75,7 @@ public class UnitStatsAction extends LogicAction {
     /* JADX INFO: renamed from: q */
     VariableScope.CachedWriter setUnitStats;
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
         boolean zBooleanValue = iniFile.getBoolean(str, str2 + "resetUnitStats", (Boolean) false).booleanValue();
         String string = iniFile.getString(str, str2 + "setUnitStats", (String) null);
         if (zBooleanValue || string != null) {

@@ -18,6 +18,7 @@ import io.github.rwx.geometry.PointF;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.b */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/b.class */
+/** 添加或清除寻路点，可瞄准最近/随机单位或按偏移定位。 */
 public class WaypointAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -82,10 +83,10 @@ public class WaypointAction extends LogicAction {
 
     /* JADX INFO: renamed from: u */
     public CustomUnitActionHandler triggerActionIfMatched;
-    public static UnitCommand v = new UnitCommand();
-    public static final UnitSearchCallback w = new UnitSearchCallback();
+    public static UnitCommand sharedCommand = new UnitCommand();
+    public static final UnitSearchCallback sharedSearchCallback = new UnitSearchCallback();
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) {
         boolean z2 = false;
         boolean zBooleanValue = iniFile.getBoolean(str, str2 + "clearAllWaypoints", (Boolean) false).booleanValue();
         if (zBooleanValue) {
@@ -192,10 +193,11 @@ public class WaypointAction extends LogicAction {
         }
     }
 
-    public UnitCommand a(CustomUnit customUnit, float f, float f2, BaseUnit baseUnit, int i) {
+    /** 构造并返回本次寻路点命令。 */
+    public UnitCommand buildWaypoint(CustomUnit customUnit, float f, float f2, BaseUnit baseUnit, int i) {
         UnitCommand unitCommandAp;
         if (this.waypointMaxTime == 0.0f) {
-            unitCommandAp = v;
+            unitCommandAp = sharedCommand;
             unitCommandAp.resetCommand();
         } else if (this.prependWaypoint) {
             unitCommandAp = customUnit.queueNextWaypoint();
@@ -249,7 +251,7 @@ public class WaypointAction extends LogicAction {
             if (this.targetFromReference != null) {
                 BaseUnit unit = this.targetFromReference.readUnit(customUnit);
                 if (unit != null) {
-                    a(customUnit, unit.posX, unit.posY, unit, i);
+                    buildWaypoint(customUnit, unit.posX, unit.posY, unit, i);
                     return true;
                 }
                 if (this.triggerActionIfFailed != null) {
@@ -266,7 +268,7 @@ public class WaypointAction extends LogicAction {
                     }
                     return true;
                 }
-                a(customUnit, pointF.x, pointF.y, (BaseUnit) null, i);
+                buildWaypoint(customUnit, pointF.x, pointF.y, (BaseUnit) null, i);
                 return true;
             }
             if (this.positionOffsetFromSelf != null || this.positionRelativeOffsetFromSelf != null || this.positionRandomOffsetFromSelf != null) {
@@ -288,53 +290,53 @@ public class WaypointAction extends LogicAction {
                     deterministicRandomInt += Utility.getDeterministicRandomInt((GameObject) customUnit, -((int) this.positionRandomOffsetFromSelf.x), (int) this.positionRandomOffsetFromSelf.x, i + 1);
                     deterministicRandomInt2 += Utility.getDeterministicRandomInt((GameObject) customUnit, -((int) this.positionRandomOffsetFromSelf.y), (int) this.positionRandomOffsetFromSelf.y, i + 2);
                 }
-                a(customUnit, deterministicRandomInt, deterministicRandomInt2, (BaseUnit) null, i);
+                buildWaypoint(customUnit, deterministicRandomInt, deterministicRandomInt2, (BaseUnit) null, i);
                 return true;
             }
             if (this.targetRandomUnit) {
-                w.maxRange = this.randomUnitMaxRange * this.randomUnitMaxRange;
-                w.unitTags = this.randomUnitTagged;
-                w.includeNotBuilt = false;
-                w.foundUnit = null;
-                w.teamFilter = this.randomUnitTeam;
-                w.mapMustBeReachable = this.mapMustBeReachable;
-                w.collectMultipleUnits = true;
-                w.collectedUnits.clear();
-                GameEngine.getInstance().unitSpatialIndex.a(customUnit.posX, customUnit.posY, this.randomUnitMaxRange, customUnit, 0.0f, w);
-                if (w.collectedUnits.size() == 0) {
+                sharedSearchCallback.maxRange = this.randomUnitMaxRange * this.randomUnitMaxRange;
+                sharedSearchCallback.unitTags = this.randomUnitTagged;
+                sharedSearchCallback.includeNotBuilt = false;
+                sharedSearchCallback.foundUnit = null;
+                sharedSearchCallback.teamFilter = this.randomUnitTeam;
+                sharedSearchCallback.mapMustBeReachable = this.mapMustBeReachable;
+                sharedSearchCallback.collectMultipleUnits = true;
+                sharedSearchCallback.collectedUnits.clear();
+                GameEngine.getInstance().unitSpatialIndex.a(customUnit.posX, customUnit.posY, this.randomUnitMaxRange, customUnit, 0.0f, sharedSearchCallback);
+                if (sharedSearchCallback.collectedUnits.size() == 0) {
                     if (this.triggerActionIfFailed != null) {
                         this.triggerActionIfFailed.a(customUnit, pointF, baseUnit, i + 1, 0);
                         return true;
                     }
                     return true;
                 }
-                FastArrayList fastArrayList = w.collectedUnits;
+                FastArrayList fastArrayList = sharedSearchCallback.collectedUnits;
                 int deterministicRandomInt3 = Utility.getDeterministicRandomInt((GameObject) customUnit, 0, fastArrayList.size(), 0);
                 customUnit.unitCounter++;
                 if (deterministicRandomInt3 > fastArrayList.size() - 1) {
                     deterministicRandomInt3 = fastArrayList.size() - 1;
                 }
                 BaseUnit baseUnit2 = (BaseUnit) fastArrayList.get(deterministicRandomInt3);
-                a(customUnit, baseUnit2.posX, baseUnit2.posY, baseUnit2, i);
+                buildWaypoint(customUnit, baseUnit2.posX, baseUnit2.posY, baseUnit2, i);
                 return true;
             }
-            w.maxRange = this.nearestUnitMaxRange * this.nearestUnitMaxRange;
-            w.unitTags = this.nearestUnitTagged;
-            w.includeNotBuilt = false;
-            w.foundUnit = null;
-            w.teamFilter = this.nearestUnitTeam;
-            w.mapMustBeReachable = this.mapMustBeReachable;
-            w.collectMultipleUnits = false;
-            GameEngine.getInstance().unitSpatialIndex.a(customUnit.posX, customUnit.posY, this.nearestUnitMaxRange, customUnit, 0.0f, w);
-            if (w.foundUnit == null) {
+            sharedSearchCallback.maxRange = this.nearestUnitMaxRange * this.nearestUnitMaxRange;
+            sharedSearchCallback.unitTags = this.nearestUnitTagged;
+            sharedSearchCallback.includeNotBuilt = false;
+            sharedSearchCallback.foundUnit = null;
+            sharedSearchCallback.teamFilter = this.nearestUnitTeam;
+            sharedSearchCallback.mapMustBeReachable = this.mapMustBeReachable;
+            sharedSearchCallback.collectMultipleUnits = false;
+            GameEngine.getInstance().unitSpatialIndex.a(customUnit.posX, customUnit.posY, this.nearestUnitMaxRange, customUnit, 0.0f, sharedSearchCallback);
+            if (sharedSearchCallback.foundUnit == null) {
                 if (this.triggerActionIfFailed != null) {
                     this.triggerActionIfFailed.a(customUnit, pointF, baseUnit, i + 1, 0);
                     return true;
                 }
                 return true;
             }
-            BaseUnit baseUnit3 = w.foundUnit;
-            a(customUnit, baseUnit3.posX, baseUnit3.posY, baseUnit3, i);
+            BaseUnit baseUnit3 = sharedSearchCallback.foundUnit;
+            buildWaypoint(customUnit, baseUnit3.posX, baseUnit3.posY, baseUnit3, i);
             return true;
         }
         return true;

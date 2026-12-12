@@ -2639,13 +2639,13 @@ public class CustomUnitConfigParser {
         MemoryAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         ResourceAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         SpawnUnitAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
-        WaypointAction.a(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
+        WaypointAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         AnimationAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         TagAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         ConvertResourceAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         TakeResourcesAction.a(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         MessageAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
-        UnitStatsAction.a(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
+        UnitStatsAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         SendMessageAction.parse(customUnitConfig, iniFile, str, str2, customActionDef, str3, z);
         LogicBoolean logicBoolean3 = iniFile.getLogicBoolean(customUnitConfig, str, str2 + "resetCustomTimer", (LogicBoolean) null);
         boolean z3 = false;
