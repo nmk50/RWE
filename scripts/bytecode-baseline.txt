@@ -255,6 +255,7 @@ com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableDat
 com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableDefinition	ed60a03adcd926461a3772d87592d18d
 com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableMapping	2583668d2d5e9f4045618f37b34d4df6
 com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableName	462c224d824dda1f3227de7f85d3a0a7
+com.corrodinggames.rts.gameFramework.ProfilerTimer	59bc6eab0bc9dfda04da37312f2dbce5
 com.corrodinggames.rts.gameFramework.mission.MapTrigger	6284f3c86809de121c336c6432423e7a
 com.corrodinggames.rts.gameFramework.mission.MissionEngine	42ccf0b3b7a2bd2ec4004a86e6f3f9c8
 com.corrodinggames.rts.gameFramework.pathfinding.DirectAccessPathNodeArrayList	0a293ae44cb81f3de602f3481b9a5436

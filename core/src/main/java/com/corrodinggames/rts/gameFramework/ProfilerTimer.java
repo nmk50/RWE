@@ -33,7 +33,8 @@ public class ProfilerTimer {
         this.enabled = z;
     }
 
-    public void a() {
+    /* JADX INFO: renamed from: a */
+    public void start() {
         if (this.enabled) {
             if (this.startTimeNs != 0) {
                 this.startTimeNs = Long.MIN_VALUE;
@@ -43,7 +44,8 @@ public class ProfilerTimer {
         }
     }
 
-    public void b() {
+    /* JADX INFO: renamed from: b */
+    public void stop() {
         if (this.enabled) {
             double dA = PerformanceProfiler.a(this.startTimeNs, PerformanceProfiler.a());
             this.totalTimeMs += dA;
@@ -55,7 +57,8 @@ public class ProfilerTimer {
         }
     }
 
-    public String c() {
+    /* JADX INFO: renamed from: c */
+    public String formatStats() {
         String str;
         if (!this.enabled) {
             return "{ Not enabled }";
@@ -68,21 +71,24 @@ public class ProfilerTimer {
         return str + "}";
     }
 
-    public void d() {
+    /* JADX INFO: renamed from: d */
+    public void stopAndLog() {
         if (this.enabled) {
-            b();
-            e();
+            stop();
+            logStats();
         }
     }
 
-    public void e() {
+    /* JADX INFO: renamed from: e */
+    public void logStats() {
         if (this.enabled && this.count > 0) {
-            GameEngine.log(GameEngine.addColorCodes(this.name + " - " + c(), "\u001b[36m"));
-            f();
+            GameEngine.log(GameEngine.addColorCodes(this.name + " - " + formatStats(), "\u001b[36m"));
+            reset();
         }
     }
 
-    public void f() {
+    /* JADX INFO: renamed from: f */
+    public void reset() {
         this.count = 0;
         this.totalTimeMs = 0.0d;
         this.peakTimeMs = 0.0d;

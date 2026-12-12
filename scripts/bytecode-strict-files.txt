@@ -1,5 +1,6 @@
 # 已用 NONAMES 字节码门禁证明方法体等价的重写文件。
 # 新批次验证通过后，把文件追加到这里；check.sh 默认只检查这个清单。
+core/src/main/java/com/corrodinggames/rts/gameFramework/ProfilerTimer.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/DirectAccessPathNodeArrayList.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/DirectAccessPathNodeArrayListIterator.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/steam/DisabledSteamEngine.java
