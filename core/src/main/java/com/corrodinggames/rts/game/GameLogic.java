@@ -541,7 +541,7 @@ public class GameLogic extends GameEngine {
         loadLevel("getAllUnitsChecksum");
         PerformanceProfiler.a("CustomUnits took:", jA5);
         long jA6 = PerformanceProfiler.a();
-        this.allUnitsChecksum = BaseUnit.bM();
+        this.allUnitsChecksum = BaseUnit.computeTypeHash();
         PerformanceProfiler.a("allUnitsChecksum took:", jA6);
         this.z = new Paint();
         this.z.a(50, 255, 255, 255);

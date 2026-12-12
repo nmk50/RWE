@@ -14,6 +14,7 @@ core/src/main/java/com/corrodinggames/rts/game/units/actions/AbstractUnitAction.
 core/src/main/java/com/corrodinggames/rts/game/units/air/AmphibiousJet.java
 core/src/main/java/com/corrodinggames/rts/game/units/bug/Ladybug.java
 core/src/main/java/com/corrodinggames/rts/game/units/buildings/BaseBuilding.java
+core/src/main/java/com/corrodinggames/rts/game/units/buildings/FactoryWithQueue.java
 core/src/main/java/com/corrodinggames/rts/game/units/buildings/ResourceExtractor.java
 core/src/main/java/com/corrodinggames/rts/game/units/buildings/turrets/TurretFactory.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/CustomUnit.java

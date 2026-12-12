@@ -190,7 +190,7 @@ public class FireUnit extends NaturalUnit {
             }
         }
         if (this.growth < 0.0f) {
-            bv();
+            runDeathFlow();
         }
     }
 

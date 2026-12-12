@@ -52,7 +52,7 @@ import java.util.*;
  * <p>核心职责：
  * <ul>
  *   <li><b>生命周期</b>：构造时登记到全局列表 {@link #bE}，死亡/移除时依次调用
- *       {@code bu()} → {@code remove()} → {@code bt()}；</li>
+ *       {@code markDeadAndCleanup()} → {@code remove()} → {@code onRemovedFromGame()}；</li>
  *   <li><b>原型缓存</b>：{@code bF/bG/bH} 分别保存炮塔、攻击、建筑占位原型，避免重复创建；</li>
  *   <li><b>传送事务</b>：{@link #pendingPortalTransfer} 非空时禁止常规更新/受伤/换队，
  *       防止跨地图传送期间状态被并发修改；</li>
@@ -784,11 +784,11 @@ public abstract class BaseUnit extends SizedObject {
     }
 
     /** 核心单位类型炮塔配置的哈希，用于检测配置变化并触发缓存重建。 */
-    public static int bM() {
+    public static int computeTypeHash() {
         int hash = 0;
         if (GameEngine.getInstance().usesCoreUnitTypes()) {
             for (UnitTypeEnum unitType : EnumSet.allOf(UnitTypeEnum.class)) {
-                hash = (hash * 31) + findTurretPosition(unitType).bw();
+                hash = (hash * 31) + findTurretPosition(unitType).computeMassHealthHash();
             }
         }
         return hash;
@@ -1181,7 +1181,7 @@ public abstract class BaseUnit extends SizedObject {
         return -1.0f;
     }
 
-    public boolean bU() {
+    public boolean canShowHealthChange() {
         return true;
     }
 
@@ -1295,7 +1295,7 @@ public abstract class BaseUnit extends SizedObject {
                     gameEngine.renderGraphicsEngine.a(dr, paintA);
                     dr.a(f4 - f3, f5 + f6, (f4 - f3) + f7, f5 + f6 + i2);
                     gameEngine.renderGraphicsEngine.a(dr, paintA2);
-                    if (this.accumulatedHpChange != 0.0f && bU() && gameEngine.settingsEngine.showHpChanges) {
+                    if (this.accumulatedHpChange != 0.0f && canShowHealthChange() && gameEngine.settingsEngine.showHpChanges) {
                         float fX = x();
                         float f9 = fX + ((-this.accumulatedHpChange) / this.maxHealth);
                         if (f9 < 0.0f) {
@@ -1793,7 +1793,7 @@ public abstract class BaseUnit extends SizedObject {
     /* JADX INFO: renamed from: ch */
     public void checkDeathOnZeroHp() {
         if (!this.isDead && this.currentHealth <= 0.0f) {
-            bv();
+            runDeathFlow();
         }
     }
 
@@ -1805,14 +1805,14 @@ public abstract class BaseUnit extends SizedObject {
         return false;
     }
 
-    public void bt() {
+    public void onRemovedFromGame() {
     }
 
     /**
      * 标记死亡并做基础清理：取消选中、退出队伍统计、移出全局列表、清空移动目标。
-     * 不负责移除对象本身，后续由 {@link #remove()} / {@link #bt()} 完成。
+     * 不负责移除对象本身，后续由 {@link #remove()} / {@link #onRemovedFromGame()} 完成。
      */
-    public void bu() {
+    public void markDeadAndCleanup() {
         if (this.pendingPortalTransfer != null) return;
         GameEngine gameEngine = GameEngine.getInstance();
         gameEngine.gameUI.deselectUnit(this);
@@ -1836,9 +1836,9 @@ public abstract class BaseUnit extends SizedObject {
     /* JADX INFO: renamed from: ci */
     public void removeFromGame() {
         if (this.pendingPortalTransfer != null) return;
-        bu();
+        markDeadAndCleanup();
         remove();
-        bt();
+        onRemovedFromGame();
     }
 
     /** 把生命设为 -1，下一帧由 {@link #checkDeathOnZeroHp()} 统一走死亡流程。 */
@@ -1849,13 +1849,13 @@ public abstract class BaseUnit extends SizedObject {
     }
 
     /** 死亡流程：清理状态，允许子类通过 {@link #e()} 接管动画/尸体，否则直接移除。 */
-    public void bv() {
+    public void runDeathFlow() {
         if (this.pendingPortalTransfer != null) return;
-        bu();
+        markDeadAndCleanup();
         if (!e()) {
             remove();
         }
-        bt();
+        onRemovedFromGame();
     }
 
     /** 单位圆形碰撞体是否与轴对齐矩形相交。 */
@@ -2286,7 +2286,7 @@ public abstract class BaseUnit extends SizedObject {
         return GameViewUtils.d(this.posX, this.posY);
     }
 
-    public int bw() {
+    public int computeMassHealthHash() {
         return (((0 * 31) + ((int) getPushMass())) * 31) + ((int) this.maxHealth);
     }
 

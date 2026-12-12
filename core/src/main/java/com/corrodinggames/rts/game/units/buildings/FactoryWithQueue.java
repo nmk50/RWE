@@ -190,10 +190,10 @@ public abstract class FactoryWithQueue extends BaseBuilding implements FactoryQu
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public void bv() {
+    public void runDeathFlow() {
         PlayerTeam.a((BaseUnit) this);
         this.queueManager.a(true);
-        super.bv();
+        super.runDeathFlow();
     }
 
     @Override

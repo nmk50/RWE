@@ -567,7 +567,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public void bu() {
+    public void markDeadAndCleanup() {
         if (this.pendingPortalTransfer != null) return;
         if (!this.isDead) {
             a(UnitEventType.destroyed);
@@ -576,7 +576,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         for (int i = this.unitConfig.onCreateListeners.size - 1; i >= 0; i--) {
             ((CustomUnitRenderHook) objArrA[i]).b(this);
         }
-        super.bu();
+        super.markDeadAndCleanup();
     }
 
     @Override
@@ -1628,7 +1628,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             this.movementLevels[i].targetUnit = null;
         }
         if (this.unitConfig.dieOnAttack && !this.isDead) {
-            bv();
+            runDeathFlow();
         }
         if (this.unitConfig.removeOnAttack && !this.isDead) {
             remove();
@@ -1865,7 +1865,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             }
             if (this.currentEnergy <= 0.0f) {
                 if (customUnitConfig.dieOnZeroEnergy) {
-                    bv();
+                    runDeathFlow();
                     return;
                 }
                 this.currentEnergy = 0.0f;
@@ -3498,7 +3498,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean bU() {
+    public boolean canShowHealthChange() {
         return this.unitConfig.showHealthBarChanges;
     }
 
@@ -4137,10 +4137,10 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public void bv() {
+    public void runDeathFlow() {
         PlayerTeam.a((BaseUnit) this);
         this.factoryQueueManager.a(true);
-        super.bv();
+        super.runDeathFlow();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

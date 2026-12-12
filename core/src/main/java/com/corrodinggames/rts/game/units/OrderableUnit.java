@@ -5481,7 +5481,7 @@ public abstract class OrderableUnit extends UnitBase {
 
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void bt() {
+    public void onRemovedFromGame() {
         // 死亡清理：解除运输挂载、清空攻击目标与命令/路径。
         if (this.pendingPortalTransfer != null) return;
         setTransportParent((OrderableUnit) null);
@@ -5492,25 +5492,25 @@ public abstract class OrderableUnit extends UnitBase {
 
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void bu() {
+    public void markDeadAndCleanup() {
         // 移除前先解除父实体挂载。
         if (this.pendingPortalTransfer != null) return;
         if (this.parentEntity != null) {
             bx();
         }
-        super.bu();
+        super.markDeadAndCleanup();
     }
 
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void bv() {
-        super.bv();
+    public void runDeathFlow() {
+        super.runDeathFlow();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public int bw() {
+    public int computeMassHealthHash() {
         // 由移动速度/转向速度/射程/炮塔角/加速度派生的哈希，用于比较单位配置。
-        return (((((((((((0 * 31) + super.bw()) * 31) + ((int) (getMoveSpeed() * 100.0f))) * 31) + ((int) (getMaxTurnSpeed() * 100.0f))) * 31) + ((int) (m() * 100.0f))) * 31) + ((int) b(0))) * 31) + ((int) (getMoveAccelerationSpeed() * 100.0f));
+        return (((((((((((0 * 31) + super.computeMassHealthHash()) * 31) + ((int) (getMoveSpeed() * 100.0f))) * 31) + ((int) (getMaxTurnSpeed() * 100.0f))) * 31) + ((int) (m() * 100.0f))) * 31) + ((int) b(0))) * 31) + ((int) (getMoveAccelerationSpeed() * 100.0f));
     }
 
 
