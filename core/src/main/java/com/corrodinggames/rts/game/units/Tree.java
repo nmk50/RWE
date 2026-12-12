@@ -409,12 +409,12 @@ public class Tree extends NaturalUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean q() {
+    public boolean isUnrepairable() {
         return true;
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean t() {
+    public boolean isUnselectable() {
         return true;
     }
 }

@@ -145,7 +145,7 @@ public class RepairBay extends BaseBuilding implements UnitPathPoints {
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     /* JADX INFO: renamed from: a */
     public boolean canRepairTarget(BaseUnit baseUnit) {
-        if (baseUnit.q()) {
+        if (baseUnit.isUnrepairable()) {
             return false;
         }
         return true;

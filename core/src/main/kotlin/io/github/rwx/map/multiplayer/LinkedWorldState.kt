@@ -198,7 +198,7 @@ class LinkedWorldState(val world: MapWorldId, val players: List<MapSessionPlayer
                 outcome = requireNotNull(op.outcome)
                 surrendered.addAll(outcome!!.defeated)
                 outcome!!.defeated.forEach { PlayerTeam.k(it)?.apply { isTeamWipedOut = true; resetFogOfWar() } }
-                BaseUnit.bE.filter { it.team?.teamId in outcome!!.defeated && !it.u() }.forEach { it.markForDeath() }
+                BaseUnit.bE.filter { it.team?.teamId in outcome!!.defeated && !it.isHelperObject() }.forEach { it.markForDeath() }
                 outcome!!.technicalDefeated.forEach { PlayerTeam.k(it)?.apply { isTeamDefeatedTech = true } }
                 outcome!!.winners.forEach { PlayerTeam.k(it)?.apply { isTeamAlliedVictory = true } }
                 val engine = GameEngine.getInstance()

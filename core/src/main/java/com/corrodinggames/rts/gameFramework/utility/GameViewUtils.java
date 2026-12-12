@@ -143,7 +143,7 @@ public final class GameViewUtils {
         if ((z && ((baseUnit instanceof AirUnit) || (baseUnit instanceof WaterUnit))) || baseUnit.isBuildingInstance()) {
             return false;
         }
-        if ((z && (baseUnit.isWaterUnit() || baseUnit.isAirborne())) || baseUnit.P() || baseUnit.transportContainer != null || baseUnit.parentEntity != null) {
+        if ((z && (baseUnit.isWaterUnit() || baseUnit.isAirborne())) || baseUnit.usesCustomRendering() || baseUnit.transportContainer != null || baseUnit.parentEntity != null) {
             return false;
         }
         return true;

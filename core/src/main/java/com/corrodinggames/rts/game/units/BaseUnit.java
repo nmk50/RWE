@@ -2074,7 +2074,7 @@ public abstract class BaseUnit extends SizedObject {
         return false;
     }
 
-    public boolean P() {
+    public boolean usesCustomRendering() {
         return false;
     }
 
@@ -2444,27 +2444,28 @@ public abstract class BaseUnit extends SizedObject {
         return 1;
     }
 
-    public boolean u() {
+    public boolean isHelperObject() {
         return false;
     }
 
     /* JADX INFO: renamed from: cT */
     public boolean isExcludedFromDefeatCheck() {
-        return u() || this.buildProgress < 1.0f || this.team == PlayerTeam.TEAM_UNKNOWN;
+        return isHelperObject() || this.buildProgress < 1.0f || this.team == PlayerTeam.TEAM_UNKNOWN;
     }
 
     /* JADX INFO: renamed from: cU */
     public boolean isIncludedInUnitValue() {
-        return !u();
+        return !isHelperObject();
     }
 
-    public boolean t() {
+    /* JADX INFO: renamed from: t */
+    public boolean isUnselectable() {
         return false;
     }
 
     /* JADX INFO: renamed from: cV */
     public boolean isUnselectableAsTarget() {
-        return t();
+        return isUnselectable();
     }
 
     /* JADX INFO: renamed from: cW */
@@ -2567,7 +2568,7 @@ public abstract class BaseUnit extends SizedObject {
         return false;
     }
 
-    public boolean q() {
+    public boolean isUnrepairable() {
         return false;
     }
 

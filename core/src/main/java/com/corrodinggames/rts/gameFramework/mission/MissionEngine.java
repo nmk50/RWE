@@ -621,7 +621,7 @@ public class MissionEngine extends Serializable {
             }
         }
         for (final BaseUnit baseUnit : BaseUnit.bE) {
-            if (!baseUnit.u() && !(baseUnit instanceof Tree) && !baseUnit.isBuildingInstance() && baseUnit.transportContainer == null && baseUnit.parentEntity == null) {
+            if (!baseUnit.isHelperObject() && !(baseUnit instanceof Tree) && !baseUnit.isBuildingInstance() && baseUnit.transportContainer == null && baseUnit.parentEntity == null) {
                 BaseUnit baseUnit2 = null;
                 float float1 = 4900.0f;
                 for (final BaseUnit baseUnit3 : BaseUnit.bE) {
@@ -1452,7 +1452,7 @@ public class MissionEngine extends Serializable {
                 boolean z4 = true;
                 for (BaseUnit baseUnit3 : BaseUnit.bE) {
                     if ((baseUnit3 instanceof CommandCenter) || baseUnit3.isTargetable) {
-                        if (!baseUnit3.isDead && !baseUnit3.u() && baseUnit3.team == gameEngine.playerTeam) {
+                        if (!baseUnit3.isDead && !baseUnit3.isHelperObject() && baseUnit3.team == gameEngine.playerTeam) {
                             z4 = false;
                         }
                     }

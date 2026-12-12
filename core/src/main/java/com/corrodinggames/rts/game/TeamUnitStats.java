@@ -61,7 +61,7 @@ public final class TeamUnitStats {
         if (!unitTypeR.isIgnoredInUnitCap()) {
             this.unitCount++;
         }
-        if (!this.hasAdvancedUnit && !baseUnit.u() && baseUnit.getUnitType().hasCreditResourceCost()) {
+        if (!this.hasAdvancedUnit && !baseUnit.isHelperObject() && baseUnit.getUnitType().hasCreditResourceCost()) {
             this.hasAdvancedUnit = true;
         }
         UnitPrice unitPriceDq = baseUnit.getCustomUnitPrice();

@@ -149,7 +149,7 @@ public class CrystalResource extends BaseBuilding {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean q() {
+    public boolean isUnrepairable() {
         return true;
     }
 }

@@ -3654,7 +3654,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean q() {
+    public boolean isUnrepairable() {
         if (this.parentEntity != null && this.parentEntity.buildProgress < 1.0f) {
             return true;
         }
@@ -3663,7 +3663,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
 
     /* JADX INFO: renamed from: H */
     private boolean canRepairUnit(BaseUnit baseUnit) {
-        if (baseUnit.q() || baseUnit == this) {
+        if (baseUnit.isUnrepairable() || baseUnit == this) {
             return false;
         }
         if (baseUnit.isBuildingInstance()) {
@@ -4617,7 +4617,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean t() {
+    public boolean isUnselectable() {
         AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && attachmentSlotDefinitionDn.m) {
             return true;
@@ -4650,7 +4650,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: cT */
     public boolean isExcludedFromDefeatCheck() {
-        return this.unitConfig.canNotBeDirectlyAttacked || u() || (this.buildProgress < 1.0f && this.unitConfig.selfBuildRate <= 0.0f);
+        return this.unitConfig.canNotBeDirectlyAttacked || isHelperObject() || (this.buildProgress < 1.0f && this.unitConfig.selfBuildRate <= 0.0f);
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

@@ -3013,7 +3013,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean u() {
+    public boolean isHelperObject() {
         return true;
     }
 
@@ -3044,7 +3044,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean P() {
+    public boolean usesCustomRendering() {
         return true;
     }
 

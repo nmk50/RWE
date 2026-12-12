@@ -1485,7 +1485,7 @@ public final class AIController extends PlayerTeam {
         int size = BaseUnit.bE.size();
         for (int i2 = 0; i2 < size; i2++) {
             BaseUnit baseUnit = baseUnitArrA[i2];
-            if (baseUnit.team == this && !baseUnit.u()) {
+            if (baseUnit.team == this && !baseUnit.isHelperObject()) {
                 i++;
                 if (baseUnit instanceof OrderableUnit) {
                     OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
@@ -2106,7 +2106,7 @@ public final class AIController extends PlayerTeam {
 
     /* JADX INFO: renamed from: i */
     public boolean isEligibleUnitForRandomSelection(BaseUnit baseUnit) {
-        if (baseUnit.u() || baseUnit.t() || baseUnit.canNotBeGivenOrdersByPlayer() || baseUnit.isAIUnit) {
+        if (baseUnit.isHelperObject() || baseUnit.isUnselectable() || baseUnit.canNotBeGivenOrdersByPlayer() || baseUnit.isAIUnit) {
             return false;
         }
         return true;
@@ -2151,7 +2151,7 @@ public final class AIController extends PlayerTeam {
         int size = BaseUnit.bE.size();
         for (int i2 = 0; i2 < size; i2++) {
             BaseUnit baseUnit2 = baseUnitArrA[i2];
-            if (!baseUnit2.isDead && baseUnit2.transportContainer == null && !baseUnit2.u() && c(baseUnit2.team) && isUnitAllowedForSelection(baseUnit2)) {
+            if (!baseUnit2.isDead && baseUnit2.transportContainer == null && !baseUnit2.isHelperObject() && c(baseUnit2.team) && isUnitAllowedForSelection(baseUnit2)) {
                 i++;
             }
         }
@@ -2163,7 +2163,7 @@ public final class AIController extends PlayerTeam {
                 break;
             }
             BaseUnit baseUnit3 = (BaseUnit) it.next();
-            if (!baseUnit3.isDead && baseUnit3.transportContainer == null && !baseUnit3.u() && c(baseUnit3.team) && isUnitAllowedForSelection(baseUnit3)) {
+            if (!baseUnit3.isDead && baseUnit3.transportContainer == null && !baseUnit3.isHelperObject() && c(baseUnit3.team) && isUnitAllowedForSelection(baseUnit3)) {
                 if (i3 == iRandom) {
                     baseUnit = baseUnit3;
                     break;
@@ -2182,7 +2182,7 @@ public final class AIController extends PlayerTeam {
         int size = BaseUnit.bE.size();
         for (int i2 = 0; i2 < size; i2++) {
             BaseUnit baseUnit2 = baseUnitArrA[i2];
-            if (!baseUnit2.isDead && baseUnit2.transportContainer == null && !baseUnit2.u() && c(baseUnit2.team) && isUnitAllowedForSelection(baseUnit2)) {
+            if (!baseUnit2.isDead && baseUnit2.transportContainer == null && !baseUnit2.isHelperObject() && c(baseUnit2.team) && isUnitAllowedForSelection(baseUnit2)) {
                 i++;
             }
         }
@@ -2194,7 +2194,7 @@ public final class AIController extends PlayerTeam {
                 break;
             }
             BaseUnit baseUnit3 = (BaseUnit) it.next();
-            if (!baseUnit3.isDead && baseUnit3.transportContainer == null && !baseUnit3.u() && c(baseUnit3.team) && isUnitAllowedForSelection(baseUnit3)) {
+            if (!baseUnit3.isDead && baseUnit3.transportContainer == null && !baseUnit3.isHelperObject() && c(baseUnit3.team) && isUnitAllowedForSelection(baseUnit3)) {
                 if (i3 == iRandom) {
                     baseUnit = baseUnit3;
                     break;

@@ -1653,7 +1653,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
                 this.isTeamWipedOut = true;
                 resetFogOfWar();
                 for (BaseUnit baseUnit2 : BaseUnit.bE) {
-                    if (baseUnit2.team == this && !baseUnit2.u()) {
+                    if (baseUnit2.team == this && !baseUnit2.isHelperObject()) {
                         if (z6 && !baseUnit2.isDead && baseUnit2.isExcludedFromDefeatCheck()) {
                             UnitType unitTypeR = baseUnit2.getUnitType();
                             String str = baseUnit2.getUnitShortName() + " Warning: This unit got ignored in defeated check and now being removed";
@@ -1777,7 +1777,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
                 if (!team.isTeamWipedOut) {
                     int destroyedCount = 0;
                     for (BaseUnit unit : BaseUnit.bE) {
-                        if (unit.team != team || unit.u()) {
+                        if (unit.team != team || unit.isHelperObject()) {
                             continue;
                         }
                         boolean shouldDestroy = false;

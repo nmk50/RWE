@@ -208,7 +208,7 @@ public class UnitSpawner extends LandUnit implements UnitPathPoints {
             try {
                 baseUnitA.setTeam(Utility.getDeterministicRandomInt((GameObject) this, 0, 3, 4 + this.updateCount + this.spawnedCount + (this.spawnedCount * 9)));
                 PlayerTeam.c(baseUnitA);
-                if (baseUnitA.u()) {
+                if (baseUnitA.isHelperObject()) {
                     baseUnitA.remove();
                 }
                 if (baseUnitA.isBioUnit()) {
@@ -353,7 +353,7 @@ public class UnitSpawner extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean u() {
+    public boolean isHelperObject() {
         return true;
     }
 

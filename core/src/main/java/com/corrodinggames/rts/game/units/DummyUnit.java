@@ -158,7 +158,7 @@ public abstract class DummyUnit extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean u() {
+    public boolean isHelperObject() {
         return true;
     }
 
@@ -185,7 +185,7 @@ public abstract class DummyUnit extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean P() {
+    public boolean usesCustomRendering() {
         return true;
     }
 

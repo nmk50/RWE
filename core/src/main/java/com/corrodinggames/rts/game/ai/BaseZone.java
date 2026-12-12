@@ -319,7 +319,7 @@ public class BaseZone extends AIStrategyNode {
         int size = BaseUnit.bE.size();
         for (int i = 0; i < size; i++) {
             BaseUnit baseUnit = allUnits[i];
-            if (baseUnit.team == this.aiController && !baseUnit.isDead && !baseUnit.u() && countUnitsForStrategy(baseUnit)) {
+            if (baseUnit.team == this.aiController && !baseUnit.isDead && !baseUnit.isHelperObject() && countUnitsForStrategy(baseUnit)) {
                 this.unitsInZone.add(baseUnit);
                 UnitType unitType = baseUnit.unitType;
                 if (!this.unitTypesInZone.contains(unitType)) {
@@ -1017,7 +1017,7 @@ public class BaseZone extends AIStrategyNode {
         for (int i = 0; i < size; i++) {
             BaseUnit baseUnit = allUnits[i];
             if (baseUnit.team == this.aiController && countUnitsForStrategy(baseUnit) && baseUnit.isAlive()
-                    && !baseUnit.u() && (baseUnit instanceof OrderableUnit)
+                    && !baseUnit.isHelperObject() && (baseUnit instanceof OrderableUnit)
                     && ((OrderableUnit) baseUnit).hasHighPriorityAction()) {
                 return true;
             }
@@ -1551,7 +1551,7 @@ public class BaseZone extends AIStrategyNode {
             }
             OrderableUnit orderableUnit = (OrderableUnit) candidate;
             if (!belongsToZoneUnit(orderableUnit, false) || !candidate.isAlive()
-                    || !this.aiController.isEligibleUnitForRandomSelection(candidate) || candidate.u()) {
+                    || !this.aiController.isEligibleUnitForRandomSelection(candidate) || candidate.isHelperObject()) {
                 continue;
             }
             UnitType unitType = candidate.getUnitType();

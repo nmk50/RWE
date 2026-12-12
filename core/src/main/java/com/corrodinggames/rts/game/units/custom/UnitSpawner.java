@@ -417,7 +417,7 @@ public class UnitSpawner {
                                         var11.pathfindingEngine.a((OrderableUnit) var35);
                                     }
 
-                                    if (boolean6 && !var35.u()) {
+                                    if (boolean6 && !var35.isHelperObject()) {
                                         GameEngine.getInstance().gameUI.addToSelection(var35);
                                     }
 

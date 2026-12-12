@@ -845,7 +845,7 @@ public class Minimap {
         for (int index = 0; index < unitSize; index++) {
             BaseUnit unit = units[index];
             if (!unit.isDead && unit.transportContainer == null && unit.isVisibleToLocalPlayer()
-                    && unit.c_() && !unit.u()) {
+                    && unit.c_() && !unit.isHelperObject()) {
                 Point screenPosition = worldToScreen(unit.posX, unit.posY);
                 unit.minimapScreenX = screenPosition.worldX;
                 unit.minimapScreenY = screenPosition.worldY;

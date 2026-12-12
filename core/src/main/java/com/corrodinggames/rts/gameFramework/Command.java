@@ -789,7 +789,7 @@ public class Command {
                     }
                     PlayerTeam.c(spawnedUnit);
                     if (gameEngine.playerTeam == spawnedUnit.team && spawnedUnit.team != PlayerTeam.TEAM_ALL
-                            && !spawnedUnit.u() && ownPlayerHasNoUnits) {
+                            && !spawnedUnit.isHelperObject() && ownPlayerHasNoUnits) {
                         // 玩家自己的第一个单位：镜头转过去并选中
                         gameEngine.centerViewpoint(spawnedUnit.posX, spawnedUnit.posY);
                         gameEngine.gameUI.selectUnit(spawnedUnit);

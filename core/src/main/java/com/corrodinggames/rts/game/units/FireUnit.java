@@ -316,7 +316,7 @@ public class FireUnit extends NaturalUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean P() {
+    public boolean usesCustomRendering() {
         return true;
     }
 

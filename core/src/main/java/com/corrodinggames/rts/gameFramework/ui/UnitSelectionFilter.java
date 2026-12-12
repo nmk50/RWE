@@ -15,7 +15,7 @@ abstract class UnitSelectionFilter {
     static UnitSelectionFilter attackUnits = new UnitSelectionFilter() { // from class: com.corrodinggames.rts.gameFramework.f.al.1
         @Override // com.corrodinggames.rts.gameFramework.ui.UnitSelectionFilter
         public boolean matches(OrderableUnit orderableUnit) {
-            if (orderableUnit.canUnitAttack() && !orderableUnit.u() && orderableUnit.transportContainer == null && orderableUnit.hasNoCurrentWaypoint()) {
+            if (orderableUnit.canUnitAttack() && !orderableUnit.isHelperObject() && orderableUnit.transportContainer == null && orderableUnit.hasNoCurrentWaypoint()) {
                 return true;
             }
             return false;
@@ -25,7 +25,7 @@ abstract class UnitSelectionFilter {
     static UnitSelectionFilter attackUnitsIgnoreWaypoints = new UnitSelectionFilter() { // from class: com.corrodinggames.rts.gameFramework.f.al.2
         @Override // com.corrodinggames.rts.gameFramework.ui.UnitSelectionFilter
         public boolean matches(OrderableUnit orderableUnit) {
-            if (orderableUnit.canUnitAttack() && !orderableUnit.u() && orderableUnit.transportContainer == null) {
+            if (orderableUnit.canUnitAttack() && !orderableUnit.isHelperObject() && orderableUnit.transportContainer == null) {
                 return true;
             }
             return false;

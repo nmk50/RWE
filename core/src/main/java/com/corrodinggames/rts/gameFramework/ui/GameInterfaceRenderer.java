@@ -733,7 +733,7 @@ public class GameInterfaceRenderer extends Serializable {
                 f2 += unitBase.posZ;
             }
             if (this.selectionRectF3.b(f, f2)) {
-                if ((this.gameUI.canControlUnit(unitBase) || this.gameEngine.playerTeam.isSpectatorTeamColor()) && !unitBase.t()) {
+                if ((this.gameUI.canControlUnit(unitBase) || this.gameEngine.playerTeam.isSpectatorTeamColor()) && !unitBase.isUnselectable()) {
                     return true;
                 }
                 return false;

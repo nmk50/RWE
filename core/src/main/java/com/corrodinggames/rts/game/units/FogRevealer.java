@@ -67,12 +67,12 @@ public class FogRevealer extends DummyUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean t() {
+    public boolean isUnselectable() {
         return true;
     }
 
     @Override // com.corrodinggames.rts.game.units.DummyUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public boolean u() {
+    public boolean isHelperObject() {
         return true;
     }
 }

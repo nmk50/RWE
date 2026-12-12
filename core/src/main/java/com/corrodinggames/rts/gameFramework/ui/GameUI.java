@@ -1903,7 +1903,7 @@ public final class GameUI extends Serializable {
                             issueMarchOrMoveCommand(f4, f5, pointScreenToWorld);
                         } else if (baseUnitFindUnitAtPosition4 != null) {
                             if (!handleUnitTargetClick(baseUnitFindUnitAtPosition4, true, f4, f5, pointScreenToWorld)) {
-                                if (!baseUnitFindUnitAtPosition4.t()) {
+                                if (!baseUnitFindUnitAtPosition4.isUnselectable()) {
                                     handleUnitSelectionClick(baseUnitFindUnitAtPosition4);
                                 } else if (baseUnitFindUnitAtPosition3 != null) {
                                     handleUnitSelectionClick(baseUnitFindUnitAtPosition3);
@@ -2772,7 +2772,7 @@ public final class GameUI extends Serializable {
             return true;
         }
         boolean z7 = false;
-        if ((!z || baseUnit.t()) && !selectedUnitsTeam.c(baseUnit.team)) {
+        if ((!z || baseUnit.isUnselectable()) && !selectedUnitsTeam.c(baseUnit.team)) {
             if (baseUnit.isBuildingInstance()) {
                 if (baseUnit.getFootprintBounds().a()) {
                     z7 = true;
@@ -3673,7 +3673,7 @@ public final class GameUI extends Serializable {
         PlayerTeam var10 = this.getSelectedUnitsTeam();
 
         for (BaseUnit var12 : BaseUnit.bE) {
-            if ((boolean3 ? !var12.t() : !var12.isUnselectableAsTarget()) && !var12.isDead && var12.transportContainer == null) {
+            if ((boolean3 ? !var12.isUnselectable() : !var12.isUnselectableAsTarget()) && !var12.isDead && var12.transportContainer == null) {
                 float var13 = Utility.distanceSq(float1, float2, var12.posX, var12.posY - var12.posZ);
                 float var14 = var12.radius;
                 if (!var12.isSelected) {
@@ -3740,7 +3740,7 @@ public final class GameUI extends Serializable {
 
     /* JADX INFO: renamed from: i */
     public boolean canUnitBeSelected(BaseUnit baseUnit) {
-        if (baseUnit.t()) {
+        if (baseUnit.isUnselectable()) {
             return false;
         }
         PlayerTeam playerTeam = GameEngine.getInstance().playerTeam;

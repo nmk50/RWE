@@ -885,7 +885,7 @@ public final class TileMap {
         elementCreateElement.setAttribute("name", "UnitObjects");
         for (BaseUnit baseUnit : BaseUnit.getGlobalUnitList()) {
             if ((baseUnit instanceof BaseUnit) && (!(baseUnit instanceof Tree) || !((Tree) baseUnit).isActive)) {
-                if (!baseUnit.isDead && !baseUnit.u()) {
+                if (!baseUnit.isDead && !baseUnit.isHelperObject()) {
                     AttachmentSlotDefinition attachmentSlotDefinitionDn = baseUnit.getAttachmentData();
                     if (baseUnit.parentEntity != null && attachmentSlotDefinitionDn != null) {
                         if (!attachmentSlotDefinitionDn.D) {

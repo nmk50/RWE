@@ -916,7 +916,7 @@ public class GameLogic extends GameEngine {
                 }
                 if (!z7) {
                     for (BaseUnit baseUnit3 : BaseUnit.bE) {
-                        if (baseUnit3.team == this.playerTeam && !baseUnit3.t() && !baseUnit3.u()) {
+                        if (baseUnit3.team == this.playerTeam && !baseUnit3.isUnselectable() && !baseUnit3.isHelperObject()) {
                             centerViewpoint(baseUnit3.posX, baseUnit3.posY);
                         }
                     }
@@ -1012,7 +1012,7 @@ public class GameLogic extends GameEngine {
     private void selectAnyOnScreenBuilder() {
         this.gameUI.clearSelection();
         for (BaseUnit baseUnit : BaseUnit.bE) {
-            if (baseUnit.team == this.playerTeam && (baseUnit instanceof OrderableUnit) && baseUnit.canMove() && baseUnit.isVisibleOnScreen() && baseUnit.isAlive() && !baseUnit.u() && !baseUnit.t()) {
+            if (baseUnit.team == this.playerTeam && (baseUnit instanceof OrderableUnit) && baseUnit.canMove() && baseUnit.isVisibleOnScreen() && baseUnit.isAlive() && !baseUnit.isHelperObject() && !baseUnit.isUnselectable()) {
                 GameEngine.log("selectAnyOnScreenBuilder: found builder");
                 this.gameUI.selectUnit(baseUnit);
                 return;
@@ -2389,7 +2389,7 @@ public class GameLogic extends GameEngine {
     BaseUnit findRandomUnit(PlayerTeam playerTeam) {
         int i = 0;
         for (BaseUnit baseUnit : BaseUnit.bE) {
-            if (!baseUnit.u() && (baseUnit.team == playerTeam || playerTeam == null)) {
+            if (!baseUnit.isHelperObject() && (baseUnit.team == playerTeam || playerTeam == null)) {
                 i++;
             }
         }
@@ -2397,7 +2397,7 @@ public class GameLogic extends GameEngine {
             int randomIntInRange = Utility.getRandomIntInRange(0, i - 1);
             int i2 = 0;
             for (BaseUnit baseUnit2 : BaseUnit.bE) {
-                if (!baseUnit2.u() && (baseUnit2.team == playerTeam || playerTeam == null)) {
+                if (!baseUnit2.isHelperObject() && (baseUnit2.team == playerTeam || playerTeam == null)) {
                     if (i2 == randomIntInRange) {
                         return baseUnit2;
                     }
