@@ -16,6 +16,7 @@
 #   SKIP_REFERENCE=1 跳过对照源校验
 #   SKIP_COMPILE=1   跳过编译
 #   HEADLESS=1       额外运行无头运行时差分（需要 desktop fat jar）
+#   CONFIG=1         额外运行全量配置解析差分（需要原版 classes 与 desktop fat jar）
 #   MATCH=1          额外运行整局差分（需要原版 classes 与 desktop fat jar）
 #   MATCH_MAP        整局差分地图；默认 mission_1
 #   MATCH_TICKS      整局差分 tick 数；默认 2400
@@ -63,6 +64,9 @@ run_step "自动字节码门禁" bash scripts/verify-bytecode-rewritten.sh
 run_step "原版/重写版差分冒烟" bash scripts/run-differential-smoke.sh
 if [ "${HEADLESS:-0}" = "1" ]; then
   run_step "无头运行时差分" bash scripts/run-headless-differential.sh
+fi
+if [ "${CONFIG:-0}" = "1" ]; then
+  run_step "全量配置解析差分" bash scripts/run-config-differential.sh
 fi
 if [ "${MATCH:-0}" = "1" ]; then
   match_map=${MATCH_MAP:-"maps/normal/l010;[demo]mission_1__-__Dividing_River.tmx"}

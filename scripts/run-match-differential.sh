@@ -57,6 +57,18 @@ else
   java_bin=java
 fi
 
+win_path() {
+  if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else printf '%s' "$1"; fi
+}
+
+new=$(cd "$new" && { pwd -W 2>/dev/null || pwd; })
+new_kotlin=$(cd "$new_kotlin" && { pwd -W 2>/dev/null || pwd; })
+orig=$(win_path "$orig")
+orig_kotlin=$(win_path "$orig_kotlin")
+jar=$(win_path "$jar")
+new=$(win_path "$new")
+new_kotlin=$(win_path "$new_kotlin")
+
 out=cache/match-diff
 rm -rf "$out"
 mkdir -p "$out"

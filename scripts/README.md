@@ -12,6 +12,7 @@ JAVA_HOME=<jdk25> bash scripts/check.sh
 常用变量：
 
 - `MATCH=1`：启用整局差分；`MATCH_TICKS` 指定 tick 数，默认 2400。
+- `CONFIG=1`：启用全量配置解析差分（121 个单位配置）。
 - `SKIP_COMPILE=1`、`SKIP_REFERENCE=1`：跳过编译或原版构建。
 
 ## CI 里跑的门禁（不需要原版 classes）
@@ -24,6 +25,15 @@ CI 拿不到 `/tmp/rwx-orig-*` 里的原版 classes，所以用两份入库的�
 | `run-differential-smoke.sh --golden` | `tests/differential-smoke.golden.txt` | 只跑重写版，与记录的 14 个场景轨迹逐行比对 |
 | `coverage-report.py` | 无（只打印） | 按包统计文件数、剩余标记、已入清单数和短名文件数 |
 | `rename-plan.py` | 无 | 统计短方法影响面、按映射文件改声明、按编译错误修调用点 |
+
+## 配置解析差分
+
+```bash
+bash scripts/run-config-differential.sh [地图路径]
+```
+
+分别启动原版和重写版无头引擎，解析同一张地图涉及的全部单位配置，
+按字段名对齐后比较值。配套 `scripts/compare-config-dump.py` 输出差异摘要。
 
 重写批次完成后，如果严格清单里的类确实变了，要同时更新基线：
 

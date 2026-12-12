@@ -163,4 +163,5 @@ CI 没有原版 classes，所以用两份入库基线：
 | `scripts/run-differential-smoke.sh` | 差分冒烟；`--golden` 供 CI 使用 |
 | `scripts/coverage-report.py` | 按包统计覆盖率 |
 | `scripts/action-family-impact.py` | 统计一个继承族的方法调用点 |
+| `scripts/run-config-differential.sh` | 全量单位配置解析差分（原版 vs 重写版） |
 | `scripts/rename-plan.py` | 映射文件驱动的改名：plan / decl / fix / check |
