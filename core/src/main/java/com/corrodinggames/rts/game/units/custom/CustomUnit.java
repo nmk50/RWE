@@ -737,7 +737,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         float fFastSin = this.posY + (Utility.fastSin(this.rotationSpeed + fFloatValue) * f2) + (Utility.fastCos(this.rotationSpeed + fFloatValue) * f);
         float fFastCos2 = fFastCos + (Utility.fastCos(this.rotationSpeed + 90.0f) * (z2 ? -7.0f : 7.0f));
         float fFastSin2 = fFastSin + (Utility.fastSin(this.rotationSpeed + 90.0f) * (z2 ? -7.0f : 7.0f));
-        if (!z && !bI()) {
+        if (!z && !isBuildingInstance()) {
             if (!GameViewUtils.a(baseUnit, fFastCos2, fFastSin2)) {
                 fFastCos2 += 10.0f;
             }
@@ -752,7 +752,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 fFastSin2 -= 20.0f;
             }
         }
-        if (!z && !GameViewUtils.a(baseUnit, fFastCos2, fFastSin2) && !bI()) {
+        if (!z && !GameViewUtils.a(baseUnit, fFastCos2, fFastSin2) && !isBuildingInstance()) {
             z3 = false;
         } else {
             z3 = true;
@@ -830,7 +830,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     public boolean e() {
         PlayerTeam playerTeam;
         GameEngine gameEngine = GameEngine.getInstance();
-        if (bI()) {
+        if (isBuildingInstance()) {
             gameEngine.pathfindingEngine.a(this);
         }
         if (this.buildProgress < 1.0f) {
@@ -3302,7 +3302,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     BaseUnit baseUnitA = unitTypeC.createUnitInstance();
                     baseUnitA.posX = this.posX;
                     baseUnitA.posY = this.posY;
-                    if (!baseUnitA.bI()) {
+                    if (!baseUnitA.isBuildingInstance()) {
                         baseUnitA.rotationSpeed = this.rotationSpeed;
                     }
                     baseUnitA.f(this.team);
@@ -3649,7 +3649,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean bI() {
+    public boolean isBuildingInstance() {
         return this.unitConfig.isBuildingUnit;
     }
 
@@ -3666,7 +3666,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (baseUnit.q() || baseUnit == this) {
             return false;
         }
-        if (baseUnit.bI()) {
+        if (baseUnit.isBuildingInstance()) {
             if (this.unitConfig.canRepairBuildings) {
                 return true;
             }
@@ -3770,7 +3770,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean bJ() {
+    public boolean canBuildUnits() {
         return this.unitConfig.canBuildUnits;
     }
 

@@ -1634,7 +1634,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
                 if (baseUnit.team == this) {
                     if (!baseUnit.isExcludedFromDefeatCheck()) {
                         z = true;
-                        if (!this.isTeamDefeatedTech && (baseUnit.bJ() || baseUnit.canMove())) {
+                        if (!this.isTeamDefeatedTech && (baseUnit.canBuildUnits() || baseUnit.canMove())) {
                             z2 = true;
                             break;
                         }

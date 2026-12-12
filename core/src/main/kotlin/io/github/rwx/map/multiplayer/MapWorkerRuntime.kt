@@ -375,7 +375,7 @@ class MapWorkerRuntime(
             ++presenceRevision,
             engine.currentTick,
             units.groupingBy { it.team.teamId }.eachCount(),
-            units.filter { it.bJ() || it.canMove() }.groupingBy { it.team.teamId }.eachCount(),
+            units.filter { it.canBuildUnits() || it.canMove() }.groupingBy { it.team.teamId }.eachCount(),
             pending,
             state.outcomeFence,
             state.surrendered.toList()

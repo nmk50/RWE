@@ -44,7 +44,7 @@ public class UnitCountCallback extends FilteredUnitCallback {
             if (baseUnit.buildProgress < 1.0f && this.c.i) {
                 return;
             }
-            if (this.c.j && !baseUnit.bI()) {
+            if (this.c.j && !baseUnit.isBuildingInstance()) {
                 return;
             }
             if (this.c.d != null && !orderableUnit.team.a(this.c.d, baseUnit.team)) {

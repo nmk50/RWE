@@ -384,7 +384,7 @@ public final class AIController extends PlayerTeam {
             @Override // com.corrodinggames.rts.game.ai.UnitBuildStrategy
             /* JADX INFO: renamed from: a */
             public boolean canBuildUnit(UnitType unitType) {
-                if (BaseUnit.findAttackDamageSource(unitType).bI()) {
+                if (BaseUnit.findAttackDamageSource(unitType).isBuildingInstance()) {
                     if ((unitType instanceof CustomUnitConfig) && ((CustomUnitConfig) unitType).disableUse) {
                         return false;
                     }
@@ -460,7 +460,7 @@ public final class AIController extends PlayerTeam {
             @Override // com.corrodinggames.rts.game.ai.UnitBuildStrategy
             /* JADX INFO: renamed from: a */
             public boolean canBuildUnit(UnitType unitType) {
-                if (BaseUnit.findAttackDamageSource(unitType).bI() && unitType.isPlaceOnlyOnResPool()) {
+                if (BaseUnit.findAttackDamageSource(unitType).isBuildingInstance() && unitType.isPlaceOnlyOnResPool()) {
                     if ((unitType instanceof CustomUnitConfig) && ((CustomUnitConfig) unitType).disableUse) {
                         return false;
                     }
@@ -475,7 +475,7 @@ public final class AIController extends PlayerTeam {
             public boolean canBuildUnit(UnitType unitType) {
                 UnitType unitTypeI;
                 BaseUnit baseUnitFindAttackDamageSource = BaseUnit.findAttackDamageSource(unitType);
-                if (baseUnitFindAttackDamageSource.bI()) {
+                if (baseUnitFindAttackDamageSource.isBuildingInstance()) {
                     if ((unitType instanceof CustomUnitConfig) && ((CustomUnitConfig) unitType).disableUse) {
                         return false;
                     }
@@ -502,7 +502,7 @@ public final class AIController extends PlayerTeam {
             public boolean canBuildUnit(UnitType unitType) {
                 UnitType unitTypeI;
                 BaseUnit baseUnitFindAttackDamageSource = BaseUnit.findAttackDamageSource(unitType);
-                if (baseUnitFindAttackDamageSource.bI()) {
+                if (baseUnitFindAttackDamageSource.isBuildingInstance()) {
                     if ((unitType instanceof CustomUnitConfig) && ((CustomUnitConfig) unitType).disableUse) {
                         return false;
                     }
@@ -788,7 +788,7 @@ public final class AIController extends PlayerTeam {
     /* JADX INFO: renamed from: a */
     public boolean shouldIssueActionForUnitType(UnitType unitType) {
         BaseUnit baseUnitFindAttackDamageSource = BaseUnit.findAttackDamageSource(unitType);
-        if (!baseUnitFindAttackDamageSource.bI() && (baseUnitFindAttackDamageSource instanceof OrderableUnit) && !isNonCombatCustomUnit(baseUnitFindAttackDamageSource) && !baseUnitFindAttackDamageSource.canUnitAttack() && ((OrderableUnit) baseUnitFindAttackDamageSource).canAttack()) {
+        if (!baseUnitFindAttackDamageSource.isBuildingInstance() && (baseUnitFindAttackDamageSource instanceof OrderableUnit) && !isNonCombatCustomUnit(baseUnitFindAttackDamageSource) && !baseUnitFindAttackDamageSource.canUnitAttack() && ((OrderableUnit) baseUnitFindAttackDamageSource).canAttack()) {
             if (unitType instanceof CustomUnitConfig) {
                 CustomUnitConfig customUnitConfig = (CustomUnitConfig) unitType;
                 if (customUnitConfig.disableUse || !customUnitConfig.useAsAttacker) {
@@ -1057,7 +1057,7 @@ public final class AIController extends PlayerTeam {
     public boolean isCombatCustomUnit(BaseUnit baseUnit) {
         if (baseUnit instanceof OrderableUnit) {
             OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
-            if (!orderableUnit.bI() && orderableUnit.canAttack() && !isNonCombatCustomUnit(orderableUnit) && !orderableUnit.canUnitAttack()) {
+            if (!orderableUnit.isBuildingInstance() && orderableUnit.canAttack() && !isNonCombatCustomUnit(orderableUnit) && !orderableUnit.canUnitAttack()) {
                 UnitType unitTypeR = orderableUnit.getUnitType();
                 if ((unitTypeR instanceof CustomUnitConfig) && !((CustomUnitConfig) unitTypeR).useAsAttacker) {
                     return false;
@@ -1497,7 +1497,7 @@ public final class AIController extends PlayerTeam {
                         BaseZone baseZone = orderableUnit.aC;
                         orderableUnit.aC = findNearestZoneForUnit(orderableUnit);
                         if (orderableUnit.aC != null && baseZone != orderableUnit.aC) {
-                            if (orderableUnit.bI()) {
+                            if (orderableUnit.isBuildingInstance()) {
                                 orderableUnit.aD = isPathPossibleBetweenPoints(baseUnit.posX, baseUnit.posY, orderableUnit.aC.posX, orderableUnit.aC.posY, UnitMovementType.LAND);
                                 if (!orderableUnit.aD && orderableUnit.getUnitType().isPlaceOnlyOnResPool()) {
                                     orderableUnit.aD = isPathPossibleBetweenPoints(baseUnit.posX, baseUnit.posY + 15.0f, orderableUnit.aC.posX, orderableUnit.aC.posY, UnitMovementType.LAND);
@@ -1592,7 +1592,7 @@ public final class AIController extends PlayerTeam {
             BaseUnit baseUnit3 = baseUnitArrA2[i5];
             if (baseUnit3.team == this && (baseUnit3 instanceof OrderableUnit)) {
                 OrderableUnit orderableUnit3 = (OrderableUnit) baseUnit3;
-                if (!baseUnit3.bI()) {
+                if (!baseUnit3.isBuildingInstance()) {
                     if (orderableUnit3.aB != null && orderableUnit3.aB.isDefensive()) {
                         this.unitCount++;
                     } else if (isCombatCustomUnit(orderableUnit3) && !orderableUnit3.isActive) {
@@ -2228,7 +2228,7 @@ public final class AIController extends PlayerTeam {
         int size = BaseUnit.bE.size();
         for (int i2 = 0; i2 < size; i2++) {
             BaseUnit baseUnit = baseUnitArrA[i2];
-            if (baseUnit.posX + f3 > f && baseUnit.posX - f3 < f && baseUnit.posY + f3 > f2 && baseUnit.posY - f3 < f2 && baseUnit.team != playerTeam && isPathPossibleForUnit(baseUnit, f, f2, f3) && baseUnit.team.d(playerTeam) && (!z || baseUnit.bI())) {
+            if (baseUnit.posX + f3 > f && baseUnit.posX - f3 < f && baseUnit.posY + f3 > f2 && baseUnit.posY - f3 < f2 && baseUnit.team != playerTeam && isPathPossibleForUnit(baseUnit, f, f2, f3) && baseUnit.team.d(playerTeam) && (!z || baseUnit.isBuildingInstance())) {
                 i++;
             }
         }

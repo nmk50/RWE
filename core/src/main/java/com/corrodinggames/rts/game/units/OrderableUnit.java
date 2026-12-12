@@ -1327,7 +1327,7 @@ public abstract class OrderableUnit extends UnitBase {
      */
     public float rotateTowardWorldPoint(float turnDelta, float targetWorldX, float targetWorldY) {
         if (E()) {
-            if (bI()) {
+            if (isBuildingInstance()) {
                 return 0.0f;
             }
             return faceTowardPosition(turnDelta,
@@ -1713,7 +1713,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
         if (unitCommand != null) {
             boolean z = false;
-            if (unitCommand.targetUnit.bI()) {
+            if (unitCommand.targetUnit.isBuildingInstance()) {
                 if (fDistanceSq < 961.0f) {
                     this.waypointDwellTimer += f;
                 }
@@ -1741,7 +1741,7 @@ public abstract class OrderableUnit extends UnitBase {
                 this.pathTargetX = targetX;
                 this.pathTargetY = targetY;
                 this.pathTargetRadius = 0;
-                if (unitCommand.targetUnit.bI()) {
+                if (unitCommand.targetUnit.isBuildingInstance()) {
                     Rect rectCc = unitCommand.targetUnit.getFootprintBounds();
                     this.pathTargetRadius = Utility.min(rectCc.c() / 2, rectCc.b() / 2) + 1;
                 }
@@ -2241,7 +2241,7 @@ public abstract class OrderableUnit extends UnitBase {
         this.targetUnit = transport;
         boolean inLoadRange = false;
 
-        if (transport.bI()) {
+        if (transport.isBuildingInstance()) {
             // 3a) 目标可被运输：要求贴身，或停留超过 240 帧
             float interactionRange = transport.getTransportInteractionRange() + 10.0f;
             if (distanceSq < interactionRange * interactionRange) {
@@ -2652,7 +2652,7 @@ public abstract class OrderableUnit extends UnitBase {
             targetUnit.isDead = true;
             targetUnit.unitCreationTime = gameEngine.gameTimeMillis;
             targetUnit.removeFromGame();
-            if ((targetUnit instanceof OrderableUnit) && targetUnit.bI()) {
+            if ((targetUnit instanceof OrderableUnit) && targetUnit.isBuildingInstance()) {
                 gameEngine.pathfindingEngine.a((OrderableUnit) targetUnit);
             }
         }
@@ -5277,7 +5277,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (isExperimental()) {
             return 8;
         }
-        if (bI()) {
+        if (isBuildingInstance()) {
             return 7;
         }
         return 4;
@@ -5414,7 +5414,7 @@ public abstract class OrderableUnit extends UnitBase {
         float distanceSq = Utility.distanceSq(this.posX, this.posY, otherUnit.posX, otherUnit.posY);
         // 建筑类单位用固定 9，其他单位用双方半径和（至少 11）。
         float minDistance = 9.0f;
-        if (!otherUnit.bI()) {
+        if (!otherUnit.isBuildingInstance()) {
             minDistance = this.radius + otherUnit.radius;
             if (minDistance < 11.0f) {
                 minDistance = 11.0f;
@@ -5430,7 +5430,7 @@ public abstract class OrderableUnit extends UnitBase {
     public boolean hasBlockingUnitNearby(BaseUnit ignoredUnit, PlayerTeam playerTeam) {
         // 建筑只与建筑冲突，其他单位可与任意存活实体冲突。
         boolean blockOnAnyUnit = false;
-        if (!bI()) {
+        if (!isBuildingInstance()) {
             blockOnAnyUnit = true;
         }
         float searchRadius = this.radius + CustomUnitConfigParser.maxUnitRadius + 10.0f;
@@ -5444,7 +5444,7 @@ public abstract class OrderableUnit extends UnitBase {
             BaseUnit otherUnit = unitsSnapshot[index];
             float otherX = otherUnit.posX;
             float otherY = otherUnit.posY;
-            if (minX <= otherX && otherX <= maxX && minY <= otherY && otherY <= maxY && otherUnit != this && ((blockOnAnyUnit || otherUnit.bI()) && !otherUnit.isDead && isUnitOverlappingRadius(otherUnit) && otherUnit != ignoredUnit && (playerTeam == null || otherUnit.d(playerTeam)))) {
+            if (minX <= otherX && otherX <= maxX && minY <= otherY && otherY <= maxY && otherUnit != this && ((blockOnAnyUnit || otherUnit.isBuildingInstance()) && !otherUnit.isDead && isUnitOverlappingRadius(otherUnit) && otherUnit != ignoredUnit && (playerTeam == null || otherUnit.d(playerTeam)))) {
                 return true;
             }
         }
@@ -5675,7 +5675,7 @@ public abstract class OrderableUnit extends UnitBase {
             // 炮塔单位或已阵亡的非建筑单位允许与自身重叠。
             if (isTurretUnit()) {
                 ignoredUnit = this;
-            } else if (!this.isAlive && !bI()) {
+            } else if (!this.isAlive && !isBuildingInstance()) {
                 ignoredUnit = this;
             }
             if (placedUnit.hasBlockingUnitNearby(ignoredUnit, (PlayerTeam) null)) {
@@ -5716,7 +5716,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (building instanceof OrderableUnit) {
             OrderableUnit placedUnit = (OrderableUnit) building;
             placedUnit.br();
-            if (building.bI()) {
+            if (building.isBuildingInstance()) {
                 gameEngine.pathfindingEngine.a(placedUnit);
             }
         }

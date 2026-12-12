@@ -321,7 +321,7 @@ public class UnitSpawner {
                                 var35.posX = var18;
                                 var35.posY = var19;
                                 var35.posZ = var20;
-                                if (!var35.bI() && !var15.alwaysStartDirAtZero) {
+                                if (!var35.isBuildingInstance() && !var15.alwaysStartDirAtZero) {
                                     var35.rotationSpeed = var21;
                                 }
 
@@ -413,7 +413,7 @@ public class UnitSpawner {
                                     }
 
                                     PlayerTeam.c(var35);
-                                    if (var35.bI() && var35 instanceof OrderableUnit) {
+                                    if (var35.isBuildingInstance() && var35 instanceof OrderableUnit) {
                                         var11.pathfindingEngine.a((OrderableUnit) var35);
                                     }
 

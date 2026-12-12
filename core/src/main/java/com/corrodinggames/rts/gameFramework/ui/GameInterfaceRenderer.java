@@ -667,7 +667,7 @@ public class GameInterfaceRenderer extends Serializable {
                         if (gameObject2 instanceof OrderableUnit) {
                             OrderableUnit orderableUnit = (OrderableUnit) gameObject2;
                             if (drawUnitCountBadge(orderableUnit) && (!zDrawRectWithBorder || !orderableUnit.wasSelectedBeforeDrag)) {
-                                if (!orderableUnit.bI()) {
+                                if (!orderableUnit.isBuildingInstance()) {
                                     z6 = false;
                                 }
                                 if (orderableUnit.aS() && orderableUnit.canAttack()) {
@@ -686,7 +686,7 @@ public class GameInterfaceRenderer extends Serializable {
                         boolean z9 = false;
                         if (drawUnitCountBadge(unitBase2)) {
                             z9 = true;
-                            if (!z6 && unitBase2.bI()) {
+                            if (!z6 && unitBase2.isBuildingInstance()) {
                                 z9 = false;
                             }
                             if (!z7 && unitBase2.canMove() && !unitBase2.canAttack()) {

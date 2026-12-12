@@ -735,11 +735,13 @@ public abstract class BaseUnit extends SizedObject {
         UnitTypeEnum.loadUnitTypeSounds();
     }
 
-    public boolean bI() {
+    /* JADX INFO: renamed from: bI */
+    public boolean isBuildingInstance() {
         return false;
     }
 
-    public boolean bJ() {
+    /* JADX INFO: renamed from: bJ */
+    public boolean canBuildUnits() {
         return false;
     }
 
@@ -1433,7 +1435,7 @@ public abstract class BaseUnit extends SizedObject {
                     float targetX = waypointAt.getTargetX();
                     float targetY = waypointAt.getTargetY();
                     BaseUnit targetUnit = waypointAt.getTargetUnit();
-                    if (targetUnit != null && waypointAt.isUnitTargetCommand() && !targetUnit.bI() && !targetUnit.d(gameEngine.playerTeam)) {
+                    if (targetUnit != null && waypointAt.isUnitTargetCommand() && !targetUnit.isBuildingInstance() && !targetUnit.d(gameEngine.playerTeam)) {
                         float angleBetweenPoints = Utility.getAngleBetweenPoints(f, f2, targetX, targetY);
                         targetX = f + (Utility.fastCos(angleBetweenPoints) * 400.0f);
                         targetY = f2 + (Utility.fastSin(angleBetweenPoints) * 400.0f);
@@ -1497,7 +1499,7 @@ public abstract class BaseUnit extends SizedObject {
                 if (z) {
                     paint = db;
                 }
-                if (bI()) {
+                if (isBuildingInstance()) {
                     if (paint == cY) {
                         paint = cZ;
                     }
@@ -1974,7 +1976,7 @@ public abstract class BaseUnit extends SizedObject {
 
     /* JADX INFO: renamed from: ck */
     public boolean isUpgradeable() {
-        if (bI()) {
+        if (isBuildingInstance()) {
             return AbstractUnitAction.isActionIdSpecified(getHighPriorityActionId());
         }
         return false;

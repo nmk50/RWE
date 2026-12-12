@@ -901,7 +901,7 @@ public final class TileMap {
                         elementCreateElement2.setAttribute("y", VariableScope.nullOrMissingString + (baseUnit.posY - (i4 / 2)));
                         elementCreateElement2.setAttribute("width", VariableScope.nullOrMissingString + i4);
                         elementCreateElement2.setAttribute("height", VariableScope.nullOrMissingString + i4);
-                        if (baseUnit.bI()) {
+                        if (baseUnit.isBuildingInstance()) {
                             f = baseUnit.rotationSpeed;
                         } else {
                             f = baseUnit.rotationSpeed + 90.0f;
@@ -1654,7 +1654,7 @@ public final class TileMap {
                             GameObject gameObject = gameObjectArrA[i2];
                             if (gameObject instanceof OrderableUnit) {
                                 OrderableUnit orderableUnit = (OrderableUnit) gameObject;
-                                if (orderableUnit.bI()) {
+                                if (orderableUnit.isBuildingInstance()) {
                                     orderableUnit.g(playerTeamK);
                                 }
                             }
@@ -1697,7 +1697,7 @@ public final class TileMap {
                         GameObject gameObject3 = gameObjectArrA[i6];
                         if (gameObject3 instanceof OrderableUnit) {
                             OrderableUnit orderableUnit3 = (OrderableUnit) gameObject3;
-                            if (orderableUnit3.bI()) {
+                            if (orderableUnit3.isBuildingInstance()) {
                                 orderableUnit3.updateFogOfWarPreview();
                             }
                         }

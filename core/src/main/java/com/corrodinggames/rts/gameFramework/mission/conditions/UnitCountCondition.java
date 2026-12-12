@@ -172,10 +172,10 @@ public class UnitCountCondition extends TriggerCondition {
         if (this.onlyAttackAir && !(unit.canAttack() && orderableUnit.canAttackFlyingUnits())) {
             return false;
         }
-        if (this.onlyBuildings && !unit.bI()) {
+        if (this.onlyBuildings && !unit.isBuildingInstance()) {
             return false;
         }
-        if (this.onlyMainBuildings && !(unit.bI() && unit.bJ())) {
+        if (this.onlyMainBuildings && !(unit.isBuildingInstance() && unit.canBuildUnits())) {
             return false;
         }
         if (this.onlyOnResourcePool && !unit.getUnitType().isPlaceOnlyOnResPool()) {

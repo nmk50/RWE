@@ -585,14 +585,14 @@ public class MissionEngine extends Serializable {
             if ("rotate".equalsIgnoreCase(mapObject.type)) {
                 final float float1 = Float.parseFloat(mapObject.getDescription("dir"));
                 for (final BaseUnit am : BaseUnit.bE) {
-                    if (am instanceof OrderableUnit && !am.bI() && mapObject.containsUnitPosition(am)) {
+                    if (am instanceof OrderableUnit && !am.isBuildingInstance() && mapObject.containsUnitPosition(am)) {
                         am.rotationSpeed = float1;
                     }
                 }
             }
             if ("fall".equalsIgnoreCase(mapObject.type)) {
                 for (final BaseUnit am2 : BaseUnit.bE) {
-                    if (am2 instanceof OrderableUnit && !am2.bI() && mapObject.containsUnitPosition(am2)) {
+                    if (am2 instanceof OrderableUnit && !am2.isBuildingInstance() && mapObject.containsUnitPosition(am2)) {
                         am2.startFalling();
                     }
                 }
@@ -621,7 +621,7 @@ public class MissionEngine extends Serializable {
             }
         }
         for (final BaseUnit baseUnit : BaseUnit.bE) {
-            if (!baseUnit.u() && !(baseUnit instanceof Tree) && !baseUnit.bI() && baseUnit.transportContainer == null && baseUnit.parentEntity == null) {
+            if (!baseUnit.u() && !(baseUnit instanceof Tree) && !baseUnit.isBuildingInstance() && baseUnit.transportContainer == null && baseUnit.parentEntity == null) {
                 BaseUnit baseUnit2 = null;
                 float float1 = 4900.0f;
                 for (final BaseUnit baseUnit3 : BaseUnit.bE) {
@@ -1473,16 +1473,16 @@ public class MissionEngine extends Serializable {
             return true;
         }
         if (waveSpawnMode == WaveSpawnMode.allBuildings) {
-            return baseUnit.bI();
+            return baseUnit.isBuildingInstance();
         }
         if (waveSpawnMode == WaveSpawnMode.commandCenter) {
             return (baseUnit instanceof CommandCenter) || baseUnit.isTargetable;
         }
         if (waveSpawnMode == WaveSpawnMode.mainBuildings) {
-            return baseUnit.bI() && baseUnit.bJ() && !(baseUnit instanceof TurretFactory) && !(baseUnit instanceof ResourceExtractor);
+            return baseUnit.isBuildingInstance() && baseUnit.canBuildUnits() && !(baseUnit instanceof TurretFactory) && !(baseUnit instanceof ResourceExtractor);
         }
         if (waveSpawnMode == WaveSpawnMode.noConstructionOrTech) {
-            if (baseUnit.bJ() || baseUnit.canMove()) {
+            if (baseUnit.canBuildUnits() || baseUnit.canMove()) {
                 return true;
             }
             return false;

@@ -123,7 +123,7 @@ public class GameStatistics {
             StatisticsData statisticsDataA2 = a(baseUnit2);
             if (z) {
                 f.a(baseUnit, baseUnit2);
-                if (baseUnit2.bI()) {
+                if (baseUnit2.isBuildingInstance()) {
                     statisticsDataA.killedBuildings++;
                     statisticsDataA2.lostBuildings++;
                 } else if (baseUnit2.isExperimental()) {

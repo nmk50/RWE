@@ -341,7 +341,7 @@ public class Projectile extends PositionedObject {
             }
             // 阶段 3：对建筑/空中目标的伤害系数。
             if (projectile != null) {
-                if (projectile.damageToBuildings != 1.0f && targetUnit.bI()) {
+                if (projectile.damageToBuildings != 1.0f && targetUnit.isBuildingInstance()) {
                     damageAmount *= projectile.damageToBuildings;
                 }
                 if (projectile.damageToAir != 1.0f && targetUnit.i()) {
@@ -760,7 +760,7 @@ public class Projectile extends PositionedObject {
     public void a(BaseUnit targetUnit) {
         float pushAngle;
         // 建筑不受推力影响。
-        if ((this.pushForce == 0.0f && this.pushBase == 0.0f) || targetUnit.bI()) {
+        if ((this.pushForce == 0.0f && this.pushBase == 0.0f) || targetUnit.isBuildingInstance()) {
             return;
         }
         // 命中点离目标太近时沿弹体角度推，否则沿命中点→目标方向推。

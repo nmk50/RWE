@@ -198,7 +198,7 @@ public class AirFactory extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean bJ() {
+    public boolean canBuildUnits() {
         return true;
     }
 }

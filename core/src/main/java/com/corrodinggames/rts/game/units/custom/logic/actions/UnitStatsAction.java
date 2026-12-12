@@ -189,7 +189,7 @@ public class UnitStatsAction extends LogicAction {
         }
         if (this.deleteSelf) {
             customUnit.removeFromGame();
-            if (customUnit.bI()) {
+            if (customUnit.isBuildingInstance()) {
                 GameEngine.getInstance().pathfindingEngine.a(customUnit);
             }
         }

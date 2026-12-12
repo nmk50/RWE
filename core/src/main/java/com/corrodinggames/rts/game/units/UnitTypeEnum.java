@@ -2007,7 +2007,7 @@ public enum UnitTypeEnum implements UnitType {
     public static void drawUnitWithBoolean(UnitType unitType, float f, float f2, float f3, float f4, PlayerTeam playerTeam, float f5, float f6, boolean z, boolean z2, int i, boolean z3, BaseUnit baseUnit) {
         GameEngine gameEngine = GameEngine.getInstance();
         BaseUnit baseUnitCanAttack = BaseUnit.getPrototypeForUnitType(unitType);
-        boolean zBI = baseUnitCanAttack.bI();
+        boolean zBI = baseUnitCanAttack.isBuildingInstance();
         baseUnitCanAttack.setUnitTeam(playerTeam);
         if (baseUnitCanAttack instanceof OrderableUnit) {
             ((OrderableUnit) baseUnitCanAttack).a(i);
@@ -2353,7 +2353,7 @@ public enum UnitTypeEnum implements UnitType {
         baseUnitFindTurretPosition.posZ = f4;
         baseUnitFindTurretPosition.posX = f;
         baseUnitFindTurretPosition.posY = f2;
-        if (!baseUnitFindTurretPosition.bI()) {
+        if (!baseUnitFindTurretPosition.isBuildingInstance()) {
             baseUnitFindTurretPosition.rotationSpeed = f3;
             if (baseUnitFindTurretPosition instanceof OrderableUnit) {
                 ((OrderableUnit) baseUnitFindTurretPosition).j(f3);

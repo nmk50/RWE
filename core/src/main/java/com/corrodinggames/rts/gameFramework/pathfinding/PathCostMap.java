@@ -524,7 +524,7 @@ public final class PathCostMap {
 
         for (int unitIndex = 0; unitIndex < unitCount; unitIndex++) {
             BaseUnit unit = allUnits[unitIndex];
-            if (unit.bI() && !unit.isDead) {
+            if (unit.isBuildingInstance() && !unit.isDead) {
                 Point tilePoint = unit.a(tileMap, this.n);
                 int centerTileX = tilePoint.worldX;
                 int centerTileY = tilePoint.worldY;
@@ -560,7 +560,7 @@ public final class PathCostMap {
         for (int unitIndex = 0; unitIndex < BaseUnit.bE.size(); unitIndex++) {
             BaseUnit unit = allUnits[unitIndex];
             // 只处理静止、非树木、未被运输类单位
-            if (unit.isAlive && !unit.bI() && !unit.isMoving && !(unit instanceof Tree)
+            if (unit.isAlive && !unit.isBuildingInstance() && !unit.isMoving && !(unit instanceof Tree)
                     && !unit.isDead && !unit.i() && unit.transportContainer == null && !unit.Q()) {
 
                 int radiusTiles = 2;

@@ -269,7 +269,7 @@ public class Minimap {
      */
     /* JADX INFO: renamed from: a */
     public void ping(int pingX, int pingY, float radiusStep, BaseUnit sourceUnit) {
-        boolean isBuildingPing = sourceUnit != null && sourceUnit.bI();
+        boolean isBuildingPing = sourceUnit != null && sourceUnit.isBuildingInstance();
         for (MinimapPing existingPing : this.pingMarkers) {
             if (existingPing.isEnemy == isBuildingPing
                     && Utility.abs(pingX - existingPing.x) < 40

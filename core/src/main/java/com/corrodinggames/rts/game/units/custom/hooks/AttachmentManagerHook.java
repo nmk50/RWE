@@ -206,7 +206,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
                     } else {
                         f2 = customUnit.rotationSpeed + attachmentSlotDefinition2.f;
                     }
-                    if (!orderableUnit.bI()) {
+                    if (!orderableUnit.isBuildingInstance()) {
                         if (attachmentSlotDefinition2.u) {
                             orderableUnit.h(f2);
                         } else {

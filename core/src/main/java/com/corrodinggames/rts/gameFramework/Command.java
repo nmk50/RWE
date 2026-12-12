@@ -783,7 +783,7 @@ public class Command {
                     if (spawnedUnit instanceof OrderableUnit) {
                         OrderableUnit orderableUnit = (OrderableUnit) spawnedUnit;
                         orderableUnit.br();
-                        if (spawnedUnit.bI()) {
+                        if (spawnedUnit.isBuildingInstance()) {
                             gameEngine.pathfindingEngine.a(orderableUnit);
                         }
                     }

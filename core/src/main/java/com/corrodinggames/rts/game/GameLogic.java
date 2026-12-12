@@ -881,7 +881,7 @@ public class GameLogic extends GameEngine {
                                         baseUnitA5.setUnitTeam(playerTeamK3);
                                         baseUnitA5.posX = fFloatValue;
                                         baseUnitA5.posY = fFloatValue2;
-                                        if (!baseUnitA5.bI()) {
+                                        if (!baseUnitA5.isBuildingInstance()) {
                                             baseUnitA5.rotationSpeed = 90.0f;
                                         }
                                         if (customUnitConfigC.startFallingWhenStartingUnit) {

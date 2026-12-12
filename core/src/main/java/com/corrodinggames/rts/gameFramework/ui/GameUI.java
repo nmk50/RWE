@@ -2308,7 +2308,7 @@ public final class GameUI extends Serializable {
                     y.posY = (float) closestOpenPlacement.worldY;
                 }
             }
-            if (!y.bI()) {
+            if (!y.isBuildingInstance()) {
                 y.rotationSpeed = 0.0f;
             } else {
                 y.rotationSpeed = -90.0f;
@@ -2773,7 +2773,7 @@ public final class GameUI extends Serializable {
         }
         boolean z7 = false;
         if ((!z || baseUnit.t()) && !selectedUnitsTeam.c(baseUnit.team)) {
-            if (baseUnit.bI()) {
+            if (baseUnit.isBuildingInstance()) {
                 if (baseUnit.getFootprintBounds().a()) {
                     z7 = true;
                 }

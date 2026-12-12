@@ -261,7 +261,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     /* JADX INFO: renamed from: a */
     public boolean canRepairTarget(BaseUnit baseUnit) {
-        if (!baseUnit.q() && baseUnit.bI()) {
+        if (!baseUnit.q() && baseUnit.isBuildingInstance()) {
             return true;
         }
         return false;

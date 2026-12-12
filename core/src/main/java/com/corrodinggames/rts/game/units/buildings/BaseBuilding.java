@@ -278,7 +278,7 @@ public abstract class BaseBuilding extends OrderableUnit {
         float centerX = gameEngine.tileMap.cursorTileX + gameEngine.tileMap.halfTileWorldSizeX;
         float centerY = gameEngine.tileMap.cursorTileY + gameEngine.tileMap.halfTileWorldSizeY;
         for (BaseUnit unit : gameEngine.unitSpatialIndex.b(centerX, centerY, 0.0f)) {
-            if (unit.bI() && !unit.isDead && unit.isWithinRange(centerX, centerY, 0.0f)) {
+            if (unit.isBuildingInstance() && !unit.isDead && unit.isWithinRange(centerX, centerY, 0.0f)) {
                 return unit;
             }
         }
@@ -416,7 +416,7 @@ public abstract class BaseBuilding extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean bI() {
+    public boolean isBuildingInstance() {
         return true;
     }
 }

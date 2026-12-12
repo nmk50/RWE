@@ -1229,7 +1229,7 @@ public class BaseZone extends AIStrategyNode {
         for (int i = 0; i < size; i++) {
             BaseUnit baseUnit = allUnits[i];
             if (baseUnit.team == this.aiController && belongsToZone(baseUnit, true)
-                    && baseUnit.bI()
+                    && baseUnit.isBuildingInstance()
                     && (baseUnit.currentHealth < baseUnit.maxHealth - 1.0f || baseUnit.buildProgress < 1.0f)) {
                 return baseUnit;
             }

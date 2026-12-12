@@ -2863,7 +2863,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                     if (abstractUnitAction == removeUnitsAction) {
                         if (baseUnit2.transportContainer == null && baseUnit2.parentEntity == null) {
                             baseUnit2.removeFromGame();
-                            if ((baseUnit2 instanceof OrderableUnit) && baseUnit2.bI()) {
+                            if ((baseUnit2 instanceof OrderableUnit) && baseUnit2.isBuildingInstance()) {
                                 gameEngine.pathfindingEngine.a((OrderableUnit) baseUnit2);
                             }
                         }
@@ -2874,7 +2874,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                     } else if (abstractUnitAction != unitCloneAction) {
                         continue;
                     } else if (i3 <= 4) {
-                        if (!baseUnit2.bI() && !(baseUnit2 instanceof Tree) && !baseUnit2.isDead && baseUnit2.transportContainer == null && baseUnit2.parentEntity == null) {
+                        if (!baseUnit2.isBuildingInstance() && !(baseUnit2 instanceof Tree) && !baseUnit2.isDead && baseUnit2.transportContainer == null && baseUnit2.parentEntity == null) {
                             i3++;
                             UnitType unitTypeR = baseUnit2.getUnitType();
                             for (int i4 = -25; i4 < 25; i4++) {
