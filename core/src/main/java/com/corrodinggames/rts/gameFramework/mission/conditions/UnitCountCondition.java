@@ -158,7 +158,7 @@ public class UnitCountCondition extends TriggerCondition {
         if (!mapTrigger.containsUnit(unit)) {
             return false;
         }
-        return this.unitTypeFilter == null || unit.r() == this.unitTypeFilter;
+        return this.unitTypeFilter == null || unit.getUnitType() == this.unitTypeFilter;
     }
 
     /** 逐项检查只允许某类单位的可选过滤；任一项不满足就排除。 */
@@ -178,7 +178,7 @@ public class UnitCountCondition extends TriggerCondition {
         if (this.onlyMainBuildings && !(unit.bI() && unit.bJ())) {
             return false;
         }
-        if (this.onlyOnResourcePool && !unit.r().isPlaceOnlyOnResPool()) {
+        if (this.onlyOnResourcePool && !unit.getUnitType().isPlaceOnlyOnResPool()) {
             return false;
         }
         if (this.onlyBuilders && !unit.canMove()) {

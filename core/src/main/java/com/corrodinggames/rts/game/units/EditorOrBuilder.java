@@ -1634,7 +1634,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: f, reason: merged with bridge method [inline-methods] */
-    public UnitTypeEnum r() {
+    public UnitTypeEnum getUnitType() {
         return UnitTypeEnum.editorOrBuilder;
     }
 
@@ -2876,7 +2876,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                     } else if (i3 <= 4) {
                         if (!baseUnit2.bI() && !(baseUnit2 instanceof Tree) && !baseUnit2.isDead && baseUnit2.transportContainer == null && baseUnit2.parentEntity == null) {
                             i3++;
-                            UnitType unitTypeR = baseUnit2.r();
+                            UnitType unitTypeR = baseUnit2.getUnitType();
                             for (int i4 = -25; i4 < 25; i4++) {
                                 BaseUnit baseUnitA = unitTypeR.createUnitInstance();
                                 baseUnitA.posX = baseUnit2.posX + (i4 * 0.5f) + 1.0f;

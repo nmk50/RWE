@@ -27,7 +27,7 @@ public class MissileShip extends WaterUnit {
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
-    public UnitTypeEnum r() {
+    public UnitTypeEnum getUnitType() {
         return UnitTypeEnum.missileShip;
     }
 

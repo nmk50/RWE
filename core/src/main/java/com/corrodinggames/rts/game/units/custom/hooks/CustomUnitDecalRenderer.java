@@ -471,13 +471,13 @@ public class CustomUnitDecalRenderer extends CustomUnitRenderHook {
         if (var5 != 0) {
             boolean var6 = jx.isSelected;
             boolean var7 = false;
-            BaseUnit var8 = jx.dr();
+            BaseUnit var8 = jx.getParentUnit();
             if (var8 != null) {
                 if (var8.isSelected) {
                     var7 = true;
                 }
 
-                BaseUnit var9 = var8.dr();
+                BaseUnit var9 = var8.getParentUnit();
                 if (var9 != null && var9.isSelected) {
                     var7 = true;
                 }

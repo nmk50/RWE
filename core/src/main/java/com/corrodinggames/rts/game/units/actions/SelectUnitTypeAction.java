@@ -77,7 +77,7 @@ public class SelectUnitTypeAction extends AbstractUnitAction {
             }
             boolean z2 = false;
             for (BaseUnit baseUnit2 : BaseUnit.bE) {
-                if (baseUnit2.isSelected && baseUnit2.r() != this.a) {
+                if (baseUnit2.isSelected && baseUnit2.getUnitType() != this.a) {
                     gameEngine.gameUI.deselectUnit(baseUnit2);
                     z2 = true;
                 }
@@ -88,7 +88,7 @@ public class SelectUnitTypeAction extends AbstractUnitAction {
             return true;
         }
         for (BaseUnit baseUnit3 : BaseUnit.bE) {
-            if (baseUnit3.isSelected && baseUnit3.r() == this.a) {
+            if (baseUnit3.isSelected && baseUnit3.getUnitType() == this.a) {
                 gameEngine.gameUI.deselectUnit(baseUnit3);
             }
         }
@@ -173,7 +173,7 @@ public String getMultiSelectDisplayName() {
             if (baseUnit instanceof OrderableUnit) {
                 OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
                 if (orderableUnit.isSelected) {
-                    if (orderableUnit.r() == this.a) {
+                    if (orderableUnit.getUnitType() == this.a) {
                         this.c++;
                         if (this.e == null) {
                             this.e = orderableUnit;

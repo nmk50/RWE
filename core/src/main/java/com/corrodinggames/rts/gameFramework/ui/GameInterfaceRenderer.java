@@ -838,7 +838,7 @@ public class GameInterfaceRenderer extends Serializable {
         BaseUnit[] baseUnitArrA = this.gameUI.selectedUnitsList.a();
         int size = this.gameUI.selectedUnitsList.size();
         for (int i = 0; i < size; i++) {
-            UnitType unitTypeR = baseUnitArrA[i].r();
+            UnitType unitTypeR = baseUnitArrA[i].getUnitType();
             if (!this.unitList2.contains(unitTypeR)) {
                 this.unitList2.add(unitTypeR);
             }
@@ -884,7 +884,7 @@ public class GameInterfaceRenderer extends Serializable {
             int size2 = arrayList.size();
             for (int i = 0; i < size2; i++) {
                 BaseUnit baseUnit2 = (BaseUnit) arrayList.get(i);
-                if (this.gameUI.canControlUnit(baseUnit2) && ((baseUnit2.r() != baseUnit.r() || baseUnit2.getUpgradeLevel() != baseUnit.getUpgradeLevel()) && (availableActions = baseUnit2.getAvailableActions()) != null)) {
+                if (this.gameUI.canControlUnit(baseUnit2) && ((baseUnit2.getUnitType() != baseUnit.getUnitType() || baseUnit2.getUpgradeLevel() != baseUnit.getUpgradeLevel()) && (availableActions = baseUnit2.getAvailableActions()) != null)) {
                     for (AbstractUnitAction abstractUnitAction : availableActions) {
                         boolean z = false;
                         Iterator it = this.unitList.iterator();
@@ -1005,8 +1005,8 @@ public class GameInterfaceRenderer extends Serializable {
 
     /* JADX INFO: renamed from: a */
     public static boolean isActionVisibleForSelection(BaseUnit baseUnit, BaseUnit baseUnit2) {
-        UnitType unitTypeR = baseUnit.r();
-        UnitType unitTypeR2 = baseUnit2.r();
+        UnitType unitTypeR = baseUnit.getUnitType();
+        UnitType unitTypeR2 = baseUnit2.getUnitType();
         if (unitTypeR == unitTypeR2) {
             return true;
         }
@@ -1590,7 +1590,7 @@ public class GameInterfaceRenderer extends Serializable {
                 Texture e2 = unitCommand.getIconTexture();
                 final BaseUnit showingNotEnoughResources = unitCommand.getUnitShownInUI(baseUnit);
                 if (showingNotEnoughResources != null) {
-                    as = showingNotEnoughResources.r();
+                    as = showingNotEnoughResources.getUnitType();
                 }
                 if (e2 == null && as != null) {
                     e2 = as.getBuildIcon();
@@ -1630,7 +1630,7 @@ public class GameInterfaceRenderer extends Serializable {
                         this.gameEngine.renderGraphicsEngine.a(this.selectionRectF);
                         UnitTypeEnum.drawUnit(as, float3, float2, 0.0f, 0.0f, baseUnit.team, float4, float5, false, false, unitCommand.getQueueSize(), showingNotEnoughResources);
                         if (showingNotEnoughResources != null) {
-                            final float n28 = showingNotEnoughResources.x();
+                            final float n28 = showingNotEnoughResources.getHealthRatio();
                             final float bv = showingNotEnoughResources.getBuildProgressBar();
                             if (bv != -1.0f && unitCommand.shouldShowUnitProgressBar(baseUnit)) {
                                 final int n29 = 120;
@@ -2025,7 +2025,7 @@ public class GameInterfaceRenderer extends Serializable {
                 if (baseUnit2.isSelected) {
                     baseUnit = baseUnit2;
                     if (this.gameUI.canControlUnit(baseUnit2)) {
-                        UnitType unitTypeR = baseUnit2.r();
+                        UnitType unitTypeR = baseUnit2.getUnitType();
                         Integer num = (Integer) this.keyBindingActionMap.get(unitTypeR);
                         if (num == null) {
                             this.keyBindingActionMap.put(unitTypeR, 1);
@@ -2116,7 +2116,7 @@ public class GameInterfaceRenderer extends Serializable {
         String str;
         String str2 = VariableScope.nullOrMissingString;
         if (z) {
-            str2 = str2 + baseUnit.r().getUnitName() + "\n";
+            str2 = str2 + baseUnit.getUnitType().getUnitName() + "\n";
         }
         if (baseUnit.getResourceRate() > 0.0f) {
             str = str2 + UnitPrice.a(baseUnit.getBuildPrice(), baseUnit.currentHealth / baseUnit.maxHealth).a(true, true, 3, false);
@@ -2126,7 +2126,7 @@ public class GameInterfaceRenderer extends Serializable {
         if (baseUnit.unitEnergyMax != 0.0f) {
             str = str + "(" + ((int) baseUnit.shield) + "/" + ((int) baseUnit.unitEnergyMax) + ")\n";
         }
-        UnitPrice unitPriceDq = baseUnit.dq();
+        UnitPrice unitPriceDq = baseUnit.getCustomUnitPrice();
         StoredResources unitAIPathfindResult = baseUnit.getResourceGenerationRates();
         if (unitPriceDq != null) {
             unitAIPathfindResult = StoredResources.d(unitAIPathfindResult);
@@ -2190,7 +2190,7 @@ public class GameInterfaceRenderer extends Serializable {
             customUnitConfig = customUnit.unitConfig;
         }
         if (z) {
-            str2 = str2 + baseUnit.r().getUnitName() + str;
+            str2 = str2 + baseUnit.getUnitType().getUnitName() + str;
         }
         if (customUnitConfig == null || !customUnitConfig.canNotBeDirectlyAttacked) {
             if (!z3) {
@@ -2212,7 +2212,7 @@ public class GameInterfaceRenderer extends Serializable {
                 str2 = str2 + "Armour: " + ((int) f) + str;
             }
         }
-        UnitPrice unitPriceDq = baseUnit.dq();
+        UnitPrice unitPriceDq = baseUnit.getCustomUnitPrice();
         float fCy = baseUnit.getCreditIncomeRate();
         if (unitPriceDq != null) {
             fCy += unitPriceDq.a();
@@ -2271,7 +2271,7 @@ public class GameInterfaceRenderer extends Serializable {
         }
         boolean z5 = false;
         if (GameEngine.getInstance().isDebugTempMode) {
-            UnitType unitTypeR = baseUnit.r();
+            UnitType unitTypeR = baseUnit.getUnitType();
             str2 = ((str2 + "\n") + "--Debug--" + str) + "name: " + unitTypeR.getUnitTypeDescriptionShort() + str;
             if ((unitTypeR instanceof CustomUnitConfig) && (modInfo = ((CustomUnitConfig) unitTypeR).modInfo) != null) {
                 str2 = str2 + "(mod: " + Utility.truncateToLength(modInfo.getDisplayTitle(), 30) + ")" + str;

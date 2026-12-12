@@ -17,7 +17,7 @@ public class DummyNonUnitWithTeam extends DummyUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public UnitType r() {
+    public UnitType getUnitType() {
         return UnitTypeEnum.dummyNonUnitWithTeam;
     }
 
@@ -27,7 +27,7 @@ public class DummyNonUnitWithTeam extends DummyUnit {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: c */
     public String getUnitShortName() {
-        String str = r().getUnitTypeDescriptionShort() + "(pos:" + ((int) this.posX) + "," + ((int) this.posY);
+        String str = getUnitType().getUnitTypeDescriptionShort() + "(pos:" + ((int) this.posX) + "," + ((int) this.posY);
         if (this.team != null) {
             str = str + " t:" + this.team.teamId;
         }

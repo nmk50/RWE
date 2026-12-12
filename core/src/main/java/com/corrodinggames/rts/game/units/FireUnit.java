@@ -295,7 +295,7 @@ public class FireUnit extends NaturalUnit {
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: s, reason: merged with bridge method [inline-methods] */
-    public UnitTypeEnum r() {
+    public UnitTypeEnum getUnitType() {
         return UnitTypeEnum.spreadingFire;
     }
 
@@ -305,7 +305,7 @@ public class FireUnit extends NaturalUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public float x() {
+    public float getHealthRatio() {
         return -1.0f;
     }
 

@@ -35,7 +35,7 @@ abstract class UnitSelectionFilter {
     static UnitSelectionFilter buildingUnits = new UnitSelectionFilter() { // from class: com.corrodinggames.rts.gameFramework.f.al.3
         @Override // com.corrodinggames.rts.gameFramework.ui.UnitSelectionFilter
         public boolean matches(OrderableUnit orderableUnit) {
-            if (orderableUnit.r() != null && orderableUnit.r().isPlaceOnlyOnResPool() && orderableUnit.transportContainer == null) {
+            if (orderableUnit.getUnitType() != null && orderableUnit.getUnitType().isPlaceOnlyOnResPool() && orderableUnit.transportContainer == null) {
                 return true;
             }
             return false;
@@ -45,7 +45,7 @@ abstract class UnitSelectionFilter {
     static UnitSelectionFilter fabricatorUnits = new UnitSelectionFilter() { // from class: com.corrodinggames.rts.gameFramework.f.al.4
         @Override // com.corrodinggames.rts.gameFramework.ui.UnitSelectionFilter
         public boolean matches(OrderableUnit orderableUnit) {
-            if (orderableUnit.r() == UnitTypeEnum.fabricator && orderableUnit.getUpgradeLevel() < 3 && orderableUnit.transportContainer == null) {
+            if (orderableUnit.getUnitType() == UnitTypeEnum.fabricator && orderableUnit.getUpgradeLevel() < 3 && orderableUnit.transportContainer == null) {
                 return true;
             }
             return false;
@@ -55,7 +55,7 @@ abstract class UnitSelectionFilter {
     static UnitSelectionFilter landFactoryUnits = new UnitSelectionFilter() { // from class: com.corrodinggames.rts.gameFramework.f.al.5
         @Override // com.corrodinggames.rts.gameFramework.ui.UnitSelectionFilter
         public boolean matches(OrderableUnit orderableUnit) {
-            if (orderableUnit.r() == UnitTypeEnum.landFactory && orderableUnit.transportContainer == null) {
+            if (orderableUnit.getUnitType() == UnitTypeEnum.landFactory && orderableUnit.transportContainer == null) {
                 return true;
             }
             return false;
@@ -65,7 +65,7 @@ abstract class UnitSelectionFilter {
     static UnitSelectionFilter airFactoryUnits = new UnitSelectionFilter() { // from class: com.corrodinggames.rts.gameFramework.f.al.6
         @Override // com.corrodinggames.rts.gameFramework.ui.UnitSelectionFilter
         public boolean matches(OrderableUnit orderableUnit) {
-            if (orderableUnit.r() == UnitTypeEnum.airFactory && orderableUnit.transportContainer == null) {
+            if (orderableUnit.getUnitType() == UnitTypeEnum.airFactory && orderableUnit.transportContainer == null) {
                 return true;
             }
             return false;

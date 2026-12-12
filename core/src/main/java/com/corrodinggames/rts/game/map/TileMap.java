@@ -886,7 +886,7 @@ public final class TileMap {
         for (BaseUnit baseUnit : BaseUnit.getGlobalUnitList()) {
             if ((baseUnit instanceof BaseUnit) && (!(baseUnit instanceof Tree) || !((Tree) baseUnit).isActive)) {
                 if (!baseUnit.isDead && !baseUnit.u()) {
-                    AttachmentSlotDefinition attachmentSlotDefinitionDn = baseUnit.dn();
+                    AttachmentSlotDefinition attachmentSlotDefinitionDn = baseUnit.getAttachmentData();
                     if (baseUnit.parentEntity != null && attachmentSlotDefinitionDn != null) {
                         if (!attachmentSlotDefinitionDn.D) {
                         }
@@ -896,7 +896,7 @@ public final class TileMap {
                         if (20 < baseUnit.radius) {
                             i4 = (int) baseUnit.radius;
                         }
-                        elementCreateElement2.setAttribute("name", baseUnit.r().getUnitTypeDescriptionShort() + " (t:" + baseUnit.team.teamId + ")");
+                        elementCreateElement2.setAttribute("name", baseUnit.getUnitType().getUnitTypeDescriptionShort() + " (t:" + baseUnit.team.teamId + ")");
                         elementCreateElement2.setAttribute("x", VariableScope.nullOrMissingString + (baseUnit.posX - (i4 / 2)));
                         elementCreateElement2.setAttribute("y", VariableScope.nullOrMissingString + (baseUnit.posY - (i4 / 2)));
                         elementCreateElement2.setAttribute("width", VariableScope.nullOrMissingString + i4);
@@ -907,14 +907,14 @@ public final class TileMap {
                             f = baseUnit.rotationSpeed + 90.0f;
                         }
                         elementCreateElement2.setAttribute("rotation", VariableScope.nullOrMissingString + f);
-                        Integer numIsTileVisibleForTeam = findTileIdForUnitType(baseUnit.r());
+                        Integer numIsTileVisibleForTeam = findTileIdForUnitType(baseUnit.getUnitType());
                         if (numIsTileVisibleForTeam != null) {
                             elementCreateElement2.setAttribute("gid", VariableScope.nullOrMissingString + numIsTileVisibleForTeam);
                         }
                         Element elementCreateElement3 = document.createElement("properties");
                         Element elementCreateElement4 = document.createElement("property");
                         elementCreateElement4.setAttribute("name", "unit");
-                        elementCreateElement4.setAttribute("value", baseUnit.r().getUnitTypeDescriptionShort());
+                        elementCreateElement4.setAttribute("value", baseUnit.getUnitType().getUnitTypeDescriptionShort());
                         elementCreateElement3.appendChild(elementCreateElement4);
                         Element elementCreateElement5 = document.createElement("property");
                         elementCreateElement5.setAttribute("name", "team");

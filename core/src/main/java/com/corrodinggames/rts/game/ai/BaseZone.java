@@ -284,7 +284,7 @@ public class BaseZone extends AIStrategyNode {
                 if (occupant == null) {
                     usable = true;
                 }
-                if (occupant != null && (occupant instanceof OrderableUnit) && !((OrderableUnit) occupant).r().isPlaceOnlyOnResPool()) {
+                if (occupant != null && (occupant instanceof OrderableUnit) && !((OrderableUnit) occupant).getUnitType().isPlaceOnlyOnResPool()) {
                     // 格子上的建筑不是"只能建在资源点上"的采集器 → 资源点还空着
                     usable = true;
                 }
@@ -359,7 +359,7 @@ public class BaseZone extends AIStrategyNode {
                     break;
                 }
                 BaseUnit baseUnit = zoneUnits[unitIndex];
-                if (baseUnit.r() != knownType || !(baseUnit instanceof OrderableUnit)) {
+                if (baseUnit.getUnitType() != knownType || !(baseUnit instanceof OrderableUnit)) {
                     unitIndex++;
                 } else if (((OrderableUnit) baseUnit).canUseActionForUnitType(unitType, true)) {
                     return true;
@@ -894,7 +894,7 @@ public class BaseZone extends AIStrategyNode {
             if (baseUnit.team != this.aiController || !this.countUnitsForStrategy(baseUnit) || baseUnit.transportContainer != null) {
                 continue;
             }
-            UnitType unitType = baseUnit.r();
+            UnitType unitType = baseUnit.getUnitType();
             if (!unitType.isUsableAsHarvester() || !(baseUnit instanceof OrderableUnit) || !this.aiController.isEligibleUnitForRandomSelection(baseUnit)) {
                 continue;
             }
@@ -1278,7 +1278,7 @@ public class BaseZone extends AIStrategyNode {
                     || !this.aiController.isEligibleUnitForRandomSelection(baseUnit)) {
                 continue;
             }
-            UnitType type = baseUnit.r();
+            UnitType type = baseUnit.getUnitType();
             if (includeOtherHarvesterCounts ? type.isUsableAsHarvester() : (type == config || config.relatedUnits.contains(type))) {
                 globalCount++;
                 if (this.countUnitsForStrategy(baseUnit)) {
@@ -1327,7 +1327,7 @@ public class BaseZone extends AIStrategyNode {
         for (int i = 0; i < size; i++) {
             BaseUnit baseUnit = zoneUnits[i];
             if (baseUnit.team != this.aiController || !countUnitsForStrategy(baseUnit)
-                    || baseUnit.transportContainer != null || !baseUnit.r().isUsableAsHarvester()
+                    || baseUnit.transportContainer != null || !baseUnit.getUnitType().isUsableAsHarvester()
                     || !(baseUnit instanceof OrderableUnit)
                     || !this.aiController.isEligibleUnitForRandomSelection(baseUnit)
                     || Utility.randomFloatInRange(0.0f, 1.0f) <= 0.3d) {
@@ -1554,7 +1554,7 @@ public class BaseZone extends AIStrategyNode {
                     || !this.aiController.isEligibleUnitForRandomSelection(candidate) || candidate.u()) {
                 continue;
             }
-            UnitType unitType = candidate.r();
+            UnitType unitType = candidate.getUnitType();
             if (unitType.isBuildingUnit()) {
                 this.numberOfExtractors++;
             }
@@ -1846,7 +1846,7 @@ public class BaseZone extends AIStrategyNode {
      */
     /* JADX INFO: renamed from: a */
     public void recordBuiltFactoryUnit(OrderableUnit orderableUnit, UnitPrice unitPrice, boolean clearCustom) {
-        this.lastBuiltFactoryType = orderableUnit.r();
+        this.lastBuiltFactoryType = orderableUnit.getUnitType();
         if (clearCustom) {
             this.lastBuiltFactoryCustomUnit = null;
             this.lastBuiltCustomUnit2 = null;

@@ -217,14 +217,14 @@ public class GameSaver {
                 }
                 if (gameObject instanceof BaseUnit) {
                     BaseUnit baseUnit = (BaseUnit) gameObject;
-                    if (baseUnit.r() instanceof UnitTypeEnum) {
+                    if (baseUnit.getUnitType() instanceof UnitTypeEnum) {
                         gameOutputStream.writeByte(1);
-                        gameOutputStream.writeEnumOrdinal((Enum) baseUnit.r());
-                    } else if (baseUnit.r() instanceof CustomUnitConfig) {
+                        gameOutputStream.writeEnumOrdinal((Enum) baseUnit.getUnitType());
+                    } else if (baseUnit.getUnitType() instanceof CustomUnitConfig) {
                         gameOutputStream.writeByte(3);
-                        gameOutputStream.writeStringUTF(((CustomUnitConfig) baseUnit.r()).name);
+                        gameOutputStream.writeStringUTF(((CustomUnitConfig) baseUnit.getUnitType()).name);
                     } else {
-                        throw new IOException("Unhandled getUnitType on save:" + baseUnit.r().getClass().toString());
+                        throw new IOException("Unhandled getUnitType on save:" + baseUnit.getUnitType().getClass().toString());
                     }
                 } else {
                     gameOutputStream.writeByte(2);
@@ -260,7 +260,7 @@ public class GameSaver {
                 if (gameOutputStream.isDebugStream()) {
                     String simpleName = gameObject2.getClass().getSimpleName();
                     if (gameObject2 instanceof BaseUnit) {
-                        simpleName = ((BaseUnit) gameObject2).r().getUnitTypeDescriptionShort();
+                        simpleName = ((BaseUnit) gameObject2).getUnitType().getUnitTypeDescriptionShort();
                     }
                     gameOutputStream.writeDebugMessage("Saving unit:" + simpleName + " (id" + gameObject2.objectId + ")");
                 }
@@ -777,7 +777,7 @@ public class GameSaver {
                             for (GameObject gameObject3 : GameObject.dK()) {
                                 if (gameObject3 instanceof BaseUnit) {
                                     BaseUnit baseUnit = (BaseUnit) gameObject3;
-                                    if (!gameEngine.replayEngine.j() && !gameEngine.isGameStarted && baseUnit.r() == UnitTypeEnum.editorOrBuilder) {
+                                    if (!gameEngine.replayEngine.j() && !gameEngine.isGameStarted && baseUnit.getUnitType() == UnitTypeEnum.editorOrBuilder) {
                                         baseUnit.removeFromGame();
                                     }
                                 }

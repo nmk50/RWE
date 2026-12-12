@@ -278,7 +278,7 @@ public class Tree extends NaturalUnit {
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: f, reason: merged with bridge method [inline-methods] */
-    public UnitTypeEnum r() {
+    public UnitTypeEnum getUnitType() {
         return UnitTypeEnum.tree;
     }
 
@@ -387,7 +387,7 @@ public class Tree extends NaturalUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public float x() {
+    public float getHealthRatio() {
         return -1.0f;
     }
 

@@ -185,6 +185,6 @@ public abstract class GameObject extends Serializable {
 
     public static void dL() {
         a.commit();
-        BaseUnit.bG();
+        BaseUnit.commitUnitList();
     }
 }

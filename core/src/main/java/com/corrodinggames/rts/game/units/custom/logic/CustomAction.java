@@ -125,7 +125,7 @@ public class CustomAction extends PopupQueueAction {
     public boolean isLocked(BaseUnit baseUnit, int i) {
         if (this.actionDef.isLocked != null && (i == -1 || i == 1)) {
             if (!(baseUnit instanceof CustomUnit)) {
-                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.r().getUnitTypeDescriptionShort() + " is not a custom unit");
+                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.getUnitType().getUnitTypeDescriptionShort() + " is not a custom unit");
                 return false;
             }
             if (this.actionDef.isLocked.read((CustomUnit) baseUnit)) {
@@ -134,7 +134,7 @@ public class CustomAction extends PopupQueueAction {
         }
         if (this.actionDef.isLockedAlt != null && (i == -1 || i == 2)) {
             if (!(baseUnit instanceof CustomUnit)) {
-                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.r().getUnitTypeDescriptionShort() + " is not a custom unit");
+                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.getUnitType().getUnitTypeDescriptionShort() + " is not a custom unit");
                 return false;
             }
             if (this.actionDef.isLockedAlt.read((CustomUnit) baseUnit)) {
@@ -146,7 +146,7 @@ public class CustomAction extends PopupQueueAction {
         }
         if (i == -1 || i == 3) {
             if (!(baseUnit instanceof CustomUnit)) {
-                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.r().getUnitTypeDescriptionShort() + " is not a custom unit");
+                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.getUnitType().getUnitTypeDescriptionShort() + " is not a custom unit");
                 return false;
             }
             if (this.actionDef.isLockedAlt2.read((CustomUnit) baseUnit)) {
@@ -416,7 +416,7 @@ public float getProgressPerTick() {
             return false;
         }
         if (!(baseUnit instanceof CustomUnit)) {
-            GameEngine.logColored("ai_isHighPriority non customUnit:" + baseUnit.r().getUnitTypeDescriptionShort());
+            GameEngine.logColored("ai_isHighPriority non customUnit:" + baseUnit.getUnitType().getUnitTypeDescriptionShort());
             return false;
         }
         return this.actionDef.aiHighPriorityCondition.read((CustomUnit) baseUnit);

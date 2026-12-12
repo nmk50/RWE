@@ -90,7 +90,7 @@ class ApiImpl private constructor(
                     "JVM mod ${manifest.id}: native unit ${definition.id} is not owned by its engine mod"
                 }
                 val probe = nativeType.createCustomUnit(true)
-                check(probe.r() === nativeType) {
+                check(probe.getUnitType() === nativeType) {
                     "JVM mod ${manifest.id}: native unit factory returned the wrong type for ${definition.id}"
                 }
                 val nativeBuildTargets = (1..3)

@@ -57,14 +57,14 @@ public final class TeamUnitStats {
         } else {
             this.completedUnitCount++;
         }
-        UnitType unitTypeR = baseUnit.r();
+        UnitType unitTypeR = baseUnit.getUnitType();
         if (!unitTypeR.isIgnoredInUnitCap()) {
             this.unitCount++;
         }
-        if (!this.hasAdvancedUnit && !baseUnit.u() && baseUnit.r().hasCreditResourceCost()) {
+        if (!this.hasAdvancedUnit && !baseUnit.u() && baseUnit.getUnitType().hasCreditResourceCost()) {
             this.hasAdvancedUnit = true;
         }
-        UnitPrice unitPriceDq = baseUnit.dq();
+        UnitPrice unitPriceDq = baseUnit.getCustomUnitPrice();
         if (unitPriceDq != null) {
             this.k.a(unitPriceDq, 0.0d, Double.MAX_VALUE);
             this.l.a(unitPriceDq, -1.7976931348623157E308d, 0.0d);
@@ -111,11 +111,11 @@ public final class TeamUnitStats {
         } else {
             this.completedUnitCount--;
         }
-        UnitType unitTypeR = baseUnit.r();
+        UnitType unitTypeR = baseUnit.getUnitType();
         if (!unitTypeR.isIgnoredInUnitCap()) {
             this.unitCount--;
         }
-        UnitPrice unitPriceDq = baseUnit.dq();
+        UnitPrice unitPriceDq = baseUnit.getCustomUnitPrice();
         if (unitPriceDq != null) {
             this.k.b(unitPriceDq, 0.0d, Double.MAX_VALUE);
             this.l.b(unitPriceDq, -1.7976931348623157E308d, 0.0d);

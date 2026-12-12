@@ -182,7 +182,7 @@ private class EngineUnitWorldBackend : UnitWorldBackend {
 
     private fun BaseUnit.toRuntimeState(): UnitRuntimeState {
         val definitionId = modDefinitionId()
-        val unitType = r()
+        val unitType = getUnitType()
         val orderableUnit = this as? OrderableUnit
         val availableActions = orderableUnit?.toAvailableActions().orEmpty()
         return UnitRuntimeState(

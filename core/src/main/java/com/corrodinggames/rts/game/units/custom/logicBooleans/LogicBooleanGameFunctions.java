@@ -1958,7 +1958,7 @@ public class LogicBooleanGameFunctions {
         @Override // com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean
         public boolean read(OrderableUnit orderableUnit) {
             boolean z = false;
-            BaseUnit baseUnitDr = orderableUnit.dr();
+            BaseUnit baseUnitDr = orderableUnit.getParentUnit();
             if (baseUnitDr != null) {
                 z = true;
                 if (this._withTag != null) {

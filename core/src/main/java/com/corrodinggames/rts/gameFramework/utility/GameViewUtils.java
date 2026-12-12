@@ -467,7 +467,7 @@ public final class GameViewUtils {
         if (baseUnit instanceof OrderableUnit) {
             OrderableUnit orderableUnit2 = (OrderableUnit) baseUnit;
             if (orderableUnit2.parentEntity == orderableUnit) {
-                if (orderableUnit2.dn() == null) {
+                if (orderableUnit2.getAttachmentData() == null) {
                     GameEngine.log("Unload, attachment data is null");
                 }
                 orderableUnit2.bx();

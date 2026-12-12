@@ -50,7 +50,7 @@ public class CustomUnitActionHandler {
     /** 依次触发所有动作。 */
     public void triggerActions(CustomUnit customUnit, PointF pointF, BaseUnit baseUnit, int i, int i2) {
         if (this.actions == null) {
-            NetworkEngine.reportDesync("Action on " + customUnit.r().getUnitTypeDescriptionShort() + " has not been linked");
+            NetworkEngine.reportDesync("Action on " + customUnit.getUnitType().getUnitTypeDescriptionShort() + " has not been linked");
             return;
         }
         Iterator it = this.actions.iterator();
@@ -71,7 +71,7 @@ public class CustomUnitActionHandler {
     /** 把动作加入工厂队列。 */
     public void queueActions(CustomUnit customUnit, PointF pointF, BaseUnit baseUnit) {
         if (this.actions == null) {
-            NetworkEngine.reportDesync("Action on " + customUnit.r().getUnitTypeDescriptionShort() + " has not been linked");
+            NetworkEngine.reportDesync("Action on " + customUnit.getUnitType().getUnitTypeDescriptionShort() + " has not been linked");
             return;
         }
         Iterator it = this.actions.iterator();

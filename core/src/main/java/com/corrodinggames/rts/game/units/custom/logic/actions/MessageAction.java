@@ -84,7 +84,7 @@ public class MessageAction extends LogicAction {
             gameEngine.gameUI.warLogDisplay.logMessage(formatMessage(customUnit, this.showQuickWarLogToAllPlayers.formatForUnit(customUnit)));
         }
         if (this.debugMessage != null && gameEngine.isGameStarted && gameEngine.isDebugTempMode) {
-            NetworkEngine.a((String) null, customUnit.r().getUnitTypeDescriptionShort() + "(" + customUnit.objectId + ") Debug: " + formatMessage(customUnit, this.debugMessage.formatForUnit(customUnit)));
+            NetworkEngine.a((String) null, customUnit.getUnitType().getUnitTypeDescriptionShort() + "(" + customUnit.objectId + ") Debug: " + formatMessage(customUnit, this.debugMessage.formatForUnit(customUnit)));
             return true;
         }
         return true;

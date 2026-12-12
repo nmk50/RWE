@@ -325,7 +325,7 @@ public class MapPortalMode {
         if (!(unit instanceof OrderableUnit)) {
             return false;
         }
-        UnitType unitType = unit.r();
+        UnitType unitType = unit.getUnitType();
         if (unitType == UnitTypeEnum.editorOrBuilder) {
             return false;
         }
@@ -602,7 +602,7 @@ public class MapPortalMode {
     }
 
     private boolean requestTransfer(GameEngine gameEngine, Portal portal, BaseUnit unit) {
-        UnitType unitType = unit.r();
+        UnitType unitType = unit.getUnitType();
         String unitTypeId = PortalUnitTypeIds.encode(unitType);
         if (unitTypeId == null) {
             GameEngine.log("Map portal skipped unsupported unit type: " + unitType.getUnitTypeDescriptionShort());

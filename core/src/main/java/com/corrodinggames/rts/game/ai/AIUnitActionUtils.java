@@ -49,7 +49,7 @@ public class AIUnitActionUtils {
 
     /* JADX INFO: renamed from: a */
     public static boolean hasAiTag(OrderableUnit orderableUnit, AnimationTag animationTag) {
-        UnitType unitTypeR = orderableUnit.r();
+        UnitType unitTypeR = orderableUnit.getUnitType();
         if ((unitTypeR instanceof CustomUnitConfig) && AnimationTag.a(animationTag, ((CustomUnitConfig) unitTypeR).aiTags)) {
             return true;
         }

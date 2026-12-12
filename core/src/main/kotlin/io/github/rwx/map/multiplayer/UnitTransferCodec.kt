@@ -41,7 +41,7 @@ class UnitTransferCodec(private val teamIds: Set<Int>) {
             require(unit.transportContainer == null || unit.transportContainer in group)
             require(unit.parentEntity == null || unit.parentEntity in group)
             checkContainment(unit, group)
-            val type = unit.r()
+            val type = unit.getUnitType()
             if (type is CustomUnitConfig) require(type.borrowResourcesWhileAlive.c() && type.borrowResourcesWhileBuilt.c()) {
                 "Borrowed team resources cannot be moved between independent resource economies"
             }
@@ -59,7 +59,7 @@ class UnitTransferCodec(private val teamIds: Set<Int>) {
         val configs = linkedMapOf<String, Int>()
         val members = ordered.map { unit ->
             val type = AuditOutput(ids, configs).let { out ->
-                out.writeUnitTypeId(unit.r()); out.toByteArray().also { out.close() }
+                out.writeUnitTypeId(unit.getUnitType()); out.toByteArray().also { out.close() }
             }
             val body = AuditOutput(ids, configs).let { out -> unit.a(out); out.toByteArray().also { out.close() } }
             Member(unit.objectId, (unit.parentEntity ?: unit.transportContainer)?.objectId ?: -1, type, body)

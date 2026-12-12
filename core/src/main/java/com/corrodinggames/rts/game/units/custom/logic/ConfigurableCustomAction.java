@@ -122,7 +122,7 @@ public class ConfigurableCustomAction extends UnitAction {
     public boolean a(BaseUnit baseUnit, int i) {
         if (this.highlightCondition != null && (i == -1 || i == 1)) {
             if (!(baseUnit instanceof OrderableUnit)) {
-                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.r().getUnitTypeDescriptionShort() + " is not a OrderableUnit unit");
+                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.getUnitType().getUnitTypeDescriptionShort() + " is not a OrderableUnit unit");
                 return false;
             }
             if (this.highlightCondition.read((OrderableUnit) baseUnit)) {
@@ -131,7 +131,7 @@ public class ConfigurableCustomAction extends UnitAction {
         }
         if (this.highlightColorCondition != null && (i == -1 || i == 2)) {
             if (!(baseUnit instanceof OrderableUnit)) {
-                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.r().getUnitTypeDescriptionShort() + " is not a OrderableUnit unit");
+                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.getUnitType().getUnitTypeDescriptionShort() + " is not a OrderableUnit unit");
                 return false;
             }
             if (this.highlightColorCondition.read((OrderableUnit) baseUnit)) {
@@ -143,7 +143,7 @@ public class ConfigurableCustomAction extends UnitAction {
         }
         if (i == -1 || i == 3) {
             if (!(baseUnit instanceof OrderableUnit)) {
-                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.r().getUnitTypeDescriptionShort() + " is not a OrderableUnit unit");
+                GameEngine.reportProblem("CustomActionConfig lockedInGame:" + baseUnit.getUnitType().getUnitTypeDescriptionShort() + " is not a OrderableUnit unit");
                 return false;
             }
             if (this.iconCondition.read((OrderableUnit) baseUnit)) {
@@ -172,7 +172,7 @@ public class ConfigurableCustomAction extends UnitAction {
     public boolean a(BaseUnit baseUnit, boolean z) {
         if (this.enabledCondition != null) {
             if (!(baseUnit instanceof OrderableUnit)) {
-                GameEngine.reportProblem("CustomActionConfig isAvailable:" + baseUnit.r().getUnitTypeDescriptionShort() + " is not a OrderableUnit unit");
+                GameEngine.reportProblem("CustomActionConfig isAvailable:" + baseUnit.getUnitType().getUnitTypeDescriptionShort() + " is not a OrderableUnit unit");
                 return true;
             }
             if (z) {
@@ -187,7 +187,7 @@ public class ConfigurableCustomAction extends UnitAction {
     public boolean d(BaseUnit baseUnit) {
         if (this.guiBlinkingCondition != null) {
             if (!(baseUnit instanceof OrderableUnit)) {
-                GameEngine.reportProblem("CustomActionConfig isGuiBlinking:" + baseUnit.r().getUnitTypeDescriptionShort() + " is not a OrderableUnit unit");
+                GameEngine.reportProblem("CustomActionConfig isGuiBlinking:" + baseUnit.getUnitType().getUnitTypeDescriptionShort() + " is not a OrderableUnit unit");
                 return true;
             }
             return this.guiBlinkingCondition.read((OrderableUnit) baseUnit);

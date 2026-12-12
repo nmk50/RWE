@@ -1042,7 +1042,7 @@ public final class AIController extends PlayerTeam {
         if (baseUnit instanceof OrderableUnit) {
             OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
             if (orderableUnit.canTransportUnits()) {
-                UnitType unitTypeR = orderableUnit.r();
+                UnitType unitTypeR = orderableUnit.getUnitType();
                 if ((unitTypeR instanceof CustomUnitConfig) && !((CustomUnitConfig) unitTypeR).useAsTransport) {
                     return false;
                 }
@@ -1058,7 +1058,7 @@ public final class AIController extends PlayerTeam {
         if (baseUnit instanceof OrderableUnit) {
             OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
             if (!orderableUnit.bI() && orderableUnit.canAttack() && !isNonCombatCustomUnit(orderableUnit) && !orderableUnit.canUnitAttack()) {
-                UnitType unitTypeR = orderableUnit.r();
+                UnitType unitTypeR = orderableUnit.getUnitType();
                 if ((unitTypeR instanceof CustomUnitConfig) && !((CustomUnitConfig) unitTypeR).useAsAttacker) {
                     return false;
                 }
@@ -1499,7 +1499,7 @@ public final class AIController extends PlayerTeam {
                         if (orderableUnit.aC != null && baseZone != orderableUnit.aC) {
                             if (orderableUnit.bI()) {
                                 orderableUnit.aD = isPathPossibleBetweenPoints(baseUnit.posX, baseUnit.posY, orderableUnit.aC.posX, orderableUnit.aC.posY, UnitMovementType.LAND);
-                                if (!orderableUnit.aD && orderableUnit.r().isPlaceOnlyOnResPool()) {
+                                if (!orderableUnit.aD && orderableUnit.getUnitType().isPlaceOnlyOnResPool()) {
                                     orderableUnit.aD = isPathPossibleBetweenPoints(baseUnit.posX, baseUnit.posY + 15.0f, orderableUnit.aC.posX, orderableUnit.aC.posY, UnitMovementType.LAND);
                                 }
                             } else {
@@ -1620,7 +1620,7 @@ public final class AIController extends PlayerTeam {
                             i6++;
                         }
                     }
-                    if (baseUnit4.r().isPlaceOnlyOnResPool()) {
+                    if (baseUnit4.getUnitType().isPlaceOnlyOnResPool()) {
                         i8++;
                         if (AbstractUnitAction.isActionIdSpecified(baseUnit4.getHighPriorityActionId())) {
                             i9++;
@@ -1671,7 +1671,7 @@ public final class AIController extends PlayerTeam {
                                     f2 -= 4.0f;
                                 }
                                 if (!z) {
-                                    if (baseUnit6.r().isPlaceOnlyOnResPool() && i9 > 0) {
+                                    if (baseUnit6.getUnitType().isPlaceOnlyOnResPool() && i9 > 0) {
                                         f2 = 50.0f;
                                     }
                                     if (i7 > 0 && i6 == 0) {
@@ -1885,7 +1885,7 @@ public final class AIController extends PlayerTeam {
                         break;
                     }
                     BaseUnit baseUnit2 = (BaseUnit) it5.next();
-                    if (baseUnit2.team == this && this.fabricatorUnitBuildStrategy.hasUnitPriority(baseUnit2.r())) {
+                    if (baseUnit2.team == this && this.fabricatorUnitBuildStrategy.hasUnitPriority(baseUnit2.getUnitType())) {
                         BaseZone baseZone2 = new BaseZone(this, baseUnit2.posX, baseUnit2.posY);
                         baseZone2.radius = 420.0f;
                         baseZone2.stage = BaseZoneStage.Active;

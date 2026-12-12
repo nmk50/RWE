@@ -124,7 +124,7 @@ public class UnitInfoAction extends AbstractUnitAction {
             return VariableScope.nullOrMissingString;
         }
         if (baseUnit != null) {
-            return baseUnit.r().getUnitName();
+            return baseUnit.getUnitType().getUnitName();
         }
         return "UnitInfo";
     }

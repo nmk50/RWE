@@ -1071,7 +1071,7 @@ public final class GameUI extends Serializable {
                 for (GameObject gameObject2 : GameObject.fastGameObjectList) {
                     if (gameObject2 instanceof OrderableUnit) {
                         OrderableUnit orderableUnit2 = (OrderableUnit) gameObject2;
-                        if (orderableUnit2.team == gameEngine.playerTeam && orderableUnit2.r() == UnitTypeEnum.commandCenter && !orderableUnit2.isDead && orderableUnit2.transportContainer == null) {
+                        if (orderableUnit2.team == gameEngine.playerTeam && orderableUnit2.getUnitType() == UnitTypeEnum.commandCenter && !orderableUnit2.isDead && orderableUnit2.transportContainer == null) {
                             selectUnit(orderableUnit2);
                             gameEngine.centerViewpoint(orderableUnit2.posX, orderableUnit2.posY);
                         }
@@ -2328,7 +2328,7 @@ public final class GameUI extends Serializable {
                 final OrderableUnit orderableUnit3 = (OrderableUnit) f;
                 if (!orderableUnit3.canExecuteMovementCommands()) {
                     final float float5 = Utility.distanceSq(orderableUnit3.posX, orderableUnit3.posY, y.posX, y.posY);
-                    final float float6 = orderableUnit3.f(y.r());
+                    final float float6 = orderableUnit3.f(y.getUnitType());
                     if (float6 <= 800000.0f && float5 > float6 * float6) {
                         string = "{0}";
                     }
@@ -3783,7 +3783,7 @@ public final class GameUI extends Serializable {
     public static ModInfo getLastSelectedUnitModInfo() {
         UnitType unitTypeR;
         BaseUnit baseUnit = lastSelectedNonBuilderUnit;
-        if (baseUnit == null || (unitTypeR = baseUnit.r()) == null || !(unitTypeR instanceof CustomUnitConfig)) {
+        if (baseUnit == null || (unitTypeR = baseUnit.getUnitType()) == null || !(unitTypeR instanceof CustomUnitConfig)) {
             return null;
         }
         return ((CustomUnitConfig) unitTypeR).modInfo;
@@ -3983,7 +3983,7 @@ public final class GameUI extends Serializable {
         float f5 = orderableUnit.posX;
         float f6 = orderableUnit.posY;
         OrderableUnit orderableUnit2 = null;
-        BaseUnit buildingBlockoutUnit = BaseUnit.getBuildingBlockoutUnit(orderableUnit.r());
+        BaseUnit buildingBlockoutUnit = BaseUnit.getBuildingBlockoutUnit(orderableUnit.getUnitType());
         if (!(buildingBlockoutUnit instanceof OrderableUnit)) {
             GameEngine.log("buildingBlockoutUnit not OrderableUnit is: " + buildingBlockoutUnit.getClass().getName());
         } else {
@@ -4053,7 +4053,7 @@ public final class GameUI extends Serializable {
             OrderableUnit orderableUnit2 = (OrderableUnit) baseUnit;
             if (!orderableUnit2.canExecuteMovementCommands()) {
                 float fDistanceSq = Utility.distanceSq(orderableUnit2.posX, orderableUnit2.posY, orderableUnit.posX, orderableUnit.posY);
-                float f5 = orderableUnit2.f(orderableUnit.r());
+                float f5 = orderableUnit2.f(orderableUnit.getUnitType());
                 if (f5 > 800000.0f) {
                     z3 = true;
                 } else {

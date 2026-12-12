@@ -596,7 +596,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: dt, reason: merged with bridge method [inline-methods] */
-    public CustomUnitConfig r() {
+    public CustomUnitConfig getUnitType() {
         return this.unitConfig;
     }
 
@@ -614,7 +614,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (this.unitConfig.ignoreMoveOrders) {
             return false;
         }
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && !attachmentSlotDefinitionDn.O) {
             return false;
         }
@@ -626,7 +626,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (this.unitConfig.isBuildingUnit) {
             return false;
         }
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && !attachmentSlotDefinitionDn.H) {
             return false;
         }
@@ -760,7 +760,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             if (baseUnit instanceof OrderableUnit) {
                 OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
                 if (orderableUnit.parentEntity == this) {
-                    AttachmentSlotDefinition attachmentSlotDefinitionDn = orderableUnit.dn();
+                    AttachmentSlotDefinition attachmentSlotDefinitionDn = orderableUnit.getAttachmentData();
                     if (attachmentSlotDefinitionDn == null) {
                         GameEngine.log("Unload, attachment data is null");
                     }
@@ -2238,7 +2238,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: u */
     public int getRepairRange(BaseUnit baseUnit) {
-        int iA = baseUnit.r().getExtraBuildRange(this);
+        int iA = baseUnit.getUnitType().getExtraBuildRange(this);
         if (this.unitConfig.nanoRangeForRepair != -1) {
             if (this.unitConfig.nanoRangeForRepairIsMelee) {
                 int i = (int) (this.unitConfig.nanoRangeForRepair + this.radius);
@@ -3118,7 +3118,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public int v(BaseUnit baseUnit) {
-        int iA = baseUnit.r().getExtraBuildRange(this);
+        int iA = baseUnit.getUnitType().getExtraBuildRange(this);
         if (this.unitConfig.nanoRangeForReclaim != -1) {
             if (this.unitConfig.nanoRangeForReclaimIsMelee) {
                 int i = (int) (this.unitConfig.nanoRangeForReclaim + this.radius);
@@ -3490,11 +3490,11 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public float x() {
+    public float getHealthRatio() {
         if (!this.unitConfig.showHealthBar) {
             return -1.0f;
         }
-        return super.x();
+        return super.getHealthRatio();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
@@ -4201,7 +4201,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     /* JADX INFO: renamed from: a */
     public float applyDamage(BaseUnit baseUnit, float f, Projectile projectile) {
         if (isTransferUnavailable()) return f;
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && this.parentEntity != null && attachmentSlotDefinitionDn.j) {
             int i = 0;
             if (projectile != null) {
@@ -4609,7 +4609,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 return false;
             }
         }
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && !attachmentSlotDefinitionDn.o) {
             return false;
         }
@@ -4618,7 +4618,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public boolean t() {
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && attachmentSlotDefinitionDn.m) {
             return true;
         }
@@ -4628,7 +4628,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: cV */
     public boolean isUnselectableAsTarget() {
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && attachmentSlotDefinitionDn.n) {
             return true;
         }
@@ -4772,7 +4772,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     public boolean dH() {
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && !attachmentSlotDefinitionDn.l) {
             return true;
         }
@@ -4818,7 +4818,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     public void a(UnitCommand unitCommand) {
         UnitEventRuntime.enqueueWaypoint(this, unitCommand);
         a(UnitEventType.newWaypointGivenByPlayer);
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && attachmentSlotDefinitionDn.H) {
             UnitCommandType commandType = unitCommand.getCommandType();
             if (commandType == UnitCommandType.attackMove || commandType == UnitCommandType.move) {
@@ -4894,7 +4894,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         }
         if (this.C != null) {
             for (BaseUnit baseUnit : this.C) {
-                if (baseUnit != null && (attachmentSlotDefinitionDn = baseUnit.dn()) != null && !attachmentSlotDefinitionDn.z) {
+                if (baseUnit != null && (attachmentSlotDefinitionDn = baseUnit.getAttachmentData()) != null && !attachmentSlotDefinitionDn.z) {
                     baseUnit.changeTeam(playerTeam);
                 }
             }

@@ -449,7 +449,7 @@ public abstract class UnitReference extends LogicBoolean implements Cloneable {
 
         @Override // com.corrodinggames.rts.game.units.custom.logicBooleans.UnitReference
         public BaseUnit getSingleRaw(OrderableUnit orderableUnit) {
-            return orderableUnit.dr();
+            return orderableUnit.getParentUnit();
         }
 
         @Override
@@ -1115,7 +1115,7 @@ public abstract class UnitReference extends LogicBoolean implements Cloneable {
                 return this.unitType.getUnitType();
             }
             if (this.unitReference != null && (baseUnit2 = this.unitReference.get(baseUnit)) != null) {
-                return baseUnit2.r();
+                return baseUnit2.getUnitType();
             }
             return null;
         }

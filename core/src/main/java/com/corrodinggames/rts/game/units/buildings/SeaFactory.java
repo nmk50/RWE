@@ -51,7 +51,7 @@ public class SeaFactory extends FactoryWithQueue {
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: K, reason: merged with bridge method [inline-methods] */
-    public UnitTypeEnum r() {
+    public UnitTypeEnum getUnitType() {
         return UnitTypeEnum.seaFactory;
     }
 
@@ -158,7 +158,7 @@ public class SeaFactory extends FactoryWithQueue {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: N */
     public ArrayList getAvailableActions() {
-        return r().getSpecialActions(getUpgradeLevel());
+        return getUnitType().getSpecialActions(getUpgradeLevel());
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

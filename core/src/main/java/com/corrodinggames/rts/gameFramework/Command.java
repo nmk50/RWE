@@ -482,13 +482,13 @@ public class Command {
             if (orderableUnit.team != this.team && GameEngine.getInstance().playerTeam != this.team) {
                 GameEngine.log("CommandController", "Warning AI: " + this.team.teamId
                         + " gave an order to unit with team:" + orderableUnit.team.teamId
-                        + " type:" + orderableUnit.r().getUnitTypeDescriptionShort());
+                        + " type:" + orderableUnit.getUnitType().getUnitTypeDescriptionShort());
                 GameEngine.logWarningAndStack(VariableScope.nullOrMissingString);
             }
             if (orderableUnit.canNotBeGivenOrdersByPlayer()) {
                 GameEngine.log("CommandController", "Warning AI: " + this.team.teamId
                         + " gave an order to unit with canNotBeGivenOrdersByPlayer: "
-                        + orderableUnit.r().getUnitTypeDescriptionShort());
+                        + orderableUnit.getUnitType().getUnitTypeDescriptionShort());
             }
         }
         this.selectedUnits.add(orderableUnit);
@@ -917,10 +917,10 @@ public class Command {
                 AbstractUnitAction action = orderableUnit.validateActionId(this.actionId);
                 if (action == null) {
                     CommandController.logWithRateLimit("Could not find specialAction:" + this.actionId.getId()
-                            + " on " + orderableUnit.r().getUnitTypeDescriptionShort());
+                            + " on " + orderableUnit.getUnitType().getUnitTypeDescriptionShort());
                 } else if (!action.isAvailableWithoutQueue(orderableUnit)) {
                     CommandController.logWithRateLimit("!isAvailable specialAction:" + this.actionId.getId()
-                            + " on " + orderableUnit.r().getUnitTypeDescriptionShort() + " (action being skipped)");
+                            + " on " + orderableUnit.getUnitType().getUnitTypeDescriptionShort() + " (action being skipped)");
                     if (CommandController.DEBUG_TRACE_ENABLED) {
                         CommandController.logWithRateLimit("Command source:" + this.debugStackTrace);
                     }

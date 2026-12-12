@@ -218,7 +218,7 @@ public final class CustomUnitAnimationController {
                     this.baseBlendValues[i] = this.unitInstance.legInstances[customUnitAnimationSet.animationId].p;
                 } else {
                     this.baseBlendValues[i] = 0.0f;
-                    GameEngine.logColored("setBaseBlendValues: Target leg out of range for: " + this.unitInstance.r().getUnitTypeDescriptionShort());
+                    GameEngine.logColored("setBaseBlendValues: Target leg out of range for: " + this.unitInstance.getUnitType().getUnitTypeDescriptionShort());
                 }
             } else if (customUnitAnimationType == CustomUnitAnimationType.legY) {
                 if (this.unitInstance.legInstances != null && customUnitAnimationSet.animationId < this.unitInstance.legInstances.length) {

@@ -104,7 +104,7 @@ public class AttachmentAction extends LogicAction {
                         }
                     }
                     if (!(baseUnit2 instanceof OrderableUnit)) {
-                        GameEngine.log("Failed to deattach unit:" + baseUnit2.r().getUnitTypeDescriptionShort() + " is not an OrderableUnit");
+                        GameEngine.log("Failed to deattach unit:" + baseUnit2.getUnitType().getUnitTypeDescriptionShort() + " is not an OrderableUnit");
                     } else {
                         OrderableUnit orderableUnit = (OrderableUnit) baseUnit2;
                         if (this.unload) {
@@ -151,7 +151,7 @@ public class AttachmentAction extends LogicAction {
             for (BaseUnit baseUnit4 : fastArrayList) {
                 boolean z3 = false;
                 if (!(baseUnit4 instanceof OrderableUnit)) {
-                    GameEngine.log("Failed to attach unit:" + baseUnit4.r().getUnitTypeDescriptionShort() + " is not an OrderableUnit");
+                    GameEngine.log("Failed to attach unit:" + baseUnit4.getUnitType().getUnitTypeDescriptionShort() + " is not an OrderableUnit");
                 } else {
                     OrderableUnit orderableUnit2 = (OrderableUnit) baseUnit4;
                     if (this.onlyOnSlots != null) {

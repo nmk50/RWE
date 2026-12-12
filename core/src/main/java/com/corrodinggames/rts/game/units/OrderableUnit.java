@@ -880,8 +880,8 @@ public abstract class OrderableUnit extends UnitBase {
 
     public void a(String str) {
         String unitTypeDescriptionShort;
-        if (r() != null) {
-            unitTypeDescriptionShort = r().getUnitTypeDescriptionShort();
+        if (getUnitType() != null) {
+            unitTypeDescriptionShort = getUnitType().getUnitTypeDescriptionShort();
         } else {
             unitTypeDescriptionShort = "<NO UNIT TYPE>";
         }
@@ -1125,8 +1125,8 @@ public abstract class OrderableUnit extends UnitBase {
     /* JADX INFO: renamed from: U */
     public void logDebugInfo() {
         String unitTypeDescriptionShort;
-        if (r() != null) {
-            unitTypeDescriptionShort = r().getUnitTypeDescriptionShort();
+        if (getUnitType() != null) {
+            unitTypeDescriptionShort = getUnitType().getUnitTypeDescriptionShort();
         } else {
             unitTypeDescriptionShort = "<NO UNIT TYPE>";
         }
@@ -1827,7 +1827,7 @@ public abstract class OrderableUnit extends UnitBase {
         // 阶段 1：当前无法执行移动时放弃命令；可脱离挂载点的单位先卸下再继续。
         if (!canExecuteMovementCommands()) {
             boolean unloadedFromAttachment = false;
-            AttachmentSlotDefinition attachmentSlot = dn();
+            AttachmentSlotDefinition attachmentSlot = getAttachmentData();
             if (attachmentSlot != null && attachmentSlot.H) {
                 bx();
                 unloadedFromAttachment = true;
@@ -2296,7 +2296,7 @@ public abstract class OrderableUnit extends UnitBase {
 
     /* JADX INFO: renamed from: a_ */
     public float getRepairProgressRate(BaseUnit baseUnit) {
-        float fD = baseUnit.r().getBuildSpeed();
+        float fD = baseUnit.getUnitType().getBuildSpeed();
         if (baseUnit.getUpgradeLevel() == 2) {
             fD *= 0.5f;
         }
@@ -2316,7 +2316,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (baseUnit.additionalCost != null) {
             return baseUnit.additionalCost;
         }
-        return baseUnit.r().getStreamingCost();
+        return baseUnit.getUnitType().getStreamingCost();
     }
 
     /* JADX INFO: renamed from: i */
@@ -2753,7 +2753,7 @@ public abstract class OrderableUnit extends UnitBase {
 
         // 6) 路径/挂载状态收尾
         if (this.isPathingActive) {
-            AttachmentSlotDefinition slot = dn();
+            AttachmentSlotDefinition slot = getAttachmentData();
             if (slot != null && slot.H) {
                 bx();
             }
@@ -3364,7 +3364,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (!canAttack()) {
             return false;
         }
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && !attachmentSlotDefinitionDn.M) {
             return false;
         }
@@ -3384,7 +3384,7 @@ public abstract class OrderableUnit extends UnitBase {
             boolean targetOutOfRange = false;
             // 阶段 1：校验现有攻击目标；父实体共用目标时保留。
             if (this.attackTarget != null) {
-                AttachmentSlotDefinition attachmentSlot = dn();
+                AttachmentSlotDefinition attachmentSlot = getAttachmentData();
                 if (attachmentSlot != null && this.parentEntity != null && attachmentSlot.L && this.parentEntity.attackTarget == this.attackTarget) {
                     sharedParentTarget = true;
                 }
@@ -3703,13 +3703,13 @@ public abstract class OrderableUnit extends UnitBase {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: aj */
     public boolean canUnitAttack() {
-        return r().isUsableAsBuilder();
+        return getUnitType().isUsableAsBuilder();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: ak */
     public boolean canMove() {
-        return r().isBuilder();
+        return getUnitType().isBuilder();
     }
 
     public void m(BaseUnit baseUnit) {
@@ -3892,7 +3892,7 @@ public abstract class OrderableUnit extends UnitBase {
             AbstractUnitAction buildAction = findActionForUnitTypeWithQueueSize(newWaypoint.buildUnitType, newWaypoint.buildQueueSize, false);
             if (buildAction == null) {
                 if (logRejection) {
-                    GameEngine.logColored("Unit '" + r().getUnitTypeDescriptionShort() + "' can not queue build:" + newWaypoint.buildUnitType.getUnitTypeDescriptionShort());
+                    GameEngine.logColored("Unit '" + getUnitType().getUnitTypeDescriptionShort() + "' can not queue build:" + newWaypoint.buildUnitType.getUnitTypeDescriptionShort());
                 }
                 return false;
             }
@@ -3900,13 +3900,13 @@ public abstract class OrderableUnit extends UnitBase {
             if (!newWaypoint.isForceMove) {
                 if (buildAction.isNotAvailable(this)) {
                     if (logRejection) {
-                        GameEngine.logColored("Builder '" + r().getUnitTypeDescriptionShort() + "' tried to queue a locked building:" + buildAction.getActionIdString());
+                        GameEngine.logColored("Builder '" + getUnitType().getUnitTypeDescriptionShort() + "' tried to queue a locked building:" + buildAction.getActionIdString());
                     }
                     return false;
                 }
                 if (!buildAction.isAvailableWithoutQueue(this)) {
                     if (logRejection) {
-                        GameEngine.logColored("Builder '" + r().getUnitTypeDescriptionShort() + "' tried to queue a unavailable building:" + buildAction.getActionIdString());
+                        GameEngine.logColored("Builder '" + getUnitType().getUnitTypeDescriptionShort() + "' tried to queue a unavailable building:" + buildAction.getActionIdString());
                     }
                     return false;
                 }
@@ -4802,7 +4802,7 @@ public abstract class OrderableUnit extends UnitBase {
 
     /* JADX INFO: renamed from: aR */
     public boolean canExecuteMovementCommands() {
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = getAttachmentData();
         if (attachmentSlotDefinitionDn != null && !attachmentSlotDefinitionDn.O) {
             return false;
         }
@@ -5352,12 +5352,12 @@ public abstract class OrderableUnit extends UnitBase {
         String placementError;
         GameEngine gameEngine = GameEngine.getInstance();
         // 阶段 1：自定义放置规则优先。
-        PlacementRules placementRules = r().getPlacementRules();
+        PlacementRules placementRules = getUnitType().getPlacementRules();
         if (placementRules != null && (placementError = placementRules.a(this, this.posX, this.posY)) != null) {
             return placementError;
         }
         // 阶段 2：资源类建筑必须落在资源池上。
-        if (r().isPlaceOnlyOnResPool()) {
+        if (getUnitType().isPlaceOnlyOnResPool()) {
             gameEngine.tileMap.setCursorTileIndexFromWorldPoint(this.posX, this.posY);
             MapTile overrideTile = gameEngine.tileMap.getPathingOverrideTileAt(gameEngine.tileMap.cursorTileX, gameEngine.tileMap.cursorTileY);
             if (overrideTile == null || !overrideTile.isResourcePool) {
@@ -5369,12 +5369,12 @@ public abstract class OrderableUnit extends UnitBase {
             return "{0}";
         }
         // 阶段 4：非资源建筑逐格检查地形与建造限制。
-        if (!r().isPlaceOnlyOnResPool()) {
+        if (!getUnitType().isPlaceOnlyOnResPool()) {
             Rect footprintTiles = getFootprintSize();
             Point originTile = a(gameEngine.tileMap, tempPoint1);
             int originTileX = originTile.worldX;
             int originTileY = originTile.worldY;
-            UnitType unitType = r();
+            UnitType unitType = getUnitType();
             UnitMovementType movementType = unitType.getMovementType();
             for (int tileX = originTileX + footprintTiles.a; tileX <= originTileX + footprintTiles.c; tileX++) {
                 for (int tileY = originTileY + footprintTiles.b; tileY <= originTileY + footprintTiles.d; tileY++) {
@@ -5393,12 +5393,12 @@ public abstract class OrderableUnit extends UnitBase {
     public void drawPlacementOverlay(int placementMode) {
         GameEngine gameEngine = GameEngine.getInstance();
         // 只有非资源建筑绘制占地网格。
-        if (!r().isPlaceOnlyOnResPool()) {
+        if (!getUnitType().isPlaceOnlyOnResPool()) {
             Rect footprintTiles = getFootprintSize();
             Point originTile = a(gameEngine.tileMap, tempPoint2);
             int originTileX = originTile.worldX;
             int originTileY = originTile.worldY;
-            r();
+            getUnitType();
             int leftTile = originTileX + footprintTiles.a;
             int topTile = originTileY + footprintTiles.b;
             int rightTile = originTileX + footprintTiles.c;
@@ -5456,7 +5456,7 @@ public abstract class OrderableUnit extends UnitBase {
         // 同队、同类型且已重叠的单位（用于放置时合并/替换判断）。
         for (BaseUnit unit : BaseUnit.bE) {
             if (unit != this && (unit instanceof OrderableUnit orderableUnit)) {
-                if (!orderableUnit.isDead && orderableUnit.team == this.team && orderableUnit.r() == r() && isCollidingWith(orderableUnit)) {
+                if (!orderableUnit.isDead && orderableUnit.team == this.team && orderableUnit.getUnitType() == getUnitType() && isCollidingWith(orderableUnit)) {
                     return orderableUnit;
                 }
             }
@@ -5616,16 +5616,16 @@ public abstract class OrderableUnit extends UnitBase {
         // 阶段 1：校验建造动作存在、已解锁且当前可用（强制移动跳过可用性检查）。
         AbstractUnitAction buildAction = findActionForUnitTypeWithQueueSize(unitType, buildQueueSize, false);
         if (buildAction == null) {
-            GameEngine.logColored("Unit '" + r().getUnitTypeDescriptionShort() + "' can not build:" + unitType.getUnitTypeDescriptionShort());
+            GameEngine.logColored("Unit '" + getUnitType().getUnitTypeDescriptionShort() + "' can not build:" + unitType.getUnitTypeDescriptionShort());
             return bn.a();
         }
         if (!unitCommand.isForceMove) {
             if (buildAction.isNotAvailable(this)) {
-                GameEngine.logColored("Builder '" + r().getUnitTypeDescriptionShort() + "' tried to build a locked building:" + buildAction.getActionIdString());
+                GameEngine.logColored("Builder '" + getUnitType().getUnitTypeDescriptionShort() + "' tried to build a locked building:" + buildAction.getActionIdString());
                 return bn.a();
             }
             if (!buildAction.isAvailableWithoutQueue(this) && !buildAction.isActivated(this)) {
-                GameEngine.logColored("Builder '" + r().getUnitTypeDescriptionShort() + "' tried to build a unavailable building:" + buildAction.getActionIdString() + " (add isLocked:false to fix)");
+                GameEngine.logColored("Builder '" + getUnitType().getUnitTypeDescriptionShort() + "' tried to build a unavailable building:" + buildAction.getActionIdString() + " (add isLocked:false to fix)");
                 return bn.a();
             }
         }

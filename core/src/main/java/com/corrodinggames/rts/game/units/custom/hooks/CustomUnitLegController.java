@@ -135,7 +135,7 @@ public class CustomUnitLegController extends CustomUnitRenderHook {
         if (f != 0.0f && customUnit.frameAnimationDelay > 0.3d) {
             return;
         }
-        AttachmentSlotDefinition attachmentSlotDefinitionDn = customUnit.dn();
+        AttachmentSlotDefinition attachmentSlotDefinitionDn = customUnit.getAttachmentData();
         if (attachmentSlotDefinitionDn != null && attachmentSlotDefinitionDn.t) {
             return;
         }

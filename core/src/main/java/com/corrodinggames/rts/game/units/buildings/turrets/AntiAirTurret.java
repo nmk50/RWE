@@ -209,7 +209,7 @@ public class AntiAirTurret extends TurretFactory {
     @Override
     // com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory, com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: K */
-    public UnitTypeEnum r() {
+    public UnitTypeEnum getUnitType() {
         if (this.isUpgraded) {
             return UnitTypeEnum.antiAirTurretT2;
         }

@@ -229,7 +229,7 @@ public class CustomUnitConfigParser {
         totalModUnitFilesLoaded = 0;
         unitsRegeneratedCount = 0;
         for (Object o : BaseUnit.getGlobalUnitList()) {
-            UnitType unitTypeR = ((BaseUnit) o).r();
+            UnitType unitTypeR = ((BaseUnit) o).getUnitType();
             if ((unitTypeR instanceof CustomUnitConfig) && !fastArrayList.contains(unitTypeR)) {
                 fastArrayList.add(unitTypeR);
             }

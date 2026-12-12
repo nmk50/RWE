@@ -40,7 +40,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: f, reason: merged with bridge method [inline-methods] */
-    public UnitTypeEnum r() {
+    public UnitTypeEnum getUnitType() {
         return UnitTypeEnum.builderShip;
     }
 
@@ -288,7 +288,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: N */
     public ArrayList getAvailableActions() {
-        return r().getSpecialActions(getUpgradeLevel());
+        return getUnitType().getSpecialActions(getUpgradeLevel());
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
@@ -318,11 +318,11 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: u */
     public int getRepairRange(BaseUnit baseUnit) {
-        return (int) f(baseUnit.r());
+        return (int) f(baseUnit.getUnitType());
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public int v(BaseUnit baseUnit) {
-        return (int) f(baseUnit.r());
+        return (int) f(baseUnit.getUnitType());
     }
 }

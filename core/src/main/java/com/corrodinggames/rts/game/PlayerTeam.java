@@ -1655,7 +1655,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
                 for (BaseUnit baseUnit2 : BaseUnit.bE) {
                     if (baseUnit2.team == this && !baseUnit2.u()) {
                         if (z6 && !baseUnit2.isDead && baseUnit2.isExcludedFromDefeatCheck()) {
-                            UnitType unitTypeR = baseUnit2.r();
+                            UnitType unitTypeR = baseUnit2.getUnitType();
                             String str = baseUnit2.getUnitShortName() + " Warning: This unit got ignored in defeated check and now being removed";
                             if ((unitTypeR instanceof CustomUnitConfig) && ((CustomUnitConfig) unitTypeR).canNotBeDirectlyAttacked) {
                                 str = str + " (Likely due to canNotBeDirectlyAttacked:true)";

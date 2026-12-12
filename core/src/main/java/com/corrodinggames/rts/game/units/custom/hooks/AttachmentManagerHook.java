@@ -312,7 +312,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
                 } else {
                     BaseUnit var11 = (BaseUnit) var8.get(0);
                     if (!(var11 instanceof OrderableUnit)) {
-                        GameEngine.logColored("onCreateSpawnUnitOf: Warning " + var11.r().getUnitTypeDescriptionShort() + " not an orderable unit type, cannot attach");
+                        GameEngine.logColored("onCreateSpawnUnitOf: Warning " + var11.getUnitType().getUnitTypeDescriptionShort() + " not an orderable unit type, cannot attach");
                         var11.removeFromGame();
                     } else {
                         OrderableUnit var10 = (OrderableUnit) var11;
@@ -408,7 +408,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
         FastArrayList<BaseUnit> fastArrayList2 = customUnit.C;
         if (fastArrayList2 != null) {
             for (BaseUnit baseUnit : fastArrayList2) {
-                if (baseUnit != null && (baseUnit instanceof OrderableUnit) && (attachmentSlotDefinitionDn = baseUnit.dn()) != null && attachmentSlotDefinitionDn.N != null) {
+                if (baseUnit != null && (baseUnit instanceof OrderableUnit) && (attachmentSlotDefinitionDn = baseUnit.getAttachmentData()) != null && attachmentSlotDefinitionDn.N != null) {
                     for (AbstractUnitAction abstractUnitAction : baseUnit.getAvailableActions()) {
                         if (z) {
                             zA = LagHidingManager.readLogicBooleanWithSnapshot(attachmentSlotDefinitionDn.N, customUnit);

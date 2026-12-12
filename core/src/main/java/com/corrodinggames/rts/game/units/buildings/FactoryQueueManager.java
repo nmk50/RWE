@@ -62,7 +62,7 @@ public class FactoryQueueManager {
             if (AbstractUnitAction.isActionIdSpecified(projectile.j)) {
                 if (this.a.validateActionId(projectile.j) == null) {
                     if (gameInputStream.strictUnitTypes()) throw new IOException("Unsupported queued unit action");
-                    GameEngine.log("Factory", this.a.r() + " no longer has the action:" + projectile.j);
+                    GameEngine.log("Factory", this.a.getUnitType() + " no longer has the action:" + projectile.j);
                 } else {
                     this.c.add(projectile);
                 }
