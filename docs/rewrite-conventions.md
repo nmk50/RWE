@@ -1,0 +1,163 @@
+# 重写规范与完成标准
+
+本文件规定反编译代码语义化重写的命名规则、验证顺序和“做完”的判据。
+目标是：任何一批改动，别人都能按同一套规则检查。
+
+## 一、基本原则
+
+1. **只改名字，不改行为。** 方法体、字段初始化、执行顺序、序列化顺序都不动。
+2. **一次只做一个方法族。** 一个提交覆盖一个类或一个继承族，便于审阅和回退。
+3. **用门禁证明，不靠肉眼。** 每个提交都要跑完第五节的全部检查。
+4. **先统计影响面，再动手。** 用 `scripts/action-family-impact.py` 或
+   `scripts/coverage-report.py` 找出调用点数量，再决定是否本批处理。
+
+## 二、命名规则
+
+### 字段
+
+| 种类 | 规则 | 例子 |
+| --- | --- | --- |
+| 普通字段 | 小驼峰，说明“是什么” | `pendingActivation`、`waveNumber` |
+| 布尔字段 | `is`/`has`/`should`/`can` 开头 | `isTriggered`、`hasSpawned` |
+| 缓存字段 | `cached` 前缀 | `cachedText`、`cachedReloadCount` |
+| 配置值 | 保留原配置键的含义 | `spawnChance`、`offsetRandomX` |
+
+不要为了对齐原版而保留 `a`、`b`、`c` 这样的字段名。字段改名不影响存档格式，
+因为存档只依赖读写顺序。
+
+### 方法
+
+| 种类 | 规则 | 例子 |
+| --- | --- | --- |
+| 取值 | `getX()` | `getUnitType()`、`getDisplayName()` |
+| 判定 | `isX()` / `hasX()` / `canX()` / `shouldX()` | `isPlaying()`、`hasItems()` |
+| 解析配置 | `parseX()` / `parse()` | `parseConfig()`、`parse()` |
+| 惰性解析并缓存 | `resolveX()` / `resolve()` | `resolve()`、`resolveItems()` |
+| 生成对象/效果 | `spawn()` / `createX()` | `spawn()`、`createUnitTypeReference()` |
+| 状态变更 | 动词开头，不加 `do` | `play()`、`stop()`、`clear()`、`update()` |
+| 回调 | `onX()` | `onRemoved()`、`onUnitClicked()` |
+| 转换/格式化 | `formatX()` / `toX()` | `formatForUnit()`、`formatMessage()` |
+
+一个类里避免两个方法只差大小写或单复数。重载可以同名，但参数含义要能区分。
+
+### 工厂与静态方法
+
+- 从配置文本构造：`parse(...)`
+- 从已解析对象构造：`fromX(...)`
+- 返回共享实例：`getX()` 或 `X.EMPTY`
+
+### 参数与局部变量
+
+- 参数名要说明用途：`baseUnit`、`targetUnit`、`includeQueue`。
+- 允许保留 `f`、`f2`、`i`、`z` 这类短局部变量，但只在方法很短且含义明显时。
+- 新写的代码不要引入单字母局部变量。
+
+## 三、不能改的名字
+
+以下名字即使很短也必须保留，否则会破坏语言或框架的语义：
+
+1. **Object / Comparable 覆盖方法**：`equals`、`hashCode`、`toString`、`compareTo`。
+2. **序列化回调**：`a(GameOutputStream)`、`a(GameInputStream)`。它们覆盖父类方法，
+   改名会让存档读写失效。
+3. **`finalize()`**：它覆盖 `Object.finalize()`。
+4. **未一起处理的父类方法**：子类覆盖的方法要和父类同一批改名。父类不在本批时，
+   子类保持原名，并在类注释里写明原因。
+5. **外部命名协议**：配置键、存档字段名、网络包字段名、资源文件名。这些是数据格式，
+   不是代码标识符。
+
+## 四、覆盖方法族的安全做法
+
+1. 先找全继承关系，包括匿名类和内部类。`scripts/action-family-impact.py` 会解析源码继承链。
+2. 先改声明，再编译。编译器会列出所有剩余的调用点。
+3. 按接收者类型和参数个数分类替换。不要用全仓库的裸字符串替换。
+4. 注意 Kotlin 源码：`core/src/main/kotlin` 也会调用 Java 方法。
+5. 改完再跑一次影响面统计，确认该签名的调用点归零。
+
+## 五、验证顺序（每个提交都要跑）
+
+```bash
+JAVA_HOME=<jdk25> bash scripts/check.sh            # 编译 + API + 字节码 + 冒烟
+JAVA_HOME=<jdk25> MATCH=1 MATCH_TICKS=2400 \
+  SKIP_COMPILE=1 SKIP_REFERENCE=1 bash scripts/check.sh
+```
+
+顺序固定：
+
+1. `:core:compileJava`
+2. 语义化 API 门禁（`SEMANTIC=1`）
+3. 原版字节码门禁（只对 `scripts/bytecode-strict-files.txt`）
+4. 原版/重写版差分冒烟（14 个场景）
+5. 整局差分（2400 tick，mission_1）
+
+## 六、两个清单
+
+| 文件 | 含义 | 进清单的条件 |
+| --- | --- | --- |
+| `scripts/rewritten-files.txt` | 已做语义化重写，签名受 API 门禁保护 | 改名完成、编译通过、API 门禁 FAIL 0 |
+| `scripts/bytecode-strict-files.txt` | 方法体与原版逐方法等价 | 字节码门禁该文件 0 差异 |
+
+新文件先进 `rewritten-files.txt`。只有在原版字节码门禁里 0 差异，才加入严格清单。
+
+## 七、CI 基线
+
+CI 没有原版 classes，所以用两份入库基线：
+
+- `scripts/bytecode-baseline.txt`：严格清单类的归一化字节码哈希。
+- `tests/differential-smoke.golden.txt`：14 个差分场景的金标轨迹。
+
+更新顺序不能反：
+
+1. 先过本地原版字节码门禁和 2400 tick 整局差分。
+2. 再 `python3 scripts/bytecode-baseline.py --write`。
+3. 再 `bash scripts/run-differential-smoke.sh --record`。
+
+跳过第 1 步就把错误行为写进基线，CI 以后会一直放行。
+
+## 八、完成标准
+
+### 单个文件
+
+满足全部条件才算完成：
+
+- 没有单字母的方法名或字段名（`scripts/coverage-report.py` 的“短名”列不再计入该文件）。
+- 仍保留的 `JADX INFO: renamed from` 注释只用于标注“原名是什么”，不算未完成。
+  改名时要保留这条注释，方便对照原版。
+- 在 `scripts/rewritten-files.txt` 里。
+- 编译通过，API 门禁 FAIL 0。
+- 如果方法体没有变化，在 `scripts/bytecode-strict-files.txt` 里。
+
+### 单个批次
+
+- 提交信息说明改了什么族、影响面数量、门禁结果。
+- 字节码门禁：本批涉及的严格文件 0 差异。
+- 2400 tick 整局差分：状态哈希一致。
+- 基线已同步更新（如果严格文件有变化）。
+- 工作区干净。
+- 未验证的项目要在提交说明或回复里写清楚。
+
+### 整个项目
+
+- 覆盖率报告的“有短名”列接近 0。剩余的短名必须是第三节列出的保留名字，
+  或还没排进批次的其它类。
+- 游戏能启动，能进一局，能打开单位配置界面。
+
+注意：“含标记”列只是进度参考。标记会一直留到项目结束，用作对照原版的线索。
+
+## 九、行尾与生成文件
+
+- 仓库统一使用 LF。写文件的脚本必须用 `newline="\n"`。
+- 日志、`docs/near-raw.md`、`docs/near-changes.md`、`docs/near-triage.tsv`
+  是生成物，不入库。规则在 `.gitignore`。
+- 覆盖率报告只打印，不提交。
+
+## 十、相关脚本
+
+| 脚本 | 用途 |
+| --- | --- |
+| `scripts/check.sh` | 统一门禁入口 |
+| `scripts/verify-api-rewritten.sh` | 语义 API 门禁 |
+| `scripts/verify-bytecode-rewritten.sh` | 原版字节码门禁 |
+| `scripts/bytecode-baseline.py` | CI 字节码基线 |
+| `scripts/run-differential-smoke.sh` | 差分冒烟；`--golden` 供 CI 使用 |
+| `scripts/coverage-report.py` | 按包统计覆盖率 |
+| `scripts/action-family-impact.py` | 统计一个继承族的方法调用点 |

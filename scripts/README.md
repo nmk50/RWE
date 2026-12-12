@@ -1,5 +1,7 @@
 # scripts 说明
 
+命名规则、验证顺序和完成标准见 [`docs/rewrite-conventions.md`](../docs/rewrite-conventions.md)。
+
 ## 日常检查
 
 ```bash
