@@ -23,7 +23,7 @@ public abstract class HoverLandUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.land.LandUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public Texture v() {
+    public Texture getBodyTexture() {
         if (this.team.teamId == -1) {
             return null;
         }

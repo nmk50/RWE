@@ -31,7 +31,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     static AbstractUnitAction i = new ReclaimTargetAction(false);
 
     @Override // com.corrodinggames.rts.game.units.sea.WaterUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public Texture v() {
+    public Texture getBodyTexture() {
         if (this.team.teamId == -1) {
             return null;
         }

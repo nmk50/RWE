@@ -32,7 +32,7 @@ public abstract class LandUnit extends MovableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public Texture v() {
+    public Texture getBodyTexture() {
         if (this.team.teamId == -1) {
             return null;
         }

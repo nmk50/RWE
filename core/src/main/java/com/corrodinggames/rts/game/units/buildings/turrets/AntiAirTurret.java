@@ -115,7 +115,7 @@ public class AntiAirTurret extends TurretFactory {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory, com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.BaseUnit
-    public Texture v() {
+    public Texture getBodyTexture() {
         if (this.team.teamId == -1) {
             return null;
         }

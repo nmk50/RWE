@@ -3008,7 +3008,7 @@ public abstract class OrderableUnit extends UnitBase {
             if (L) {
                 unitStateTracker.isReset = false;
             }
-            if (this.isTransportAttached && this.transportedUnitCount > 0 && aG()) {
+            if (this.isTransportAttached && this.transportedUnitCount > 0 && isPathStuck()) {
                 this.lastTransportPathUpdateTick = gameEngine.gameTimeMillis;
             }
             // 运输单位换了命令时，被运输单位不能沿用旧状态。
@@ -4251,7 +4251,8 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
 
-    public boolean aG() {
+    /* JADX INFO: renamed from: aG */
+    public boolean isPathStuck() {
         // 由外部提供者驱动的路径不算卡住；至少要有两个节点才能判断推进失败。
         if (this.pathPositionProvider != null || this.activePathCount < 2) {
             return false;

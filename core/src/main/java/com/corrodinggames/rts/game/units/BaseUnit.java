@@ -1548,14 +1548,15 @@ public abstract class BaseUnit extends SizedObject {
         return getFootprintBounds();
     }
 
-    public Texture v() {
+    /* JADX INFO: renamed from: v */
+    public Texture getBodyTexture() {
         return null;
     }
 
     @Override // com.corrodinggames.rts.gameFramework.GameObject
     public boolean f(float f) {
         Paint paint;
-        Texture textureV = v();
+        Texture textureV = getBodyTexture();
         if (textureV == null) {
             return false;
         }

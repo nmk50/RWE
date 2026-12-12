@@ -554,7 +554,7 @@ public class TurretFactory extends FactoryWithQueue {
 
     /** 小地图/菜单图标（无队伍时返回 null）。 */
     @Override // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.BaseUnit
-    public Texture v() {
+    public Texture getBodyTexture() {
         if (this.team.teamId == -1) {
             return null;
         }

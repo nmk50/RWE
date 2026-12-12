@@ -8,7 +8,7 @@ import com.corrodinggames.rts.gameFramework.graphics.Texture;
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/x.class */
 public abstract class DummyUnit extends OrderableUnit {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public Texture v() {
+    public Texture getBodyTexture() {
         return null;
     }
 

@@ -103,7 +103,7 @@ public abstract class BaseBuilding extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public Texture v() {
+    public Texture getBodyTexture() {
         // 中立队（teamId == -1）没有队伍配色图标。
         if (this.team.teamId == -1) {
             return null;
