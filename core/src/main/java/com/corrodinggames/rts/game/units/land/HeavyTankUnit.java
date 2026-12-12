@@ -101,7 +101,7 @@ public class HeavyTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         this.baseTexture = a;
         S(0);
         this.isAlive = false;
@@ -162,7 +162,7 @@ public class HeavyTankUnit extends LandUnit {
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public void a(BaseUnit baseUnit, int i) {
         GameEngine gameEngine = GameEngine.getInstance();
-        if (!baseUnit.i()) {
+        if (!baseUnit.isFlying()) {
             PointF pointFE = E(i);
             Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y);
             PointF pointFK = getShadowOffsetForLevel(i);

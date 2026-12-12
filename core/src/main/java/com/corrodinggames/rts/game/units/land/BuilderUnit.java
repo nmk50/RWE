@@ -192,7 +192,7 @@ public class BuilderUnit extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine.getInstance();
         this.baseTexture = builderTexture_dead;
         S(0);

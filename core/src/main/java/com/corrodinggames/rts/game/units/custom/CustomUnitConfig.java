@@ -2005,7 +2005,7 @@ public final class CustomUnitConfig implements UnitType {
         if (this.extraBuildRangeWhenBuildingThis > 0.0f) {
             return (int) this.extraBuildRangeWhenBuildingThis;
         }
-        if (this.placeOnlyOnResPool && this.isBuildingUnit && baseUnit.y() < 20) {
+        if (this.placeOnlyOnResPool && this.isBuildingUnit && baseUnit.getBuildRange() < 20) {
             i = 0 + 17;
         }
         return i;

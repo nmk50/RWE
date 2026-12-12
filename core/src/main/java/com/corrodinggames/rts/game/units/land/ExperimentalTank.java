@@ -94,7 +94,7 @@ public class ExperimentalTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine.getInstance();
         a(UnitSize.largeUnit);
         this.baseTexture = a;
@@ -186,12 +186,12 @@ public class ExperimentalTank extends LandUnit {
             return false;
         }
         if (R(i)) {
-            if (!baseUnit.i()) {
+            if (!baseUnit.isFlying()) {
                 return false;
             }
             return true;
         }
-        if (baseUnit.i()) {
+        if (baseUnit.isFlying()) {
             return false;
         }
         return true;

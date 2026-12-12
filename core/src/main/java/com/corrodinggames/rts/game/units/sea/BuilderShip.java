@@ -123,7 +123,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine.getInstance().effectManager.createSmallExplosion(this.posX, this.posY, this.posZ);
         this.baseTexture = a;
         S(0);
@@ -296,7 +296,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public int y() {
+    public int getBuildRange() {
         return 145;
     }
 
@@ -307,7 +307,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public float f(UnitType unitType) {
-        int iY = y();
+        int iY = getBuildRange();
         int iA = unitType.getExtraBuildRange(this);
         if (iA == 0 && unitType.isPlaceOnlyOnResPool()) {
             iA = 110;

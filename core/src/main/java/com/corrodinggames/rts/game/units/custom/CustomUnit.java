@@ -639,7 +639,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.MovableUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public boolean i() {
+    public boolean isFlying() {
         return this.unitConfig.effectiveMovementType == UnitMovementType.AIR && this.posZ >= 4.0f;
     }
 
@@ -827,7 +827,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         PlayerTeam playerTeam;
         GameEngine gameEngine = GameEngine.getInstance();
         if (isBuildingInstance()) {
@@ -895,7 +895,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 gameEngine.soundEngine.playSound(SoundEngine.bugDieSound, 0.8f, this.posX, this.posY);
             }
             if (this.unitConfig.explodeOnDeath) {
-                if (!i() && !this.unitConfig.hideScorchMark) {
+                if (!isFlying() && !this.unitConfig.hideScorchMark) {
                     ScorchMark.a(this, 1);
                 }
                 if (this.unitConfig.explodeTypeOnDeath != null) {
@@ -925,7 +925,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     }
                 }
             }
-            if (!i()) {
+            if (!isFlying()) {
                 if (this.unitConfig.explodeOnDeath) {
                     if (this.unitConfig.explodeTypeOnDeath != null) {
                         a(this.unitConfig.explodeTypeOnDeath, true);
@@ -1318,7 +1318,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (turretConfig.canOnlyAttackUnitsWithoutTags != null && AnimationTag.a(turretConfig.canOnlyAttackUnitsWithoutTags, baseUnit.getTags())) {
             return false;
         }
-        if (baseUnit.i()) {
+        if (baseUnit.isFlying()) {
             if (turretConfig.canAttackFlyingUnits != null) {
                 return turretConfig.canAttackFlyingUnits.read(this);
             }
@@ -1663,11 +1663,11 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public int y() {
+    public int getBuildRange() {
         if (this.y.nanoRange != -1) {
             return this.y.nanoRange;
         }
-        return super.y();
+        return super.getBuildRange();
     }
 
     @Override
@@ -2024,7 +2024,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             if (this.frameAnimationTimer > 360.0f) {
                 this.frameAnimationTimer -= 360.0f;
             }
-            boolean zI = i();
+            boolean zI = isFlying();
             boolean z4 = false;
             if (customUnitConfig3.landOnGround) {
                 boolean zCK = isOverLiquid();
@@ -2049,7 +2049,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     }
                     this.posZ = Utility.distanceSq(this.posZ, fFastSin, Utility.clamp(fAbs2, (Utility.abs(this.posZ - fFastSin) * 0.05f * 0.3f) + 0.1f) * f);
                 }
-                if (zI != i()) {
+                if (zI != isFlying()) {
                     this.movementActiveThisFrame = true;
                     dF();
                 }
@@ -2249,7 +2249,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             }
             return this.unitConfig.nanoRangeForRepair + iA;
         }
-        return y() + iA;
+        return getBuildRange() + iA;
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
@@ -2644,7 +2644,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 }
             }
         }
-        if (baseUnit.i()) {
+        if (baseUnit.isFlying()) {
             return canAttackFlyingUnits();
         }
         if (baseUnit.isSubmerged()) {
@@ -3129,7 +3129,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             }
             return this.unitConfig.nanoRangeForReclaim + iA;
         }
-        return y() + iA;
+        return getBuildRange() + iA;
     }
 
     @Override // com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
@@ -3391,7 +3391,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             if (baseUnit instanceof CustomUnit) {
                 ((CustomUnit) baseUnit).dF();
             }
-            if ((i() || !zA || this.unitConfig.transportUnitsKeepBuiltUnits.read(this)) && canTransportUnits()) {
+            if ((isFlying() || !zA || this.unitConfig.transportUnitsKeepBuiltUnits.read(this)) && canTransportUnits()) {
                 loadTransportedUnit(baseUnit);
             }
         }
@@ -4467,7 +4467,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
 
     public final void dF() {
         if (this.unitConfig.movementType == UnitMovementType.AIR) {
-            if (i()) {
+            if (isFlying()) {
                 S(5);
             } else if (canTransportUnits() && this.spawnExitLockTimer == 0.0f) {
                 S(3);

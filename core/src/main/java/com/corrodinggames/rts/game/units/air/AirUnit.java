@@ -117,13 +117,13 @@ public abstract class AirUnit extends MovableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine gameEngine = GameEngine.getInstance();
         if (this.posZ > -1.0f) {
             for (int i = 0; i < 3; i++) {
                 gameEngine.effectManager.createBloodEffect2(this.posX, this.posY, this.posZ);
             }
         }
-        return super.e();
+        return super.onDeath();
     }
 }

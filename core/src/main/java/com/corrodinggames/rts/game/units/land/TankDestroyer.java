@@ -65,7 +65,7 @@ public class TankDestroyer extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine gameEngine = GameEngine.getInstance();
         gameEngine.effectManager.createSmallExplosion(this.posX, this.posY, this.posZ);
         this.baseTexture = a;

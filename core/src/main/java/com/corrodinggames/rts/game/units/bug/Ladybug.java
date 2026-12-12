@@ -59,7 +59,7 @@ public class Ladybug extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine gameEngine = GameEngine.getInstance();
         if (gameEngine.effectManager.createEffectInternal(this.posX, this.posY, this.posZ, EffectType.blood, false, EffectQuality.high) != null) {
         }

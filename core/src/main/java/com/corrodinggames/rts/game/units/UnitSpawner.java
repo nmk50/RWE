@@ -151,7 +151,7 @@ public class UnitSpawner extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine gameEngine = GameEngine.getInstance();
         gameEngine.effectManager.createSmallExplosion(this.posX, this.posY, this.posZ);
         this.baseTexture = BuilderUnit.builderTexture_dead;
@@ -257,7 +257,7 @@ public class UnitSpawner extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public int y() {
+    public int getBuildRange() {
         return 850000;
     }
 

@@ -13,7 +13,7 @@ public abstract class MovableUnit extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean i() {
+    public boolean isFlying() {
         return false;
     }
 

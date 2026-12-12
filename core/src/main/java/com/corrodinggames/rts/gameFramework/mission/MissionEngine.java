@@ -1603,7 +1603,7 @@ public class MissionEngine extends Serializable {
                     if (var10
                             && var9.team != var6.team
                             && var9 instanceof OrderableUnit
-                            && !var9.i()
+                            && !var9.isFlying()
                             && var9.isAlive()
                             && Utility.distanceSq(var9.posX, var9.posY, var6.posX, var6.posY) < 28900.0F) {
                         var6.changeTeam(var9.team);

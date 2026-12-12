@@ -133,7 +133,7 @@ public class RepairBay extends BaseBuilding implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public int y() {
+    public int getBuildRange() {
         return SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE;
     }
 
@@ -153,8 +153,8 @@ public class RepairBay extends BaseBuilding implements UnitPathPoints {
 
     public static UnitCommand a(OrderableUnit orderableUnit, float f, float f2, boolean z) {
         GameEngine gameEngine = GameEngine.getInstance();
-        e.configure(orderableUnit.y() + f2, z);
-        gameEngine.unitSpatialIndex.a(orderableUnit.posX, orderableUnit.posY, orderableUnit.y() + f2, orderableUnit, f, e);
+        e.configure(orderableUnit.getBuildRange() + f2, z);
+        gameEngine.unitSpatialIndex.a(orderableUnit.posX, orderableUnit.posY, orderableUnit.getBuildRange() + f2, orderableUnit, f, e);
         BaseUnit baseUnit = e.bestTarget;
         if (baseUnit != null) {
             UnitCommand unitCommandQueueNextWaypoint = orderableUnit.queueNextWaypoint();
@@ -247,13 +247,13 @@ public class RepairBay extends BaseBuilding implements UnitPathPoints {
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public float getAttackRange() {
-        return y();
+        return getBuildRange();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.GameObject
     public void e(float f) {
         super.e(f);
-        GameViewUtils.a(this, y());
+        GameViewUtils.a(this, getBuildRange());
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

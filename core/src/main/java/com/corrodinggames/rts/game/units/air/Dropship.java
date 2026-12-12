@@ -191,7 +191,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.air.AirUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine.getInstance().effectManager.createSmallExplosion(this.posX, this.posY, this.posZ);
         this.baseTexture = a;
         S(0);
@@ -206,7 +206,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.MovableUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public boolean i() {
+    public boolean isFlying() {
         return this.posZ >= 4.0f;
     }
 
@@ -276,7 +276,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
         if (this.e > 360.0f) {
             this.e -= 360.0f;
         }
-        boolean zI = i();
+        boolean zI = isFlying();
         if (isAlive()) {
             if (hasNoCurrentWaypoint() && !zCK) {
                 this.posZ = Utility.distanceSq(this.posZ, 2.0f, 0.4f * f);
@@ -284,9 +284,9 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
                 this.posZ = Utility.distanceSq(this.posZ, 35.0f + (Utility.fastSin(this.e) * 1.5f), 0.35f * f);
             }
         }
-        if (zI != i()) {
+        if (zI != isFlying()) {
             this.movementActiveThisFrame = true;
-            if (i()) {
+            if (isFlying()) {
                 S(5);
             } else {
                 S(2);

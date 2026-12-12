@@ -69,7 +69,7 @@ public class MegaTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine gameEngine = GameEngine.getInstance();
         gameEngine.effectManager.createSmallExplosion(this.posX, this.posY, this.posZ);
         this.baseTexture = a;
@@ -95,7 +95,7 @@ public class MegaTankUnit extends LandUnit {
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public void a(BaseUnit baseUnit, int i) {
-        if (!baseUnit.i()) {
+        if (!baseUnit.isFlying()) {
             PointF pointFE = E(i);
             Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y);
             projectileA.color = ArgbColor.a(255, 150, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE, 40);

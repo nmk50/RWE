@@ -110,7 +110,7 @@ public class TankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         this.baseTexture = tankTexture;
         S(0);
         this.isAlive = false;

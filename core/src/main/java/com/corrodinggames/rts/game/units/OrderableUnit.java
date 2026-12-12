@@ -3628,7 +3628,7 @@ public abstract class OrderableUnit extends UnitBase {
 
     /* JADX INFO: renamed from: k */
     public boolean canAttackUnitType(BaseUnit baseUnit) {
-        if (baseUnit.i()) {
+        if (baseUnit.isFlying()) {
             return canAttackFlyingUnits();
         }
         if (baseUnit.isSubmerged()) {

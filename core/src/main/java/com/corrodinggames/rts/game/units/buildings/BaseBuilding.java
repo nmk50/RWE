@@ -133,14 +133,14 @@ public abstract class BaseBuilding extends OrderableUnit {
     }
 
     /* JADX INFO: renamed from: L */
-    public boolean onDeath() {
+    public boolean playLargeExplosion() {
         // 建筑默认播放大型爆炸；返回 false 表示不再执行额外死亡处理。
         a(UnitSize.large);
         return false;
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine.getInstance().pathfindingEngine.a(this);
         // 未完工建筑只留小爆炸，不触发正式死亡流程。
         if (this.buildProgress < 1.0f) {
@@ -148,7 +148,7 @@ public abstract class BaseBuilding extends OrderableUnit {
             return false;
         }
         this.currentAnimationFrame = 0;
-        return onDeath();
+        return playLargeExplosion();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
@@ -307,7 +307,7 @@ public abstract class BaseBuilding extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean i() {
+    public boolean isFlying() {
         return false;
     }
 

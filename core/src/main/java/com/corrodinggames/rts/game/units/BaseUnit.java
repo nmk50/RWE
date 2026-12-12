@@ -483,7 +483,7 @@ public abstract class BaseUnit extends SizedObject {
 
     public abstract UnitMovementType getMovementType();
 
-    public abstract boolean i();
+    public abstract boolean isFlying();
 
     public abstract boolean isSubmerged();
 
@@ -1108,7 +1108,7 @@ public abstract class BaseUnit extends SizedObject {
     /* JADX INFO: renamed from: bR */
     final void recomputeCollisionGroup() {
         int group = 1;
-        if (i()) {
+        if (isFlying()) {
             group = 3;
         } else if (isSubmerged()) {
             group = 2;
@@ -1806,7 +1806,7 @@ public abstract class BaseUnit extends SizedObject {
     public void n() {
     }
 
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine.getInstance().effectManager.createSmallExplosion(this.posX, this.posY, this.posZ);
         return false;
     }
@@ -1858,7 +1858,7 @@ public abstract class BaseUnit extends SizedObject {
     public void runDeathFlow() {
         if (this.pendingPortalTransfer != null) return;
         markDeadAndCleanup();
-        if (!e()) {
+        if (!onDeath()) {
             remove();
         }
         onRemovedFromGame();
@@ -2061,7 +2061,7 @@ public abstract class BaseUnit extends SizedObject {
 
     /* JADX INFO: renamed from: ct */
     public boolean isAirborne() {
-        return i();
+        return isFlying();
     }
 
     /* JADX INFO: renamed from: cu */
@@ -2083,21 +2083,21 @@ public abstract class BaseUnit extends SizedObject {
         return 1;
     }
 
-    public int y() {
+    public int getBuildRange() {
         return 85;
     }
 
     public float f(UnitType unitType) {
-        return unitType.getExtraBuildRange(this) + y();
+        return unitType.getExtraBuildRange(this) + getBuildRange();
     }
 
     /* JADX INFO: renamed from: u */
     public int getRepairRange(BaseUnit baseUnit) {
-        return y() + baseUnit.getUnitType().getExtraBuildRange(this);
+        return getBuildRange() + baseUnit.getUnitType().getExtraBuildRange(this);
     }
 
     public int v(BaseUnit baseUnit) {
-        return y() + baseUnit.getUnitType().getExtraBuildRange(this);
+        return getBuildRange() + baseUnit.getUnitType().getExtraBuildRange(this);
     }
 
     public boolean w(BaseUnit baseUnit) {

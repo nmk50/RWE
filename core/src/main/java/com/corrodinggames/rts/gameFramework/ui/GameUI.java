@@ -2780,7 +2780,7 @@ public final class GameUI extends Serializable {
             } else if (!baseUnit.isAlive) {
                 z7 = true;
             }
-            if (!z7 && !baseUnit.i() && areAllSelectedUnitsAirborne()) {
+            if (!z7 && !baseUnit.isFlying() && areAllSelectedUnitsAirborne()) {
                 z7 = true;
             }
         }
@@ -3867,7 +3867,7 @@ public final class GameUI extends Serializable {
         for (BaseUnit baseUnit : this.selectedUnitsList) {
             if (baseUnit instanceof OrderableUnit) {
                 OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
-                if (orderableUnit.isSelected && !orderableUnit.i()) {
+                if (orderableUnit.isSelected && !orderableUnit.isFlying()) {
                     return false;
                 }
             }

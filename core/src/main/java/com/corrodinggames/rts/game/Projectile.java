@@ -344,7 +344,7 @@ public class Projectile extends PositionedObject {
                 if (projectile.damageToBuildings != 1.0f && targetUnit.isBuildingInstance()) {
                     damageAmount *= projectile.damageToBuildings;
                 }
-                if (projectile.damageToAir != 1.0f && targetUnit.i()) {
+                if (projectile.damageToAir != 1.0f && targetUnit.isFlying()) {
                     damageAmount *= projectile.damageToAir;
                 }
             }
@@ -1153,7 +1153,7 @@ public class Projectile extends PositionedObject {
                 int unitCount = BaseUnit.bE.size();
                 for (int index = 0; index < unitCount; index++) {
                     BaseUnit candidateUnit = unitsSnapshot[index];
-                    if (candidateUnit.posX + areaSearchRadius > this.posX && candidateUnit.posX - areaSearchRadius < this.posX && candidateUnit.posY + areaSearchRadius > this.posY && candidateUnit.posY - areaSearchRadius < this.posY && candidateUnit.isAlive && !candidateUnit.i() && candidateUnit.transportContainer == null) {
+                    if (candidateUnit.posX + areaSearchRadius > this.posX && candidateUnit.posX - areaSearchRadius < this.posX && candidateUnit.posY + areaSearchRadius > this.posY && candidateUnit.posY - areaSearchRadius < this.posY && candidateUnit.isAlive && !candidateUnit.isFlying() && candidateUnit.transportContainer == null) {
                         float candidateDistanceSq = Utility.distanceSq(this.posX, this.posY, candidateUnit.posX, candidateUnit.posY);
                         float candidateHitRadius = this.explosionSearchRadius + candidateUnit.radius;
                         if (candidateDistanceSq < candidateHitRadius * candidateHitRadius) {
@@ -1664,10 +1664,10 @@ public class Projectile extends PositionedObject {
             return;
         }
         if (this.matchesTargetAltitude) {
-            if (candidate.i() != (this.hitZ >= 5.0f)) {
+            if (candidate.isFlying() != (this.hitZ >= 5.0f)) {
                 return;
             }
-        } else if (!this.excludesAir && candidate.i()) {
+        } else if (!this.excludesAir && candidate.isFlying()) {
             return;
         }
         // 阶段 4：距离过滤；splashRadiusBonus 时把目标半径计入。

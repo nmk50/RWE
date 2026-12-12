@@ -437,7 +437,7 @@ public class AmphibiousJet extends AirUnit {
 
     /** 死亡：小爆炸 + 换残骸贴图 + 关掉存活标志（返回 true 表示已处理） */
     @Override // com.corrodinggames.rts.game.units.air.AirUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine.getInstance().effectManager.createSmallExplosion(this.posX, this.posY, this.posZ);
         this.baseTexture = a;
         S(0);
@@ -446,7 +446,7 @@ public class AmphibiousJet extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.MovableUnit, com.corrodinggames.rts.game.units.BaseUnit
-    public boolean i() {
+    public boolean isFlying() {
         return !b();
     }
 

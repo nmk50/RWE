@@ -71,7 +71,7 @@ public class HoverTankUnit extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         this.baseTexture = b;
         S(0);
         this.isAlive = false;

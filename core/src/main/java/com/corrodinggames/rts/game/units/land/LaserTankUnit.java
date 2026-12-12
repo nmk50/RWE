@@ -91,7 +91,7 @@ public class LaserTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean e() {
+    public boolean onDeath() {
         GameEngine.getInstance();
         this.baseTexture = a;
         S(0);
