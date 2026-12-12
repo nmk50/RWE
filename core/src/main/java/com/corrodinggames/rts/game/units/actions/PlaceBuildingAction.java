@@ -38,12 +38,12 @@ public class PlaceBuildingAction extends AbstractUnitAction {
     }
 
     public PlaceBuildingAction(UnitType unitType, int i, Integer num) {
-        super("b_" + unitType.v());
+        super("b_" + unitType.getTypeId());
         this.variant = 1;
         UnitType unitTypeC = CustomUnitConfig.c(unitType);
         if (unitTypeC != null) {
             unitType = unitTypeC;
-            setActionId("b_" + unitType.v());
+            setActionId("b_" + unitType.getTypeId());
         }
         if (i != 1) {
             setActionId(getActionId() + "_" + i);
@@ -76,7 +76,7 @@ public class PlaceBuildingAction extends AbstractUnitAction {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: a */
     public String getDescription() {
-        String strF = getUnitType().f();
+        String strF = getUnitType().getUnitDescription();
         BaseUnit baseUnitCanAttack = BaseUnit.getPrototypeForUnitType(getUnitType());
         if (this.variant != 1 && (baseUnitCanAttack instanceof OrderableUnit)) {
             ((OrderableUnit) baseUnitCanAttack).a(this.variant);
@@ -117,7 +117,7 @@ public class PlaceBuildingAction extends AbstractUnitAction {
         if (unitPriceA != null) {
             return unitPriceA;
         }
-        return getUnitType().d(getQueueSize());
+        return getUnitType().getUnitPriceAtLevel(getQueueSize());
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
@@ -127,7 +127,7 @@ public class PlaceBuildingAction extends AbstractUnitAction {
         if (unitPriceB != null) {
             return unitPriceB;
         }
-        return getUnitType().B();
+        return getUnitType().getStreamingCost();
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
@@ -157,7 +157,7 @@ public class PlaceBuildingAction extends AbstractUnitAction {
     /* JADX INFO: renamed from: g */
     public boolean isNotAvailable(BaseUnit baseUnit) {
         GameEngine gameEngine = GameEngine.getInstance();
-        if (((getUnitType() == UnitTypeEnum.AntiNukeLaucher || getUnitType() == UnitTypeEnum.NukeLaucher) && gameEngine.isInGameOrLobby() && gameEngine.networkEngine.roomSettings.noNukes) || getUnitType().w()) {
+        if (((getUnitType() == UnitTypeEnum.AntiNukeLaucher || getUnitType() == UnitTypeEnum.NukeLaucher) && gameEngine.isInGameOrLobby() && gameEngine.networkEngine.roomSettings.noNukes) || getUnitType().isLocked()) {
             return true;
         }
         return super.isNotAvailable(baseUnit);

@@ -294,7 +294,7 @@ public String getMultiSelectDisplayName() {
             } else if (!strB.equals(VariableScope.nullOrMissingString)) {
                 strB = strB + " ";
             }
-            strB = strB + typeOrNull.f();
+            strB = strB + typeOrNull.getUnitDescription();
         }
         if (this.actionDef.descriptionAddUnitStats != null) {
             BaseUnit unitReferenceOrNull = this.actionDef.descriptionAddUnitStats.getUnitReferenceOrNull(baseUnit);

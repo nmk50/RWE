@@ -58,10 +58,10 @@ public final class TeamUnitStats {
             this.completedUnitCount++;
         }
         UnitType unitTypeR = baseUnit.r();
-        if (!unitTypeR.k()) {
+        if (!unitTypeR.isIgnoredInUnitCap()) {
             this.unitCount++;
         }
-        if (!this.hasAdvancedUnit && !baseUnit.u() && baseUnit.r().y()) {
+        if (!this.hasAdvancedUnit && !baseUnit.u() && baseUnit.r().hasCreditResourceCost()) {
             this.hasAdvancedUnit = true;
         }
         UnitPrice unitPriceDq = baseUnit.dq();
@@ -91,7 +91,7 @@ public final class TeamUnitStats {
         }
         if (baseUnit.isIncludedInUnitValue()) {
             int iB = baseUnit.getBuildPrice().b();
-            UnitPrice unitPriceB = unitTypeR.B();
+            UnitPrice unitPriceB = unitTypeR.getStreamingCost();
             if (unitPriceB != null) {
                 iB += unitPriceB.b();
             }
@@ -112,7 +112,7 @@ public final class TeamUnitStats {
             this.completedUnitCount--;
         }
         UnitType unitTypeR = baseUnit.r();
-        if (!unitTypeR.k()) {
+        if (!unitTypeR.isIgnoredInUnitCap()) {
             this.unitCount--;
         }
         UnitPrice unitPriceDq = baseUnit.dq();
@@ -142,7 +142,7 @@ public final class TeamUnitStats {
         }
         if (baseUnit.isIncludedInUnitValue()) {
             int iB = baseUnit.getBuildPrice().b();
-            UnitPrice unitPriceB = unitTypeR.B();
+            UnitPrice unitPriceB = unitTypeR.getStreamingCost();
             if (unitPriceB != null) {
                 iB += unitPriceB.b();
             }
@@ -188,7 +188,7 @@ public final class TeamUnitStats {
         FastArrayList<Projectile> fastArrayListDx = factoryQueueInterface.dx();
         if (fastArrayListDx.size != 0) {
             for (Projectile projectile : fastArrayListDx) {
-                if (projectile.f && (unitType = projectile.unitType) != null && (animationSetX = unitType.x()) != null) {
+                if (projectile.f && (unitType = projectile.unitType) != null && (animationSetX = unitType.getAnimationSet()) != null) {
                     for (AnimationTag animationTag : animationSetX.a) {
                         a(animationTag).d += projectile.launchDelay;
                     }
@@ -203,7 +203,7 @@ public final class TeamUnitStats {
         FastArrayList<Projectile> fastArrayListDx = factoryQueueInterface.dx();
         if (fastArrayListDx.size != 0) {
             for (Projectile projectile : fastArrayListDx) {
-                if (projectile.f && (unitType = projectile.unitType) != null && (animationSetX = unitType.x()) != null) {
+                if (projectile.f && (unitType = projectile.unitType) != null && (animationSetX = unitType.getAnimationSet()) != null) {
                     for (AnimationTag animationTag : animationSetX.a) {
                         a(animationTag).d -= projectile.launchDelay;
                     }

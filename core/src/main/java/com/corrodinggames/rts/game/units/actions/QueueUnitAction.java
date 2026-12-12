@@ -18,11 +18,11 @@ public class QueueUnitAction extends PopupQueueAction {
     }
 
     public QueueUnitAction(UnitType unitType, float f) {
-        super("u_" + unitType.v());
+        super("u_" + unitType.getTypeId());
         UnitType unitTypeC = CustomUnitConfig.c(unitType);
         if (unitTypeC != null) {
             unitType = unitTypeC;
-            setActionId("u_" + unitType.v());
+            setActionId("u_" + unitType.getTypeId());
         }
         this.sortOrder = f;
         this.unitType = unitType;
@@ -31,7 +31,7 @@ public class QueueUnitAction extends PopupQueueAction {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: a */
     public String getDescription() {
-        return this.unitType.f() + "\n\n" + GameInterfaceRenderer.clearMessageIfSame(BaseUnit.getPrototypeForUnitType(this.unitType), false, false, true);
+        return this.unitType.getUnitDescription() + "\n\n" + GameInterfaceRenderer.clearMessageIfSame(BaseUnit.getPrototypeForUnitType(this.unitType), false, false, true);
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
@@ -53,7 +53,7 @@ public class QueueUnitAction extends PopupQueueAction {
         if (unitPriceA != null) {
             return unitPriceA;
         }
-        return this.unitType.u();
+        return this.unitType.getUnitPrice();
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
@@ -63,7 +63,7 @@ public class QueueUnitAction extends PopupQueueAction {
         if (unitPriceB != null) {
             return unitPriceB;
         }
-        return this.unitType.B();
+        return this.unitType.getStreamingCost();
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
@@ -93,7 +93,7 @@ public float getProgressPerTick() {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: g */
     public boolean isNotAvailable(BaseUnit baseUnit) {
-        if (getUnitType().w()) {
+        if (getUnitType().isLocked()) {
             return true;
         }
         return super.isNotAvailable(baseUnit);

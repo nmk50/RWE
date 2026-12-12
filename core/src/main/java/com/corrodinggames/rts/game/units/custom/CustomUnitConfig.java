@@ -1448,7 +1448,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean w() {
+    public boolean isLocked() {
         if (this.isLockedIfGameModeNoNuke) {
             GameEngine gameEngine = GameEngine.getInstance();
             if (gameEngine.isInGameOrLobby() && gameEngine.networkEngine.roomSettings.noNukes) {
@@ -1474,7 +1474,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public UnitPrice u() {
+    public UnitPrice getUnitPrice() {
         return this.price;
     }
 
@@ -1484,12 +1484,12 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public UnitPrice B() {
+    public UnitPrice getStreamingCost() {
         return this.streamingCost;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public UnitPrice d(int i) {
+    public UnitPrice getUnitPriceAtLevel(int i) {
         return this.price;
     }
 
@@ -1499,12 +1499,12 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public int g() {
+    public int getTechLevel() {
         return this.techLevel;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public UnitMovementType o() {
+    public UnitMovementType getMovementType() {
         return this.movementType;
     }
 
@@ -1524,12 +1524,12 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public PlacementRules q() {
+    public PlacementRules getPlacementRules() {
         return this.customUnitMetadata;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public String f() {
+    public String getUnitDescription() {
         if (this.localeReloadCount != com.corrodinggames.rts.gameFramework.local.Locale.reloadCount || this.cachedDescription == null) {
             this.localeReloadCount = com.corrodinggames.rts.gameFramework.local.Locale.reloadCount;
             String strResolveText = this.displayDescription != null ? this.displayDescription.resolveText() : this.name;
@@ -1554,37 +1554,37 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean k() {
+    public boolean isIgnoredInUnitCap() {
         return this.ignoreInUnitCapCalculation;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean m() {
+    public boolean isUsableAsBuilder() {
         return this.useAsBuilder;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean n() {
+    public boolean isUsableAsHarvester() {
         return this.useAsHarvester;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean l() {
+    public boolean isBuilder() {
         return this.isBuilder;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean p() {
+    public boolean isPlaceOnlyOnResPool() {
         return this.placeOnlyOnResPool;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public int b(int i) {
+    public int getUnitCostAtLevel(int i) {
         return c();
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public SelectUnitTypeAction d() {
+    public SelectUnitTypeAction getSelectAction() {
         return this.selectUnitTypeAction;
     }
 
@@ -1660,7 +1660,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public AnimationSet x() {
+    public AnimationSet getAnimationSet() {
         return this.tags;
     }
 
@@ -1781,7 +1781,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean y() {
+    public boolean hasCreditResourceCost() {
         return this.hasCreditResourceCost;
     }
 
@@ -1886,7 +1886,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public String v() {
+    public String getTypeId() {
         return this.name;
     }
 
@@ -1995,7 +1995,7 @@ public final class CustomUnitConfig implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public Texture z() {
+    public Texture getBuildIcon() {
         return this.icon_build;
     }
 

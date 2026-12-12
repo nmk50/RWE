@@ -1927,14 +1927,14 @@ public class CustomUnitConfigParser {
                 } else if (customUnitConfig.movementType == UnitMovementType.HOVER) {
                     if (customUnitConfig.experimental) {
                         customUnitConfig.teamColoredIconTextures = LandUnit.landUnitIconTexturesExp;
-                    } else if (customUnitConfig.l()) {
+                    } else if (customUnitConfig.isBuilder()) {
                         customUnitConfig.teamColoredIconTextures = BuilderUnit.builderIconTexture_teamColors;
                     } else {
                         customUnitConfig.teamColoredIconTextures = HoverLandUnit.n;
                     }
                 } else if (customUnitConfig.experimental) {
                     customUnitConfig.teamColoredIconTextures = LandUnit.landUnitIconTexturesExp;
-                } else if (customUnitConfig.l()) {
+                } else if (customUnitConfig.isBuilder()) {
                     customUnitConfig.teamColoredIconTextures = BuilderUnit.builderIconTexture_teamColors;
                 } else {
                     customUnitConfig.teamColoredIconTextures = LandUnit.landUnitIconTextures;

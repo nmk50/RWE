@@ -2316,7 +2316,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (baseUnit.additionalCost != null) {
             return baseUnit.additionalCost;
         }
-        return baseUnit.r().B();
+        return baseUnit.r().getStreamingCost();
     }
 
     /* JADX INFO: renamed from: i */
@@ -3703,13 +3703,13 @@ public abstract class OrderableUnit extends UnitBase {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: aj */
     public boolean canUnitAttack() {
-        return r().m();
+        return r().isUsableAsBuilder();
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: ak */
     public boolean canMove() {
-        return r().l();
+        return r().isBuilder();
     }
 
     public void m(BaseUnit baseUnit) {
@@ -5352,12 +5352,12 @@ public abstract class OrderableUnit extends UnitBase {
         String placementError;
         GameEngine gameEngine = GameEngine.getInstance();
         // 阶段 1：自定义放置规则优先。
-        PlacementRules placementRules = r().q();
+        PlacementRules placementRules = r().getPlacementRules();
         if (placementRules != null && (placementError = placementRules.a(this, this.posX, this.posY)) != null) {
             return placementError;
         }
         // 阶段 2：资源类建筑必须落在资源池上。
-        if (r().p()) {
+        if (r().isPlaceOnlyOnResPool()) {
             gameEngine.tileMap.setCursorTileIndexFromWorldPoint(this.posX, this.posY);
             MapTile overrideTile = gameEngine.tileMap.getPathingOverrideTileAt(gameEngine.tileMap.cursorTileX, gameEngine.tileMap.cursorTileY);
             if (overrideTile == null || !overrideTile.isResourcePool) {
@@ -5369,13 +5369,13 @@ public abstract class OrderableUnit extends UnitBase {
             return "{0}";
         }
         // 阶段 4：非资源建筑逐格检查地形与建造限制。
-        if (!r().p()) {
+        if (!r().isPlaceOnlyOnResPool()) {
             Rect footprintTiles = getFootprintSize();
             Point originTile = a(gameEngine.tileMap, tempPoint1);
             int originTileX = originTile.worldX;
             int originTileY = originTile.worldY;
             UnitType unitType = r();
-            UnitMovementType movementType = unitType.o();
+            UnitMovementType movementType = unitType.getMovementType();
             for (int tileX = originTileX + footprintTiles.a; tileX <= originTileX + footprintTiles.c; tileX++) {
                 for (int tileY = originTileY + footprintTiles.b; tileY <= originTileY + footprintTiles.d; tileY++) {
                     String tileError = BaseBuilding.a(this, unitType, movementType, tileX, tileY, false, playerTeam);
@@ -5393,7 +5393,7 @@ public abstract class OrderableUnit extends UnitBase {
     public void drawPlacementOverlay(int placementMode) {
         GameEngine gameEngine = GameEngine.getInstance();
         // 只有非资源建筑绘制占地网格。
-        if (!r().p()) {
+        if (!r().isPlaceOnlyOnResPool()) {
             Rect footprintTiles = getFootprintSize();
             Point originTile = a(gameEngine.tileMap, tempPoint2);
             int originTileX = originTile.worldX;
@@ -5630,7 +5630,7 @@ public abstract class OrderableUnit extends UnitBase {
             }
         }
         // 阶段 2：单位数量上限检查（右键动作与建筑类型不受限）。
-        if (!unitType.k() && !buildAction.isRightClickAction() && this.team.getNonBuildingUnitCountIncludingQueued() >= this.team.getUnitCap()) {
+        if (!unitType.isIgnoredInUnitCap() && !buildAction.isRightClickAction() && this.team.getNonBuildingUnitCountIncludingQueued() >= this.team.getUnitCap()) {
             if (this.team == gameEngine.playerTeam) {
                 gameEngine.gameUI.showMediumPriorityMessage(gameEngine.gameUI.interfaceRenderer.unitCapReachedText);
             }
@@ -5647,7 +5647,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
         // 阶段 4：按动作价格创建建筑实例，并初始化建造进度。
         BaseUnit building = BaseBuilding.g(unitType);
-        if (!UnitPrice.b(unitType.u(), buildAction.getPrice()) || !UnitPrice.b(unitType.B(), buildAction.getAdditionalCost())) {
+        if (!UnitPrice.b(unitType.getUnitPrice(), buildAction.getPrice()) || !UnitPrice.b(unitType.getStreamingCost(), buildAction.getAdditionalCost())) {
             building.price = buildAction.getPrice();
             building.additionalCost = buildAction.getAdditionalCost();
         }

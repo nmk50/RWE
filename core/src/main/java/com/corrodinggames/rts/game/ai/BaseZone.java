@@ -284,7 +284,7 @@ public class BaseZone extends AIStrategyNode {
                 if (occupant == null) {
                     usable = true;
                 }
-                if (occupant != null && (occupant instanceof OrderableUnit) && !((OrderableUnit) occupant).r().p()) {
+                if (occupant != null && (occupant instanceof OrderableUnit) && !((OrderableUnit) occupant).r().isPlaceOnlyOnResPool()) {
                     // 格子上的建筑不是"只能建在资源点上"的采集器 → 资源点还空着
                     usable = true;
                 }
@@ -344,7 +344,7 @@ public class BaseZone extends AIStrategyNode {
      */
     /* JADX INFO: renamed from: b */
     public boolean canBuild(UnitType unitType) {
-        if ((GameEngine.getInstance().isDemo && !unitType.isAvailableInDemo()) || unitType.w()) {
+        if ((GameEngine.getInstance().isDemo && !unitType.isAvailableInDemo()) || unitType.isLocked()) {
             return false; // 试玩版不可用 或 该类型在当前模式被锁
         }
         Object[] knownTypes = this.unitTypesInZone.a();
@@ -422,7 +422,7 @@ public class BaseZone extends AIStrategyNode {
             float priority = -2.0f; // 负数 = 本轮不考虑
 
             // ---- 资源收集器 ----
-            if (candidate.p() && !isCustom) {
+            if (candidate.isPlaceOnlyOnResPool() && !isCustom) {
                 int builtCount = existingCount;
                 if (findClosestResource() != null && Utility.getRandomIntInRange(0, 100) < 90) {
                     if (builtCount == 0) {
@@ -543,7 +543,7 @@ public class BaseZone extends AIStrategyNode {
                     if (assignedCount == 0) {
                         priority += customUnitConfig2.nonGlobalExtraPriority;
                     }
-                    if (candidate.p() && findClosestResource() == null) {
+                    if (candidate.isPlaceOnlyOnResPool() && findClosestResource() == null) {
                         priority = -2.0f; // 需要资源点但没有
                     }
                 }
@@ -821,7 +821,7 @@ public class BaseZone extends AIStrategyNode {
         float bestDistance = Float.MAX_VALUE;
         OrderableUnit bestUnit = null;
         GameEngine gameEngine = GameEngine.getInstance();
-        if (unitType != null && ((gameEngine.isDemo && !unitType.isAvailableInDemo()) || unitType.w())) {
+        if (unitType != null && ((gameEngine.isDemo && !unitType.isAvailableInDemo()) || unitType.isLocked())) {
             return null;
         }
         BaseUnit[] allUnits = BaseUnit.bE.a();
@@ -895,7 +895,7 @@ public class BaseZone extends AIStrategyNode {
                 continue;
             }
             UnitType unitType = baseUnit.r();
-            if (!unitType.n() || !(baseUnit instanceof OrderableUnit) || !this.aiController.isEligibleUnitForRandomSelection(baseUnit)) {
+            if (!unitType.isUsableAsHarvester() || !(baseUnit instanceof OrderableUnit) || !this.aiController.isEligibleUnitForRandomSelection(baseUnit)) {
                 continue;
             }
             OrderableUnit harvester = (OrderableUnit) baseUnit;
@@ -956,7 +956,7 @@ public class BaseZone extends AIStrategyNode {
         this.lastBuiltCustomUnit = null;
         this.lastBuiltCustomUnit2 = null;
         GameEngine gameEngine = GameEngine.getInstance();
-        if (unitType.p()) {
+        if (unitType.isPlaceOnlyOnResPool()) {
             buildPoint = findClosestResource();
         } else {
             buildPoint = findBuildLocation(unitType);
@@ -1071,7 +1071,7 @@ public class BaseZone extends AIStrategyNode {
                     && !action.isAiDisabled(candidate)
                     && action.isAvailableWithoutQueue(factory)
                     && action.canAfford((BaseUnit) factory, false)
-                    && (!(candidate instanceof CommandCenter) || unitType.m() || getNumberOfExtractors() <= 2
+                    && (!(candidate instanceof CommandCenter) || unitType.isUsableAsBuilder() || getNumberOfExtractors() <= 2
                         || this.isUnderAttack || !allowBusyQueue)
                     && (!requireIdle || factory.aD)) {
                 return factory;
@@ -1279,7 +1279,7 @@ public class BaseZone extends AIStrategyNode {
                 continue;
             }
             UnitType type = baseUnit.r();
-            if (includeOtherHarvesterCounts ? type.n() : (type == config || config.relatedUnits.contains(type))) {
+            if (includeOtherHarvesterCounts ? type.isUsableAsHarvester() : (type == config || config.relatedUnits.contains(type))) {
                 globalCount++;
                 if (this.countUnitsForStrategy(baseUnit)) {
                     inZoneCount++;
@@ -1327,7 +1327,7 @@ public class BaseZone extends AIStrategyNode {
         for (int i = 0; i < size; i++) {
             BaseUnit baseUnit = zoneUnits[i];
             if (baseUnit.team != this.aiController || !countUnitsForStrategy(baseUnit)
-                    || baseUnit.transportContainer != null || !baseUnit.r().n()
+                    || baseUnit.transportContainer != null || !baseUnit.r().isUsableAsHarvester()
                     || !(baseUnit instanceof OrderableUnit)
                     || !this.aiController.isEligibleUnitForRandomSelection(baseUnit)
                     || Utility.randomFloatInRange(0.0f, 1.0f) <= 0.3d) {
@@ -1558,13 +1558,13 @@ public class BaseZone extends AIStrategyNode {
             if (unitType.isBuildingUnit()) {
                 this.numberOfExtractors++;
             }
-            if (unitType.m()) {
+            if (unitType.isUsableAsBuilder()) {
                 this.numberOfFactories++;
                 if (AIUnitActionUtils.isIdleOrReclaiming(orderableUnit)) {
                     this.numberOfCombatUnits++;
                 }
             }
-            if (unitType.n()) {
+            if (unitType.isUsableAsHarvester()) {
                 this.numberOfIdleCombatUnits++;
             }
             if (candidate instanceof FactoryQueueInterface) {

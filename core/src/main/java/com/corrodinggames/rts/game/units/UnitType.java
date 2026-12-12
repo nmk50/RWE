@@ -14,50 +14,67 @@ import java.util.ArrayList;
 public interface UnitType {
     boolean isAvailableInDemo();
 
-    boolean w();
+    /* JADX INFO: renamed from: w */
+    boolean isLocked();
 
     BaseUnit a();
 
-    SelectUnitTypeAction d();
+    /* JADX INFO: renamed from: d */
+    SelectUnitTypeAction getSelectAction();
 
     int c();
 
-    int b(int i);
+    /* JADX INFO: renamed from: b */
+    int getUnitCostAtLevel(int i);
 
-    UnitPrice u();
+    /* JADX INFO: renamed from: u */
+    UnitPrice getUnitPrice();
 
-    UnitPrice d(int i);
+    /* JADX INFO: renamed from: d */
+    UnitPrice getUnitPriceAtLevel(int i);
 
-    UnitPrice B();
+    /* JADX INFO: renamed from: B */
+    UnitPrice getStreamingCost();
 
-    Texture z();
+    /* JADX INFO: renamed from: z */
+    Texture getBuildIcon();
 
-    boolean y();
+    /* JADX INFO: renamed from: y */
+    boolean hasCreditResourceCost();
 
     float D();
 
-    int g();
+    /* JADX INFO: renamed from: g */
+    int getTechLevel();
 
     boolean isBuildingUnit();
 
-    boolean l();
+    /* JADX INFO: renamed from: l */
+    boolean isBuilder();
 
-    boolean k();
+    /* JADX INFO: renamed from: k */
+    boolean isIgnoredInUnitCap();
 
-    boolean m();
+    /* JADX INFO: renamed from: m */
+    boolean isUsableAsBuilder();
 
-    boolean n();
+    /* JADX INFO: renamed from: n */
+    boolean isUsableAsHarvester();
 
-    UnitMovementType o();
+    /* JADX INFO: renamed from: o */
+    UnitMovementType getMovementType();
 
-    boolean p();
+    /* JADX INFO: renamed from: p */
+    boolean isPlaceOnlyOnResPool();
 
-    PlacementRules q();
+    /* JADX INFO: renamed from: q */
+    PlacementRules getPlacementRules();
 
     /* JADX INFO: renamed from: e */
     String getUnitName();
 
-    String f();
+    /* JADX INFO: renamed from: f */
+    String getUnitDescription();
 
     /* JADX INFO: renamed from: i */
     String getUnitTypeDescriptionShort();
@@ -66,9 +83,11 @@ public interface UnitType {
 
     ArrayList<AbstractUnitAction> a(int i);
 
-    String v();
+    /* JADX INFO: renamed from: v */
+    String getTypeId();
 
-    AnimationSet x();
+    /* JADX INFO: renamed from: x */
+    AnimationSet getAnimationSet();
 
     int a(BaseUnit baseUnit);
 }

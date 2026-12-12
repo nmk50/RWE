@@ -35,7 +35,7 @@ abstract class UnitSelectionFilter {
     static UnitSelectionFilter buildingUnits = new UnitSelectionFilter() { // from class: com.corrodinggames.rts.gameFramework.f.al.3
         @Override // com.corrodinggames.rts.gameFramework.ui.UnitSelectionFilter
         public boolean matches(OrderableUnit orderableUnit) {
-            if (orderableUnit.r() != null && orderableUnit.r().p() && orderableUnit.transportContainer == null) {
+            if (orderableUnit.r() != null && orderableUnit.r().isPlaceOnlyOnResPool() && orderableUnit.transportContainer == null) {
                 return true;
             }
             return false;

@@ -1268,7 +1268,7 @@ public final class TileMap {
         GameEngine gameEngine = GameEngine.getInstance();
         TileMap tileMap = gameEngine.tileMap;
         UnitType unitType = gameEngine.gameUI.currentAction.getUnitType();
-        UnitMovementType unitMovementTypeO = unitType.o();
+        UnitMovementType unitMovementTypeO = unitType.getMovementType();
         for (int i8 = i; i8 <= i3; i8++) {
             for (int i9 = i2; i9 <= i4; i9++) {
                 boolean zA = BaseBuilding.a(orderableUnit, unitType, unitMovementTypeO, i8, i9, i7);

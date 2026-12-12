@@ -21,7 +21,7 @@ public class SelectUnitTypeAction extends AbstractUnitAction {
     int f;
 
     public SelectUnitTypeAction(UnitType unitType) {
-        super("s_" + unitType.v());
+        super("s_" + unitType.getTypeId());
         this.b = new ArrayList();
         this.c = 0;
         this.e = null;
@@ -154,7 +154,7 @@ public String getMultiSelectDisplayName() {
         if (this.d) {
             str = "(Left click to exclusively select / Right click to unselect)\n";
         }
-        return str + this.a.f();
+        return str + this.a.getUnitDescription();
     }
 
     public void K() {

@@ -945,7 +945,7 @@ public class GameInterfaceRenderer extends Serializable {
             this.unitList3.clear();
             Iterator it2 = arrayListD.iterator();
             while (it2.hasNext()) {
-                SelectUnitTypeAction selectUnitTypeActionD = ((UnitType) it2.next()).d();
+                SelectUnitTypeAction selectUnitTypeActionD = ((UnitType) it2.next()).getSelectAction();
                 selectUnitTypeActionD.K();
                 this.unitList3.add(selectUnitTypeActionD);
             }
@@ -1016,10 +1016,10 @@ public class GameInterfaceRenderer extends Serializable {
             if (customUnitConfig.relatedUnits.contains(unitTypeR2)) {
                 return true;
             }
-            if (customUnitConfig.showActionsWithMixedSelectionIfOtherUnitsHaveTag != null && AnimationTag.a(customUnitConfig.showActionsWithMixedSelectionIfOtherUnitsHaveTag, customUnitConfig2.x())) {
+            if (customUnitConfig.showActionsWithMixedSelectionIfOtherUnitsHaveTag != null && AnimationTag.a(customUnitConfig.showActionsWithMixedSelectionIfOtherUnitsHaveTag, customUnitConfig2.getAnimationSet())) {
                 return true;
             }
-            if (customUnitConfig2.showActionsWithMixedSelectionIfOtherUnitsHaveTag != null && AnimationTag.a(customUnitConfig2.showActionsWithMixedSelectionIfOtherUnitsHaveTag, customUnitConfig.x())) {
+            if (customUnitConfig2.showActionsWithMixedSelectionIfOtherUnitsHaveTag != null && AnimationTag.a(customUnitConfig2.showActionsWithMixedSelectionIfOtherUnitsHaveTag, customUnitConfig.getAnimationSet())) {
                 return true;
             }
             return false;
@@ -1593,7 +1593,7 @@ public class GameInterfaceRenderer extends Serializable {
                     as = showingNotEnoughResources.r();
                 }
                 if (e2 == null && as != null) {
-                    e2 = as.z();
+                    e2 = as.getBuildIcon();
                 }
                 if (e2 != null) {
                     Rect rect = unitCommand.getIconRect();
@@ -1711,7 +1711,7 @@ public class GameInterfaceRenderer extends Serializable {
                         }
                     } else if (alsoSelected == ActionDisplayType.queueUnit) {
                         final UnitType unitType = unitCommand.getUnitType();
-                        if (unitType != null && unitType.g() > 1) {
+                        if (unitType != null && unitType.getTechLevel() > 1) {
                             if (!b8) {
                                 this.paintUnitInfo.a(255, 117, 120, 15);
                             } else {

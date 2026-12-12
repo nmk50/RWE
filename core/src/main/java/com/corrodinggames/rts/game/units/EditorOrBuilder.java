@@ -2684,10 +2684,10 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
             if (iCompareTo3 != 0) {
                 return iCompareTo3;
             }
-            UnitPrice unitPriceU = unitType.u();
-            UnitPrice unitPriceU2 = unitType2.u();
-            UnitPrice unitPriceB = unitType.B();
-            UnitPrice unitPriceB2 = unitType2.B();
+            UnitPrice unitPriceU = unitType.getUnitPrice();
+            UnitPrice unitPriceU2 = unitType2.getUnitPrice();
+            UnitPrice unitPriceB = unitType.getStreamingCost();
+            UnitPrice unitPriceB2 = unitType2.getStreamingCost();
             if (unitPriceB != null) {
                 unitPriceU = UnitPrice.a(unitPriceU, unitPriceB);
             }

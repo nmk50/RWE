@@ -178,7 +178,7 @@ public class UnitCountCondition extends TriggerCondition {
         if (this.onlyMainBuildings && !(unit.bI() && unit.bJ())) {
             return false;
         }
-        if (this.onlyOnResourcePool && !unit.r().p()) {
+        if (this.onlyOnResourcePool && !unit.r().isPlaceOnlyOnResPool()) {
             return false;
         }
         if (this.onlyBuilders && !unit.canMove()) {

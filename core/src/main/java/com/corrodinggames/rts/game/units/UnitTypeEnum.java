@@ -73,7 +73,7 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public boolean p() {
+        public boolean isPlaceOnlyOnResPool() {
             return true;
         }
 
@@ -380,17 +380,17 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public boolean l() {
+        public boolean isBuilder() {
             return true;
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public boolean m() {
+        public boolean isUsableAsBuilder() {
             return true;
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public boolean n() {
+        public boolean isUsableAsHarvester() {
             return true;
         }
 
@@ -576,7 +576,7 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public int g() {
+        public int getTechLevel() {
             return 2;
         }
     },
@@ -697,7 +697,7 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public int g() {
+        public int getTechLevel() {
             return 2;
         }
     },
@@ -847,7 +847,7 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public int g() {
+        public int getTechLevel() {
             return 2;
         }
     },
@@ -881,7 +881,7 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public int g() {
+        public int getTechLevel() {
             return 2;
         }
     },
@@ -958,7 +958,7 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public int g() {
+        public int getTechLevel() {
             return 2;
         }
     },
@@ -1123,7 +1123,7 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public int g() {
+        public int getTechLevel() {
             return 3;
         }
     },
@@ -1157,7 +1157,7 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public int g() {
+        public int getTechLevel() {
             return 3;
         }
     },
@@ -1374,12 +1374,12 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public boolean l() {
+        public boolean isBuilder() {
             return true;
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public boolean m() {
+        public boolean isUsableAsBuilder() {
             return false;
         }
 
@@ -1419,7 +1419,7 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public int g() {
+        public int getTechLevel() {
             return 2;
         }
     },
@@ -1487,7 +1487,7 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public int g() {
+        public int getTechLevel() {
             return 3;
         }
     },
@@ -1832,17 +1832,17 @@ public enum UnitTypeEnum implements UnitType {
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public boolean l() {
+        public boolean isBuilder() {
             return true;
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public boolean m() {
+        public boolean isUsableAsBuilder() {
             return false;
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType
-        public boolean n() {
+        public boolean isUsableAsHarvester() {
             return false;
         }
 
@@ -1932,7 +1932,7 @@ public enum UnitTypeEnum implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public SelectUnitTypeAction d() {
+    public SelectUnitTypeAction getSelectAction() {
         return this.buildAction;
     }
 
@@ -1954,7 +1954,7 @@ public enum UnitTypeEnum implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public String f() {
+    public String getUnitDescription() {
         if (this.buildPriority != Locale.reloadCount || this.ad == null) {
             this.buildPriority = Locale.reloadCount;
             String str = "units." + name() + ".description";
@@ -1970,7 +1970,7 @@ public enum UnitTypeEnum implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public int g() {
+    public int getTechLevel() {
         return 1;
     }
 
@@ -2128,32 +2128,32 @@ public enum UnitTypeEnum implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean l() {
+    public boolean isBuilder() {
         return false;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean m() {
+    public boolean isUsableAsBuilder() {
         return false;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean n() {
+    public boolean isUsableAsHarvester() {
         return false;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean k() {
+    public boolean isIgnoredInUnitCap() {
         return isBuildingUnit();
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean p() {
+    public boolean isPlaceOnlyOnResPool() {
         return false;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public PlacementRules q() {
+    public PlacementRules getPlacementRules() {
         return null;
     }
 
@@ -2263,7 +2263,7 @@ public enum UnitTypeEnum implements UnitType {
         // from class: com.corrodinggames.rts.game.units.ar.49
 // java.util.Comparator
         /* JADX INFO: renamed from: a, reason: merged with bridge method [inline-methods] */
-        arrayList.sort(Comparator.comparing(UnitType::u));
+        arrayList.sort(Comparator.comparing(UnitType::getUnitPrice));
         for (UnitType unitType : arrayList) {
             BaseUnit baseUnitFindTurretPosition = BaseUnit.findTurretPosition(unitType);
             if ((baseUnitFindTurretPosition instanceof OrderableUnit) && !unitType.getUnitTypeDescriptionShort().startsWith("bug") && CustomUnitConfig.c(unitType) == null && (!(unitType instanceof CustomUnitConfig) || ((CustomUnitConfig) unitType).showInEditor)) {
@@ -2276,7 +2276,7 @@ public enum UnitTypeEnum implements UnitType {
                         }
                     }
                     if (!z) {
-                        String str3 = ((((((str + "\n") + "<div class=\"unit\">\n") + "<img src=\"unit:" + unitType.getUnitTypeDescriptionShort() + "\" />\n") + "<h4>" + unitType.getUnitName() + "</h4>\n") + "<p>" + unitType.f().replace("\n", "<br/>") + "</p>\n") + "<pre>") + formatStringWithThreeStrings("Price", "$" + unitType.c(), VariableScope.nullOrMissingString);
+                        String str3 = ((((((str + "\n") + "<div class=\"unit\">\n") + "<img src=\"unit:" + unitType.getUnitTypeDescriptionShort() + "\" />\n") + "<h4>" + unitType.getUnitName() + "</h4>\n") + "<p>" + unitType.getUnitDescription().replace("\n", "<br/>") + "</p>\n") + "<pre>") + formatStringWithThreeStrings("Price", "$" + unitType.c(), VariableScope.nullOrMissingString);
                         int unitCountByUnit2 = getUnitCountByUnit(orderableUnit);
                         if (unitCountByUnit2 > 0) {
                             str3 = str3 + formatStringWithThreeStrings("T2 Upgrade Price", "$" + unitCountByUnit2, VariableScope.nullOrMissingString);
@@ -2337,7 +2337,7 @@ public enum UnitTypeEnum implements UnitType {
         for (UnitTypeEnum unitTypeEnum : values()) {
             unitTypeEnum.name();
             unitTypeEnum.getUnitName();
-            unitTypeEnum.f();
+            unitTypeEnum.getUnitDescription();
         }
     }
 
@@ -2374,7 +2374,7 @@ public enum UnitTypeEnum implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public UnitMovementType o() {
+    public UnitMovementType getMovementType() {
         BaseUnit baseUnitFindTurretPosition = BaseUnit.findTurretPosition(this);
         if (baseUnitFindTurretPosition == null) {
             throw new RuntimeException("Shared unit is null for:" + name());
@@ -2383,7 +2383,7 @@ public enum UnitTypeEnum implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public int b(int i) {
+    public int getUnitCostAtLevel(int i) {
         int iC = c();
         if (i >= 2) {
             iC += getUpgradeCost(2);
@@ -2400,7 +2400,7 @@ public enum UnitTypeEnum implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public UnitPrice u() {
+    public UnitPrice getUnitPrice() {
         int iC = c();
         if (iC == 0) {
             return UnitPrice.a;
@@ -2412,32 +2412,32 @@ public enum UnitTypeEnum implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public UnitPrice d(int i) {
-        return UnitPrice.a(b(i));
+    public UnitPrice getUnitPriceAtLevel(int i) {
+        return UnitPrice.a(getUnitCostAtLevel(i));
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public String v() {
+    public String getTypeId() {
         return name();
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean w() {
+    public boolean isLocked() {
         return false;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public AnimationSet x() {
+    public AnimationSet getAnimationSet() {
         return null;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public boolean y() {
+    public boolean hasCreditResourceCost() {
         return true;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public Texture z() {
+    public Texture getBuildIcon() {
         return null;
     }
 
@@ -2452,7 +2452,7 @@ public enum UnitTypeEnum implements UnitType {
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
-    public UnitPrice B() {
+    public UnitPrice getStreamingCost() {
         return null;
     }
 }

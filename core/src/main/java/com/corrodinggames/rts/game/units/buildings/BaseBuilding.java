@@ -182,7 +182,7 @@ public abstract class BaseBuilding extends OrderableUnit {
         }
         if (a(builder, unitType, movementType, tileX, tileY, tileVisible)) {
             // 阶段 2：资源建筑要求格子是资源池。
-            if (unitType.p()) {
+            if (unitType.isPlaceOnlyOnResPool()) {
                 MapTile overrideTile = tileMap.getPathingOverrideTileAt(tileX, tileY);
                 if (overrideTile != null && overrideTile.isResourcePool) {
                     return true;
@@ -214,7 +214,7 @@ public abstract class BaseBuilding extends OrderableUnit {
             return "{0}";
         }
         // 阶段 1：自定义放置规则优先。
-        PlacementRules placementRules = unitType.q();
+        PlacementRules placementRules = unitType.getPlacementRules();
         if (placementRules != null && (placementError = placementRules.a(builder, tileX, tileY)) != null) {
             return placementError;
         }
@@ -228,7 +228,7 @@ public abstract class BaseBuilding extends OrderableUnit {
         // 阶段 3：资源池格子仅允许资源建筑。
         MapTile overrideTile = gameEngine.tileMap.getPathingOverrideTileAt(tileX, tileY);
         if (overrideTile != null && overrideTile.isResourcePool) {
-            if (unitType.p()) {
+            if (unitType.isPlaceOnlyOnResPool()) {
                 return null;
             }
             return "{0}";

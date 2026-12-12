@@ -1985,7 +1985,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
         GameEngine.log("--- Units ---");
         int i2 = 0;
         for (UnitTypeCount unitTypeCount3 : fastArrayList) {
-            if (!unitTypeCount3.unitType.k()) {
+            if (!unitTypeCount3.unitType.isIgnoredInUnitCap()) {
                 GameEngine.log(unitTypeCount3.unitType.getUnitTypeDescriptionShort() + " - count:" + unitTypeCount3.count);
                 i2 += unitTypeCount3.count;
             }
@@ -1994,7 +1994,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
         GameEngine.log("--- Buildings/Ignored in count ---");
         int i3 = 0;
         for (UnitTypeCount unitTypeCount4 : fastArrayList) {
-            if (unitTypeCount4.unitType.k()) {
+            if (unitTypeCount4.unitType.isIgnoredInUnitCap()) {
                 GameEngine.log(unitTypeCount4.unitType.getUnitTypeDescriptionShort() + " - count:" + unitTypeCount4.count);
                 i3 += unitTypeCount4.count;
             }

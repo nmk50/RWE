@@ -93,7 +93,7 @@ public abstract class AbstractUnitAction implements Comparable<AbstractUnitActio
         }
         UnitType unitType = this.getUnitType();
         if (unitType != null && this.isHighPriority()) {
-            return (float) unitType.g();
+            return (float) unitType.getTechLevel();
         }
         return 1.0f;
     }

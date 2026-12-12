@@ -2291,12 +2291,12 @@ public abstract class BaseUnit extends SizedObject {
     }
 
     public int getUpgradeCost() {
-        return r().b(getUpgradeLevel());
+        return r().getUnitCostAtLevel(getUpgradeLevel());
     }
 
     /* JADX INFO: renamed from: cM */
     public UnitPrice getBuildPrice() {
-        return r().d(getUpgradeLevel());
+        return r().getUnitPriceAtLevel(getUpgradeLevel());
     }
 
     /* JADX INFO: renamed from: cN */

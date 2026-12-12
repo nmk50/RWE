@@ -2300,7 +2300,7 @@ public final class GameUI extends Serializable {
             instance.tileMap.updateCursorTileIndexFromWorldPoint(this.buildingPlaceX / instance.zoom + instance.viewpointXSnapped, this.buildingPlaceY / instance.zoom + instance.viewpointYSnapped);
             y.posX = (float) instance.tileMap.cursorTileX;
             y.posY = (float) instance.tileMap.cursorTileY;
-            if (unitType.p()) {
+            if (unitType.isPlaceOnlyOnResPool()) {
                 b3 = false;
                 final Point closestOpenPlacement = PlacementFinder.findClosestOpenPlacement((int) y.posX, (int) y.posY, 3);
                 if (closestOpenPlacement != null) {

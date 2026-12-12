@@ -309,7 +309,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     public float f(UnitType unitType) {
         int iY = y();
         int iA = unitType.a(this);
-        if (iA == 0 && unitType.p()) {
+        if (iA == 0 && unitType.isPlaceOnlyOnResPool()) {
             iA = 110;
         }
         return iY + iA;

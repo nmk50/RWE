@@ -89,7 +89,7 @@ public abstract class UnitBuildStrategy {
         if (unitMovementType == null) {
             return true;
         }
-        UnitMovementType unitMovementTypeO = unitType.o();
+        UnitMovementType unitMovementTypeO = unitType.getMovementType();
         if (unitMovementTypeO == UnitMovementType.OVER_CLIFF) {
             unitMovementTypeO = UnitMovementType.LAND;
         }
