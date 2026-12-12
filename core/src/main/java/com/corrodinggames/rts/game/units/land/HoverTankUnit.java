@@ -189,7 +189,7 @@ public class HoverTankUnit extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float w(int i) {
+    public float getTurretTurnSpeedAcceleration(int i) {
         return 0.2f;
     }
 
@@ -218,7 +218,7 @@ public class HoverTankUnit extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float g(int i) {
+    public float getTurretBarrelY(int i) {
         return 2.0f;
     }
 

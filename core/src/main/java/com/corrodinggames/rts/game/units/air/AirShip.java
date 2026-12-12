@@ -167,7 +167,7 @@ public class AirShip extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float w(int i) {
+    public float getTurretTurnSpeedAcceleration(int i) {
         return 0.4f;
     }
 
@@ -177,7 +177,7 @@ public class AirShip extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float g(int i) {
+    public float getTurretBarrelY(int i) {
         return 10.0f;
     }
 

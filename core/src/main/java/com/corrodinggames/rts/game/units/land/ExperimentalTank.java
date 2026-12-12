@@ -246,7 +246,7 @@ public class ExperimentalTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float w(int i) {
+    public float getTurretTurnSpeedAcceleration(int i) {
         if (R(i)) {
             return 1.0f;
         }
@@ -308,7 +308,7 @@ public class ExperimentalTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float g(int i) {
+    public float getTurretBarrelY(int i) {
         return 20.0f;
     }
 

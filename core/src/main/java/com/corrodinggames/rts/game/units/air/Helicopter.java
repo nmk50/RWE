@@ -281,7 +281,7 @@ public class Helicopter extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float g(int i) {
+    public float getTurretBarrelY(int i) {
         return 7.0f;
     }
 }

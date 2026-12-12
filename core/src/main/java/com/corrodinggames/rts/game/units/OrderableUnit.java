@@ -1488,14 +1488,14 @@ public abstract class OrderableUnit extends UnitBase {
             return remainingAngle;
         }
 
-        float turnAcceleration = w(level);
+        float turnAcceleration = getTurretTurnSpeedAcceleration(level);
         if (turnAcceleration <= 0.0f) {
             float step = Utility.rotateTowardsAngle(movement.targetX, targetAngle, getTurretTurnSpeed(level) * turnDelta);
             a(level, step);
             return remainingAngle - step;
         }
 
-        float velocityLimit = y(level);
+        float velocityLimit = getTurretTurnSpeedDeceleration(level);
         float directionSign = remainingAngle > 0.0f ? 1.0f : -1.0f;
         float speedRatio = Utility.abs(movement.velocityX) / velocityLimit;
         boolean sameDirection = (remainingAngle > 0.0f) == (movement.velocityX > 0.0f);
@@ -3447,7 +3447,7 @@ public abstract class OrderableUnit extends UnitBase {
                                         if (!movement.b()) {
                                             turretFacingDelta = a(f, bearingToTarget, level);
                                         }
-                                        if (Utility.abs(turretFacingDelta) < x(level)) {
+                                        if (Utility.abs(turretFacingDelta) < getTurretMaxAttackAngle(level)) {
                                             movement.isActive = true;
                                         }
                                     } else {
@@ -3460,7 +3460,7 @@ public abstract class OrderableUnit extends UnitBase {
                                         if (!hasBuildOrder && (!this.isPathingActive || isIgnoreMoveOrders())) {
                                             float bodyFacingDelta = faceTowardPosition(f, bearingToTarget);
                                             movement.targetY = movement.targetX;
-                                            if (Utility.abs(bodyFacingDelta) < x(level)) {
+                                            if (Utility.abs(bodyFacingDelta) < getTurretMaxAttackAngle(level)) {
                                                 movement.isActive = true;
                                             }
                                         }
@@ -4962,16 +4962,16 @@ public abstract class OrderableUnit extends UnitBase {
         return -1.0f;
     }
 
-    public float w(int i) {
+    public float getTurretTurnSpeedAcceleration(int i) {
         return -1.0f;
     }
 
-    public float x(int i) {
+    public float getTurretMaxAttackAngle(int i) {
         return 5.0f;
     }
 
-    public float y(int i) {
-        return w(i);
+    public float getTurretTurnSpeedDeceleration(int i) {
+        return getTurretTurnSpeedAcceleration(i);
     }
 
     public boolean E() {
@@ -5058,7 +5058,7 @@ public abstract class OrderableUnit extends UnitBase {
         return true;
     }
 
-    public float g(int i) {
+    public float getTurretBarrelY(int i) {
         return 0.0f;
     }
 
@@ -5102,7 +5102,7 @@ public abstract class OrderableUnit extends UnitBase {
 
     public PointF E(int turretIndex) {
         UnitMovementData movement = this.movementLevels[turretIndex];
-        float muzzleDistance = g(turretIndex);
+        float muzzleDistance = getTurretBarrelY(turretIndex);
         // 忽略移动命令的单位（建筑/开火中）用当前车体朝向，否则用炮塔目标角。
         float facingAngle = E() ? this.rotationSpeed : movement.targetX;
         PointF turretOrigin = G(turretIndex);

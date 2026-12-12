@@ -717,7 +717,7 @@ public class TurretFactory extends FactoryWithQueue {
 
     /** 追踪回转速度。 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float w(int turretIndex) {
+    public float getTurretTurnSpeedAcceleration(int turretIndex) {
         return this.turretImplementation.getTurretTurnSpeed(turretIndex);
     }
 
@@ -729,7 +729,7 @@ public class TurretFactory extends FactoryWithQueue {
 
     /** 炮塔高度。 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float g(int turretIndex) {
+    public float getTurretBarrelY(int turretIndex) {
         return this.turretImplementation.getTurretHeight(turretIndex);
     }
 

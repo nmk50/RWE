@@ -224,7 +224,7 @@ public class HeavyHoverTank extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float g(int i) {
+    public float getTurretBarrelY(int i) {
         return 16.0f;
     }
 

@@ -159,7 +159,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float w(int i2) {
+    public float getTurretTurnSpeedAcceleration(int i2) {
         return 0.25f;
     }
 
@@ -227,7 +227,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float g(int i2) {
+    public float getTurretBarrelY(int i2) {
         return 11.0f;
     }
 

@@ -2329,17 +2329,17 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float x(int i) {
+    public float getTurretMaxAttackAngle(int i) {
         return this.unitConfig.turrets[i].canAttackMaxAngle;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float w(int i) {
+    public float getTurretTurnSpeedAcceleration(int i) {
         return this.unitConfig.turrets[i].turnSpeedAcceleration;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float y(int i) {
+    public float getTurretTurnSpeedDeceleration(int i) {
         return this.unitConfig.turrets[i].turnSpeedDeceleration;
     }
 
@@ -2662,7 +2662,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float g(int i) {
+    public float getTurretBarrelY(int i) {
         return this.unitConfig.turrets[i].barrelY;
     }
 

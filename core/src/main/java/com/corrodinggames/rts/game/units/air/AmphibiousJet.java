@@ -641,12 +641,12 @@ public class AmphibiousJet extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float w(int turretIndex) {
+    public float getTurretTurnSpeedAcceleration(int turretIndex) {
         return 0.35f;
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float y(int turretIndex) {
+    public float getTurretTurnSpeedDeceleration(int turretIndex) {
         return 0.38f;
     }
 

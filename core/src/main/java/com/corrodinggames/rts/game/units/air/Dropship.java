@@ -296,7 +296,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public PointF E(int i) {
-        float fG = g(i);
+        float fG = getTurretBarrelY(i);
         float f = this.rotationSpeed;
         tempPointF2.a(this.posX + (Utility.fastCos(f) * fG), this.posY + (Utility.fastSin(f) * fG));
         return tempPointF2;
@@ -368,7 +368,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float g(int i) {
+    public float getTurretBarrelY(int i) {
         return 15.0f;
     }
 

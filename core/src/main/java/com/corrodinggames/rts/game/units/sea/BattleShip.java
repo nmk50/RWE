@@ -199,7 +199,7 @@ public class BattleShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float w(int i) {
+    public float getTurretTurnSpeedAcceleration(int i) {
         return 0.08f;
     }
 
@@ -237,7 +237,7 @@ public class BattleShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public float g(int i) {
+    public float getTurretBarrelY(int i) {
         return 15.0f;
     }
 
