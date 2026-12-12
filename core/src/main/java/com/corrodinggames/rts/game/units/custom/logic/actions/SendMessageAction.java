@@ -15,6 +15,7 @@ import io.github.rwx.geometry.PointF;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.i */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/i.class */
+/** 向指定单位发送带数据与标签的消息事件。 */
 public class SendMessageAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -26,7 +27,7 @@ public class SendMessageAction extends LogicAction {
     /* JADX INFO: renamed from: c */
     AnimationSet sendMessageWithTags;
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) {
         LogicBoolean logicBoolean = iniFile.getInt(customUnitConfig, str, str2 + "sendMessageTo", null);
         VariableScope.MemoryWriter memoryWriterCreateGenericKeyValueWriter = null;
         String string = iniFile.getString(str, str2 + "sendMessageWithData", (String) null);

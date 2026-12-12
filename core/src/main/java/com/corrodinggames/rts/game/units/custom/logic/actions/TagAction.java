@@ -12,6 +12,7 @@ import io.github.rwx.geometry.PointF;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.l */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/l.class */
+/** 临时或全局增删单位/队伍标签，也可重置为默认标签。 */
 public class TagAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -29,7 +30,7 @@ public class TagAction extends LogicAction {
     /* JADX INFO: renamed from: e */
     AnimationSet removeGlobalTeamTags;
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) {
         boolean zBooleanValue = iniFile.getBoolean(str, str2 + "resetToDefaultTags", (Boolean) false).booleanValue();
         AnimationSet animationSet = iniFile.getAnimationSet(customUnitConfig, str, str2 + "temporarilyAddTags", (AnimationSet) null);
         AnimationSet animationSet2 = iniFile.getAnimationSet(customUnitConfig, str, str2 + "temporarilyRemoveTags", (AnimationSet) null);

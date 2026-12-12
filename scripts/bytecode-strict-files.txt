@@ -10,3 +10,10 @@ core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicS
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/MapTrigger.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/MissionEngine.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/CustomActionDef.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/SpawnUnitAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/SendMessageAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/TagAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/ConvertResourceAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/ResourceAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/MessageAction.java
+core/src/main/java/com/corrodinggames/rts/game/units/custom/logic/actions/AnimationAction.java

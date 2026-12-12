@@ -14,6 +14,7 @@ import io.github.rwx.geometry.PointF;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.k */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/k.class */
+/** 在动作位置生成单位（produceUnits / spawnUnits）。 */
 public class SpawnUnitAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -22,7 +23,7 @@ public class SpawnUnitAction extends LogicAction {
     /* JADX INFO: renamed from: b */
     public UnitSpawner spawnUnits;
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
         UnitSpawner unitSpawnerA = UnitSpawner.a(customUnitConfig, iniFile, str, str2 + "produceUnits");
         if (!unitSpawnerA.b()) {
             SpawnUnitAction spawnUnitAction = new SpawnUnitAction();

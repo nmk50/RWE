@@ -12,6 +12,7 @@ import io.github.rwx.geometry.PointF;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.d */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/d.class */
+/** 停止、播完或播放单位动画，可设置优先级。 */
 public class AnimationAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -35,7 +36,7 @@ public class AnimationAction extends LogicAction {
     /* JADX INFO: renamed from: g */
     int animationDelay = Integer.MIN_VALUE;
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) {
         boolean zBooleanValue = iniFile.getBoolean(str, str2 + "finishPlayingLastAnimation", (Boolean) false).booleanValue();
         boolean zBooleanValue2 = iniFile.getBoolean(str, str2 + "stopLastAnimation", (Boolean) false).booleanValue();
         CustomUnitAnimationReference customUnitAnimationReferenceLoadCore = customUnitConfig.loadCore(iniFile.getString(str, str2 + "playAnimation", (String) null), (CustomUnitAnimationReference) null);

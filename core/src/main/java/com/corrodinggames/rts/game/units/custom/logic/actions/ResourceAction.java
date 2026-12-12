@@ -14,6 +14,7 @@ import io.github.rwx.geometry.PointF;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.a */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/a.class */
+/** 设置、增加或按逻辑动态调整单位资源。 */
 public class ResourceAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -34,7 +35,7 @@ public class ResourceAction extends LogicAction {
     /* JADX INFO: renamed from: d */
     float resourceMultiplyBy = 1.0f;
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
         Resource attachmentData = iniFile.getAttachmentData(customUnitConfig, str, str2 + "resourceAmount", (Resource) null, true);
         if (attachmentData != null) {
             ResourceAction resourceAction = new ResourceAction();

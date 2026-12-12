@@ -14,6 +14,7 @@ import io.github.rwx.geometry.PointF;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.a.g */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/a/g.class */
+/** 把一种资源按区间转换成另一种资源。 */
 public class ConvertResourceAction extends LogicAction {
 
     /* JADX INFO: renamed from: a */
@@ -31,7 +32,7 @@ public class ConvertResourceAction extends LogicAction {
     /* JADX INFO: renamed from: e */
     float convertResourceMultiplyAmountBy;
 
-    public static void a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
+    public static void parse(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, CustomActionDef customActionDef, String str3, boolean z) throws ConfigParseException {
         Resource attachmentData = iniFile.getAttachmentData(customUnitConfig, str, "convertResource_from", (Resource) null, true);
         Resource attachmentData2 = iniFile.getAttachmentData(customUnitConfig, str, "convertResource_to", (Resource) null, true);
         if ((attachmentData != null || attachmentData2 != null) && (attachmentData == null || attachmentData2 == null)) {
