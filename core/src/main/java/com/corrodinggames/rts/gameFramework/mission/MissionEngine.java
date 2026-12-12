@@ -32,8 +32,22 @@ import java.util.Iterator;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.n.f */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/n/f.class */
+/**
+ * 任务/地图脚本引擎：加载 map_info、触发器、波次和区域控制配置，并在每 tick 推进它们。
+ *
+ * <p>主要职责：
+ * <ul>
+ *   <li>读取地图模式（skirmish / survival / 区域控制）、队伍和胜利条件；</li>
+ *   <li>创建 {@link MapTrigger} 并连接触发器的激活/停用关系；</li>
+ *   <li>更新触发器、波次、区域控制和传送门；绘制任务文本与波次状态；</li>
+ *   <li>把任务状态写入存档并读回。</li>
+ * </ul>
+ *
+ * <p>字段名按用途命名。存档字段的读写顺序固定，改名不影响存档格式。
+ */
 public class MissionEngine extends Serializable {
-    public static boolean a = false;
+    /** true = 允许输出触发器调试日志（还需开启 debug 模式）。 */
+    public static boolean debugTriggersEnabled = false;
     /* JADX INFO: renamed from: b */
     int lastSaveTime;
     /* JADX INFO: renamed from: c */
@@ -62,44 +76,74 @@ public class MissionEngine extends Serializable {
     boolean isTutorial;
     /* JADX INFO: renamed from: q */
     public boolean hasCameraStartMarker;
-    public Paint E;
-    public Paint F;
-    public Paint G;
-    public Paint H;
-    public boolean N;
-    WaveSpawnMode f = WaveSpawnMode.allUnitsAndBuildings;
-    public ArrayList g = new ArrayList();
-    public int r = 0;
-    String s = null;
-    String t = null;
-    int u = 0;
-    int v = 2;
-    int w = 1;
-    int x = 0;
-    public int y = 0;
-    float z = 3000.0f;
-    float A = 0.0f;
-    float B = 0.0f;
-    MissionMode C = MissionMode.normal;
-    ArrayList D = new ArrayList();
+    /** 波次横幅标题画笔。 */
+    public Paint waveBannerTitlePaint;
+    /** 波次横幅副标题画笔。 */
+    public Paint waveBannerSubtitlePaint;
+    /** 波次倒计时文字画笔。 */
+    public Paint waveStatusPaint;
+    /** 波次倒计时副标题画笔。 */
+    public Paint waveStatusSubtitlePaint;
+    /** true = 使用 map_info 里的脚本波次，而不是程序生成波次。 */
+    public boolean usesScriptedWaves;
+    /** 本局默认的胜利条件检查模式；skirmish 时等于 waveSpawnMode。 */
+    WaveSpawnMode defaultWaveSpawnMode = WaveSpawnMode.allUnitsAndBuildings;
+    /** 任务目标列表（{@link TriggerWrapper}）。 */
+    public ArrayList objectiveTriggers = new ArrayList();
+    /** 当前波次编号。 */
+    public int waveNumber = 0;
+    /** 下一波的单位描述文本。 */
+    String nextWaveDescription = null;
+    /** 已生成的波次描述缓存。 */
+    String waveDescriptionCache = null;
+    /** 非经典模式下已生成的波次数。 */
+    int waveCounter = 0;
+    /** 经典模式下的基础单位数量。 */
+    int classicWaveCounter = 2;
+    /** 经典模式的波次等级，决定单位类型轮换。 */
+    int classicWaveLevel = 1;
+    /** 存档字段，含义未确认；读写位置固定。 */
+    int savedStateExtra = 0;
+    /** AI 难度，影响波次数量和倒计时。 */
+    public int aiDifficulty = 0;
+    /** 距离下一波的毫秒数。 */
+    float waveCountdownMillis = 3000.0f;
+    /** 波次横幅剩余显示时间。 */
+    float waveBannerTimer = 0.0f;
+    /** 波次横幅副标题剩余显示时间。 */
+    float waveBannerSubTimer = 0.0f;
+    /** 任务模式（当前只有 normal）。 */
+    MissionMode missionMode = MissionMode.normal;
+    /** 攻击点列表，波次从这里随机选出生点。 */
+    ArrayList attackPoints = new ArrayList();
     final boolean I = true;
-    public ArrayList<MapTrigger> J = new ArrayList();
-    PointF K = new PointF();
-    int L = 0;
-    float M = 0.0f;
-    public ArrayList O = new ArrayList();
-    PointF P = new PointF();
-    boolean Q = false;
-    boolean R = false;
-    ArrayList S = new ArrayList();
-    ArrayList T = new ArrayList();
+    /** 地图触发器列表。 */
+    public ArrayList<MapTrigger> triggers = new ArrayList();
+    /** 查找地图点时的临时结果，避免每次分配。 */
+    PointF targetPointScratch = new PointF();
+    /** 菜单背景地图的 camera_pan 序号。 */
+    int cameraPanIndex = 0;
+    /** 到达相机平移点后的等待时间。 */
+    float cameraPanCooldown = 0.0f;
+    /** 脚本波次列表（{@link MissionWave}）。 */
+    public ArrayList waves = new ArrayList();
+    /** 当前波次的出生点。 */
+    PointF waveSpawnPoint = new PointF();
+    /** true = 出生点已选定。 */
+    boolean waveSpawnPointReady = false;
+    /** true = 已经选过出生点。 */
+    boolean waveSpawnPointInitialized = false;
+    /** 普通波次的单位池。 */
+    ArrayList survivalUnitPool = new ArrayList();
+    /** Boss 波次的单位池。 */
+    ArrayList bossUnitPool = new ArrayList();
     AreaControlMode areaControlMode;
     MapPortalMode mapPortalMode;
     public io.github.rwx.map.multiplayer.LinkedWorldState linkedWorldState;
     boolean areaControlEditorModified;
     boolean mapPortalEditorModified;
 
-    public void a(String str) {
+    public void warn(String str) {
         GameEngine.log("MissionEngine", "Map warning: " + str);
         NetworkEngine.a((String) null, "Map error: " + str);
     }
@@ -107,21 +151,21 @@ public class MissionEngine extends Serializable {
     @Override // com.corrodinggames.rts.gameFramework.Serializable
     public void a(GameOutputStream gameOutputStream) throws IOException {
         gameOutputStream.writeBoolean(this.showIntro);
-        gameOutputStream.writeInt(this.r);
-        gameOutputStream.writeInt(this.u);
-        gameOutputStream.writeInt(this.v);
-        gameOutputStream.writeInt(this.w);
-        gameOutputStream.writeInt(this.x);
-        gameOutputStream.writeFloat(this.z);
-        gameOutputStream.writeFloat(this.A);
-        gameOutputStream.writeFloat(this.B);
+        gameOutputStream.writeInt(this.waveNumber);
+        gameOutputStream.writeInt(this.waveCounter);
+        gameOutputStream.writeInt(this.classicWaveCounter);
+        gameOutputStream.writeInt(this.classicWaveLevel);
+        gameOutputStream.writeInt(this.savedStateExtra);
+        gameOutputStream.writeFloat(this.waveCountdownMillis);
+        gameOutputStream.writeFloat(this.waveBannerTimer);
+        gameOutputStream.writeFloat(this.waveBannerSubTimer);
         gameOutputStream.writeBoolean(this.isDefeatWave);
         boolean hasAreaControlMode = this.areaControlMode != null && this.areaControlMode.getZoneCount() > 0;
         boolean hasMapPortalMode = this.mapPortalMode != null && this.mapPortalMode.getPortalCount() > 0;
         int missionStateVersion = this.linkedWorldState != null ? 9 : (hasAreaControlMode || hasMapPortalMode) ? 8 : 6;
         gameOutputStream.writeInt(missionStateVersion);
-        gameOutputStream.writeInt(this.J.size());
-        for (MapTrigger mapTrigger : this.J) {
+        gameOutputStream.writeInt(this.triggers.size());
+        for (MapTrigger mapTrigger : this.triggers) {
             gameOutputStream.writeStringUTF(mapTrigger.uniqueId);
             gameOutputStream.writeBoolean(mapTrigger.isActive);
             gameOutputStream.writeInt(mapTrigger.activationTime);
@@ -129,7 +173,7 @@ public class MissionEngine extends Serializable {
             gameOutputStream.writeBoolean(mapTrigger.hasCompleted);
             gameOutputStream.writeInt(mapTrigger.firstActiveTime);
         }
-        gameOutputStream.writeInt(this.y);
+        gameOutputStream.writeInt(this.aiDifficulty);
         gameOutputStream.writeBoolean(this.survivalWavesClassic);
         if (missionStateVersion >= 7) {
             gameOutputStream.writeBoolean(hasAreaControlMode);
@@ -152,14 +196,14 @@ public class MissionEngine extends Serializable {
 
     public void a(GameInputStream gameInputStream) throws IOException {
         this.showIntro = gameInputStream.readBoolean();
-        this.r = gameInputStream.readInt();
-        this.u = gameInputStream.readInt();
-        this.v = gameInputStream.readInt();
-        this.w = gameInputStream.readInt();
-        this.x = gameInputStream.readInt();
-        this.z = gameInputStream.readFloat();
-        this.A = gameInputStream.readFloat();
-        this.B = gameInputStream.readFloat();
+        this.waveNumber = gameInputStream.readInt();
+        this.waveCounter = gameInputStream.readInt();
+        this.classicWaveCounter = gameInputStream.readInt();
+        this.classicWaveLevel = gameInputStream.readInt();
+        this.savedStateExtra = gameInputStream.readInt();
+        this.waveCountdownMillis = gameInputStream.readFloat();
+        this.waveBannerTimer = gameInputStream.readFloat();
+        this.waveBannerSubTimer = gameInputStream.readFloat();
         this.isDefeatWave = gameInputStream.readBoolean();
         int i = gameInputStream.readInt();
         if (i >= 1) {
@@ -181,7 +225,7 @@ public class MissionEngine extends Serializable {
                 if (i >= 4) {
                     i6 = gameInputStream.readInt();
                 }
-                MapTrigger mapTriggerE = e(utf);
+                MapTrigger mapTriggerE = findTriggerByUniqueId(utf);
                 if (mapTriggerE == null) {
                     GameEngine.logColored("MissionEngine:readIn: Could not find saved trigger:" + utf + " for de/activation");
                 } else {
@@ -194,7 +238,7 @@ public class MissionEngine extends Serializable {
             }
         }
         if (i >= 5) {
-            this.y = gameInputStream.readInt();
+            this.aiDifficulty = gameInputStream.readInt();
         }
         if (i >= 6) {
             this.survivalWavesClassic = gameInputStream.readBoolean();
@@ -231,15 +275,15 @@ public class MissionEngine extends Serializable {
         }
     }
 
-    public void b(String str) {
+    public void logTrigger(String str) {
         GameEngine.log("MissionEngine:triggerLog", str);
     }
 
-    public boolean a() {
+    public boolean isSkirmishMode() {
         return this.isSkirmish;
     }
 
-    public boolean b() {
+    public boolean isShareFogWithAllies() {
         return this.shareFogWithAllies;
     }
 
@@ -250,11 +294,11 @@ public class MissionEngine extends Serializable {
         return gameEngine.networkEngine != null && gameEngine.networkEngine.p2pSession;
     }
 
-    public void c() {
-        for (MapTrigger mapTrigger : this.J) {
+    public void collectObjectives() {
+        for (MapTrigger mapTrigger : this.triggers) {
             if (mapTrigger.triggerType == TriggerType.objective) {
                 boolean z = false;
-                Iterator it = this.g.iterator();
+                Iterator it = this.objectiveTriggers.iterator();
                 while (it.hasNext()) {
                     if (((TriggerWrapper) it.next()).trigger == mapTrigger) {
                         z = true;
@@ -263,22 +307,22 @@ public class MissionEngine extends Serializable {
                 if (!z) {
                     TriggerWrapper triggerWrapper = new TriggerWrapper();
                     triggerWrapper.trigger = mapTrigger;
-                    this.g.add(triggerWrapper);
+                    this.objectiveTriggers.add(triggerWrapper);
                     GameEngine.log("Found objective: " + triggerWrapper.a());
                 }
             }
         }
     }
 
-    public static void c(String str) {
+    public static void reportScriptError(String str) {
         GameEngine.getInstance();
         GameEngine.log("MissionEngine", str);
         NetworkEngine.reportDesync(str);
     }
 
-    public MapTrigger d(String str) {
+    public MapTrigger findTriggerByRawId(String str) {
         String strTrim = str.trim();
-        for (MapTrigger mapTrigger : this.J) {
+        for (MapTrigger mapTrigger : this.triggers) {
             if (mapTrigger.rawId != null && mapTrigger.rawId.equalsIgnoreCase(strTrim)) {
                 return mapTrigger;
             }
@@ -286,9 +330,9 @@ public class MissionEngine extends Serializable {
         return null;
     }
 
-    public MapTrigger e(String str) {
+    public MapTrigger findTriggerByUniqueId(String str) {
         String strTrim = str.trim();
-        for (MapTrigger mapTrigger : this.J) {
+        for (MapTrigger mapTrigger : this.triggers) {
             if (mapTrigger.uniqueId.equalsIgnoreCase(strTrim)) {
                 return mapTrigger;
             }
@@ -296,13 +340,13 @@ public class MissionEngine extends Serializable {
         return null;
     }
 
-    public PointF f(String str) {
+    public PointF findPoint(String str) {
         MapObjectLayer mapObjectLayer = GameEngine.getInstance().tileMap.objectsLayer;
         if (mapObjectLayer != null) {
             for (MapObject mapObject : mapObjectLayer.mapObjects) {
                 if ("point".equalsIgnoreCase(mapObject.type) && mapObject.normalizedName != null && mapObject.normalizedName.equalsIgnoreCase(str)) {
-                    this.K.a(mapObject.x, mapObject.y);
-                    return this.K;
+                    this.targetPointScratch.a(mapObject.x, mapObject.y);
+                    return this.targetPointScratch;
                 }
             }
             return null;
@@ -355,7 +399,7 @@ public class MissionEngine extends Serializable {
         return addAreaControlEditorZone(x, y, circle, circle ? 320.0f : 420.0f, circle ? 320.0f : 260.0f);
     }
 
-    public void a(final boolean boolean1) throws MapLoadException {
+    public void loadMap(final boolean boolean1) throws MapLoadException {
         final GameEngine instance = GameEngine.getInstance();
         this.areaControlMode = null;
         this.mapPortalMode = null;
@@ -364,21 +408,21 @@ public class MissionEngine extends Serializable {
         this.hasCameraStartMarker = false;
         this.lastSaveTime = instance.gameTimeMillis - 1000;
         this.lastAutosaveTime = instance.gameTimeMillis - 1000;
-        (this.E = new Paint()).a(255, 255, 255, 255);
-        this.E.a(true);
-        this.E.a(Paint.Align.CENTER);
-        this.E.a(Typeface.a(Typeface.c, 1));
-        instance.updatePaintTextSize(this.E, 24.0f);
-        (this.G = new Paint()).a(255, 255, 255, 255);
-        this.G.a(true);
-        this.G.a(Paint.Align.CENTER);
-        instance.updatePaintTextSize(this.G, 18.0f);
-        (this.H = new Paint()).a(255, 255, 255, 255);
-        this.H.a(true);
-        this.H.a(Paint.Align.CENTER);
-        instance.updatePaintTextSize(this.H, 14.0f);
-        (this.F = new Paint()).a(this.H);
-        instance.updatePaintTextSize(this.F, 18.0f);
+        (this.waveBannerTitlePaint = new Paint()).a(255, 255, 255, 255);
+        this.waveBannerTitlePaint.a(true);
+        this.waveBannerTitlePaint.a(Paint.Align.CENTER);
+        this.waveBannerTitlePaint.a(Typeface.a(Typeface.c, 1));
+        instance.updatePaintTextSize(this.waveBannerTitlePaint, 24.0f);
+        (this.waveStatusPaint = new Paint()).a(255, 255, 255, 255);
+        this.waveStatusPaint.a(true);
+        this.waveStatusPaint.a(Paint.Align.CENTER);
+        instance.updatePaintTextSize(this.waveStatusPaint, 18.0f);
+        (this.waveStatusSubtitlePaint = new Paint()).a(255, 255, 255, 255);
+        this.waveStatusSubtitlePaint.a(true);
+        this.waveStatusSubtitlePaint.a(Paint.Align.CENTER);
+        instance.updatePaintTextSize(this.waveStatusSubtitlePaint, 14.0f);
+        (this.waveBannerSubtitlePaint = new Paint()).a(this.waveStatusSubtitlePaint);
+        instance.updatePaintTextSize(this.waveBannerSubtitlePaint, 18.0f);
         this.showIntro = true;
         boolean b = false;
         MapObject objectByName = null;
@@ -393,7 +437,7 @@ public class MissionEngine extends Serializable {
             b = true;
         }
         if (objectByName != null && objectByName.getDescription("type") == null) {
-            this.a("type is missing from map_info");
+            this.warn("type is missing from map_info");
             b = true;
         }
         if (b) {
@@ -416,21 +460,21 @@ public class MissionEngine extends Serializable {
             if (this.survivalWavesClassic) {
                 GameEngine.log("Classic survial waves selected");
             }
-            this.f();
+            this.initSurvivalUnitPools();
             this.isTutorial = false;
-            this.y = instance.settingsEngine.aiDifficulty;
+            this.aiDifficulty = instance.settingsEngine.aiDifficulty;
             if (!this.survivalWavesClassic) {
-                this.z = 1200.0f;
-                if (this.y < 0) {
-                    this.z = 3000.0f;
+                this.waveCountdownMillis = 1200.0f;
+                if (this.aiDifficulty < 0) {
+                    this.waveCountdownMillis = 3000.0f;
                 }
             } else {
-                this.z = 3000.0f;
+                this.waveCountdownMillis = 3000.0f;
             }
         }
         final String description = objectByName.getDescription("survivalWaves");
         if (description != null) {
-            this.g(description);
+            this.parseSurvivalWaves(description);
         }
         final String description2 = objectByName.getDescription("startWithMusic");
         if (description2 != null) {
@@ -466,11 +510,11 @@ public class MissionEngine extends Serializable {
             }
         }
         if (this.isSkirmish) {
-            this.f = this.waveSpawnMode;
+            this.defaultWaveSpawnMode = this.waveSpawnMode;
         }
         if (areaControlMap) {
             this.waveSpawnMode = WaveSpawnMode.none;
-            this.f = WaveSpawnMode.none;
+            this.defaultWaveSpawnMode = WaveSpawnMode.none;
         }
         this.introText = objectByName.createLocaleStringFromProperty("introText", null);
         if (this.introText != null) {
@@ -536,7 +580,7 @@ public class MissionEngine extends Serializable {
                 }
             }
             if ("attack_point".equalsIgnoreCase(mapObject.name)) {
-                this.D.add(new PointF(mapObject.x, mapObject.y));
+                this.attackPoints.add(new PointF(mapObject.x, mapObject.y));
             }
             if ("rotate".equalsIgnoreCase(mapObject.type)) {
                 final float float1 = Float.parseFloat(mapObject.getDescription("dir"));
@@ -604,24 +648,24 @@ public class MissionEngine extends Serializable {
             this.mapPortalMode = MapPortalMode.fromMap(objectByName, instance.tileMap.objectsLayer);
             GameEngine.log("MissionEngine", "Map links enabled with " + this.mapPortalMode.getPortalCount() + " portals");
         }
-        this.J.clear();
+        this.triggers.clear();
         for (final MapObject a : instance.tileMap.objectsLayer.mapObjects) {
             if (!"team_info".equalsIgnoreCase(a.type) && !"point".equalsIgnoreCase(a.type) && !"camera_pan".equalsIgnoreCase(a.type) && !"camera_start".equalsIgnoreCase(a.name) && !"map_info".equalsIgnoreCase(a.name) && !"attack_point".equalsIgnoreCase(a.name) && !"rotate".equalsIgnoreCase(a.type) && !"fall".equalsIgnoreCase(a.type) && !"set_team".equalsIgnoreCase(a.type) && !"ai_allow_full_use".equalsIgnoreCase(a.type) && !"disable_unit_ai".equalsIgnoreCase(a.type) && !AreaControlMode.isControlZoneObject(a) && !MapPortalMode.isPortalObject(a)) {
                 if ("info".equalsIgnoreCase(a.type)) {
                     continue;
                 }
                 if (a.properties == null) {
-                    c("Error: Skipping trigger:" + a.name + " - no properties found");
+                    reportScriptError("Error: Skipping trigger:" + a.name + " - no properties found");
                 } else {
                     final MapTrigger a2 = TriggerFactory.a(this, a);
                     if (a2 == null) {
                         continue;
                     }
-                    this.J.add(a2);
+                    this.triggers.add(a2);
                 }
             }
         }
-        for (final MapTrigger a3 : this.J) {
+        for (final MapTrigger a3 : this.triggers) {
             String s = a3.getDescription("activateIds");
             if (s == null) {
                 s = a3.getDescription("alsoActivate");
@@ -629,11 +673,11 @@ public class MissionEngine extends Serializable {
             if (s != null) {
                 final String[] split = s.split(",");
                 for (int length = split.length, i = 0; i < length; ++i) {
-                    final MapTrigger d = this.d(split[i]);
+                    final MapTrigger d = this.findTriggerByRawId(split[i]);
                     if (d == null) {
                         a3.reportError("linkedTo target not found: " + s);
                         GameEngine.log("Possible IDs:");
-                        for (final MapTrigger mapTrigger : this.J) {
+                        for (final MapTrigger mapTrigger : this.triggers) {
                             if (mapTrigger.rawId != null) {
                                 GameEngine.log(mapTrigger.rawId);
                             }
@@ -650,7 +694,7 @@ public class MissionEngine extends Serializable {
             }
             if (s2 != null) {
                 for (final String string : s2.split(",")) {
-                    final MapTrigger d2 = this.d(string);
+                    final MapTrigger d2 = this.findTriggerByRawId(string);
                     if (d2 == null) {
                         a3.reportError("linkedFrom target not found: " + string);
                     } else {
@@ -661,7 +705,7 @@ public class MissionEngine extends Serializable {
             final String b2 = a3.getDescription("deactivatedBy");
             if (b2 != null) {
                 for (final String string2 : b2.split(",")) {
-                    final MapTrigger d3 = this.d(string2);
+                    final MapTrigger d3 = this.findTriggerByRawId(string2);
                     if (d3 == null) {
                         a3.reportError("deactivatedBy: target not found: " + string2);
                     } else {
@@ -670,14 +714,14 @@ public class MissionEngine extends Serializable {
                 }
             }
         }
-        GameEngine.log("Found " + this.J.size() + " map triggers");
-        for (final MapTrigger mapTrigger2 : this.J) {
+        GameEngine.log("Found " + this.triggers.size() + " map triggers");
+        for (final MapTrigger mapTrigger2 : this.triggers) {
             final String[] unvisitedPropertyNames = mapTrigger2.mapObject.getUnvisitedPropertyNames();
             for (int unitSelected = unvisitedPropertyNames.length, l = 0; l < unitSelected; ++l) {
                 mapTrigger2.reportError("Key was not used: " + unvisitedPropertyNames[l]);
             }
         }
-        this.c();
+        this.collectObjectives();
     }
 
     public int addAreaControlEditorZoneBounds(float left, float top, float right, float bottom, boolean circle) throws MapLoadException {
@@ -968,14 +1012,14 @@ public class MissionEngine extends Serializable {
         return "Z" + (index + 1);
     }
 
-    public void a(float f) {
+    public void updateNoop(float f) {
         GameEngine.getInstance();
     }
 
     public void b(final float float1) {
         final GameEngine instance = GameEngine.getInstance();
         if (this.hasMapText) {
-            for (final MapTrigger mapTrigger : this.J) {
+            for (final MapTrigger mapTrigger : this.triggers) {
                 if (mapTrigger.triggerType == TriggerType.mapText && mapTrigger.isActive) {
                     float n = mapTrigger.getPositionX() - instance.viewpointXSnapped;
                     float n2 = mapTrigger.getPositionY() - instance.viewpointYSnapped;
@@ -1003,67 +1047,67 @@ public class MissionEngine extends Serializable {
             }
         }
         if (this.areaControlMode != null) {
-            this.areaControlMode.draw(this.G, this.H);
+            this.areaControlMode.draw(this.waveStatusPaint, this.waveStatusSubtitlePaint);
         }
         if (this.mapPortalMode != null) {
-            this.mapPortalMode.draw(this.H);
+            this.mapPortalMode.draw(this.waveStatusSubtitlePaint);
         }
-        if (this.isSurvival && !this.N) {
+        if (this.isSurvival && !this.usesScriptedWaves) {
             final boolean b = true;
             boolean b2 = false;
-            this.B = Utility.moveTowardsZero(this.B, float1);
-            if (this.B == 0.0f && this.A != 0.0f) {
-                this.A = Utility.moveTowardsZero(this.A, float1);
+            this.waveBannerSubTimer = Utility.moveTowardsZero(this.waveBannerSubTimer, float1);
+            if (this.waveBannerSubTimer == 0.0f && this.waveBannerTimer != 0.0f) {
+                this.waveBannerTimer = Utility.moveTowardsZero(this.waveBannerTimer, float1);
                 b2 = true;
             }
             if (b) {
                 if (b2) {
-                    final int n3 = (int) (23.0f + this.E.k() / 2.0f);
-                    instance.renderGraphicsEngine.a("- Wave " + this.r + " -", instance.currentScreenWidthPixels / 2.0f, (float) n3, this.E);
-                    if (this.s != null) {
-                        instance.renderGraphicsEngine.a(this.s, instance.currentScreenWidthPixels / 2.0f, n3 + this.E.k() + 2.0f, this.F);
+                    final int n3 = (int) (23.0f + this.waveBannerTitlePaint.k() / 2.0f);
+                    instance.renderGraphicsEngine.a("- Wave " + this.waveNumber + " -", instance.currentScreenWidthPixels / 2.0f, (float) n3, this.waveBannerTitlePaint);
+                    if (this.nextWaveDescription != null) {
+                        instance.renderGraphicsEngine.a(this.nextWaveDescription, instance.currentScreenWidthPixels / 2.0f, n3 + this.waveBannerTitlePaint.k() + 2.0f, this.waveBannerSubtitlePaint);
                     }
                 } else {
-                    final int n3 = (int) (23.0f + this.G.k() / 2.0f);
-                    String string = "Wave " + (this.r + 1) + " in " + Utility.padRight(String.valueOf((int) (this.z / 60.0)), 3);
+                    final int n3 = (int) (23.0f + this.waveStatusPaint.k() / 2.0f);
+                    String string = "Wave " + (this.waveNumber + 1) + " in " + Utility.padRight(String.valueOf((int) (this.waveCountdownMillis / 60.0)), 3);
                     if (this.isDefeatWave) {
-                        string = "Defeat - Wave " + this.r;
+                        string = "Defeat - Wave " + this.waveNumber;
                     }
-                    instance.renderGraphicsEngine.a(string, instance.currentScreenWidthPixels / 2.0f, (float) n3, this.G);
-                    if (this.t == null) {
+                    instance.renderGraphicsEngine.a(string, instance.currentScreenWidthPixels / 2.0f, (float) n3, this.waveStatusPaint);
+                    if (this.waveDescriptionCache == null) {
                         WaveUnitGroup waveunits;
                         if (!this.survivalWavesClassic) {
                             waveunits = this.b(false);
                         } else {
                             waveunits = this.c(false);
                         }
-                        this.t = waveunits.toString();
+                        this.waveDescriptionCache = waveunits.toString();
                     }
-                    instance.renderGraphicsEngine.a(this.t, instance.currentScreenWidthPixels / 2.0f, n3 + this.G.k() + 2.0f, this.H);
+                    instance.renderGraphicsEngine.a(this.waveDescriptionCache, instance.currentScreenWidthPixels / 2.0f, n3 + this.waveStatusPaint.k() + 2.0f, this.waveStatusSubtitlePaint);
                 }
             }
         }
-        if (this.isSurvival && this.N) {
-            final MissionWave d = this.d();
+        if (this.isSurvival && this.usesScriptedWaves) {
+            final MissionWave d = this.getActiveWave();
             if (d != null) {
                 final int n4 = d.scheduledTimeSeconds - instance.gameTimeMillis / 1000;
-                final int n3 = (int) (23.0f + this.G.k() / 2.0f);
-                String string2 = "Wave " + (this.r + 1) + " in " + Utility.padRight(String.valueOf(n4), 3);
+                final int n3 = (int) (23.0f + this.waveStatusPaint.k() / 2.0f);
+                String string2 = "Wave " + (this.waveNumber + 1) + " in " + Utility.padRight(String.valueOf(n4), 3);
                 if (this.isDefeatWave) {
-                    string2 = "Defeat - Wave " + this.r;
+                    string2 = "Defeat - Wave " + this.waveNumber;
                 }
-                instance.renderGraphicsEngine.a(string2, instance.currentScreenWidthPixels / 2.0f, (float) n3, this.G);
+                instance.renderGraphicsEngine.a(string2, instance.currentScreenWidthPixels / 2.0f, (float) n3, this.waveStatusPaint);
                 final String f = d.messageText;
                 if (f != null) {
-                    instance.renderGraphicsEngine.a(f, instance.currentScreenWidthPixels / 2.0f, n3 + this.G.k() + 2.0f, this.H);
+                    instance.renderGraphicsEngine.a(f, instance.currentScreenWidthPixels / 2.0f, n3 + this.waveStatusPaint.k() + 2.0f, this.waveStatusSubtitlePaint);
                 }
             }
         }
     }
 
-    public void g(String str) throws MapLoadException {
+    public void parseSurvivalWaves(String str) throws MapLoadException {
         GameEngine.log("Loading survival waves");
-        this.N = true;
+        this.usesScriptedWaves = true;
         int i = 0;
         int i2 = 0;
         for (String str2 : str.split("\n")) {
@@ -1073,39 +1117,39 @@ public class MissionEngine extends Serializable {
                 waveVar.scheduledTimeSeconds = i + ((int) waveVar.timeSeconds);
                 i = waveVar.scheduledTimeSeconds;
                 GameEngine.log("Adding wave " + i2 + " at " + waveVar.scheduledTimeSeconds);
-                this.O.add(waveVar);
+                this.waves.add(waveVar);
             }
         }
     }
 
-    public MissionWave d() {
-        if (this.r < this.O.size()) {
-            return (MissionWave) this.O.get(this.r);
+    public MissionWave getActiveWave() {
+        if (this.waveNumber < this.waves.size()) {
+            return (MissionWave) this.waves.get(this.waveNumber);
         }
         return null;
     }
 
-    public void e() {
-        this.R = true;
-        this.P.a((PointF) this.D.get(Utility.getDeterministicRandomIntInRange(0, this.D.size() - 1, this.r)));
+    public void refreshWaveSpawnPoint() {
+        this.waveSpawnPointInitialized = true;
+        this.waveSpawnPoint.a((PointF) this.attackPoints.get(Utility.getDeterministicRandomIntInRange(0, this.attackPoints.size() - 1, this.waveNumber)));
     }
 
-    public void f() {
-        this.S.clear();
-        a(this.S, "scout", 0.7f);
-        a(this.S, UnitTypeEnum.tank, 2.1f);
-        a(this.S, "mechGun", 1.0f);
-        a(this.S, "lightGunship", 2.8f);
-        a(this.S, UnitTypeEnum.hoverTank, 1.9f);
-        a(this.S, UnitTypeEnum.helicopter, 0.8f);
-        a(this.S, UnitTypeEnum.heavyTank, 1.0f);
-        a(this.S, UnitTypeEnum.heavyHoverTank, 0.8f);
-        a(this.S, UnitTypeEnum.gunShip, 0.7f);
-        a(this.S, "plasmaTank", 0.6f);
-        a(this.S, "missileAirship", 0.4f);
-        this.T.clear();
-        a(this.T, UnitTypeEnum.experimentalTank, 1.0f);
-        a(this.T, UnitTypeEnum.experimentalHoverTank, 0.5f);
+    public void initSurvivalUnitPools() {
+        this.survivalUnitPool.clear();
+        a(this.survivalUnitPool, "scout", 0.7f);
+        a(this.survivalUnitPool, UnitTypeEnum.tank, 2.1f);
+        a(this.survivalUnitPool, "mechGun", 1.0f);
+        a(this.survivalUnitPool, "lightGunship", 2.8f);
+        a(this.survivalUnitPool, UnitTypeEnum.hoverTank, 1.9f);
+        a(this.survivalUnitPool, UnitTypeEnum.helicopter, 0.8f);
+        a(this.survivalUnitPool, UnitTypeEnum.heavyTank, 1.0f);
+        a(this.survivalUnitPool, UnitTypeEnum.heavyHoverTank, 0.8f);
+        a(this.survivalUnitPool, UnitTypeEnum.gunShip, 0.7f);
+        a(this.survivalUnitPool, "plasmaTank", 0.6f);
+        a(this.survivalUnitPool, "missileAirship", 0.4f);
+        this.bossUnitPool.clear();
+        a(this.bossUnitPool, UnitTypeEnum.experimentalTank, 1.0f);
+        a(this.bossUnitPool, UnitTypeEnum.experimentalHoverTank, 0.5f);
     }
 
     public void a(ArrayList arrayList, String str, float f) {
@@ -1130,12 +1174,12 @@ public class MissionEngine extends Serializable {
         if (i < 0) {
             i = 0;
         }
-        int size = this.S.size();
+        int size = this.survivalUnitPool.size();
         if (size == 0) {
             GameEngine.logColored("error maxTypeNum: " + size);
             return;
         }
-        WaveUnitSpawner waveUnitSpawner = (WaveUnitSpawner) this.S.get(i % size);
+        WaveUnitSpawner waveUnitSpawner = (WaveUnitSpawner) this.survivalUnitPool.get(i % size);
         int waveUnitCount = (int) Utility.pow((int) (((double) (i + 3)) * 0.5d * ((double) waveUnitSpawner.difficultyMultiplier) * ((double) f)), 0.8f);
         if (waveUnitCount < 1) {
             waveUnitCount = 1;
@@ -1146,13 +1190,13 @@ public class MissionEngine extends Serializable {
     public WaveUnitGroup b(boolean z) {
         WaveUnitGroup waveunitsVar = new WaveUnitGroup(this);
         boolean z2 = false;
-        if (this.u > 50 && (this.u + 1) % 100 == 0) {
-            int size = this.T.size();
-            int i = this.u / 100;
+        if (this.waveCounter > 50 && (this.waveCounter + 1) % 100 == 0) {
+            int size = this.bossUnitPool.size();
+            int i = this.waveCounter / 100;
             if (size == 0) {
                 GameEngine.logColored("error maxTypeNum: " + size);
             } else {
-                WaveUnitSpawner waveUnitSpawner = (WaveUnitSpawner) this.T.get(i % size);
+                WaveUnitSpawner waveUnitSpawner = (WaveUnitSpawner) this.bossUnitPool.get(i % size);
                 int i2 = (int) (i * waveUnitSpawner.difficultyMultiplier);
                 if (i2 < 1) {
                     i2 = 1;
@@ -1162,16 +1206,16 @@ public class MissionEngine extends Serializable {
             z2 = true;
         }
         int i3 = 0;
-        if (this.y > 0) {
-            i3 = this.y;
+        if (this.aiDifficulty > 0) {
+            i3 = this.aiDifficulty;
         }
-        a(waveunitsVar, this.u + i3, 1.0f);
-        if (this.u > 15 && !z2) {
-            a(waveunitsVar, ((int) ((this.u + i3) * 1.1f)) - 11, 0.5f);
+        a(waveunitsVar, this.waveCounter + i3, 1.0f);
+        if (this.waveCounter > 15 && !z2) {
+            a(waveunitsVar, ((int) ((this.waveCounter + i3) * 1.1f)) - 11, 0.5f);
         }
         if (z) {
-            this.u++;
-            this.v++;
+            this.waveCounter++;
+            this.classicWaveCounter++;
         }
         return waveunitsVar;
     }
@@ -1179,60 +1223,60 @@ public class MissionEngine extends Serializable {
     public WaveUnitGroup c(boolean z) {
         WaveUnitGroup waveunitsVar = new WaveUnitGroup(this);
         waveunitsVar.isBossWave = false;
-        int i = this.v;
+        int i = this.classicWaveCounter;
         UnitTypeEnum unitTypeEnum = null;
         if (this.isTutorial) {
             unitTypeEnum = UnitTypeEnum.ladybug;
         } else {
-            if (this.u == 0) {
+            if (this.waveCounter == 0) {
                 i++;
                 unitTypeEnum = UnitTypeEnum.tank;
             }
-            if (this.u == 1) {
+            if (this.waveCounter == 1) {
                 unitTypeEnum = UnitTypeEnum.hoverTank;
             }
-            if (this.u == 2) {
+            if (this.waveCounter == 2) {
                 unitTypeEnum = UnitTypeEnum.helicopter;
             }
-            if (this.u == 3) {
-                i = this.w;
+            if (this.waveCounter == 3) {
+                i = this.classicWaveLevel;
                 unitTypeEnum = UnitTypeEnum.heavyTank;
             }
-            if (this.u == 4) {
-                i = this.w;
+            if (this.waveCounter == 4) {
+                i = this.classicWaveLevel;
                 unitTypeEnum = UnitTypeEnum.heavyHoverTank;
-                if (this.w % 2 == 0) {
+                if (this.classicWaveLevel % 2 == 0) {
                     unitTypeEnum = UnitTypeEnum.gunShip;
                 }
             }
-            if (this.u == 5) {
+            if (this.waveCounter == 5) {
                 waveunitsVar.isBossWave = true;
                 i = 1;
                 unitTypeEnum = UnitTypeEnum.experimentalTank;
             }
             if (z) {
-                this.u++;
+                this.waveCounter++;
                 boolean z2 = false;
-                if (this.w == 1) {
-                    if (this.u > 2) {
+                if (this.classicWaveLevel == 1) {
+                    if (this.waveCounter > 2) {
                         z2 = true;
                     }
-                } else if (this.w < 5) {
-                    if (this.u > 4) {
+                } else if (this.classicWaveLevel < 5) {
+                    if (this.waveCounter > 4) {
                         z2 = true;
                     }
                 } else {
-                    if (this.u > 5) {
+                    if (this.waveCounter > 5) {
                         z2 = true;
                     }
-                    if (this.u > 4 && this.w % 2 == 0) {
+                    if (this.waveCounter > 4 && this.classicWaveLevel % 2 == 0) {
                         z2 = true;
                     }
                 }
                 if (z2) {
-                    this.u = 0;
-                    this.v += 2;
-                    this.w++;
+                    this.waveCounter = 0;
+                    this.classicWaveCounter += 2;
+                    this.classicWaveLevel++;
                 }
             }
         }
@@ -1244,18 +1288,18 @@ public class MissionEngine extends Serializable {
         WaveUnitGroup waveunitsVarC;
         GameEngine gameEngine = GameEngine.getInstance();
         int i = gameEngine.gameTimeMillis;
-        this.M = Utility.moveTowardsZero(this.M, f);
+        this.cameraPanCooldown = Utility.moveTowardsZero(this.cameraPanCooldown, f);
         if (gameEngine.isStopped && gameEngine.isMenuBackgroundMap) {
             MapObject mapObject = null;
             if (gameEngine.tileMap.objectsLayer != null) {
                 for (MapObject mapObject2 : gameEngine.tileMap.objectsLayer.mapObjects) {
-                    if ("camera_pan".equalsIgnoreCase(mapObject2.type) && this.L == Integer.parseInt(mapObject2.getPropertyOrDefault("index", "-1"))) {
+                    if ("camera_pan".equalsIgnoreCase(mapObject2.type) && this.cameraPanIndex == Integer.parseInt(mapObject2.getPropertyOrDefault("index", "-1"))) {
                         mapObject = mapObject2;
                     }
                 }
             }
             if (mapObject == null) {
-                this.L = 0;
+                this.cameraPanIndex = 0;
             } else {
                 float worldWidth = mapObject.x;
                 float worldHeight = mapObject.y;
@@ -1273,9 +1317,9 @@ public class MissionEngine extends Serializable {
                 }
                 float angleBetweenPoints = Utility.getAngleBetweenPoints(gameEngine.viewpointX + gameEngine.halfVisibleWorldWidth, gameEngine.viewpointY + gameEngine.halfVisibleWorldHeight, worldWidth, worldHeight);
                 float fDistanceSq = Utility.distanceSq(gameEngine.viewpointX + gameEngine.halfVisibleWorldWidth, gameEngine.viewpointY + gameEngine.halfVisibleWorldHeight, worldWidth, worldHeight);
-                if (this.M == 0.0f && (fDistanceSq < 225.0f || gameEngine.wasCameraClamped)) {
-                    this.L++;
-                    this.M = 50.0f;
+                if (this.cameraPanCooldown == 0.0f && (fDistanceSq < 225.0f || gameEngine.wasCameraClamped)) {
+                    this.cameraPanIndex++;
+                    this.cameraPanCooldown = 50.0f;
                 }
                 float f2 = 0.45f * f;
                 gameEngine.viewpointX += Utility.fastCos(angleBetweenPoints) * f2;
@@ -1285,38 +1329,38 @@ public class MissionEngine extends Serializable {
             }
         }
         if (this.isSurvival) {
-            if (!this.N) {
+            if (!this.usesScriptedWaves) {
                 if (!this.isDefeatWave) {
-                    this.z = Utility.moveTowardsZero(this.z, f);
+                    this.waveCountdownMillis = Utility.moveTowardsZero(this.waveCountdownMillis, f);
                 }
-                if (this.z == 0.0f && !this.isDefeatWave) {
-                    this.r++;
-                    this.A = 180.0f;
-                    PointF pointF = (PointF) this.D.get(Utility.getDeterministicRandomIntInRange(0, this.D.size() - 1, this.r));
+                if (this.waveCountdownMillis == 0.0f && !this.isDefeatWave) {
+                    this.waveNumber++;
+                    this.waveBannerTimer = 180.0f;
+                    PointF pointF = (PointF) this.attackPoints.get(Utility.getDeterministicRandomIntInRange(0, this.attackPoints.size() - 1, this.waveNumber));
                     if (!this.survivalWavesClassic) {
-                        this.s = b(false).toString();
+                        this.nextWaveDescription = b(false).toString();
                         waveunitsVarC = b(true);
                     } else {
-                        this.s = c(false).toString();
+                        this.nextWaveDescription = c(false).toString();
                         waveunitsVarC = c(true);
                     }
-                    this.z = 1800.0f;
+                    this.waveCountdownMillis = 1800.0f;
                     if (!this.survivalWavesClassic) {
-                        if (this.y > 0) {
-                            this.z -= (this.y * 3) * 60;
+                        if (this.aiDifficulty > 0) {
+                            this.waveCountdownMillis -= (this.aiDifficulty * 3) * 60;
                         } else {
-                            this.z -= (this.y * 9) * 60;
+                            this.waveCountdownMillis -= (this.aiDifficulty * 9) * 60;
                         }
                     }
                     waveunitsVarC.a(pointF.x, pointF.y);
-                    this.t = null;
+                    this.waveDescriptionCache = null;
                 }
             } else if (!this.isDefeatWave) {
-                MissionWave waveVarD = d();
+                MissionWave waveVarD = getActiveWave();
                 if (waveVarD != null) {
                     if (waveVarD.scheduledTimeSeconds * 1000 < gameEngine.gameTimeMillis) {
                         waveVarD.spawn();
-                        this.r++;
+                        this.waveNumber++;
                     }
                 } else if (!gameEngine.hasWonGame && !gameEngine.replayEngine.j()) {
                     gameEngine.gameUI.startGameEndSequence();
@@ -1337,13 +1381,13 @@ public class MissionEngine extends Serializable {
         }
         if (i > this.lastSaveTime + 250) {
             this.lastSaveTime = i;
-            a(i);
+            updateTriggers(i);
         }
         if (i > this.lastAutosaveTime + 1000) {
             this.lastAutosaveTime = i;
-            if (h()) {
-                h();
-                h();
+            if (captureNeutralUnits()) {
+                captureNeutralUnits();
+                captureNeutralUnits();
             }
             boolean z = false;
             if (gameEngine.playerTeam != null) {
@@ -1359,7 +1403,7 @@ public class MissionEngine extends Serializable {
                 if (this.waveSpawnMode == WaveSpawnMode.none) {
                     z2 = false;
                 } else if (this.waveSpawnMode == WaveSpawnMode.requiredObjectives) {
-                    Iterator it = this.g.iterator();
+                    Iterator it = this.objectiveTriggers.iterator();
                     while (it.hasNext()) {
                         if (!((TriggerWrapper) it.next()).b()) {
                             z2 = false;
@@ -1378,7 +1422,7 @@ public class MissionEngine extends Serializable {
                         }
                     }
                 }
-                if (this.f == WaveSpawnMode.none || this.f == WaveSpawnMode.requiredObjectives) {
+                if (this.defaultWaveSpawnMode == WaveSpawnMode.none || this.defaultWaveSpawnMode == WaveSpawnMode.requiredObjectives) {
                     z3 = false;
                 } else if (gameEngine.playerTeam != null) {
                     Iterator it3 = BaseUnit.bE.iterator();
@@ -1387,7 +1431,7 @@ public class MissionEngine extends Serializable {
                             break;
                         }
                         BaseUnit baseUnit2 = (BaseUnit) it3.next();
-                        if (gameEngine.playerTeam.d(baseUnit2.team) && a(this.f, baseUnit2)) {
+                        if (gameEngine.playerTeam.d(baseUnit2.team) && a(this.defaultWaveSpawnMode, baseUnit2)) {
                             z3 = false;
                             break;
                         }
@@ -1449,18 +1493,18 @@ public class MissionEngine extends Serializable {
         return false;
     }
 
-    public void h(String str) {
+    public void logMapScript(String str) {
         GameEngine.log("Map Script: " + str);
     }
 
-    public void a(MapTrigger mapTrigger) {
-        if (g()) {
-            h("Activiated trigger:" + mapTrigger.name + " (id:" + mapTrigger.rawId + ")");
+    public void logTriggerActivation(MapTrigger mapTrigger) {
+        if (isDebugTriggers()) {
+            logMapScript("Activiated trigger:" + mapTrigger.name + " (id:" + mapTrigger.rawId + ")");
         }
     }
 
-    public boolean g() {
-        return a && GameEngine.getInstance().isDebugTempMode;
+    public boolean isDebugTriggers() {
+        return debugTriggersEnabled && GameEngine.getInstance().isDebugTempMode;
     }
 
     private MapObject createMapPortalEditorObject(GameEngine gameEngine, MapObjectLayer layer, int portalIndex, float centerX, float centerY, boolean circle, float width, float height, String targetMapId, String targetPortalId) throws MapLoadException {
@@ -1491,13 +1535,13 @@ public class MissionEngine extends Serializable {
         }
     }
 
-    public static void i(String str) {
+    public static void reportScriptDesync(String str) {
         NetworkEngine.reportDesync("Map ScriptError: " + str);
     }
 
     /** 每 tick 推进所有触发器：重置、检测、重复激活和执行。 */
-    public void a(int i) {
-        for (MapTrigger mapTrigger : this.J) {
+    public void updateTriggers(int i) {
+        for (MapTrigger mapTrigger : this.triggers) {
             if (mapTrigger.isActive && mapTrigger.resetActivationAfter != -1
                     && i >= mapTrigger.activationTime + mapTrigger.resetActivationAfter) {
                 mapTrigger.isActive = false;
@@ -1529,7 +1573,7 @@ public class MissionEngine extends Serializable {
     }
 
 
-    public boolean h() {
+    public boolean captureNeutralUnits() {
         boolean var1 = false;
         GameEngine var2 = GameEngine.getInstance();
         BaseUnit[] var3 = BaseUnit.bE.a();

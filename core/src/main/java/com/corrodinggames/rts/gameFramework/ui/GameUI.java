@@ -1202,8 +1202,8 @@ public final class GameUI extends Serializable {
                 showMediumPriorityMessage("AI debug view: " + AIController.unitCountsUpdated);
             }
             if (gameEngine.isGameStarted && gameEngine.isDebugTempMode && inputController.ad.a()) {
-                MissionEngine.a = !MissionEngine.a;
-                showMediumPriorityMessage("Map debug: " + MissionEngine.a);
+                MissionEngine.debugTriggersEnabled = !MissionEngine.debugTriggersEnabled;
+                showMediumPriorityMessage("Map debug: " + MissionEngine.debugTriggersEnabled);
             }
             if (gameEngine.isSinglePlayerGame() || gameEngine.replayEngine.j()) {
                 if (gameEngine.isGameStarted) {

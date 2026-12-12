@@ -2039,7 +2039,7 @@ public class GameLogic extends GameEngine {
 
             this.cloudRenderer.draw(float2);
             if (this.missionEngine != null) {
-                this.missionEngine.a(float2);
+                this.missionEngine.updateNoop(float2);
             }
 
             this.handleFloat(float2);

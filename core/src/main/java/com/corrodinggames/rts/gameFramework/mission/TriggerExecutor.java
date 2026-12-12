@@ -28,7 +28,7 @@ public class TriggerExecutor {
     public static void a(MissionEngine missionEngine, MapTrigger trigger) throws MapLoadException {
         GameEngine engine = GameEngine.getInstance();
         boolean firstActivation = !trigger.isActive;
-        missionEngine.a(trigger);
+        missionEngine.logTriggerActivation(trigger);
         trigger.everActivated = true;
         trigger.isActive = true;
         trigger.activationTime = engine.gameTimeMillis;
@@ -196,18 +196,18 @@ public class TriggerExecutor {
             MapTrigger trigger, boolean firstActivation) {
         String targetId = trigger.getDescription("target");
         if (targetId == null) {
-            MissionEngine.i("Move trigger has no target id:" + trigger.name);
+            MissionEngine.reportScriptDesync("Move trigger has no target id:" + trigger.name);
             return;
         }
-        PointF target = missionEngine.f(targetId);
+        PointF target = missionEngine.findPoint(targetId);
         if (target == null) {
-            MissionEngine.i("Move trigger: Cannot find target for:"
+            MissionEngine.reportScriptDesync("Move trigger: Cannot find target for:"
                     + trigger.name + " target:" + targetId);
             return;
         }
         PlayerTeam team = trigger.getTeam();
         if (team == null) {
-            MissionEngine.i("Team not set map trigger:" + trigger.name);
+            MissionEngine.reportScriptDesync("Team not set map trigger:" + trigger.name);
             return;
         }
 
@@ -222,7 +222,7 @@ public class TriggerExecutor {
         }
         command.setMoveTarget(target.x, target.y);
         if (firstActivation) {
-            missionEngine.b("firstActivation: move at:" + engine.gameTimeMillis
+            missionEngine.logTrigger("firstActivation: move at:" + engine.gameTimeMillis
                     + " for teamId:" + team.teamId + " to targetId:" + targetId
                     + " (#units:" + unitCount + ")");
         }

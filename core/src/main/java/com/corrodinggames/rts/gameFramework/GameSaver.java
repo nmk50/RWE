@@ -514,7 +514,7 @@ public class GameSaver {
                             if (gameEngine.missionEngine == null) {
                                 GameEngine.log("gameSaver", "making new mission engine on load, this shouldn't happen");
                                 gameEngine.missionEngine = new MissionEngine();
-                                gameEngine.missionEngine.a(false);
+                                gameEngine.missionEngine.loadMap(false);
                             }
                             gameEngine.missionEngine.a(gameInputStream);
                         }

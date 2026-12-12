@@ -183,21 +183,21 @@ public class MissionWave {
     /** 在任务引擎的当前生成点生成整波单位，并处理生成锁。 */
     public void spawn() {
         GameEngine.log("Activating wave");
-        if (!this.missionEngine.R) {
-            this.missionEngine.e();
+        if (!this.missionEngine.waveSpawnPointInitialized) {
+            this.missionEngine.refreshWaveSpawnPoint();
         }
-        PointF spawnPoint = this.missionEngine.P;
+        PointF spawnPoint = this.missionEngine.waveSpawnPoint;
         for (WaveUnitGroup group : this.waveGroups) {
             group.a(spawnPoint.x, spawnPoint.y);
         }
-        if (!this.missionEngine.Q) {
-            this.missionEngine.e();
+        if (!this.missionEngine.waveSpawnPointReady) {
+            this.missionEngine.refreshWaveSpawnPoint();
         }
         if (this.lockSpawn) {
-            this.missionEngine.Q = true;
+            this.missionEngine.waveSpawnPointReady = true;
         }
         if (this.unlockSpawn) {
-            this.missionEngine.Q = false;
+            this.missionEngine.waveSpawnPointReady = false;
         }
     }
 }

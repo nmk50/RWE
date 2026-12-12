@@ -70,3 +70,6 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/mission/MissionWave.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/TriggerFactory.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/TriggerExecutor.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/MapTrigger.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/MissionEngine.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/MissionMode.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/WaveSpawnMode.java

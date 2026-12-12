@@ -39,12 +39,12 @@ public class TriggerFactory {
 
             String typeName = mapObject.type;
             if (typeName == null) {
-                MissionEngine.c("Error: no type field set for: " + rawId);
+                MissionEngine.reportScriptError("Error: no type field set for: " + rawId);
                 return null;
             }
             TriggerType triggerType = TriggerType.fromConfigName(typeName);
             if (triggerType == null) {
-                MissionEngine.c("Error: Unknown type:" + typeName + " found on " + rawId);
+                MissionEngine.reportScriptError("Error: Unknown type:" + typeName + " found on " + rawId);
                 return null;
             }
 
@@ -54,7 +54,7 @@ public class TriggerFactory {
             trigger.rawId = rawId;
 
             int duplicateCount = 0;
-            for (Object existing : missionEngine.J) {
+            for (Object existing : missionEngine.triggers) {
                 if (((MapTrigger) existing).rawId.equalsIgnoreCase(trigger.rawId)) {
                     duplicateCount++;
                 }
@@ -119,7 +119,7 @@ public class TriggerFactory {
                         trigger.reportError("No team set");
                     }
                 } catch (ConfigParseException e) {
-                    MissionEngine.c(e.getMessage());
+                    MissionEngine.reportScriptError(e.getMessage());
                     return null;
                 }
             }

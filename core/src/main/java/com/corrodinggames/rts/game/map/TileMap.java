@@ -1210,7 +1210,7 @@ public final class TileMap {
                 GameEngine.logColored("Map type: " + str);
             }
             gameEngine.missionEngine = new MissionEngine();
-            gameEngine.missionEngine.a(z);
+            gameEngine.missionEngine.loadMap(z);
             if (description != null && !VariableScope.nullOrMissingString.equals(description)) {
                 if (!description.equalsIgnoreCase("none")) {
                     z2 = true;
@@ -1421,7 +1421,7 @@ public final class TileMap {
             }
             boolean z2 = true;
             boolean z3 = playerTeam.isTeamVictory;
-            if (!gameEngine.isInNetworkOrReplay() && (missionEngine = gameEngine.missionEngine) != null && !missionEngine.a() && !missionEngine.b()) {
+            if (!gameEngine.isInNetworkOrReplay() && (missionEngine = gameEngine.missionEngine) != null && !missionEngine.isSkirmishMode() && !missionEngine.isShareFogWithAllies()) {
                 z2 = false;
             }
             if (!z2) {
