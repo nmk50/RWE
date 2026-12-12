@@ -55,7 +55,7 @@ public class InGameMenuController {
             if (gameEngine.isNetworkConnected()) {
                 menu.add(0, 13, 0, Locale.get("menus.ingame.chat"));
                 menu.add(0, 14, 0, Locale.get("menus.ingame.players"));
-                if (gameEngine.networkEngine.isServer && DisabledSteamEngine.a().e()) {
+                if (gameEngine.networkEngine.isServer && DisabledSteamEngine.getInstance().isEnabled()) {
                     menu.add(0, 17, 0, Locale.get("menus.ingame.steam_reinvite"));
                 }
                 boolean defeated = gameEngine.playerTeam != null && gameEngine.playerTeam.isTeamWipedOut;
@@ -164,7 +164,7 @@ public class InGameMenuController {
                 return;
             case 17:
                 closeInGameMenu(gameEngine);
-                DisabledSteamEngine.a().g();
+                DisabledSteamEngine.getInstance().showInviteDialog();
                 return;
             case 19:
                 closeInGameMenu(gameEngine);

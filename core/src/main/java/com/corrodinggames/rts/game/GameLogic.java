@@ -1402,7 +1402,7 @@ public class GameLogic extends GameEngine {
                 this.soundEngine.clearPlayingSounds(float1);
                 this.musicManager.update(float1);
                 this.inputController.b();
-                DisabledSteamEngine.a().a(float1);
+                DisabledSteamEngine.getInstance().onFrame(float1);
                 this.performanceProfiler.b(ProfilerSection.update);
                 this.performanceProfiler.a(ProfilerSection.draw);
                 if (!this.shouldSkipNextDraw) {

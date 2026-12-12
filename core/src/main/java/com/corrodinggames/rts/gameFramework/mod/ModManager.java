@@ -443,9 +443,9 @@ public class ModManager {
             for (ModInfo modInfo : this.mods) {
                 modInfo.found = modInfo.isCoreMod;
             }
-            DisabledSteamEngine disabledSteamEngineA = DisabledSteamEngine.a();
+            DisabledSteamEngine disabledSteamEngineA = DisabledSteamEngine.getInstance();
             if (disabledSteamEngineA != null) {
-                disabledSteamEngineA.l();
+                disabledSteamEngineA.loadWorkshopMods();
             } else {
                 GameEngine.log("getAllModList: SteamEngine==null");
             }

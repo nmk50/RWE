@@ -39,7 +39,7 @@ class ErrorReportSender implements Runnable {
                     String str = VariableScope.nullOrMissingString + Build.VERSION.SDK_INT;
                     if (GameEngine.isPC()) {
                         str = "s:0;";
-                        if (DisabledSteamEngine.a().e()) {
+                        if (DisabledSteamEngine.getInstance().isEnabled()) {
                             str = "s:1;";
                         }
                     }
