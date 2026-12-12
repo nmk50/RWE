@@ -2672,7 +2672,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
         arrayList3.sort((unitType, unitType2) -> {
             BaseUnit baseUnitCanAttack = BaseUnit.getPrototypeForUnitType(unitType);
             BaseUnit baseUnitCanAttack2 = BaseUnit.getPrototypeForUnitType(unitType2);
-            int iCompareTo = Boolean.valueOf(baseUnitCanAttack.bP()).compareTo(Boolean.valueOf(baseUnitCanAttack2.bP()));
+            int iCompareTo = Boolean.valueOf(baseUnitCanAttack.isBugUnit()).compareTo(Boolean.valueOf(baseUnitCanAttack2.isBugUnit()));
             if (iCompareTo != 0) {
                 return iCompareTo;
             }
@@ -2680,7 +2680,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
             if (iCompareTo2 != 0) {
                 return iCompareTo2;
             }
-            int iCompareTo3 = Boolean.valueOf(baseUnitCanAttack.bO()).compareTo(Boolean.valueOf(baseUnitCanAttack2.bO()));
+            int iCompareTo3 = Boolean.valueOf(baseUnitCanAttack.isBioUnit()).compareTo(Boolean.valueOf(baseUnitCanAttack2.isBioUnit()));
             if (iCompareTo3 != 0) {
                 return iCompareTo3;
             }

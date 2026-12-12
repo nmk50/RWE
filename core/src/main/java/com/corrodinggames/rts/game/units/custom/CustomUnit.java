@@ -989,7 +989,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         } else if (customUnitDataFieldArr != null) {
             UnitStats.a(this, unitStats, customUnitDataFieldArr);
         }
-        bS();
+        resetToLevelOne();
         if (!z2) {
             j(true);
         }
@@ -2787,12 +2787,14 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean bO() {
+    /* JADX INFO: renamed from: bO */
+    public boolean isBioUnit() {
         return this.unitConfig.isBio;
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean bP() {
+    /* JADX INFO: renamed from: bP */
+    public boolean isBugUnit() {
         return this.unitConfig.isBug;
     }
 

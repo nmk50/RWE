@@ -548,7 +548,7 @@ public abstract class BaseUnit extends SizedObject {
         this.unitCustomEffects = new StoredResources();
         this.unitCustomComponents = new AnimationTrackingManager();
         this.unitCustomData = null;
-        bS();
+        resetToLevelOne();
         if (!z) {
             this.isHighlighted = true;
             bE.add(this);
@@ -1083,22 +1083,26 @@ public abstract class BaseUnit extends SizedObject {
         return 0;
     }
 
-    public boolean bO() {
+    /* JADX INFO: renamed from: bO */
+    public boolean isBioUnit() {
         return false;
     }
 
-    public boolean bP() {
+    /* JADX INFO: renamed from: bP */
+    public boolean isBugUnit() {
         return false;
     }
 
-    public float bQ() {
+    /* JADX INFO: renamed from: bQ */
+    public float getPushResistance() {
         return -1.0f;
     }
 
     /**
      * 重算碰撞分组：1=普通地面，2/3=特殊移动层，-1=不参与碰撞（在运输中或已失效）。
      */
-    final void bR() {
+    /* JADX INFO: renamed from: bR */
+    final void recomputeCollisionGroup() {
         int group = 1;
         if (i()) {
             group = 3;
@@ -1117,7 +1121,8 @@ public abstract class BaseUnit extends SizedObject {
         this.currentHealth = health;
     }
 
-    public void bS() {
+    /* JADX INFO: renamed from: bS */
+    public void resetToLevelOne() {
         setUnitLevel(1);
     }
 
@@ -2600,11 +2605,11 @@ public abstract class BaseUnit extends SizedObject {
     }
 
     public boolean dl() {
-        return bO();
+        return isBioUnit();
     }
 
     public boolean dm() {
-        return bO();
+        return isBioUnit();
     }
 
     public final AttachmentSlotDefinition dn() {

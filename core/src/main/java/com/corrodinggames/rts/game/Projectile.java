@@ -382,7 +382,7 @@ public class Projectile extends PositionedObject {
             }
             // 阶段 5：击退（按目标抗推力换算）。
             if (projectile != null && !targetUnit.isDead) {
-                float pushResistance = targetUnit.bQ();
+                float pushResistance = targetUnit.getPushResistance();
                 if (pushResistance != -1.0f) {
                     float pushAngle = Utility.getAngleBetweenPoints(projectile.posX, projectile.posY, targetUnit.posX, targetUnit.posY);
                     float pushSpeed = 100.0f / pushResistance;

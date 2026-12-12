@@ -92,12 +92,14 @@ public class Ladybug extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean bP() {
+    /* JADX INFO: renamed from: bP */
+    public boolean isBugUnit() {
         return true;
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean bO() {
+    /* JADX INFO: renamed from: bO */
+    public boolean isBioUnit() {
         return true;
     }
 

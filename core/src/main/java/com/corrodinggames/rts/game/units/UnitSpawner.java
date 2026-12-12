@@ -211,7 +211,7 @@ public class UnitSpawner extends LandUnit implements UnitPathPoints {
                 if (baseUnitA.u()) {
                     baseUnitA.remove();
                 }
-                if (baseUnitA.bO()) {
+                if (baseUnitA.isBioUnit()) {
                     baseUnitA.remove();
                 }
             } catch (MapLoadException e2) {

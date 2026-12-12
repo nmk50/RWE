@@ -528,7 +528,7 @@ public abstract class OrderableUnit extends UnitBase {
         BaseUnit[] baseUnitArrA = BaseUnit.bE.a();
         int size = BaseUnit.bE.size();
         for (int i2 = 0; i2 < size; i2++) {
-            baseUnitArrA[i2].bR();
+            baseUnitArrA[i2].recomputeCollisionGroup();
         }
         for (int i3 = 0; i3 < size; i3++) {
             if (baseUnitArrA[i3] instanceof OrderableUnit) {
@@ -5236,7 +5236,7 @@ public abstract class OrderableUnit extends UnitBase {
                 smokePuff.alpha = 0.9f;
             }
             if (z) {
-                if (!bO()) {
+                if (!isBioUnit()) {
                     bo();
                 }
                 if (unitSize != UnitSize.buildingNoShockwaveOrSmoke && !isOverLiquid()) {
