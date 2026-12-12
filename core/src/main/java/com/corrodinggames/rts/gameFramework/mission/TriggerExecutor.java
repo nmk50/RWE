@@ -29,29 +29,29 @@ public class TriggerExecutor {
         GameEngine engine = GameEngine.getInstance();
         boolean firstActivation = !trigger.isActive;
         missionEngine.a(trigger);
-        trigger.i = true;
+        trigger.everActivated = true;
         trigger.isActive = true;
         trigger.activationTime = engine.gameTimeMillis;
 
         boolean handled = false;
-        if (trigger.A != null) {
+        if (trigger.globalMessage != null) {
             showGlobalMessage(engine, trigger);
             handled = true;
         }
-        String debugMessage = trigger.b("debugMessage");
+        String debugMessage = trigger.getDescription("debugMessage");
         if (debugMessage != null) {
-            trigger.h("Debug: " + debugMessage);
+            trigger.debugLog("Debug: " + debugMessage);
             if (engine.isGameStarted && engine.isDebugTempMode) {
                 NetworkEngine.a((String) null, "Debug: " + debugMessage);
             }
             handled = true;
         }
-        if (trigger.a("showOnMap", false)) {
-            engine.minimap.addEffect(trigger.b(), trigger.c(), MinimapEffectType.message);
+        if (trigger.getBoolean("showOnMap", false)) {
+            engine.minimap.addEffect(trigger.getPositionX(), trigger.getPositionY(), MinimapEffectType.message);
             handled = true;
         }
-        if (trigger.f.size > 0) {
-            for (TriggerCondition condition : trigger.f) {
+        if (trigger.conditions.size > 0) {
+            for (TriggerCondition condition : trigger.conditions) {
                 if (condition.c(trigger)) {
                     handled = true;
                 }
@@ -60,7 +60,7 @@ public class TriggerExecutor {
 
         if (trigger.triggerType == TriggerType.objective) {
             if (firstActivation) {
-                trigger.h("objective met");
+                trigger.debugLog("objective met");
             }
             handled = true;
         }
@@ -72,7 +72,7 @@ public class TriggerExecutor {
         }
         if (trigger.triggerType == TriggerType.moveCamera) {
             handled = true;
-            engine.centerViewpoint((float) trigger.b(), (float) trigger.c());
+            engine.centerViewpoint((float) trigger.getPositionX(), (float) trigger.getPositionY());
         }
         if (trigger.triggerType == TriggerType.event_unitAdd) {
             spawnUnits(trigger);
@@ -97,29 +97,29 @@ public class TriggerExecutor {
         }
 
         if (!handled) {
-            trigger.h("Trigger activated with no effect");
+            trigger.debugLog("Trigger activated with no effect");
         }
     }
 
     /** 全局消息：支持 slow / 数字延迟和自定义文字颜色。 */
     private static void showGlobalMessage(GameEngine engine, MapTrigger trigger)
             throws MapLoadException {
-        Message message = engine.gameUI.messageManager.addMessage(null, trigger.A.resolveText());
+        Message message = engine.gameUI.messageManager.addMessage(null, trigger.globalMessage.resolveText());
         if (message == null) {
             return;
         }
-        String delayMode = trigger.b("globalMessage_delayPerChar");
+        String delayMode = trigger.getDescription("globalMessage_delayPerChar");
         if (delayMode != null) {
             if (delayMode.equals("slow")) {
                 message.delayPerCharMs = 18;
             } else {
-                int delayMs = trigger.b("globalMessage_delayPerChar", -1);
+                int delayMs = trigger.getTimeMillis("globalMessage_delayPerChar", -1);
                 if (delayMs != -1) {
                     message.delayPerCharMs = delayMs;
                 }
             }
         }
-        int textColor = trigger.c("globalMessage_textColor", -1);
+        int textColor = trigger.getColor("globalMessage_textColor", -1);
         if (textColor != -1) {
             message.textColor = textColor;
         }
@@ -127,32 +127,32 @@ public class TriggerExecutor {
 
     /** 在触发器自己的地图位置生成单位。 */
     private static void spawnUnits(MapTrigger trigger) {
-        float x = trigger.b();
-        float y = trigger.c();
-        PlayerTeam team = trigger.a();
+        float x = trigger.getPositionX();
+        float y = trigger.getPositionY();
+        PlayerTeam team = trigger.getTeam();
         if (team == null) {
-            trigger.g("No team set, cannot spawn");
+            trigger.reportError("No team set, cannot spawn");
             return;
         }
-        if (trigger.v == null) {
-            trigger.g("No valid unit list to spawn");
+        if (trigger.unitSpawner == null) {
+            trigger.reportError("No valid unit list to spawn");
             return;
         }
-        trigger.v.a(x, y, 0.0f, 0.0f, team, false, null, null, false);
+        trigger.unitSpawner.a(x, y, 0.0f, 0.0f, team, false, null, null, false);
     }
 
     /** 设置或增加队伍资金；没有队伍时记录错误并停止。 */
     private static void changeCredits(MapTrigger trigger) throws MapLoadException {
-        PlayerTeam team = trigger.a();
+        PlayerTeam team = trigger.getTeam();
         if (team == null) {
-            trigger.g("Team not set for changeCredits");
+            trigger.reportError("Team not set for changeCredits");
             return;
         }
-        Integer setAmount = trigger.d("set");
+        Integer setAmount = trigger.getInteger("set");
         if (setAmount != null) {
             team.credits = setAmount;
         }
-        Integer addAmount = trigger.d("add");
+        Integer addAmount = trigger.getInteger("add");
         if (addAmount != null) {
             team.d((float) addAmount);
         }
@@ -160,16 +160,16 @@ public class TriggerExecutor {
 
     /** 增加或删除队伍标签。 */
     private static void changeTeamTags(MapTrigger trigger) {
-        PlayerTeam team = trigger.a();
+        PlayerTeam team = trigger.getTeam();
         if (team == null) {
-            trigger.g("Team not set for event_teamTags");
+            trigger.reportError("Team not set for event_teamTags");
             return;
         }
-        String addTags = trigger.a("addTeamTags", (String) null);
+        String addTags = trigger.getPropertyOrDefault("addTeamTags", (String) null);
         if (addTags != null) {
             team.b(AnimationTag.a(addTags));
         }
-        String removeTags = trigger.a("removeTeamTags", (String) null);
+        String removeTags = trigger.getPropertyOrDefault("removeTeamTags", (String) null);
         if (removeTags != null) {
             team.c(AnimationTag.a(removeTags));
         }
@@ -179,7 +179,7 @@ public class TriggerExecutor {
     private static void removeUnits(GameEngine engine, MapTrigger trigger) {
         FastArrayList<BaseUnit> toRemove = new FastArrayList();
         for (BaseUnit unit : BaseUnit.bE) {
-            if (unit instanceof OrderableUnit && trigger.a(unit) && trigger.b(unit)) {
+            if (unit instanceof OrderableUnit && trigger.containsUnit(unit) && trigger.canAffectUnit(unit)) {
                 toRemove.add(unit);
             }
         }
@@ -194,7 +194,7 @@ public class TriggerExecutor {
     /** 让队伍所有匹配单位移动到地图目标点，并可选地卸下运输单位。 */
     private static void moveUnits(GameEngine engine, MissionEngine missionEngine,
             MapTrigger trigger, boolean firstActivation) {
-        String targetId = trigger.b("target");
+        String targetId = trigger.getDescription("target");
         if (targetId == null) {
             MissionEngine.i("Move trigger has no target id:" + trigger.name);
             return;
@@ -205,7 +205,7 @@ public class TriggerExecutor {
                     + trigger.name + " target:" + targetId);
             return;
         }
-        PlayerTeam team = trigger.a();
+        PlayerTeam team = trigger.getTeam();
         if (team == null) {
             MissionEngine.i("Team not set map trigger:" + trigger.name);
             return;
@@ -215,7 +215,7 @@ public class TriggerExecutor {
         Command command = engine.commandController.createCommandForTeam(team);
         for (BaseUnit unit : BaseUnit.bE) {
             if (unit.team == team && unit instanceof OrderableUnit
-                    && trigger.a(unit) && trigger.b(unit)) {
+                    && trigger.containsUnit(unit) && trigger.canAffectUnit(unit)) {
                 command.addUnitToCommand((OrderableUnit) unit);
                 unitCount++;
             }
@@ -226,10 +226,10 @@ public class TriggerExecutor {
                     + " for teamId:" + team.teamId + " to targetId:" + targetId
                     + " (#units:" + unitCount + ")");
         }
-        if (trigger.b("unload") != null) {
+        if (trigger.getDescription("unload") != null) {
             for (BaseUnit unit : BaseUnit.bE) {
                 if (unit.team == team && unit instanceof OrderableUnit
-                        && trigger.a(unit) && trigger.b(unit)
+                        && trigger.containsUnit(unit) && trigger.canAffectUnit(unit)
                         && unit.canTransportUnits()) {
                     OrderableUnit transport = (OrderableUnit) unit;
                     Command unloadCommand = engine.commandController.createCommandForTeam(team);

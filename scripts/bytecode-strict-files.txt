@@ -7,3 +7,4 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/utility/TransactionalLis
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/GameObjectArrayList.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/GameObjectArrayListIterator.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/logicBooleans/LogicString.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/MapTrigger.java

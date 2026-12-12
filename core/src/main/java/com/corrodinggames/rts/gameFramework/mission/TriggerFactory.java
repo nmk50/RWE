@@ -65,29 +65,29 @@ public class TriggerFactory {
             }
             trigger.name = mapObject.name;
 
-            Integer teamId = trigger.d("team");
+            Integer teamId = trigger.getInteger("team");
             if (teamId != null) {
                 trigger.team = PlayerTeam.k(teamId.intValue());
                 if (trigger.team == null) {
-                    trigger.g("Cannot find team:" + teamId);
+                    trigger.reportError("Cannot find team:" + teamId);
                     return null;
                 }
             }
 
-            trigger.r = trigger.b("delay", trigger.r);
-            trigger.repeatDelay = trigger.b("repeatDelay", trigger.repeatDelay);
-            trigger.o = trigger.a("repeatCount", trigger.o);
-            trigger.q = trigger.b("resetActivationAfter", trigger.q);
-            trigger.allToActivate = trigger.a("allToActivate", false);
-            trigger.d.requireAll = trigger.allToActivate;
-            trigger.s = trigger.b("warmup", trigger.s);
-            trigger.A = trigger.a("globalMessage", (LocaleString) null);
-            trigger.textOffsetX = trigger.a("textOffsetX", 0.0f);
-            trigger.textOffsetY = trigger.a("textOffsetY", 0.0f);
+            trigger.delay = trigger.getTimeMillis("delay", trigger.delay);
+            trigger.repeatDelay = trigger.getTimeMillis("repeatDelay", trigger.repeatDelay);
+            trigger.repeatCount = trigger.getInt("repeatCount", trigger.repeatCount);
+            trigger.resetActivationAfter = trigger.getTimeMillis("resetActivationAfter", trigger.resetActivationAfter);
+            trigger.allToActivate = trigger.getBoolean("allToActivate", false);
+            trigger.activatorGroup.requireAll = trigger.allToActivate;
+            trigger.warmup = trigger.getTimeMillis("warmup", trigger.warmup);
+            trigger.globalMessage = trigger.getLocaleString("globalMessage", (LocaleString) null);
+            trigger.textOffsetX = trigger.getFloat("textOffsetX", 0.0f);
+            trigger.textOffsetY = trigger.getFloat("textOffsetY", 0.0f);
 
             if (trigger.triggerType == TriggerType.mapText
                     || trigger.triggerType == TriggerType.objective) {
-                trigger.text = trigger.a("text", (LocaleString) null);
+                trigger.text = trigger.getLocaleString("text", (LocaleString) null);
             }
 
             if (trigger.triggerType == TriggerType.mapText) {
@@ -96,27 +96,27 @@ public class TriggerFactory {
                 paint.a(true);
                 paint.a(Paint.Align.CENTER);
                 paint.a(Typeface.a(Typeface.c, 1));
-                paint.b(trigger.c("textColor", -1));
-                gameEngine.setScaledTextSize(paint, trigger.a("textSize", 20));
-                trigger.B = paint;
+                paint.b(trigger.getColor("textColor", -1));
+                gameEngine.setScaledTextSize(paint, trigger.getInt("textSize", 20));
+                trigger.textPaint = paint;
                 if (paint.f() == 0) {
-                    trigger.g("Text has an alpha of 0");
+                    trigger.reportError("Text has an alpha of 0");
                 }
-                String style = trigger.b("style");
+                String style = trigger.getDescription("style");
                 if (style != null && !style.equals(VariableScope.nullOrMissingString)) {
                     if (style.equalsIgnoreCase("arrow")) {
-                        trigger.C = true;
+                        trigger.drawArrow = true;
                     } else {
-                        trigger.g("Unknown style: " + style);
+                        trigger.reportError("Unknown style: " + style);
                     }
                 }
             }
 
             if (trigger.triggerType == TriggerType.event_unitAdd) {
                 try {
-                    trigger.v = UnitSpawner.a(trigger.b("spawnUnits"), "<unitAdd>", "spawnUnits");
-                    if (trigger.a() == null) {
-                        trigger.g("No team set");
+                    trigger.unitSpawner = UnitSpawner.a(trigger.getDescription("spawnUnits"), "<unitAdd>", "spawnUnits");
+                    if (trigger.getTeam() == null) {
+                        trigger.reportError("No team set");
                     }
                 } catch (ConfigParseException e) {
                     MissionEngine.c(e.getMessage());
@@ -124,36 +124,36 @@ public class TriggerFactory {
                 }
             }
             if (trigger.triggerType == TriggerType.event_teamTags) {
-                trigger.a("addTeamTags");
-                trigger.a("removeTeamTags");
+                trigger.markPropertyRead("addTeamTags");
+                trigger.markPropertyRead("removeTeamTags");
             }
             if (trigger.triggerType == TriggerType.event_changeCredits) {
-                trigger.a("add");
-                trigger.a("set");
+                trigger.markPropertyRead("add");
+                trigger.markPropertyRead("set");
             }
             if (trigger.triggerType == TriggerType.trigger_unitDetect) {
-                trigger.a(UnitCountCondition.d(trigger));
+                trigger.addCondition(UnitCountCondition.d(trigger));
             }
             if (trigger.triggerType == TriggerType.trigger_teamTagDetect) {
-                trigger.a(TeamTagDetectCondition.d(trigger));
+                trigger.addCondition(TeamTagDetectCondition.d(trigger));
             }
 
             // 这些键由具体执行器读取；先标记为已消费，避免“未使用配置”警告。
-            trigger.a("comment");
-            trigger.a("team");
-            trigger.a("globalMessage");
-            trigger.a("globalMessage_delayPerChar");
-            trigger.a("globalMessage_textColor");
-            trigger.a("debugMessage");
-            trigger.a("showOnMap");
-            trigger.a("text");
-            trigger.a("target");
-            trigger.a("onlyIfEmpty");
+            trigger.markPropertyRead("comment");
+            trigger.markPropertyRead("team");
+            trigger.markPropertyRead("globalMessage");
+            trigger.markPropertyRead("globalMessage_delayPerChar");
+            trigger.markPropertyRead("globalMessage_textColor");
+            trigger.markPropertyRead("debugMessage");
+            trigger.markPropertyRead("showOnMap");
+            trigger.markPropertyRead("text");
+            trigger.markPropertyRead("target");
+            trigger.markPropertyRead("onlyIfEmpty");
             if (trigger.triggerType == TriggerType.event_move) {
-                trigger.a("unload");
+                trigger.markPropertyRead("unload");
             }
             if (trigger.triggerType == TriggerType.event_unitRemove) {
-                trigger.a("onlyIfEmpty");
+                trigger.markPropertyRead("onlyIfEmpty");
             }
             return trigger;
         } catch (RuntimeException e) {

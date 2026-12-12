@@ -91,7 +91,6 @@ com.corrodinggames.rts.gameFramework.effects.EffectManager	public com.corrodingg
 com.corrodinggames.rts.gameFramework.effects.EffectManager	public void loadContent();	structural	0.133	841	361
 com.corrodinggames.rts.gameFramework.effects.EffectManager	public void createDirectedExplosion(float, float, float, int, float, float, float);	near	0.940	50	50
 com.corrodinggames.rts.gameFramework.mission.TriggerExecutor	public static void a(com.corrodinggames.rts.gameFramework.mission.MissionEngine, com.corrodinggames.rts.gameFramework.mission.MapTrigger) throws com.corrodinggames.rts.game.map.MapLoadException;	structural	0.396	536	181
-com.corrodinggames.rts.gameFramework.mission.TriggerGroup	public boolean b();	near	0.969	31	33
 com.corrodinggames.rts.gameFramework.mission.WaveUnitGroup	public void a(float, float);	structural	0.802	128	89
 com.corrodinggames.rts.gameFramework.mission.conditions.TeamTagDetectCondition	public boolean b(com.corrodinggames.rts.gameFramework.mission.MapTrigger);	structural	0.778	11	7
 com.corrodinggames.rts.gameFramework.mission.conditions.UnitCountCondition	public boolean e(com.corrodinggames.rts.gameFramework.mission.MapTrigger);	structural	0.456	155	51

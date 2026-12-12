@@ -26,11 +26,11 @@ public class TeamTagDetectCondition extends TriggerCondition {
     /** 读取 {@code team} / {@code teamTag} 配置，缺项时抛出带原因的地图加载异常。 */
     public static TeamTagDetectCondition d(MapTrigger mapTrigger) throws MapLoadException {
         TeamTagDetectCondition condition = new TeamTagDetectCondition();
-        condition.team = mapTrigger.a();
+        condition.team = mapTrigger.getTeam();
         if (condition.team == null) {
             throw new MapLoadException("teamTagDetect requires a team set");
         }
-        String tagName = mapTrigger.b("teamTag");
+        String tagName = mapTrigger.getDescription("teamTag");
         if (tagName == null || tagName.equals(VariableScope.nullOrMissingString)) {
             throw new MapLoadException("teamTagDetect requires a teamTag set");
         }

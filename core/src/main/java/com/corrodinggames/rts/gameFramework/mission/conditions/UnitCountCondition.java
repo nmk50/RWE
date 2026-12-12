@@ -82,33 +82,33 @@ public class UnitCountCondition extends TriggerCondition {
     /** 读取条件配置；未配置 min/max 时默认至少 1 个单位。 */
     public static UnitCountCondition d(MapTrigger mapTrigger) throws MapLoadException {
         UnitCountCondition condition = new UnitCountCondition();
-        condition.maxCount = mapTrigger.d("maxUnits");
+        condition.maxCount = mapTrigger.getInteger("maxUnits");
         int defaultMin = condition.maxCount != null ? 0 : 1;
-        condition.minCount = mapTrigger.a("minUnits", defaultMin);
-        condition.teamFilter = mapTrigger.a();
+        condition.minCount = mapTrigger.getInt("minUnits", defaultMin);
+        condition.teamFilter = mapTrigger.getTeam();
 
         UnitType unitType = null;
-        String unitTypeName = mapTrigger.b("unitType");
+        String unitTypeName = mapTrigger.getDescription("unitType");
         if (unitTypeName != null) {
             unitType = UnitTypeEnum.getUnitTypeByName(unitTypeName);
             if (unitType == null) {
-                mapTrigger.g("Cound not find unitType:" + unitTypeName);
+                mapTrigger.reportError("Cound not find unitType:" + unitTypeName);
             }
         }
         condition.unitTypeFilter = unitType;
 
-        condition.onlyBuildings = mapTrigger.a("onlybuildings", "onlyBuildings", false);
-        condition.onlyMainBuildings = mapTrigger.a("onlyMainBuildings", false);
-        condition.onlyOnResourcePool = mapTrigger.a("onlyOnResourcePool", false);
-        condition.onlyIdle = mapTrigger.a("onlyidle", "onlyIdle", false);
-        condition.onlyTechLevel = mapTrigger.a("onlyTechLevel", -1);
-        condition.onlyBuilders = mapTrigger.a("onlyBuilders", false);
-        condition.onlyEmptyQueue = mapTrigger.a("onlyEmptyQueue", false);
-        condition.onlyAttack = mapTrigger.a("onlyAttack", false);
-        condition.onlyAttackAir = mapTrigger.a("onlyAttackAir", false);
-        condition.onlyIfEmpty = mapTrigger.a("onlyIfEmpty", false);
+        condition.onlyBuildings = mapTrigger.getBoolean("onlybuildings", "onlyBuildings", false);
+        condition.onlyMainBuildings = mapTrigger.getBoolean("onlyMainBuildings", false);
+        condition.onlyOnResourcePool = mapTrigger.getBoolean("onlyOnResourcePool", false);
+        condition.onlyIdle = mapTrigger.getBoolean("onlyidle", "onlyIdle", false);
+        condition.onlyTechLevel = mapTrigger.getInt("onlyTechLevel", -1);
+        condition.onlyBuilders = mapTrigger.getBoolean("onlyBuilders", false);
+        condition.onlyEmptyQueue = mapTrigger.getBoolean("onlyEmptyQueue", false);
+        condition.onlyAttack = mapTrigger.getBoolean("onlyAttack", false);
+        condition.onlyAttackAir = mapTrigger.getBoolean("onlyAttackAir", false);
+        condition.onlyIfEmpty = mapTrigger.getBoolean("onlyIfEmpty", false);
 
-        String tagName = mapTrigger.b("onlyWithTag");
+        String tagName = mapTrigger.getDescription("onlyWithTag");
         if (tagName != null && !tagName.equals(VariableScope.nullOrMissingString)) {
             try {
                 condition.requiredTag = AnimationTag.b(tagName);
@@ -116,7 +116,7 @@ public class UnitCountCondition extends TriggerCondition {
                 throw new MapLoadException(e.getMessage());
             }
         }
-        condition.includeIncomplete = mapTrigger.a("includeIncomplete", false);
+        condition.includeIncomplete = mapTrigger.getBoolean("includeIncomplete", false);
         return condition;
     }
 
@@ -155,7 +155,7 @@ public class UnitCountCondition extends TriggerCondition {
         if (unit.transportContainer != null) {
             return false;
         }
-        if (!mapTrigger.a(unit)) {
+        if (!mapTrigger.containsUnit(unit)) {
             return false;
         }
         return this.unitTypeFilter == null || unit.r() == this.unitTypeFilter;

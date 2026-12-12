@@ -15,289 +15,386 @@ import com.corrodinggames.rts.gameFramework.utility.FastArrayList;
 import io.github.rwx.render.canvas.ArgbColor;
 import io.github.rwx.render.canvas.Paint;
 
+/**
+ * 地图上的一个触发器（{@code [trigger_xxx]} 或 {@code [objective]} 等对象）。
+ *
+ * <p>一个触发器包含三类数据：
+ * <ul>
+ *   <li>基础配置：名称、id、类型、队伍、延迟、重复次数、文本和绘制样式；</li>
+ *   <li>条件：{@link TriggerCondition} 列表，以及“激活我 / 停用我”的触发器组合；</li>
+ *   <li>运行状态：是否已激活、激活时间、是否完成等，这些状态会写入存档。</li>
+ * </ul>
+ *
+ * <p>配置读取方法都通过 {@link MapObject} 的属性表完成，并把读取过的键标记为已使用，
+ * 这样地图加载结束时可以报告“未使用的键”。所有错误都带上触发器名称和 id，
+ * 并通过 {@link NetworkEngine#reportDesync(String)} 上报，方便定位坏地图。
+ */
 /* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.n.a */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/n/a.class */
 public class MapTrigger {
-    /* JADX INFO: renamed from: a */
+
+    /** 地图对象里的名称（未去空格）。 */
     public String name;
-    /* JADX INFO: renamed from: b */
+
+    /** 配置里的 id；未配置时用地图对象名称。用于 {@code activateIds} 等引用。 */
     public String rawId;
-    /* JADX INFO: renamed from: c */
+
+    /** 存档使用的唯一 id；重复的 rawId 会加 {@code _1}、{@code _2} 后缀。 */
     public String uniqueId;
-    /* JADX INFO: renamed from: g */
+
+    /** 触发器类型，决定执行器读哪些键。 */
     public TriggerType triggerType;
-    /* JADX INFO: renamed from: h */
+
+    /** true = 所有条件都成立才激活；false = 任一条件成立即激活。 */
     public boolean allToActivate;
-    public boolean i;
-    /* JADX INFO: renamed from: j */
+
+    /** 是否曾经激活过；激活后一直为 true。 */
+    public boolean everActivated;
+
+    /** 当前是否处于激活状态。 */
     public boolean isActive;
-    /* JADX INFO: renamed from: k */
+
+    /** 最近一次激活时的游戏时间（毫秒）。 */
     public int activationTime;
+
+    /** 原版存档字段，读写位置固定；含义未确认，保持原名。 */
     public int l;
-    /* JADX INFO: renamed from: m */
+
+    /** 是否已经完成（{@code delay} 到期后置为 true）。 */
     public boolean hasCompleted;
-    /* JADX INFO: renamed from: p */
+
+    /** 重复激活的间隔（毫秒）。 */
     public int repeatDelay;
-    /* JADX INFO: renamed from: t */
+
+    /** 对应的地图对象。 */
     public MapObject mapObject;
-    public UnitSpawner v;
-    /* JADX INFO: renamed from: w */
+
+    /** {@code event_unitAdd} 使用的单位生成配置。 */
+    public UnitSpawner unitSpawner;
+
+    /** 文本在地图坐标上的偏移。 */
     public float textOffsetX;
-    /* JADX INFO: renamed from: x */
+
+    /** 文本在地图坐标上的偏移。 */
     public float textOffsetY;
-    /* JADX INFO: renamed from: y */
+
+    /** 触发器所属队伍；null 表示不限制。 */
     public PlayerTeam team;
-    /* JADX INFO: renamed from: z */
+
+    /** 目标文本或地图文本。 */
     public LocaleString text;
-    public LocaleString A;
-    public Paint B;
-    public boolean C;
-    public TriggerGroup d = new TriggerGroup();
-    public TriggerGroup e = new TriggerGroup();
-    public FastArrayList<TriggerCondition> f = new FastArrayList();
-    public int n = -1;
-    public int o = Integer.MAX_VALUE;
-    public int q = -1;
-    public int r = -1;
-    public int s = -1;
-    public boolean u = false;
 
-    public void a(TriggerCondition triggerCondition) {
-        this.f.add(triggerCondition);
+    /** {@code globalMessage} 文本。 */
+    public LocaleString globalMessage;
+
+    /** 地图文本使用的画笔。 */
+    public Paint textPaint;
+
+    /** true = 在地图文本旁绘制箭头。 */
+    public boolean drawArrow;
+
+    /** 激活本触发器的触发器集合，来自 {@code whenActivatedIds} / {@code activatedBy}。 */
+    public TriggerGroup activatorGroup = new TriggerGroup();
+
+    /** 停用本触发器的触发器集合，来自 {@code deactivatedBy}。 */
+    public TriggerGroup deactivatorGroup = new TriggerGroup();
+
+    /** 自定义条件列表。 */
+    public FastArrayList<TriggerCondition> conditions = new FastArrayList();
+
+    /** 首次满足激活条件的时间；-1 表示当前不满足。 */
+    public int firstActiveTime = -1;
+
+    /** 最多可激活次数。 */
+    public int repeatCount = Integer.MAX_VALUE;
+
+    /** 激活后多少毫秒允许重置；-1 表示不重置。 */
+    public int resetActivationAfter = -1;
+
+    /** 延迟多少毫秒后才允许激活；-1 表示不延迟。 */
+    public int delay = -1;
+
+    /** 预热时间（毫秒）；-1 表示不预热。 */
+    public int warmup = -1;
+
+    /** true = 本 tick 已满足条件，等待执行器运行。 */
+    public boolean pendingActivation = false;
+
+    /** 加入一个自定义条件。 */
+    public void addCondition(TriggerCondition triggerCondition) {
+        this.conditions.add(triggerCondition);
     }
 
-    public void a(String str) {
-        this.mapObject.getDescription(str);
+    /** 读取一个键，把它标记为已使用。 */
+    public void markPropertyRead(String key) {
+        this.mapObject.getDescription(key);
     }
 
-    public String b(String str) {
-        return this.mapObject.getDescription(str);
+    /** 读取字符串配置；没有配置时返回 null。 */
+    public String getDescription(String key) {
+        return this.mapObject.getDescription(key);
     }
 
-    public String a(String str, String str2) {
-        return this.mapObject.getPropertyOrDefault(str, str2);
+    /** 读取字符串配置；没有配置时返回默认值。 */
+    public String getPropertyOrDefault(String key, String defaultValue) {
+        return this.mapObject.getPropertyOrDefault(key, defaultValue);
     }
 
-    public boolean c(String str) {
-        return this.mapObject.getDescription(str) != null;
+    /** 配置里是否有这个键。 */
+    public boolean hasDescription(String key) {
+        return this.mapObject.getDescription(key) != null;
     }
 
-    public int a(String str, int i) throws MapLoadException {
-        String strA = a(str, (String) null);
-        if (strA == null) {
-            return i;
+    /** 读取整数配置；没有配置或解析失败时分别返回默认值和抛出地图加载异常。 */
+    public int getInt(String key, int defaultValue) throws MapLoadException {
+        String value = getPropertyOrDefault(key, (String) null);
+        if (value == null) {
+            return defaultValue;
         }
         try {
-            return Integer.parseInt(strA);
+            return Integer.parseInt(value);
         } catch (NumberFormatException e) {
-            throw f(str + ": Unexpected integer value:'" + strA + "'");
+            throw error(key + ": Unexpected integer value:'" + value + "'");
         }
     }
 
-    public int b(String str, int i) throws MapLoadException {
-        double d;
-        String strB = b(str);
-        if (strB == null) {
-            return i;
+    /** 读取时间配置，支持 {@code ms} 和 {@code s} 后缀，返回毫秒。 */
+    public int getTimeMillis(String key, int defaultValue) throws MapLoadException {
+        double scale;
+        String value = getDescription(key);
+        if (value == null) {
+            return defaultValue;
         }
-        if (strB.endsWith("ms")) {
-            strB = strB.substring(0, strB.length() - 2);
-            d = 1.0d;
-        } else if (strB.endsWith("s")) {
-            strB = strB.substring(0, strB.length() - 1);
-            d = 1000.0d;
+        if (value.endsWith("ms")) {
+            value = value.substring(0, value.length() - 2);
+            scale = 1.0d;
+        } else if (value.endsWith("s")) {
+            value = value.substring(0, value.length() - 1);
+            scale = 1000.0d;
         } else {
-            d = 1.0d;
+            scale = 1.0d;
         }
         try {
-            return (int) (Double.parseDouble(strB) * d);
+            return (int) (Double.parseDouble(value) * scale);
         } catch (NumberFormatException e) {
             e.printStackTrace();
-            throw f(str + ": Unexpected time:'" + strB + "'");
+            throw error(key + ": Unexpected time:'" + value + "'");
         }
     }
 
-    public float a(String str, float f) throws MapLoadException {
-        String strA = a(str, (String) null);
-        if (strA == null) {
-            return f;
+    /** 读取浮点配置。 */
+    public float getFloat(String key, float defaultValue) throws MapLoadException {
+        String value = getPropertyOrDefault(key, (String) null);
+        if (value == null) {
+            return defaultValue;
         }
         try {
-            return Float.parseFloat(strA);
+            return Float.parseFloat(value);
         } catch (NumberFormatException e) {
-            throw f(str + ": Unexpected float value:'" + strA + "'");
+            throw error(key + ": Unexpected float value:'" + value + "'");
         }
     }
 
-    public Integer d(String str) throws MapLoadException {
-        String strA = a(str, (String) null);
-        if (strA == null) {
+    /** 读取整数配置；没有配置时返回 null。 */
+    public Integer getInteger(String key) throws MapLoadException {
+        String value = getPropertyOrDefault(key, (String) null);
+        if (value == null) {
             return null;
         }
         try {
-            return Integer.valueOf(Integer.parseInt(strA));
+            return Integer.valueOf(Integer.parseInt(value));
         } catch (NumberFormatException e) {
-            throw f(str + ": Unexpected integer value:'" + strA + "'");
+            throw error(key + ": Unexpected integer value:'" + value + "'");
         }
     }
 
-    public Boolean e(String str) throws MapLoadException {
-        String strA = a(str, (String) null);
-        if (strA == null) {
+    /** 读取布尔配置；没有配置时返回 null，非法值抛出地图加载异常。 */
+    public Boolean getBoolean(String key) throws MapLoadException {
+        String value = getPropertyOrDefault(key, (String) null);
+        if (value == null) {
             return null;
         }
-        if (strA.equalsIgnoreCase("true")) {
+        if (value.equalsIgnoreCase("true")) {
             return true;
         }
-        if (strA.equalsIgnoreCase("false")) {
+        if (value.equalsIgnoreCase("false")) {
             return false;
         }
-        throw f(str + ": Unexpected boolean value:'" + strA + "'");
+        throw error(key + ": Unexpected boolean value:'" + value + "'");
     }
 
-    public boolean a(String str, String str2, boolean z) throws MapLoadException {
-        Boolean boolE = e(str);
-        if (boolE != null) {
-            return boolE.booleanValue();
+    /** 先读主键，再读备用键，最后用默认值；用于兼容旧地图里的小写键名。 */
+    public boolean getBoolean(String key, String fallbackKey, boolean defaultValue)
+            throws MapLoadException {
+        Boolean value = getBoolean(key);
+        if (value != null) {
+            return value.booleanValue();
         }
-        Boolean boolE2 = e(str2);
-        if (boolE2 != null) {
-            return boolE2.booleanValue();
+        Boolean fallback = getBoolean(fallbackKey);
+        if (fallback != null) {
+            return fallback.booleanValue();
         }
-        return z;
+        return defaultValue;
     }
 
-    public boolean a(String str, boolean z) throws MapLoadException {
-        String strA = a(str, (String) null);
-        if (strA == null) {
-            return z;
+    /** 读取布尔配置；没有配置时返回默认值。 */
+    public boolean getBoolean(String key, boolean defaultValue) throws MapLoadException {
+        String value = getPropertyOrDefault(key, (String) null);
+        if (value == null) {
+            return defaultValue;
         }
-        if (strA.equalsIgnoreCase("true")) {
+        if (value.equalsIgnoreCase("true")) {
             return true;
         }
-        if (strA.equalsIgnoreCase("false")) {
+        if (value.equalsIgnoreCase("false")) {
             return false;
         }
-        throw f(str + ": Unexpected boolean value:'" + strA + "'");
+        throw error(key + ": Unexpected boolean value:'" + value + "'");
     }
 
-    public int c(String str, int i) throws MapLoadException {
-        String strB = b(str);
-        if (strB == null) {
-            return i;
+    /** 读取颜色配置；空值或非法颜色视为地图错误。 */
+    public int getColor(String key, int defaultValue) throws MapLoadException {
+        String value = getDescription(key);
+        if (value == null) {
+            return defaultValue;
         }
-        if (strB.equals(VariableScope.nullOrMissingString)) {
-            throw f(str + ": Unknown color:" + strB);
+        if (value.equals(VariableScope.nullOrMissingString)) {
+            throw error(key + ": Unknown color:" + value);
         }
         try {
-            return ArgbColor.a(strB);
+            return ArgbColor.a(value);
         } catch (IllegalArgumentException e) {
-            throw f(str + ": Unknown color:" + strB);
+            throw error(key + ": Unknown color:" + value);
         }
     }
 
-    public LocaleString a(String str, LocaleString localeString) {
-        return this.mapObject.createLocaleStringFromProperty(str, localeString);
+    /** 读取本地化文本；没有配置时返回默认值。 */
+    public LocaleString getLocaleString(String key, LocaleString defaultValue) {
+        return this.mapObject.createLocaleStringFromProperty(key, defaultValue);
     }
 
-    public boolean a(BaseUnit baseUnit) {
+    /** 单位是否位于触发器的地图对象范围内。 */
+    public boolean containsUnit(BaseUnit baseUnit) {
         return this.mapObject.containsUnitPosition(baseUnit);
     }
 
-    public MapLoadException f(String str) {
-        return a(str, (Exception) null);
+    /** 构造一条带触发器名称和 id 的地图加载异常。 */
+    public MapLoadException error(String message) {
+        return error(message, (Exception) null);
     }
 
-    public MapLoadException a(String str, Exception exc) {
-        String str2 = "MapTrigger-Error (" + this.name + " id:" + this.rawId + "): " + str;
-        NetworkEngine.reportDesync(str2);
-        if (exc == null) {
-            return new MapLoadException(str2);
+    /** 构造一条带触发器名称、id 和原因的地图加载异常，并上报 desync。 */
+    public MapLoadException error(String message, Exception cause) {
+        String fullMessage = "MapTrigger-Error (" + this.name + " id:" + this.rawId + "): " + message;
+        NetworkEngine.reportDesync(fullMessage);
+        if (cause == null) {
+            return new MapLoadException(fullMessage);
         }
-        return new MapLoadException(str2, exc);
+        return new MapLoadException(fullMessage, cause);
     }
 
-    public void g(String str) {
-        NetworkEngine.reportDesync("MapTrigger-Error (" + this.name + " id:" + this.rawId + " type:" + this.triggerType + "): " + str);
+    /** 只上报错误，不中断地图加载；用于可以跳过的问题。 */
+    public void reportError(String message) {
+        NetworkEngine.reportDesync("MapTrigger-Error (" + this.name + " id:" + this.rawId
+                + " type:" + this.triggerType + "): " + message);
     }
 
-    public void h(String str) {
-        GameEngine.log("MapTrigger-Debug (" + this.rawId + " type:" + this.triggerType + "): " + str);
+    /** 输出触发器调试日志。 */
+    public void debugLog(String message) {
+        GameEngine.log("MapTrigger-Debug (" + this.rawId + " type:" + this.triggerType + "): " + message);
     }
 
-    public PlayerTeam a() {
+    /** 触发器所属队伍。 */
+    public PlayerTeam getTeam() {
         return this.team;
     }
 
-    public int b() {
+    /** 地图对象中心的 x 坐标。 */
+    public int getPositionX() {
         return (int) this.mapObject.tileRect.d();
     }
 
-    public int c() {
+    /** 地图对象中心的 y 坐标。 */
+    public int getPositionY() {
         return (int) this.mapObject.tileRect.e();
     }
 
+    /**
+     * 单位能否被本触发器影响：队伍必须匹配；配置了 {@code onlyIfEmpty} 时，
+     * 已装载单位的运输单位会被排除。
+     */
     /* JADX WARN: Multi-variable type inference failed */
-    public boolean b(BaseUnit baseUnit) {
-        PlayerTeam playerTeamA = a();
-        if (playerTeamA != null && baseUnit.team != playerTeamA) {
+    public boolean canAffectUnit(BaseUnit baseUnit) {
+        PlayerTeam triggerTeam = getTeam();
+        if (triggerTeam != null && baseUnit.team != triggerTeam) {
             return false;
         }
-        if (c("onlyIfEmpty") && baseUnit.canTransportUnits() && (baseUnit instanceof TransportUnitInterface) && ((TransportUnitInterface) baseUnit).getTransportedUnitCount() > 0) {
+        if (hasDescription("onlyIfEmpty") && baseUnit.canTransportUnits()
+                && (baseUnit instanceof TransportUnitInterface)
+                && ((TransportUnitInterface) baseUnit).getTransportedUnitCount() > 0) {
             return false;
         }
         return true;
     }
 
-    public boolean d() {
-        boolean z;
-        int i = GameEngine.getInstance().gameTimeMillis;
-        boolean z2 = true;
-        boolean z3 = false;
-        if (!this.hasCompleted && this.r != -1) {
-            if (this.r <= i) {
-                z3 = true;
+    /**
+     * 判断本 tick 是否应当激活。
+     *
+     * <p>把三类来源合在一起：{@code delay} 到期、激活组里已有触发器激活、
+     * 自定义条件成立。{@code allToActivate} 决定这批来源要“全部成立”还是“任一成立”。
+     * 成立后还要满足 {@code warmup}，才返回 true。
+     */
+    public boolean isTriggered() {
+        boolean anySatisfied = false;
+        boolean allSatisfied = true;
+        int now = GameEngine.getInstance().gameTimeMillis;
+
+        if (!this.hasCompleted && this.delay != -1) {
+            if (this.delay <= now) {
+                anySatisfied = true;
                 this.hasCompleted = true;
             } else {
-                z2 = false;
+                allSatisfied = false;
             }
         }
-        if (this.d.a()) {
-            if (this.d.b()) {
-                z3 = true;
+        if (this.activatorGroup.hasTriggers()) {
+            if (this.activatorGroup.anyActive()) {
+                anySatisfied = true;
             } else {
-                z2 = false;
+                allSatisfied = false;
             }
         }
-        if (this.f.size > 0) {
-            for (TriggerCondition triggerCondition : this.f) {
-                if (triggerCondition.a(this)) {
-                    if (triggerCondition.b(this)) {
-                        z3 = true;
+        if (this.conditions.size > 0) {
+            for (TriggerCondition condition : this.conditions) {
+                if (condition.a(this)) {
+                    if (condition.b(this)) {
+                        anySatisfied = true;
                     } else {
-                        z2 = false;
+                        allSatisfied = false;
                     }
                 }
             }
         }
+
+        boolean triggered;
         if (this.allToActivate) {
-            z = z3 && z2;
+            triggered = anySatisfied && allSatisfied;
+        } else if (allSatisfied) {
+            triggered = true;
         } else {
-            z = z3;
-            if (z2) {
-                z = true;
-            }
+            triggered = anySatisfied;
         }
-        if (z) {
-            if (this.n == -1) {
-                this.n = i;
+
+        if (triggered) {
+            if (this.firstActiveTime == -1) {
+                this.firstActiveTime = now;
             }
-            if (this.s <= 0 || i >= this.n + this.s) {
+            if (this.warmup <= 0 || now >= this.firstActiveTime + this.warmup) {
                 return true;
             }
             return false;
         }
-        this.n = -1;
+        this.firstActiveTime = -1;
         return false;
     }
 }

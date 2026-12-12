@@ -127,7 +127,7 @@ public class MissionEngine extends Serializable {
             gameOutputStream.writeInt(mapTrigger.activationTime);
             gameOutputStream.writeInt(mapTrigger.l);
             gameOutputStream.writeBoolean(mapTrigger.hasCompleted);
-            gameOutputStream.writeInt(mapTrigger.n);
+            gameOutputStream.writeInt(mapTrigger.firstActiveTime);
         }
         gameOutputStream.writeInt(this.y);
         gameOutputStream.writeBoolean(this.survivalWavesClassic);
@@ -189,7 +189,7 @@ public class MissionEngine extends Serializable {
                     mapTriggerE.activationTime = i4;
                     mapTriggerE.l = i5;
                     mapTriggerE.hasCompleted = z2;
-                    mapTriggerE.n = i6;
+                    mapTriggerE.firstActiveTime = i6;
                 }
             }
         }
@@ -622,16 +622,16 @@ public class MissionEngine extends Serializable {
             }
         }
         for (final MapTrigger a3 : this.J) {
-            String s = a3.b("activateIds");
+            String s = a3.getDescription("activateIds");
             if (s == null) {
-                s = a3.b("alsoActivate");
+                s = a3.getDescription("alsoActivate");
             }
             if (s != null) {
                 final String[] split = s.split(",");
                 for (int length = split.length, i = 0; i < length; ++i) {
                     final MapTrigger d = this.d(split[i]);
                     if (d == null) {
-                        a3.g("linkedTo target not found: " + s);
+                        a3.reportError("linkedTo target not found: " + s);
                         GameEngine.log("Possible IDs:");
                         for (final MapTrigger mapTrigger : this.J) {
                             if (mapTrigger.rawId != null) {
@@ -640,32 +640,32 @@ public class MissionEngine extends Serializable {
                         }
                         GameEngine.log("--------");
                     } else {
-                        d.d.a(a3);
+                        d.activatorGroup.add(a3);
                     }
                 }
             }
-            String s2 = a3.b("whenActivatedIds");
+            String s2 = a3.getDescription("whenActivatedIds");
             if (s2 == null) {
-                s2 = a3.b("activatedBy");
+                s2 = a3.getDescription("activatedBy");
             }
             if (s2 != null) {
                 for (final String string : s2.split(",")) {
                     final MapTrigger d2 = this.d(string);
                     if (d2 == null) {
-                        a3.g("linkedFrom target not found: " + string);
+                        a3.reportError("linkedFrom target not found: " + string);
                     } else {
-                        a3.d.a(d2);
+                        a3.activatorGroup.add(d2);
                     }
                 }
             }
-            final String b2 = a3.b("deactivatedBy");
+            final String b2 = a3.getDescription("deactivatedBy");
             if (b2 != null) {
                 for (final String string2 : b2.split(",")) {
                     final MapTrigger d3 = this.d(string2);
                     if (d3 == null) {
-                        a3.g("deactivatedBy: target not found: " + string2);
+                        a3.reportError("deactivatedBy: target not found: " + string2);
                     } else {
-                        a3.e.a(d3);
+                        a3.deactivatorGroup.add(d3);
                     }
                 }
             }
@@ -674,7 +674,7 @@ public class MissionEngine extends Serializable {
         for (final MapTrigger mapTrigger2 : this.J) {
             final String[] unvisitedPropertyNames = mapTrigger2.mapObject.getUnvisitedPropertyNames();
             for (int unitSelected = unvisitedPropertyNames.length, l = 0; l < unitSelected; ++l) {
-                mapTrigger2.g("Key was not used: " + unvisitedPropertyNames[l]);
+                mapTrigger2.reportError("Key was not used: " + unvisitedPropertyNames[l]);
             }
         }
         this.c();
@@ -977,15 +977,15 @@ public class MissionEngine extends Serializable {
         if (this.hasMapText) {
             for (final MapTrigger mapTrigger : this.J) {
                 if (mapTrigger.triggerType == TriggerType.mapText && mapTrigger.isActive) {
-                    float n = mapTrigger.b() - instance.viewpointXSnapped;
-                    float n2 = mapTrigger.c() - instance.viewpointYSnapped;
+                    float n = mapTrigger.getPositionX() - instance.viewpointXSnapped;
+                    float n2 = mapTrigger.getPositionY() - instance.viewpointYSnapped;
                     n *= instance.zoom;
                     n2 *= instance.zoom;
                     n += mapTrigger.textOffsetX;
                     n2 += mapTrigger.textOffsetY;
-                    if (mapTrigger.C) {
+                    if (mapTrigger.drawArrow) {
                         final SpriteSheet spriteSheet = EffectManager.effectTemplates[9];
-                        spriteSheet.drawSprite(2, n, n2, mapTrigger.B);
+                        spriteSheet.drawSprite(2, n, n2, mapTrigger.textPaint);
                         n2 -= spriteSheet.frameHeight - 2;
                     }
                     if (mapTrigger.text == null) {
@@ -998,7 +998,7 @@ public class MissionEngine extends Serializable {
                     if (resolveText.equals("")) {
                         continue;
                     }
-                    instance.renderGraphicsEngine.a(resolveText, n, n2, mapTrigger.B);
+                    instance.renderGraphicsEngine.a(resolveText, n, n2, mapTrigger.textPaint);
                 }
             }
         }
@@ -1495,30 +1495,34 @@ public class MissionEngine extends Serializable {
         NetworkEngine.reportDesync("Map ScriptError: " + str);
     }
 
+    /** 每 tick 推进所有触发器：重置、检测、重复激活和执行。 */
     public void a(int i) {
         for (MapTrigger mapTrigger : this.J) {
-            if (mapTrigger.isActive && mapTrigger.q != -1 && i >= mapTrigger.activationTime + mapTrigger.q) {
+            if (mapTrigger.isActive && mapTrigger.resetActivationAfter != -1
+                    && i >= mapTrigger.activationTime + mapTrigger.resetActivationAfter) {
                 mapTrigger.isActive = false;
-                mapTrigger.u = false;
+                mapTrigger.pendingActivation = false;
             }
-            if (!mapTrigger.isActive && !mapTrigger.u && mapTrigger.d()) {
-                mapTrigger.u = true;
+            if (!mapTrigger.isActive && !mapTrigger.pendingActivation && mapTrigger.isTriggered()) {
+                mapTrigger.pendingActivation = true;
             }
-            if ((mapTrigger.isActive || mapTrigger.u) && mapTrigger.e.b()) {
+            if ((mapTrigger.isActive || mapTrigger.pendingActivation)
+                    && mapTrigger.deactivatorGroup.anyActive()) {
                 mapTrigger.isActive = false;
-                mapTrigger.u = false;
+                mapTrigger.pendingActivation = false;
                 mapTrigger.hasCompleted = true;
             }
-            if (mapTrigger.isActive && mapTrigger.repeatDelay > 0 && i >= mapTrigger.activationTime + mapTrigger.repeatDelay) {
-                mapTrigger.u = true;
+            if (mapTrigger.isActive && mapTrigger.repeatDelay > 0
+                    && i >= mapTrigger.activationTime + mapTrigger.repeatDelay) {
+                mapTrigger.pendingActivation = true;
             }
-            if (mapTrigger.u) {
-                mapTrigger.u = false;
+            if (mapTrigger.pendingActivation) {
+                mapTrigger.pendingActivation = false;
                 try {
                     TriggerExecutor.a(this, mapTrigger);
                 } catch (MapLoadException e) {
                     e.printStackTrace();
-                    mapTrigger.g("Error activating trigger: " + e.getMessage());
+                    mapTrigger.reportError("Error activating trigger: " + e.getMessage());
                 }
             }
         }
