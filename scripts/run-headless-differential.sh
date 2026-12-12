@@ -10,6 +10,8 @@ set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
+# shellcheck source=lib-classpath.sh
+. scripts/lib-classpath.sh
 
 orig=${ORIG_CLASSES:-}
 if [ -z "$orig" ] && [ -f /tmp/rwx-orig-dir.txt ]; then
@@ -53,8 +55,24 @@ out=cache/headless
 rm -rf "$out"
 mkdir -p "$out"
 
-new_cp="$new;$new_kotlin;$jar"
-orig_cp="$orig;$orig_kotlin;$new_kotlin;$jar"
+new=$(abs_dir "$new")
+new_kotlin=$(abs_dir "$new_kotlin")
+orig=$(abs_dir "$orig")
+orig_kotlin=$(abs_dir "$orig_kotlin")
+
+new_cp="$(win_path "$new");$(win_path "$new_kotlin");$(win_path "$jar")"
+orig_cp="$(win_path "$orig");$(win_path "$orig_kotlin");$(win_path "$new_kotlin");$(win_path "$jar")"
+
+probe_class=com.corrodinggames.rts.gameFramework.GameEngine
+assert_classpath_source "$new_cp" "$new" "$probe_class" "$java_bin" "$javac_bin" || {
+  echo "run-headless-differential: 重写版 classpath 预检失败" >&2
+  exit 2
+}
+assert_classpath_source "$orig_cp" "$orig" "$probe_class" "$java_bin" "$javac_bin" || {
+  echo "run-headless-differential: 原版 classpath 预检失败" >&2
+  exit 2
+}
+echo "[PASS] classpath 预检"
 
 "$javac_bin" -cp "$new_cp" -d "$out" tests/HeadlessBoot.java || exit 2
 

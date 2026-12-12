@@ -16,6 +16,8 @@ set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
+# shellcheck source=lib-classpath.sh
+. scripts/lib-classpath.sh
 
 mode=""
 case "${1:-}" in
@@ -31,10 +33,6 @@ new=${NEW_CLASSES:-core/build/classes/java/main}
 # Kotlin 编译产物（例如 io.github.rwx.geometry.PointF）与 Java classes 分目录存放。
 orig_kotlin=${orig%/java/main}/kotlin/main
 new_kotlin=${new%/java/main}/kotlin/main
-
-win_path() {
-  if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else printf '%s' "$1"; fi
-}
 
 # LogicString 的基类会触发较重的静态初始化，额外带上 Kotlin stdlib 与相邻模块。
 kotlin_jar=$(find "$HOME/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib" \
@@ -84,18 +82,35 @@ out=cache/differential-smoke
 rm -rf "$out"
 mkdir -p "$out"
 
+# 冒烟用独立类加载器按目录加载，不做 classpath 预检；改为确认两个目录不同，
+# 且都含有入口类，避免两边指到同一个目录导致“自比自”。
+new_run=$(abs_dir "$new")
+marker=com/corrodinggames/rts/gameFramework/GameEngine.class
+[ -f "$new_run/$marker" ] || {
+  echo "差分冒烟: 重写版目录缺少 $marker: $new_run" >&2
+  exit 2
+}
 if [ -n "$mode" ]; then
   echo "差分冒烟：重写=$new（金标模式 $mode）"
 else
+  orig_run=$(abs_dir "$orig")
+  [ -f "$orig_run/$marker" ] || {
+    echo "差分冒烟: 原版目录缺少 $marker: $orig_run" >&2
+    exit 2
+  }
+  if [ "$(norm_dir "$orig_run")" = "$(norm_dir "$new_run")" ]; then
+    echo "差分冒烟: 原版和重写版指向同一目录，拒绝自比自: $new_run" >&2
+    exit 2
+  fi
   echo "差分冒烟：原版=$orig"
   echo "差分冒烟：重写=$new"
 fi
 "$javac_bin" -d "$out" tests/DifferentialSmoke.java || exit 2
 if [ -n "$mode" ]; then
   "$java_bin" -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 \
-    -cp "$out" DifferentialSmoke "$mode" "$new"
+    -cp "$out" DifferentialSmoke "$mode" "$new_run"
 else
   "$java_bin" -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 \
-    -cp "$out" DifferentialSmoke "$orig" "$new"
+    -cp "$out" DifferentialSmoke "$orig_run" "$new_run"
 fi
 exit $?

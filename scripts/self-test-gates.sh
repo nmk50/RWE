@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# self-test-gates.sh —— 门禁的负向测试
+#
+# 一个永远通过的门禁比没有门禁更危险。这里故意喂给门禁错误的数据，
+# 确认它真的会失败；同时确认正确数据仍然通过。
+set -uo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$root"
+# shellcheck source=lib-classpath.sh
+. scripts/lib-classpath.sh
+
+if [ -z "${JAVA_HOME:-}" ] && [ -d "$HOME/.gradle/jdks/jdk-25.0.5.1+2" ]; then
+  JAVA_HOME="$HOME/.gradle/jdks/jdk-25.0.5.1+2"
+fi
+if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+  java_bin="$JAVA_HOME/bin/java"
+  javac_bin="$JAVA_HOME/bin/javac"
+else
+  java_bin=java
+  javac_bin=javac
+fi
+# 子进程（bytecode-baseline.py）要靠 JAVA_HOME 定位 javap，不能只设置本地变量。
+export JAVA_HOME
+
+tmp=cache/self-test
+rm -rf "$tmp"
+mkdir -p "$tmp"
+
+failures=0
+pass() { echo "[PASS] $1"; }
+fail() { echo "[FAIL] $1" >&2; failures=$((failures + 1)); }
+
+# 运行命令并断言退出码等于期望值。
+expect() {
+  local name=$1 want=$2
+  shift 2
+  "$@" > "$tmp/out.log" 2>&1
+  local got=$?
+  if [ "$got" -eq "$want" ]; then
+    pass "$name（退出码 $got）"
+  else
+    fail "$name（预期 $want，实际 $got）"
+    sed -n '1,10p' "$tmp/out.log" >&2
+  fi
+}
+
+echo "== 日志比较器"
+printf 'tick=1 hash=aa\n' > "$tmp/a.log"
+printf 'tick=1 hash=aa\n' > "$tmp/b.log"
+expect "相同日志判为一致" 0 bash scripts/compare-logs.sh "$tmp/a.log" "$tmp/b.log"
+
+printf 'tick=1 hash=ab\n' > "$tmp/b.log"
+expect "一个字符不同就判为失败" 1 bash scripts/compare-logs.sh "$tmp/a.log" "$tmp/b.log"
+
+printf 'noise\n' > "$tmp/b.log"
+expect "行数不同就判为失败" 1 bash scripts/compare-logs.sh "$tmp/a.log" "$tmp/b.log"
+
+printf 'tick=1 hash=aa\nnoise\n' > "$tmp/c.log"
+expect "忽略规则生效时判为一致" 0 env DROP_REGEX='^noise$' bash scripts/compare-logs.sh "$tmp/a.log" "$tmp/c.log"
+
+echo "== 配置比较器"
+printf 'unit=c.name="alpha" c.maxHealth=1\n' > "$tmp/orig.txt"
+printf 'unit=c.name="alpha" c.maxHealth=1\n' > "$tmp/new.txt"
+expect "相同配置判为一致" 0 python3 scripts/compare-config-dump.py "$tmp/orig.txt" "$tmp/new.txt"
+
+printf 'unit=c.name="alpha" c.maxHealth=2\n' > "$tmp/new.txt"
+expect "一个字段不同就判为失败" 1 python3 scripts/compare-config-dump.py "$tmp/orig.txt" "$tmp/new.txt"
+
+printf 'unit=c.name="beta" c.maxHealth=1\n' > "$tmp/new.txt"
+expect "单位名不同就判为失败" 1 python3 scripts/compare-config-dump.py "$tmp/orig.txt" "$tmp/new.txt"
+
+echo "== 字节码基线"
+cp scripts/bytecode-baseline.txt "$tmp/baseline.txt"
+python3 - "$tmp/baseline.txt" <<'PY'
+import pathlib, sys
+path = pathlib.Path(sys.argv[1])
+lines = path.read_text(encoding="utf-8").splitlines()
+for i, line in enumerate(lines):
+    if not line.strip() or line.startswith("#"):
+        continue
+    parts = line.split("\t")
+    if len(parts) >= 2:
+        parts[-1] = "0000000000000000000000000000000000000000000000000000000000000000"
+        lines[i] = "\t".join(parts)
+        break
+path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+PY
+expect "基线哈希被改动就判为失败" 1 env BASELINE="$tmp/baseline.txt" python3 scripts/bytecode-baseline.py --check
+expect "原始基线仍然通过" 0 python3 scripts/bytecode-baseline.py --check
+
+echo "== classpath 预检"
+new_dir=$(abs_dir core/build/classes/java/main)
+kotlin_dir=$(abs_dir core/build/classes/kotlin/main)
+expect "加载到预期目录时通过" 0 \
+  bash -c ". scripts/lib-classpath.sh; assert_classpath_source '$(win_path "$new_dir")' '$new_dir' com.corrodinggames.rts.gameFramework.GameEngine '$java_bin' '$javac_bin'"
+expect "目录不符时失败" 1 \
+  bash -c ". scripts/lib-classpath.sh; assert_classpath_source '$(win_path "$new_dir")' '$kotlin_dir' com.corrodinggames.rts.gameFramework.GameEngine '$java_bin' '$javac_bin'"
+expect "类路径不存在时失败" 1 \
+  bash -c ". scripts/lib-classpath.sh; assert_classpath_source 'cache/does-not-exist' '$new_dir' com.corrodinggames.rts.gameFramework.GameEngine '$java_bin' '$javac_bin'"
+
+if [ "$failures" -eq 0 ]; then
+  echo "[PASS] 门禁自检"
+  exit 0
+fi
+echo "[FAIL] 门禁自检：$failures 项" >&2
+exit 1

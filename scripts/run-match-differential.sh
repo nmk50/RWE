@@ -11,6 +11,8 @@ set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
+# shellcheck source=lib-classpath.sh
+. scripts/lib-classpath.sh
 
 map_path=${1:-"maps/skirmish/[p4]RWX Circle Control Test (4p).tmx"}
 ticks=${2:-600}
@@ -57,17 +59,15 @@ else
   java_bin=java
 fi
 
-win_path() {
-  if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else printf '%s' "$1"; fi
-}
-
-new=$(cd "$new" && { pwd -W 2>/dev/null || pwd; })
-new_kotlin=$(cd "$new_kotlin" && { pwd -W 2>/dev/null || pwd; })
-orig=$(win_path "$orig")
-orig_kotlin=$(win_path "$orig_kotlin")
+new=$(abs_dir "$new")
+new_kotlin=$(abs_dir "$new_kotlin")
+orig=$(abs_dir "$orig")
+orig_kotlin=$(abs_dir "$orig_kotlin")
 jar=$(win_path "$jar")
 new=$(win_path "$new")
 new_kotlin=$(win_path "$new_kotlin")
+orig=$(win_path "$orig")
+orig_kotlin=$(win_path "$orig_kotlin")
 
 out=cache/match-diff
 rm -rf "$out"
@@ -77,6 +77,17 @@ mkdir -p "$out"
 
 new_cp="$out;$new;$new_kotlin;$jar"
 orig_cp="$out;$orig;$orig_kotlin;$new_kotlin;$jar"
+
+probe_class=com.corrodinggames.rts.gameFramework.GameEngine
+assert_classpath_source "$new_cp" "$new" "$probe_class" "$java_bin" "$javac_bin" || {
+  echo "run-match-differential: 重写版 classpath 预检失败" >&2
+  exit 2
+}
+assert_classpath_source "$orig_cp" "$orig" "$probe_class" "$java_bin" "$javac_bin" || {
+  echo "run-match-differential: 原版 classpath 预检失败" >&2
+  exit 2
+}
+echo "[PASS] classpath 预检"
 
 run_case() {
   local name=$1
