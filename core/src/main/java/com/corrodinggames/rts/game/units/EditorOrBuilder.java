@@ -682,7 +682,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                             gameEngine2.networkEngine.gameHasBeenStarted = true;
                             gameEngine2.currentTick = 0;
                             gameEngine2.networkEngine.nextBlockingFrame = gameEngine2.currentTick + 1;
-                            gameEngine2.networkEngine.w();
+                            gameEngine2.networkEngine.applyQuickResyncSave();
                         }
                         String str = "[sandbox]" + gameEngine2.getCurrentMapName() + " [v" + gameEngine2.getVersionString() + "] (" + Utility.formatCurrentDate("d MMM yyyy HH.mm.ss") + ").replay";
                         gameEngine2.replayEngine.d(str);

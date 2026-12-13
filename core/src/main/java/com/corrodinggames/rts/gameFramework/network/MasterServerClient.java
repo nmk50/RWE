@@ -296,7 +296,7 @@ public class MasterServerClient {
         ServerInfo serverInfo = new ServerInfo();
         serverInfo.serverId = str;
         serverInfo.isLanServer = false;
-        serverInfo.firstSeenTimeMs = gameEngine.networkEngine.p();
+        serverInfo.firstSeenTimeMs = gameEngine.networkEngine.getCurrentTimeMillis();
         return serverInfo;
     }
 

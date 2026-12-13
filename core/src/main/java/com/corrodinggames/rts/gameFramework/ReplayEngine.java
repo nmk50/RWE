@@ -375,7 +375,7 @@ public class ReplayEngine {
         e();
         GameEngine gameEngine = GameEngine.getInstance();
         gameEngine.stopAndReset();
-        gameEngine.networkEngine.q();
+        gameEngine.networkEngine.disconnectAndResetTeams();
         this.nextCommand = null;
         this.isStopped = false;
         this.P = true;

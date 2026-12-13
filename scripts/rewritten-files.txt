@@ -182,3 +182,5 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/utility/UnitListIterator
 core/src/main/java/com/corrodinggames/rts/game/units/MovableUnit.java
 core/src/main/java/com/corrodinggames/rts/game/units/air/AirUnit.java
 core/src/main/java/com/corrodinggames/rts/game/units/TransportUnitInterface.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/ui/GameUI.java
+core/src/main/java/com/corrodinggames/rts/game/ai/AIController.java

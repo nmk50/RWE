@@ -92,7 +92,7 @@ public abstract class GameObject extends Serializable {
             if (this.objectId != 0) {
                 throw new RuntimeException("ID for GameObject is already set at:" + this.objectId);
             }
-            this.objectId = gameEngine.networkEngine.y();
+            this.objectId = gameEngine.networkEngine.allocateUnitId();
             if (this.objectId == 0) {
                 throw new RuntimeException("Adding object with id:0 class:" + getClass().getSimpleName());
             }
@@ -109,7 +109,7 @@ public abstract class GameObject extends Serializable {
     protected final void registerTransferObject() {
         if (this.objectId != 0 || this.isDestroyed)
             throw new IllegalStateException("Transfer shell is already registered");
-        this.objectId = GameEngine.getInstance().networkEngine.y();
+        this.objectId = GameEngine.getInstance().networkEngine.allocateUnitId();
         a.queueAdd(this);
         fastGameObjectList.add(this);
     }

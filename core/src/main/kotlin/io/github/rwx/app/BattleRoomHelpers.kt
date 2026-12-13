@@ -330,7 +330,7 @@ internal fun startingUnitsLabel(value: Int): String =
         5 -> I18n.battleroom.options.units.spider()
         9 -> I18n.battleroom.options.units.custom()
         else -> runCatching {
-            GameEngine.getInstance()?.networkEngine?.d(value)
+            GameEngine.getInstance()?.networkEngine?.getStartingUnitsName(value)
         }.getOrNull()?.takeIf { it != "Unknown" } ?: I18n.common.unknown()
     }
 

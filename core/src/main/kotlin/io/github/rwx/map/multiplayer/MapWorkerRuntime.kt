@@ -173,7 +173,7 @@ class MapWorkerRuntime(
 
     private fun initializeWorld() {
         val network = engine.networkEngine
-        network.r()
+        network.disconnectKeepingTeams()
         PlayerTeam.resetTeamRegistry()
         PlayerTeam.setMaxTeamId(maxOf(10, config.players.maxOf { it.teamId } + 1), false)
         config.players.forEach { player ->

@@ -1,3 +1,17 @@
+com.corrodinggames.rts.game.ai.AIController	4b7046a25bc1ae3246700375d8189566
+com.corrodinggames.rts.game.ai.AIController$1	3f77519e8ba075fbd4b9d19ef67ef020
+com.corrodinggames.rts.game.ai.AIController$10	ea1d57909bdafa141a50123398e1f11c
+com.corrodinggames.rts.game.ai.AIController$11	942c8a60097640accfad647cc5415c43
+com.corrodinggames.rts.game.ai.AIController$12	fac5119c0ab20da7291455f2abad0224
+com.corrodinggames.rts.game.ai.AIController$13	1d9cf0e96138194f32ecc5d1b9bcb169
+com.corrodinggames.rts.game.ai.AIController$2	899cd9ec242401bffab96fa288740a03
+com.corrodinggames.rts.game.ai.AIController$3	7cf089e93f97e070815b9b90c6179286
+com.corrodinggames.rts.game.ai.AIController$4	cac26bdbde8df2c207091c7d704923e5
+com.corrodinggames.rts.game.ai.AIController$5	9a1c05d0c091043c7e1f646111669453
+com.corrodinggames.rts.game.ai.AIController$6	ae96ce6a3b636b7af6e80ffb3b936b4a
+com.corrodinggames.rts.game.ai.AIController$7	37eba6467d03016bec530a44142ac4af
+com.corrodinggames.rts.game.ai.AIController$8	a0f99ca7b715a9e0390dacfab364332a
+com.corrodinggames.rts.game.ai.AIController$9	c3ed34ddafac59646594e03c0783faaf
 com.corrodinggames.rts.game.units.actions.UnitInfoAction	f3b912c410da3706208f6655ebcc02ab
 com.corrodinggames.rts.game.units.custom.CustomUnitActionHandler	30c4726741ae38e52b66fb7a556ed3d4
 com.corrodinggames.rts.game.units.custom.CustomUnitAnimation	a8ee31f6d729af5a791cbc3ba2f91cfe
@@ -261,6 +275,7 @@ com.corrodinggames.rts.gameFramework.mission.MissionEngine	643910fe2ff0fcff9fa7f
 com.corrodinggames.rts.gameFramework.pathfinding.DirectAccessPathNodeArrayList	366af8d4ae5bd75cd6d71edb0f248153
 com.corrodinggames.rts.gameFramework.pathfinding.DirectAccessPathNodeArrayListIterator	5ebe5c1b18c2b24813f0ad9fafc37b63
 com.corrodinggames.rts.gameFramework.steam.DisabledSteamEngine	a1bb781ae14eff5acfbff144495028bd
+com.corrodinggames.rts.gameFramework.ui.GameUI	4e074c4d0573cdf1c90f04320ba8afc8
 com.corrodinggames.rts.gameFramework.utility.GameObjectArrayList	1cafbab8b7fabfe691182e2ec6a9f84e
 com.corrodinggames.rts.gameFramework.utility.GameObjectArrayListIterator	3a12e3de5879862c5da4cbcd47c2a4a4
 com.corrodinggames.rts.gameFramework.utility.TransactionalArrayList	89233c2115aeca1a3b64bc3a99cae095

@@ -1782,7 +1782,7 @@ public abstract class GameEngine {
     public String getCurrentMapName() {
         String strL = this.currentMapPath;
         if ((this.currentMapPath == null || VariableScope.nullOrMissingString.equals(this.currentMapPath)) && isNetworkConnected()) {
-            strL = this.networkEngine.l();
+            strL = this.networkEngine.getSelectedMapPathDisplay();
         }
         return MapMetadata.getMapName(MapMetadata.getMapNameFromPath(strL));
     }

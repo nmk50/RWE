@@ -245,7 +245,7 @@ public class GameSaver {
                 gameOutputStream.writeLong(gameObject.objectId);
             }
             gameOutputStream.writeDebugMessage("Section: CurrentUnitId");
-            gameOutputStream.writeLong(gameEngine.networkEngine.z());
+            gameOutputStream.writeLong(gameEngine.networkEngine.peekNextUnitId());
             gameEngine.formationEngine.a(gameOutputStream);
             gameEngine.gameUI.a(gameOutputStream);
             gameEngine.gameStatistics.a(gameOutputStream);
@@ -799,13 +799,13 @@ public class GameSaver {
                                 GameObject gameObject4 = gameObjectArrA[i12];
                                 if (gameObject4.objectId == 0) {
                                     GameEngine.logColored("GameSaver: Fixing object with zero id.");
-                                    gameObject4.objectId = gameEngine.networkEngine.y();
+                                    gameObject4.objectId = gameEngine.networkEngine.allocateUnitId();
                                 }
                                 for (int i13 = i12 + 1; i13 < size; i13++) {
                                     GameObject gameObject5 = gameObjectArrA[i13];
                                     if (gameObject4 != gameObject5 && gameObject4.objectId == gameObject5.objectId) {
                                         i11++;
-                                        gameObject5.objectId = gameEngine.networkEngine.y();
+                                        gameObject5.objectId = gameEngine.networkEngine.allocateUnitId();
                                     }
                                 }
                             }
@@ -899,7 +899,7 @@ public class GameSaver {
             GameEngine.log("Save load error, clearing all units");
             for (GameObject gameObject7 : GameObject.dK()) {
                 if (gameObject7.objectId == 0) {
-                    gameObject7.objectId = gameEngine.networkEngine.y();
+                    gameObject7.objectId = gameEngine.networkEngine.allocateUnitId();
                 }
                 gameObject7.removeForWorldReset();
             }

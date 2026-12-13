@@ -560,7 +560,7 @@ public class GameLogic extends GameEngine {
         PerformanceProfiler.a("loadAMenuMap took:", jA7);
         loadLevel("Last setup");
         setupANRWatchdog();
-        this.networkEngine.m();
+        this.networkEngine.initializePlatformDebugState();
         loadLevel("init complete");
         if (isUnitImageGenerationMode) {
             UnitTypeEnum.loadUnitTypeImages();
@@ -759,7 +759,7 @@ public class GameLogic extends GameEngine {
                         }
                     }
                 }
-                int iK = this.networkEngine.k();
+                int iK = this.networkEngine.getStartingCreditsAmount();
                 for (int i6 = 0; i6 < PlayerTeam.TEAM_NEUTRAL; i6++) {
                     PlayerTeam playerTeamK3 = PlayerTeam.k(i6);
                     if (playerTeamK3 != null) {

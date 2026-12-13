@@ -209,7 +209,7 @@ public class NetworkConnection {
     private void performDisconnectCleanup() {
         GameTeam gameTeam;
         this.isDisconnecting = true;
-        if (this.networkEngine.isServer && !this.networkEngine.n() && (gameTeam = this.player) != null) {
+        if (this.networkEngine.isServer && !this.networkEngine.hasGameStarted() && (gameTeam = this.player) != null) {
             this.player = null;
             if (this.networkEngine.d(gameTeam) == null) {
                 gameTeam.removeFromTeamRegistry();

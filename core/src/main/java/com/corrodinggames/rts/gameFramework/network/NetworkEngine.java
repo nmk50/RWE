@@ -532,7 +532,7 @@ public final class NetworkEngine {
     public boolean updateAiTeamName(PlayerTeam playerTeam) {
         boolean z = false;
         if (playerTeam.isTeamSpectator) {
-            String str = "AI - " + b(playerTeam.getTeamColorId());
+            String str = "AI - " + getAiDifficultyLabel(playerTeam.getTeamColorId());
             if (!str.equals(playerTeam.teamName)) {
                 playerTeam.teamName = str;
                 z = true;
@@ -567,10 +567,10 @@ public final class NetworkEngine {
             gameEngine.networkEngine.k("-revealedmap " + (!gameRoomSettings.revealedMap ? "true" : "false"));
         }
         if (gameRoomSettings2.fogMode != gameRoomSettings.fogMode) {
-            gameEngine.networkEngine.k("-fog " + gameEngine.networkEngine.a(gameRoomSettings.fogMode));
+            gameEngine.networkEngine.k("-fog " + gameEngine.networkEngine.getFogModeName(gameRoomSettings.fogMode));
         }
         if (gameRoomSettings2.startingCredits != gameRoomSettings.startingCredits) {
-            gameEngine.networkEngine.k("-credits " + gameEngine.networkEngine.e(gameRoomSettings.startingCredits));
+            gameEngine.networkEngine.k("-credits " + gameEngine.networkEngine.getStartingCreditsAmount(gameRoomSettings.startingCredits));
         }
         if (!Utility.approximatelyEqualStrict(gameRoomSettings2.incomeMultiplier, gameRoomSettings.incomeMultiplier)) {
             gameEngine.networkEngine.k("-income " + Utility.padString(gameRoomSettings.incomeMultiplier, 1));
@@ -589,7 +589,8 @@ public final class NetworkEngine {
         }
     }
 
-    public String g() {
+    /* JADX INFO: renamed from: g */
+    public String getFogModeDisplayName() {
         if (this.roomSettings.fogMode == 0) {
             return "No fog";
         }
@@ -602,7 +603,8 @@ public final class NetworkEngine {
         return "Unknown";
     }
 
-    public String a(int i) {
+    /* JADX INFO: renamed from: a */
+    public String getFogModeName(int i) {
         if (i == 0) {
             return "off";
         }
@@ -615,11 +617,13 @@ public final class NetworkEngine {
         return "Unknown";
     }
 
-    public String b(int i) {
-        return c(i);
+    /* JADX INFO: renamed from: b */
+    public String getAiDifficultyLabel(int i) {
+        return getAiDifficultyName(i);
     }
 
-    public String c(int i) {
+    /* JADX INFO: renamed from: c */
+    public String getAiDifficultyName(int i) {
         if (i == -2) {
             return "Very Easy";
         }
@@ -641,11 +645,13 @@ public final class NetworkEngine {
         return "Unknown";
     }
 
-    public String h() {
-        return d(this.roomSettings.startingUnits);
+    /* JADX INFO: renamed from: h */
+    public String getStartingUnitsDisplayName() {
+        return getStartingUnitsName(this.roomSettings.startingUnits);
     }
 
-    public ArrayList<Integer> i() {
+    /* JADX INFO: renamed from: i */
+    public ArrayList<Integer> getStartingUnitOptionIds() {
         ArrayList arrayList = new ArrayList();
         for (int i = 1; i <= 4; i++) {
             arrayList.add(Integer.valueOf(i));
@@ -654,7 +660,8 @@ public final class NetworkEngine {
         return arrayList;
     }
 
-    public String d(int i) {
+    /* JADX INFO: renamed from: d */
+    public String getStartingUnitsName(int i) {
         if (i == 1) {
             return "Normal (1 builder)";
         }
@@ -680,18 +687,21 @@ public final class NetworkEngine {
         return "Unknown";
     }
 
-    public String j() {
+    /* JADX INFO: renamed from: j */
+    public String getStartingCreditsDisplayName() {
         if (this.roomSettings.startingCredits == 0) {
-            return "Default ($" + k() + ")";
+            return "Default ($" + getStartingCreditsAmount() + ")";
         }
-        return "$" + k();
+        return "$" + getStartingCreditsAmount();
     }
 
-    public final int k() {
-        return e(this.roomSettings.startingCredits);
+    /* JADX INFO: renamed from: k */
+    public final int getStartingCreditsAmount() {
+        return getStartingCreditsAmount(this.roomSettings.startingCredits);
     }
 
-    public int e(int i) {
+    /* JADX INFO: renamed from: e */
+    public int getStartingCreditsAmount(int i) {
         if (i == 0) {
             return 4000;
         }
@@ -722,11 +732,13 @@ public final class NetworkEngine {
         return 999;
     }
 
-    public String l() {
+    /* JADX INFO: renamed from: l */
+    public String getSelectedMapPathDisplay() {
         return FileHelper.fixPath(this.selectedMapPath);
     }
 
-    public void m() {
+    /* JADX INFO: renamed from: m */
+    public void initializePlatformDebugState() {
         new FastArrayList();
         Utility.clampTo255(SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_CONTENTS_MENU);
         MasterServerAuth.lerp(5.0f, 6.0f, 7.0f);
@@ -735,7 +747,8 @@ public final class NetworkEngine {
         this.bf = true;
     }
 
-    public boolean n() {
+    /* JADX INFO: renamed from: n */
+    public boolean hasGameStarted() {
         return this.gameHasBeenStarted;
     }
 
@@ -754,15 +767,16 @@ public final class NetworkEngine {
     void a(ServerInfo serverInfo) {
         for (ServerInfo serverInfo2 : this.discoveredServerList) {
             if (serverInfo2.isLanServer && serverInfo2.publicHost.equals(serverInfo.publicHost) && serverInfo2.port == serverInfo.port) {
-                serverInfo2.firstSeenTimeMs = p();
+                serverInfo2.firstSeenTimeMs = getCurrentTimeMillis();
             }
         }
-        serverInfo.firstSeenTimeMs = p();
+        serverInfo.firstSeenTimeMs = getCurrentTimeMillis();
         this.discoveredServerList.add(serverInfo);
         ServerListUiBridge.refreshUI();
     }
 
-    public long p() {
+    /* JADX INFO: renamed from: p */
+    public long getCurrentTimeMillis() {
         return System.currentTimeMillis();
     }
 
@@ -974,12 +988,14 @@ public final class NetworkEngine {
         this.adminGameTeam.teamName = "ADMIN";
     }
 
-    public void q() {
-        a(false);
+    /* JADX INFO: renamed from: q */
+    public void disconnectAndResetTeams() {
+        shutdownNetworkSession(false);
     }
 
-    public void r() {
-        a(true);
+    /* JADX INFO: renamed from: r */
+    public void disconnectKeepingTeams() {
+        shutdownNetworkSession(true);
     }
 
     /* JADX INFO: renamed from: s */
@@ -1040,7 +1056,8 @@ public final class NetworkEngine {
         MasterServerAuth.minServerVersion = 66;
     }
 
-    public void a(boolean z) {
+    /* JADX INFO: renamed from: a */
+    public void shutdownNetworkSession(boolean z) {
         this.networkGameActive = false;
         this.isServer = false;
         this.f = null;
@@ -1097,7 +1114,8 @@ public final class NetworkEngine {
         return this.returnToBattleroomCountdownActive;
     }
 
-    public void u() {
+    /* JADX INFO: renamed from: u */
+    public void awaitQueuedDisconnect() {
         synchronized (this.queuedDisconnectLock) {
             if (this.networkGameActive) {
                 this.queuedDisconnectRequested = true;
@@ -1159,7 +1177,8 @@ public final class NetworkEngine {
         this.quickResyncCommandPending = true;
     }
 
-    public void w() {
+    /* JADX INFO: renamed from: w */
+    public void applyQuickResyncSave() {
         GameEngine gameEngine = GameEngine.getInstance();
         // A viewer can already have later lockstep frames buffered when it reaches this
         // system action. Reloading its local save must retain those commands and their
@@ -1337,7 +1356,8 @@ public final class NetworkEngine {
         this.aO = false;
     }
 
-    public long y() {
+    /* JADX INFO: renamed from: y */
+    public long allocateUnitId() {
         if (0 != 0) {
             GameEngine.log("New id set:" + this.nextUnitId + 1);
             GameEngine.printStackTrace();
@@ -1351,11 +1371,13 @@ public final class NetworkEngine {
         return j;
     }
 
-    public long z() {
+    /* JADX INFO: renamed from: z */
+    public long peekNextUnitId() {
         return this.nextUnitId;
     }
 
-    public void a(long j) {
+    /* JADX INFO: renamed from: a */
+    public void setNextUnitId(long j) {
         this.nextUnitId = j;
     }
 
@@ -1777,10 +1799,10 @@ public final class NetworkEngine {
                     z = true;
                 }
             }
-            if (this.gameEndedByServer && n()) {
+            if (this.gameEndedByServer && hasGameStarted()) {
                 gameEngine.gameUI.showMediumPriorityMessage("Game ended by server.");
                 BattleRoomUiBridge.updateUI();
-            } else if (!z && n()) {
+            } else if (!z && hasGameStarted()) {
                 gameEngine.gameUI.showMediumPriorityMessage("Server Disconnected.");
                 BattleRoomUiBridge.updateUI();
             }
@@ -1809,7 +1831,7 @@ public final class NetworkEngine {
         }
         if ((this.networkGameActive || gameEngine.replayEngine.j()) && this.quickResyncRequested) {
             this.quickResyncRequested = false;
-            w();
+            applyQuickResyncSave();
         }
         if (this.networkGameActive && this.isServer && !this.syncChecksumSentForFrame && this.lastSyncedTick + (this.checksumIntervalFrames / 2) < gameEngine.currentTick && this.lastSyncedTick != -1) {
             try {
@@ -2552,7 +2574,7 @@ public final class NetworkEngine {
             disconnectNetworking("Started singleplayer");
         }
         GameEngine gameEngine = GameEngine.getInstance();
-        r();
+        disconnectKeepingTeams();
         this.networkGameActive = true;
         this.isServer = true;
         this.singleplayerServer = true;
@@ -3543,7 +3565,7 @@ public final class NetworkEngine {
         if (this.networkGameActive) {
             throw new RuntimeException("networking already started");
         }
-        q();
+        disconnectAndResetTeams();
         this.networkGameActive = true;
         this.isServer = true;
         regenerateOwnServerId();
@@ -3691,7 +3713,7 @@ public final class NetworkEngine {
         if (socket == null) {
             throw new RuntimeException("connectedSocket==null");
         }
-        q();
+        disconnectAndResetTeams();
         this.mapViewerIdentity = identity;
         GameEngine.getInstance();
         this.networkPort = socket.getPort();
@@ -3961,9 +3983,9 @@ public final class NetworkEngine {
     }
 
     public String g(int i) {
-        String str = (((((((((((VariableScope.nullOrMissingString + "c:" + i) + "m:" + ((i * 87) + 24)) + "0:" + (e(0) * 11 * i)) + "1:" + ((e(1) * 12) + i)) + "2:" + (e(2) * 13 * i)) + "3:" + ((e(3) * 14) + i)) + "4:" + (e(4) * 15 * i)) + "5:" + ((e(5) * 16) + i)) + "6:" + (e(6) * 17 * i)) + "7:" + (e(7) * 18 * i)) + "8:" + (e(8) * 19 * i)) + "t1:" + (PlayerTeam.TEAM_SELF.credits * 11.0d * ((double) i));
+        String str = (((((((((((VariableScope.nullOrMissingString + "c:" + i) + "m:" + ((i * 87) + 24)) + "0:" + (getStartingCreditsAmount(0) * 11 * i)) + "1:" + ((getStartingCreditsAmount(1) * 12) + i)) + "2:" + (getStartingCreditsAmount(2) * 13 * i)) + "3:" + ((getStartingCreditsAmount(3) * 14) + i)) + "4:" + (getStartingCreditsAmount(4) * 15 * i)) + "5:" + ((getStartingCreditsAmount(5) * 16) + i)) + "6:" + (getStartingCreditsAmount(6) * 17 * i)) + "7:" + (getStartingCreditsAmount(7) * 18 * i)) + "8:" + (getStartingCreditsAmount(8) * 19 * i)) + "t1:" + (PlayerTeam.TEAM_SELF.credits * 11.0d * ((double) i));
         int i2 = 5 * i;
-        if (k() != e(this.roomSettings.startingCredits)) {
+        if (getStartingCreditsAmount() != getStartingCreditsAmount(this.roomSettings.startingCredits)) {
             i2 = 7 * i;
         }
         return str + "d:" + i2;
@@ -4297,17 +4319,17 @@ public final class NetworkEngine {
                     return false;
                 }
             } else if (this.roomSettings.gameModeType == GameModeType.customMap) {
-                GameEngine.log("Starting with custom map: " + l());
+                GameEngine.log("Starting with custom map: " + getSelectedMapPathDisplay());
                 try {
                     TileMap.writeMapStreamToOutput(this.selectedMapPath, gameOutputStream);
-                    gameOutputStream.writeStringUTF("STEAM:" + l());
+                    gameOutputStream.writeStringUTF("STEAM:" + getSelectedMapPathDisplay());
                 } catch (IOException e2) {
                     e2.printStackTrace();
                     gameEngine.showMessageBox("Map error starting game", "Map error: " + e2.getMessage());
                     return false;
                 }
             } else {
-                gameOutputStream.writeStringUTF(l());
+                gameOutputStream.writeStringUTF(getSelectedMapPathDisplay());
             }
             gameOutputStream.writeBoolean(z);
             PacketData packetDataBuildPacketData = gameOutputStream.buildPacketData(120);
@@ -5043,9 +5065,9 @@ public final class NetworkEngine {
                     str = str + "\nMap: " + MapMetadata.getMapName(gameEngine.networkEngine.roomSettings.mapPath);
                 }
             }
-            str = (str + "\nStarting Credits: " + gameEngine.networkEngine.j()) + "\nFog: " + gameEngine.networkEngine.g();
+            str = (str + "\nStarting Credits: " + gameEngine.networkEngine.getStartingCreditsDisplayName()) + "\nFog: " + gameEngine.networkEngine.getFogModeDisplayName();
             if (gameEngine.networkEngine.roomSettings.startingUnits != 1) {
-                str = str + "\nStarting Units: " + gameEngine.networkEngine.h();
+                str = str + "\nStarting Units: " + gameEngine.networkEngine.getStartingUnitsDisplayName();
             }
             if (gameEngine.networkEngine.roomSettings.incomeMultiplier != 1.0f) {
                 str = str + "\n" + Utility.padString(gameEngine.networkEngine.roomSettings.incomeMultiplier, 1) + "X income";
