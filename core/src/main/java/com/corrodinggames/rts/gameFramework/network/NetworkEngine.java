@@ -1128,7 +1128,8 @@ public final class NetworkEngine {
         }
     }
 
-    public void b(NetworkConnection networkConnection) {
+    /* JADX INFO: renamed from: b */
+    public void removeConnectionFromSendQueue(NetworkConnection networkConnection) {
         this.sendQueue.remove(networkConnection);
     }
 
@@ -1141,7 +1142,8 @@ public final class NetworkEngine {
         }
     }
 
-    void a(byte[] bArr, NetworkConnection networkConnection) {
+    /* JADX INFO: renamed from: a */
+    void saveClientDesyncSnapshot(byte[] bArr, NetworkConnection networkConnection) {
         if (!GameEngine.isDedicatedServer()) {
             Log.d("RustedWarfare", "Ignoring incoming resync tagged as debug only");
             return;
@@ -2154,7 +2156,7 @@ public final class NetworkEngine {
                         if (!this.isServer) {
                             d("we are not a server, but got a debug game save! skipping");
                         } else {
-                            a(gameInputStream5.c("gameSave"), networkConnection4);
+                            saveClientDesyncSnapshot(gameInputStream5.c("gameSave"), networkConnection4);
                         }
                     } else {
                         GameEngine.log("Reloading from network save");
@@ -2164,7 +2166,7 @@ public final class NetworkEngine {
                         byte[] bArrC = gameInputStream5.c("gameSave");
                         GameEngine.log("Save size: " + bArrC.length);
                         if (this.l) {
-                            a(bArrC, networkConnection4);
+                            saveClientDesyncSnapshot(bArrC, networkConnection4);
                         }
                         gameEngine.replayEngine.a(bArrC, gameEngine.currentTick, i8, i9, f, f2);
                         GameInputStream gameInputStream6 = new GameInputStream(bArrC);
@@ -2248,12 +2250,13 @@ public final class NetworkEngine {
     public synchronized void broadcastServerInfoToLargePacketConnections() {
         for (NetworkConnection networkConnection : this.sendQueue) {
             if (networkConnection.allowLargeIncomingPackets) {
-                c(networkConnection);
+                sendServerInfo(networkConnection);
             }
         }
     }
 
-    public synchronized void c(NetworkConnection networkConnection) {
+    /* JADX INFO: renamed from: c */
+    public synchronized void sendServerInfo(NetworkConnection networkConnection) {
         if (!this.isServer) {
             d("sendServerInfo: we are not a server!");
             return;
@@ -2299,7 +2302,8 @@ public final class NetworkEngine {
         }
     }
 
-    public synchronized void a(NetworkConnection networkConnection, String str) {
+    /* JADX INFO: renamed from: a */
+    public synchronized void sendKick(NetworkConnection networkConnection, String str) {
         if (!this.isServer) {
             d("sendKick: we are not a server!");
             return;
@@ -2314,7 +2318,8 @@ public final class NetworkEngine {
         }
     }
 
-    public synchronized void d(NetworkConnection networkConnection) {
+    /* JADX INFO: renamed from: d */
+    public synchronized void sendIncorrectPassword(NetworkConnection networkConnection) {
         if (!this.isServer) {
             d("sendIncorrectPassword: we are not a server!");
             return;
@@ -2469,10 +2474,11 @@ public final class NetworkEngine {
 
     public void sendPlayerUpdateNow() {
         this.playerUpdatePendingTimestamp = 0L;
-        e((NetworkConnection) null);
+        sendUpdatePlayer((NetworkConnection) null);
     }
 
-    public void e(NetworkConnection networkConnection) {
+    /* JADX INFO: renamed from: e */
+    public void sendUpdatePlayer(NetworkConnection networkConnection) {
         if (!this.isServer) {
             d("sendUpdatePlayer: we are not a server!");
             return;
@@ -2782,13 +2788,13 @@ public final class NetworkEngine {
                     utf4 = gameInputStream5.readUTF();
                 }
                 if (utf.length() > 20) {
-                    a(networkConnection5, "Your username is too long");
+                    sendKick(networkConnection5, "Your username is too long");
                     networkConnection5.sendPacket("kicked");
                     return;
                 }
                 String strP = p(utf);
                 if (strP.length() < 2) {
-                    a(networkConnection5, "Your username is too short");
+                    sendKick(networkConnection5, "Your username is too short");
                     networkConnection5.sendPacket("kicked");
                     return;
                 }
@@ -2796,7 +2802,7 @@ public final class NetworkEngine {
                 if (admission != null) {
                     existingGameTeam = admission.admitView(utf2);
                     if (existingGameTeam == null) {
-                        a(networkConnection5, "Map viewer authorization is invalid or expired");
+                        sendKick(networkConnection5, "Map viewer authorization is invalid or expired");
                         networkConnection5.sendPacket("kicked");
                         return;
                     }
@@ -2811,29 +2817,29 @@ public final class NetworkEngine {
                 BanEntry activeBan = getActiveBanForConnection(networkConnection5);
                 if (activeBan != null) {
                     GameEngine.log("Connection banned for " + activeBan.getRemainingSeconds() + " more seconds");
-                    a(networkConnection5, activeBan.getReasonText());
+                    sendKick(networkConnection5, activeBan.getReasonText());
                     networkConnection5.sendPacket("kicked");
                     return;
                 }
                 String strA = this.callbacks.a(networkConnection5, strP, i3, i4, networkConnection5.connectionLabel, existingGameTeam);
                 if (strA != null) {
-                    a(networkConnection5, strA);
+                    sendKick(networkConnection5, strA);
                     networkConnection5.sendPacket("kicked");
                     return;
                 }
                 if (i3 < this.e && !this.chatOnlyMode) {
-                    a(networkConnection5, "Game is out of date, please update to v" + gameEngine.getVersion());
+                    sendKick(networkConnection5, "Game is out of date, please update to v" + gameEngine.getVersion());
                     networkConnection5.sendPacket("kicked");
                     return;
                 }
                 if (i3 > this.e && !this.chatOnlyMode) {
-                    a(networkConnection5, "Your client is newer then the server. Server is on: v" + gameEngine.getVersion());
+                    sendKick(networkConnection5, "Your client is newer then the server. Server is on: v" + gameEngine.getVersion());
                     networkConnection5.sendPacket("kicked");
                     return;
                 }
                 if (!this.chatOnlyMode && i5 != gameEngine.getAllUnitsChecksum()) {
                     GameEngine.log("New Player kicked: Unit checksum mismatch: clientUnitsChecksum=" + i5 + " game.getAllUnitsChecksum():" + gameEngine.getAllUnitsChecksum());
-                    a(networkConnection5, "Your core units are different to the server's core units. Game can not be synchronized");
+                    sendKick(networkConnection5, "Your core units are different to the server's core units. Game can not be synchronized");
                     networkConnection5.sendPacket("kicked");
                     return;
                 }
@@ -2841,18 +2847,18 @@ public final class NetworkEngine {
                     String strG = g(networkConnection5.sessionRandomId);
                     if (!strG.equals(utf3)) {
                         GameEngine.log("New Player kicked: Integrity Check Failed: expectedResponse=" + strG + " clientResponse=" + utf3);
-                        a(networkConnection5, "Your 'Rusted Warfare' client is different to the server. Game can not be synchronized.");
+                        sendKick(networkConnection5, "Your 'Rusted Warfare' client is different to the server. Game can not be synchronized.");
                         networkConnection5.sendPacket("kicked");
                         return;
                     }
                 }
                 if (!this.gameHasBeenStarted && this.roomSettings.roomLock) {
-                    a(networkConnection5, "Room is locked. New players cannot join this server.");
+                    sendKick(networkConnection5, "Room is locked. New players cannot join this server.");
                     networkConnection5.sendPacket("kicked");
                     return;
                 }
                 if (this.gameHasBeenStarted && existingGameTeam == null && !this.allowJoinInProgress) {
-                    a(networkConnection5, "A game has already been started on this server");
+                    sendKick(networkConnection5, "A game has already been started on this server");
                     networkConnection5.sendPacket("kicked");
                     return;
                 }
@@ -2862,7 +2868,7 @@ public final class NetworkEngine {
                     } else {
                         GameEngine.log("processSystemPacket", "Player tried to join but had an incorrect password");
                     }
-                    d(networkConnection5);
+                    sendIncorrectPassword(networkConnection5);
                     return;
                 }
                 if (!h(this.W).equals(utf4)) {
@@ -2877,18 +2883,18 @@ public final class NetworkEngine {
                             activeTeamCount = existingGameTeam.teamId;
                         }
                         if (activeTeamCount == -1 && !this.chatOnlyMode) {
-                            a(networkConnection5, "No free slots on server");
+                            sendKick(networkConnection5, "No free slots on server");
                             networkConnection5.sendPacket("no free slots");
                             return;
                         }
                         String strA2 = this.callbacks.a(networkConnection5, strP);
                         if (strA2 != null) {
-                            a(networkConnection5, strA2);
+                            sendKick(networkConnection5, strA2);
                             networkConnection5.sendPacket("kicked");
                         } else {
                             MasterServerAuth.applyHandshakeTimeoutFlag(networkConnection5);
                             if (!this.chatOnlyMode && networkConnection5.handshakeTimeoutReached) {
-                                a(networkConnection5, VariableScope.nullOrMissingString);
+                                sendKick(networkConnection5, VariableScope.nullOrMissingString);
                                 networkConnection5.sendPacket("kicked");
                                 return;
                             }
@@ -2950,8 +2956,8 @@ public final class NetworkEngine {
                                 this.callbacks.a(networkConnection5.player);
                             }
                             BattleRoomUiBridge.updateUI();
-                            e(networkConnection5);
-                            c(networkConnection5);
+                            sendUpdatePlayer(networkConnection5);
+                            sendServerInfo(networkConnection5);
                             this.callbacks.c(networkConnection5, strP, str2);
                             if ((existingGameTeam != null || this.allowJoinInProgress) && this.gameHasBeenStarted) {
                                 a(networkConnection5, true);
@@ -3314,7 +3320,7 @@ public final class NetworkEngine {
                         networkConnection13.logInfo("Misc: " + utf12);
                     }
                 }
-                g(networkConnection13);
+                sendServerInstanceInfo(networkConnection13);
                 return;
             case 161:
                 if (this.isServer) {
@@ -3724,13 +3730,14 @@ public final class NetworkEngine {
         networkConnection.allowLargeIncomingPackets = true;
         networkConnection.startWorkers();
         this.sendQueue.add(networkConnection);
-        f(networkConnection);
+        sendConnectRequest(networkConnection);
         updateMultiplayerNotifications();
         this.socket = socket;
         return true;
     }
 
-    public NetworkConnection c(PlayerTeam playerTeam) {
+    /* JADX INFO: renamed from: c */
+    public NetworkConnection getConnectionByPlayer(PlayerTeam playerTeam) {
         for (NetworkConnection networkConnection : this.sendQueue) {
             if (networkConnection.player == playerTeam) {
                 return networkConnection;
@@ -3739,7 +3746,8 @@ public final class NetworkEngine {
         return null;
     }
 
-    public NetworkConnection d(PlayerTeam playerTeam) {
+    /* JADX INFO: renamed from: d */
+    public NetworkConnection getActiveConnectionByPlayer(PlayerTeam playerTeam) {
         for (NetworkConnection networkConnection : this.sendQueue) {
             if (!networkConnection.isDisconnecting && networkConnection.player == playerTeam) {
                 return networkConnection;
@@ -3914,7 +3922,8 @@ public final class NetworkEngine {
         return this.serverUuid;
     }
 
-    public void f(NetworkConnection networkConnection) {
+    /* JADX INFO: renamed from: f */
+    public void sendConnectRequest(NetworkConnection networkConnection) {
         GameOutputStream gameOutputStream = new GameOutputStream();
         try {
             int i = 1;
@@ -3942,7 +3951,8 @@ public final class NetworkEngine {
         }
     }
 
-    public void g(NetworkConnection networkConnection) {
+    /* JADX INFO: renamed from: g */
+    public void sendServerInstanceInfo(NetworkConnection networkConnection) {
         GameOutputStream gameOutputStream = new GameOutputStream();
         try {
             GameEngine gameEngine = GameEngine.getInstance();
@@ -4661,7 +4671,7 @@ public final class NetworkEngine {
                 GameEngine.log("kickTeamAndAttachedPlayer", "Cannot kick self");
                 return;
             }
-            NetworkConnection networkConnectionC = c(playerTeam);
+            NetworkConnection networkConnectionC = getConnectionByPlayer(playerTeam);
             if (networkConnectionC == null) {
                 reportDesync("Kick player: cannot find connection for team");
             } else {
@@ -4669,7 +4679,7 @@ public final class NetworkEngine {
                 if (i > 0) {
                     banConnection(networkConnectionC, "Temporarily banned due to recent kick", i);
                 }
-                a(networkConnectionC, "Kicked by host");
+                sendKick(networkConnectionC, "Kicked by host");
                 networkConnectionC.sendPacket("Kicked by host");
             }
             playerTeam.removeFromTeamRegistry();
@@ -4694,7 +4704,7 @@ public final class NetworkEngine {
         aIController.teamPingTime = this.roomSettings.aiDifficulty;
         updateAiTeamNames();
         gameEngine.networkEngine.callbacks.a(aIController);
-        gameEngine.networkEngine.e((NetworkConnection) null);
+        gameEngine.networkEngine.sendUpdatePlayer((NetworkConnection) null);
         BattleRoomUiBridge.updateUI();
     }
 

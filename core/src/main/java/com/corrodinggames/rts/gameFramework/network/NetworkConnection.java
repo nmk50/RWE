@@ -211,7 +211,7 @@ public class NetworkConnection {
         this.isDisconnecting = true;
         if (this.networkEngine.isServer && !this.networkEngine.hasGameStarted() && (gameTeam = this.player) != null) {
             this.player = null;
-            if (this.networkEngine.d(gameTeam) == null) {
+            if (this.networkEngine.getActiveConnectionByPlayer(gameTeam) == null) {
                 gameTeam.removeFromTeamRegistry();
                 this.networkEngine.markPlayerUpdatePending();
                 BattleRoomUiBridge.updateUI();
@@ -220,7 +220,7 @@ public class NetworkConnection {
         if (this.receiveThread != null) {
             this.receiveThread.interrupt();
         }
-        this.networkEngine.b(this);
+        this.networkEngine.removeConnectionFromSendQueue(this);
         this.allowLargeIncomingPackets = false;
         if (this.trackLastPacket) {
             this.networkEngine.c(this, "Closing");
@@ -239,7 +239,7 @@ public class NetworkConnection {
         if (this.receiveThread != null) {
             this.receiveThread.interrupt();
         }
-        this.networkEngine.b(this);
+        this.networkEngine.removeConnectionFromSendQueue(this);
     }
 
     /* JADX INFO: renamed from: a */
@@ -346,7 +346,7 @@ public class NetworkConnection {
             performDisconnectCleanup();
             if (str3 != null) {
                 boolean z3 = false;
-                if (this.player != null && this.networkEngine.isServer && this.networkEngine.d(this.player) != null) {
+                if (this.player != null && this.networkEngine.isServer && this.networkEngine.getActiveConnectionByPlayer(this.player) != null) {
                     z3 = true;
                 }
                 if (!z3) {
