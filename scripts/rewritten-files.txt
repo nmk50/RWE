@@ -184,3 +184,16 @@ core/src/main/java/com/corrodinggames/rts/game/units/air/AirUnit.java
 core/src/main/java/com/corrodinggames/rts/game/units/TransportUnitInterface.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/ui/GameUI.java
 core/src/main/java/com/corrodinggames/rts/game/ai/AIController.java
+# NetworkEngine 改名批次 1-8：网络包与调用点
+core/src/main/java/com/corrodinggames/rts/gameFramework/CustomExceptionHandler.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/GameObject.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/GameSaver.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayEngine.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/network/ConnectionAcceptor.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/network/KeepAliveTimer.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/network/MasterServerClient.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/network/NetworkConnection.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/network/NetworkEngine.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/network/PasswordHandler.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/network/UdpDiscoveryHandler.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/ui/GameStatistic.java
