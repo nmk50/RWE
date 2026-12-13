@@ -177,7 +177,7 @@ public class ConnectionAcceptor implements Runnable {
 
     /* JADX INFO: renamed from: a */
     public void recreateServerSocket() throws IOException {
-        this.networkEngine.d("Recreating server socket " + (this.isUdp ? "udp" : "tcp"));
+        this.networkEngine.logNetwork("Recreating server socket " + (this.isUdp ? "udp" : "tcp"));
         synchronized (this.acceptLock) {
             if (this.serverSocket != null) {
                 try {
@@ -197,7 +197,7 @@ public class ConnectionAcceptor implements Runnable {
     /* JADX INFO: renamed from: a */
     public void startSocket(boolean z) throws IOException {
         this.port = this.networkEngine.networkPort;
-        this.networkEngine.d("starting socket.. " + (z ? "udp" : "tcp") + " port: " + this.port);
+        this.networkEngine.logNetwork("starting socket.. " + (z ? "udp" : "tcp") + " port: " + this.port);
         this.isUdp = z;
         if (!z) {
             this.serverSocket = new ServerSocket(this.port);
@@ -224,7 +224,7 @@ public class ConnectionAcceptor implements Runnable {
         Thread.currentThread().setName("NewConnectionWorker-" + (this.isUdp ? "udp" : "tcp") + " - " + this.port);
         int i = 0;
         int i2 = 0;
-        this.networkEngine.d("reading..");
+        this.networkEngine.logNetwork("reading..");
         while (this.isRunning) {
             try {
                 Socket socketAccept = this.serverSocket.accept();
@@ -244,7 +244,7 @@ public class ConnectionAcceptor implements Runnable {
                         if (this.isUdp) {
                             str = str + " (udp)";
                         }
-                        this.networkEngine.d(str);
+                        this.networkEngine.logNetwork(str);
                         networkConnection.isUdp = this.isUdp;
                         networkConnection.inetAddress = inetAddress;
                         networkConnection.startWorkers();

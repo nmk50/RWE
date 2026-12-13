@@ -351,7 +351,7 @@ public class NetworkConnection {
                 }
                 if (!z3) {
                     if (!this.networkEngine.isServer) {
-                        this.networkEngine.f(str3);
+                        this.networkEngine.reportNetworkProblem(str3);
                     } else {
                         this.networkEngine.sendSystemMessage(str3);
                     }

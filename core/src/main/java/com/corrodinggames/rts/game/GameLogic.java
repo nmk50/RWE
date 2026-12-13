@@ -1296,24 +1296,24 @@ public class GameLogic extends GameEngine {
                         if (!this.networkEngine.isServer) {
                             if (this.networkEngine.catchupFastForwardActive || this.networkEngine.catchupSpeedupActive) {
                                 if (this.networkEngine.catchupFastForwardActive && this.networkEngine.catchupSpeedupActive && this.currentTick < this.networkEngine.nextBlockingFrame - this.networkEngine.commandFrameInterval - 5) {
-                                    this.networkEngine.d("nearly within frame range");
+                                    this.networkEngine.logNetwork("nearly within frame range");
                                     this.networkEngine.catchupFastForwardActive = false;
                                 }
 
                                 if (this.currentTick > this.networkEngine.nextBlockingFrame - 6) {
-                                    this.networkEngine.d("we have back within frame range");
+                                    this.networkEngine.logNetwork("we have back within frame range");
                                     this.networkEngine.catchupFastForwardActive = false;
                                     this.networkEngine.catchupSpeedupActive = false;
                                 }
                             }
 
                             if (!this.networkEngine.catchupSpeedupActive && this.currentTick < this.networkEngine.nextBlockingFrame - this.networkEngine.commandFrameInterval - 10) {
-                                this.networkEngine.d("we are slightly out of frame range, speeding up");
+                                this.networkEngine.logNetwork("we are slightly out of frame range, speeding up");
                                 this.networkEngine.catchupSpeedupActive = true;
                             }
 
                             if (!this.networkEngine.catchupFastForwardActive && this.currentTick < this.networkEngine.nextBlockingFrame - this.networkEngine.commandFrameInterval - 30) {
-                                this.networkEngine.d("we are out of frame range, fast forwarding (" + this.currentTick + "->" + this.networkEngine.nextBlockingFrame + ")");
+                                this.networkEngine.logNetwork("we are out of frame range, fast forwarding (" + this.currentTick + "->" + this.networkEngine.nextBlockingFrame + ")");
                                 this.networkEngine.catchupFastForwardActive = true;
                             }
 

@@ -1345,11 +1345,11 @@ public final class NetworkEngine {
         }
     }
 
-    public void c(String str) {
-        q(str);
+    public void broadcastToAll(String str) {
+        sendToEachConnection(str);
     }
 
-    private void q(String str) {
+    private void sendToEachConnection(String str) {
         Iterator it = this.sendQueue.iterator();
         while (it.hasNext()) {
             ((NetworkConnection) it.next()).sendPacket(str);
@@ -1455,15 +1455,15 @@ public final class NetworkEngine {
         return currentStepRate;
     }
 
-    public void d(String str) {
+    public void logNetwork(String str) {
         Log.b("RustedWarfare", "network:" + str);
     }
 
-    public static void e(String str) {
+    public static void logNetworkDebug(String str) {
         GameEngine.log("network debug: " + str);
     }
 
-    public void f(String str) {
+    public void reportNetworkProblem(String str) {
         Log.d("RustedWarfare", "reportProblem:" + str);
         if (this.gameHasBeenStarted) {
             appendChatMessage((NetworkConnection) null, -1, (String) null, str);
@@ -1929,7 +1929,7 @@ public final class NetworkEngine {
                 this.workerThread = null;
             }
         }
-        q(str);
+        sendToEachConnection(str);
         DisabledSteamEngine.getInstance().leaveLobby();
         synchronized (this.queuedDisconnectLock) {
             this.networkGameActive = false;
@@ -1965,15 +1965,15 @@ public final class NetworkEngine {
         if (isMapViewer() && packet.connection != null && !this.sendQueue.contains(packet.connection)) return;
         GameEngine gameEngine = GameEngine.getInstance();
         if (shouldFilterPacket(packet)) {
-            d("filtered packet (type:" + packet.packetType + ")");
+            logNetwork("filtered packet (type:" + packet.packetType + ")");
             return;
         }
         switch (packet.packetType) {
             case 10:
                 if (this.isServer) {
-                    d("we are a server! we don't follow orders");
+                    logNetwork("we are a server! we don't follow orders");
                 } else if (packet.connection.isRelayLinked) {
-                    d("ignoring command");
+                    logNetwork("ignoring command");
                 } else {
                     GameInputStream gameInputStream = new GameInputStream(packet);
                     int i = gameInputStream.readInt();
@@ -1992,7 +1992,7 @@ public final class NetworkEngine {
                 break;
             case 20:
                 if (!this.isServer) {
-                    d("we are not a server! skipping");
+                    logNetwork("we are not a server! skipping");
                     break;
                 } else {
                     GameInputStream gameInputStream2 = new GameInputStream(packet);
@@ -2000,17 +2000,17 @@ public final class NetworkEngine {
                     if (!networkConnection.isCommandRateLimitExceeded()) {
                         GameTeam gameTeam = networkConnection.player;
                         if (gameTeam == null) {
-                            d("Player is null for message ADDCLIENTCOMMAND, skipping");
+                            logNetwork("Player is null for message ADDCLIENTCOMMAND, skipping");
                         } else {
                             Command commandCreateCommand2 = gameEngine.commandController.createCommand();
                             commandCreateCommand2.deserializeCommand(gameInputStream2);
                             commandCreateCommand2.sourceTeam = gameTeam;
                             if (commandCreateCommand2.linkedWorldOperation != null) {
-                                d("Rejected viewer-originated world operation");
+                                logNetwork("Rejected viewer-originated world operation");
                                 break;
                             }
                             if (commandCreateCommand2.isSystemAction) {
-                                d("Got system action from client, ignoring (" + networkConnection.connectionId + ")");
+                                logNetwork("Got system action from client, ignoring (" + networkConnection.connectionId + ")");
                                 commandCreateCommand2.isSystemAction = false;
                             }
                             if (commandCreateCommand2.getTeam() == null) {
@@ -2031,7 +2031,7 @@ public final class NetworkEngine {
                 int i4 = gameInputStream3.readInt();
                 long j = gameInputStream3.readLong();
                 if (this.ag) {
-                    d("PACKET_SYNCCHECKSUM: skipping frame:" + i4 + ", we were told to wait for resync");
+                    logNetwork("PACKET_SYNCCHECKSUM: skipping frame:" + i4 + ", we were told to wait for resync");
                 } else {
                     GameOutputStream gameOutputStream = new GameOutputStream();
                     gameOutputStream.writeByte(0);
@@ -2083,7 +2083,7 @@ public final class NetworkEngine {
                 break;
             case 31:
                 if (!this.isServer) {
-                    d("we are not a server, but got PACKET_SYNCCHECKSUM_STATUS");
+                    logNetwork("we are not a server, but got PACKET_SYNCCHECKSUM_STATUS");
                     break;
                 } else {
                     NetworkConnection networkConnection3 = packet.connection;
@@ -2109,7 +2109,7 @@ public final class NetworkEngine {
                         gameInputStream4.d("checkList");
                         boolean z2 = gameInputStream4.readBoolean();
                         if (this.lastResyncTick >= i6) {
-                            d("Not marking desync, already resynced before frame: " + this.lastResyncTick + "<=" + i6);
+                            logNetwork("Not marking desync, already resynced before frame: " + this.lastResyncTick + "<=" + i6);
                             break;
                         } else {
                             if (!networkConnection3.isDirectServer && z2) {
@@ -2151,12 +2151,12 @@ public final class NetworkEngine {
                 }
                 NetworkConnection networkConnection4 = packet.connection;
                 if (networkConnection4.isRelayLinked) {
-                    d("ignoring resync command");
+                    logNetwork("ignoring resync command");
                 } else {
                     boolean z3 = gameInputStream5.readBoolean();
                     if (gameInputStream5.readBoolean()) {
                         if (!this.isServer) {
-                            d("we are not a server, but got a debug game save! skipping");
+                            logNetwork("we are not a server, but got a debug game save! skipping");
                         } else {
                             saveClientDesyncSnapshot(gameInputStream5.c("gameSave"), networkConnection4);
                         }
@@ -2192,7 +2192,7 @@ public final class NetworkEngine {
                 }
                 break;
             default:
-                d("we did not handle packet:" + packet.packetType);
+                logNetwork("we did not handle packet:" + packet.packetType);
                 break;
         }
     }
@@ -2260,7 +2260,7 @@ public final class NetworkEngine {
     /* JADX INFO: renamed from: c */
     public synchronized void sendServerInfo(NetworkConnection networkConnection) {
         if (!this.isServer) {
-            d("sendServerInfo: we are not a server!");
+            logNetwork("sendServerInfo: we are not a server!");
             return;
         }
         GameOutputStream gameOutputStream = new GameOutputStream();
@@ -2307,10 +2307,10 @@ public final class NetworkEngine {
     /* JADX INFO: renamed from: a */
     public synchronized void sendKick(NetworkConnection networkConnection, String str) {
         if (!this.isServer) {
-            d("sendKick: we are not a server!");
+            logNetwork("sendKick: we are not a server!");
             return;
         }
-        d("kicking client reason:" + str);
+        logNetwork("kicking client reason:" + str);
         GameOutputStream gameOutputStream = new GameOutputStream();
         try {
             gameOutputStream.writeStringUTF(str);
@@ -2323,10 +2323,10 @@ public final class NetworkEngine {
     /* JADX INFO: renamed from: d */
     public synchronized void sendIncorrectPassword(NetworkConnection networkConnection) {
         if (!this.isServer) {
-            d("sendIncorrectPassword: we are not a server!");
+            logNetwork("sendIncorrectPassword: we are not a server!");
             return;
         }
-        d("sendIncorrectPassword");
+        logNetwork("sendIncorrectPassword");
         GameOutputStream gameOutputStream = new GameOutputStream();
         try {
             gameOutputStream.writeInt(0);
@@ -2482,7 +2482,7 @@ public final class NetworkEngine {
     /* JADX INFO: renamed from: e */
     public void sendUpdatePlayer(NetworkConnection networkConnection) {
         if (!this.isServer) {
-            d("sendUpdatePlayer: we are not a server!");
+            logNetwork("sendUpdatePlayer: we are not a server!");
             return;
         }
         updateTeamConnectionStatuses();
@@ -2507,7 +2507,7 @@ public final class NetworkEngine {
                     } else {
                         i = 8;
                         if (!this.chatOnlyMode) {
-                            d("sendUpdatePlayer: warning saving with lower team count");
+                            logNetwork("sendUpdatePlayer: warning saving with lower team count");
                         }
                     }
                     for (int i2 = 0; i2 < i; i2++) {
@@ -2593,7 +2593,7 @@ public final class NetworkEngine {
         this.localPlayerTeam = gameEngine.playerTeam;
         BattleRoomUiBridge.updateUI();
         this.networkPort = gameEngine.settingsEngine.networkPort;
-        d("singleplayer server started");
+        logNetwork("singleplayer server started");
         return true;
     }
 
@@ -2628,7 +2628,7 @@ public final class NetworkEngine {
         String nullableString;
         GameEngine gameEngine = GameEngine.getInstance();
         if (shouldFilterPacket(packet)) {
-            d("filtered packet (type:" + packet.packetType + ")");
+            logNetwork("filtered packet (type:" + packet.packetType + ")");
             return;
         }
         switch (packet.packetType) {
@@ -2640,15 +2640,15 @@ public final class NetworkEngine {
                 gameInputStream.readInt();
                 return;
             case 105:
-                d("got PACKET_GET_SERVER_INFO");
+                logNetwork("got PACKET_GET_SERVER_INFO");
                 if (!this.isServer) {
-                    d("we are not a server! skipping");
+                    logNetwork("we are not a server! skipping");
                     return;
                 }
                 return;
             case 106:
                 if (this.isServer) {
-                    d("we are a server! we don't follow orders");
+                    logNetwork("we are a server! we don't follow orders");
                     return;
                 }
                 GameInputStream gameInputStream2 = new GameInputStream(packet);
@@ -2728,7 +2728,7 @@ public final class NetworkEngine {
                 return;
             case 109:
                 if (!this.isServer) {
-                    d("we are not a server! skipping");
+                    logNetwork("we are not a server! skipping");
                     return;
                 }
                 long jCurrentTimeMillis = System.currentTimeMillis();
@@ -2757,9 +2757,9 @@ public final class NetworkEngine {
                 }
                 return;
             case 110:
-                d("got REGISTER_CONNECTION");
+                logNetwork("got REGISTER_CONNECTION");
                 if (!this.isServer) {
-                    d("we are not a server! skipping");
+                    logNetwork("we are not a server! skipping");
                     return;
                 }
                 GameInputStream gameInputStream5 = new GameInputStream(packet);
@@ -2814,7 +2814,7 @@ public final class NetworkEngine {
                 } else if (utf2 != null) {
                     existingGameTeam = PlayerTeam.findGameTeamBySharedControlId(utf2);
                     if (existingGameTeam != null) {
-                        d("Existing player: " + existingGameTeam.teamId + " - " + existingGameTeam.teamName);
+                        logNetwork("Existing player: " + existingGameTeam.teamId + " - " + existingGameTeam.teamName);
                     }
                 }
                 BanEntry activeBan = getActiveBanForConnection(networkConnection5);
@@ -2981,7 +2981,7 @@ public final class NetworkEngine {
                 } catch (IOException e2) {
                     GameEngine.log("Error reading disconnect reason", (Throwable) e2);
                 }
-                d("Got a disconnect packet:" + utf5);
+                logNetwork("Got a disconnect packet:" + utf5);
                 if (networkConnection6 != null) {
                     networkConnection6.handleRemoteDisconnect(false, false, utf5);
                 }
@@ -2990,7 +2990,7 @@ public final class NetworkEngine {
                 return;
             case 112:
                 if (!this.isServer) {
-                    d("we are not a server! skipping");
+                    logNetwork("we are not a server! skipping");
                     return;
                 }
                 NetworkConnection networkConnection7 = packet.connection;
@@ -3000,7 +3000,7 @@ public final class NetworkEngine {
                 return;
             case 113:
                 if (this.isServer) {
-                    d("we are a server! skipping: " + packet.packetType);
+                    logNetwork("we are a server! skipping: " + packet.packetType);
                     return;
                 } else {
                     a(passwordHandler);
@@ -3008,7 +3008,7 @@ public final class NetworkEngine {
                 }
             case 115:
                 if (this.isServer) {
-                    d("we are a server! we don't follow orders");
+                    logNetwork("we are a server! we don't follow orders");
                     return;
                 }
                 GameInputStream gameInputStream8 = new GameInputStream(packet);
@@ -3105,7 +3105,7 @@ public final class NetworkEngine {
                 return;
             case 116:
                 if (this.isServer) {
-                    d("we are a server! we don't follow orders");
+                    logNetwork("we are a server! we don't follow orders");
                     return;
                 }
                 GameInputStream gameInputStream9 = new GameInputStream(packet);
@@ -3120,7 +3120,7 @@ public final class NetworkEngine {
             case 117:
                 NetworkConnection networkConnection10 = packet.connection;
                 if (this.isServer && !networkConnection10.trackLastPacket) {
-                    d("we are a server! skipping: " + packet.packetType);
+                    logNetwork("we are a server! skipping: " + packet.packetType);
                     return;
                 }
                 GameInputStream gameInputStream10 = new GameInputStream(packet);
@@ -3137,7 +3137,7 @@ public final class NetworkEngine {
                 return;
             case 120:
                 if (this.isServer) {
-                    d("error, we are a server but got: PACKET_START_GAME");
+                    logNetwork("error, we are a server but got: PACKET_START_GAME");
                     return;
                 }
                 GameInputStream gameInputStream11 = new GameInputStream(packet);
@@ -3154,7 +3154,7 @@ public final class NetworkEngine {
                 return;
             case 122:
                 if (this.isServer) {
-                    d("error, we are a server but got: PACKET_RETURN_TO_BATTLEROOM");
+                    logNetwork("error, we are a server but got: PACKET_RETURN_TO_BATTLEROOM");
                     return;
                 } else {
                     queueReturnToBattleroom();
@@ -3162,7 +3162,7 @@ public final class NetworkEngine {
                 }
             case 140:
                 if (!this.isServer) {
-                    d("we are not a server! skipping");
+                    logNetwork("we are not a server! skipping");
                     return;
                 }
                 NetworkConnection networkConnection11 = packet.connection;
@@ -3170,10 +3170,10 @@ public final class NetworkEngine {
                 GameTeam gameTeam = networkConnection11.player;
                 if (gameTeam == null) {
                     if (networkConnection11.trackLastPacket) {
-                        d("Allowing message from non player on forwarding connection");
+                        logNetwork("Allowing message from non player on forwarding connection");
                         gameTeam = this.adminGameTeam;
                     } else {
-                        d("player is null for message, skipping");
+                        logNetwork("player is null for message, skipping");
                         return;
                     }
                 }
@@ -3200,7 +3200,7 @@ public final class NetworkEngine {
                 return;
             case 141:
                 if (this.isServer && !packet.connection.trackLastPacket) {
-                    d("error, we are a server but got: PACKET_RECEIVE_CHAT_FROM_SERVER");
+                    logNetwork("error, we are a server but got: PACKET_RECEIVE_CHAT_FROM_SERVER");
                     return;
                 }
                 GameInputStream gameInputStream13 = new GameInputStream(packet);
@@ -3216,11 +3216,11 @@ public final class NetworkEngine {
                 return;
             case 150:
                 if (this.isServer) {
-                    d("error, we are a server but got: PACKET_SEND_KICK");
+                    logNetwork("error, we are a server but got: PACKET_SEND_KICK");
                     return;
                 }
                 String strConvertInlineBlocks = Locale.convertInlineBlocks(new GameInputStream(packet).readUTF());
-                d("we got kicked, reason:" + strConvertInlineBlocks);
+                logNetwork("we got kicked, reason:" + strConvertInlineBlocks);
                 disconnectNetworking("I was kicked");
                 b("Kicked", "Kicked: " + strConvertInlineBlocks);
                 gameEngine.setPendingMessageBox("Kicked", "Kicked: " + strConvertInlineBlocks);
@@ -3229,7 +3229,7 @@ public final class NetworkEngine {
             case 151:
                 NetworkConnection networkConnection12 = packet.connection;
                 if (this.isServer && !networkConnection12.trackLastPacket) {
-                    d("error, we are a server but got: 151");
+                    logNetwork("error, we are a server but got: 151");
                     return;
                 }
                 long jA = PerformanceProfiler.a();
@@ -3327,7 +3327,7 @@ public final class NetworkEngine {
                 return;
             case 161:
                 if (this.isServer) {
-                    d("we are a server! we don't PREREGISTER_INFO");
+                    logNetwork("we are a server! we don't PREREGISTER_INFO");
                     return;
                 }
                 GameInputStream gameInputStream16 = new GameInputStream(packet);
@@ -3350,13 +3350,13 @@ public final class NetworkEngine {
                     this.V = gameInputStream16.readInt();
                 }
                 if (this.registerConnectionSent) {
-                    d("PACKET_SEND_PREREGISTER_INFO: Register connection has already been sent (resending)");
+                    logNetwork("PACKET_SEND_PREREGISTER_INFO: Register connection has already been sent (resending)");
                 }
                 sendRegisterConnection(networkConnection14);
                 return;
             case 163:
                 if (this.isServer) {
-                    d("we are already a server");
+                    logNetwork("we are already a server");
                     return;
                 }
                 GameInputStream gameInputStream17 = new GameInputStream(packet);
@@ -3364,12 +3364,12 @@ public final class NetworkEngine {
                 int i21 = gameInputStream17.readInt();
                 gameInputStream17.readInt();
                 gameInputStream17.readNullableString();
-                d("Relay version: " + i21);
+                logNetwork("Relay version: " + i21);
                 return;
             case 170:
-                d("Got 'become server' packet");
+                logNetwork("Got 'become server' packet");
                 if (this.isServer) {
-                    d("we are already a server");
+                    logNetwork("we are already a server");
                     return;
                 }
                 NetworkConnection networkConnection15 = packet.connection;
@@ -3389,7 +3389,7 @@ public final class NetworkEngine {
                 if (b6 >= 2) {
                     nullableString6 = gameInputStream18.readNullableString();
                 }
-                d("Multicast:" + z9);
+                logNetwork("Multicast:" + z9);
                 networkConnection15.optimizeSplitContinuation = z9;
                 if (z5) {
                     networkConnection15.trackLastPacket = true;
@@ -3428,10 +3428,10 @@ public final class NetworkEngine {
             case 172:
                 NetworkConnection networkConnection16 = packet.connection;
                 if (!networkConnection16.trackLastPacket) {
-                    d("forwarding not allowed on this connection");
+                    logNetwork("forwarding not allowed on this connection");
                     return;
                 }
-                d("got FORWARD_CLIENT_ADD");
+                logNetwork("got FORWARD_CLIENT_ADD");
                 GameInputStream gameInputStream19 = new GameInputStream(packet);
                 byte b7 = gameInputStream19.readByte();
                 int i22 = gameInputStream19.readInt();
@@ -3442,16 +3442,16 @@ public final class NetworkEngine {
                     nullableString8 = gameInputStream19.readNullableString();
                 }
                 if (a(networkConnection16, i22) != null) {
-                    d("Not adding client:" + i22 + " already exists");
+                    logNetwork("Not adding client:" + i22 + " already exists");
                     return;
                 }
                 if (a(networkConnection16, i22, utf13, nullableString8) != null && nullableString7 != null) {
                     GameTeam gameTeamB = PlayerTeam.b(utf13);
                     if (gameTeamB == null) {
-                        d("PACKET_FORWARD_CLIENT_ADD: Failed to find existing player with id:" + utf13);
+                        logNetwork("PACKET_FORWARD_CLIENT_ADD: Failed to find existing player with id:" + utf13);
                         for (PlayerTeam playerTeam2 : PlayerTeam.getTeams()) {
                             if (playerTeam2 != null) {
-                                d("option: " + playerTeam2.teamName + " - " + playerTeam2.teamAIHint + " - localPlayer:" + (this.localPlayerTeam == playerTeam2));
+                                logNetwork("option: " + playerTeam2.teamName + " - " + playerTeam2.teamAIHint + " - localPlayer:" + (this.localPlayerTeam == playerTeam2));
                             }
                         }
                         return;
@@ -3463,10 +3463,10 @@ public final class NetworkEngine {
             case 173:
                 NetworkConnection networkConnection17 = packet.connection;
                 if (!networkConnection17.trackLastPacket) {
-                    d("forwarding not allowed on this connection");
+                    logNetwork("forwarding not allowed on this connection");
                     return;
                 }
-                d("got FORWARD_CLIENT_REMOVE");
+                logNetwork("got FORWARD_CLIENT_REMOVE");
                 GameInputStream gameInputStream20 = new GameInputStream(packet);
                 gameInputStream20.readByte();
                 NetworkConnection networkConnectionA = a(networkConnection17, gameInputStream20.readInt());
@@ -3478,7 +3478,7 @@ public final class NetworkEngine {
             case 174:
                 NetworkConnection networkConnection18 = packet.connection;
                 if (!networkConnection18.trackLastPacket) {
-                    d("forwarding not allowed on this connection");
+                    logNetwork("forwarding not allowed on this connection");
                     return;
                 }
                 GameInputStream gameInputStream21 = new GameInputStream(packet);
@@ -3486,26 +3486,26 @@ public final class NetworkEngine {
                 byte[] bytesWithLength = gameInputStream21.readBytesWithLength();
                 NetworkConnection networkConnectionA2 = a(networkConnection18, i23);
                 if (networkConnectionA2 == null) {
-                    d("PACKET_FORWARD_CLIENT_FROM failed, cannot find client");
+                    logNetwork("PACKET_FORWARD_CLIENT_FROM failed, cannot find client");
                     return;
                 } else if (!(networkConnectionA2.socket instanceof SteamSocket)) {
-                    d("PACKET_FORWARD_CLIENT_FROM failed, socket is wrong type");
+                    logNetwork("PACKET_FORWARD_CLIENT_FROM failed, socket is wrong type");
                     return;
                 } else {
                     ((SteamSocket) networkConnectionA2.socket).inputStream.enqueuePacket(bytesWithLength);
                     return;
                 }
             case 175:
-                d("got PACKET_FORWARD_CLIENT_TO");
+                logNetwork("got PACKET_FORWARD_CLIENT_TO");
                 return;
             case 176:
-                d("got PACKET_FORWARD_CLIENT_TO_REPEATED");
+                logNetwork("got PACKET_FORWARD_CLIENT_TO_REPEATED");
                 return;
             case SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_INPUT /* 178 */:
-                d("got PACKET_RECONNECT_TO");
+                logNetwork("got PACKET_RECONNECT_TO");
                 NetworkConnection networkConnection19 = packet.connection;
                 if (this.isServer && !networkConnection19.trackLastPacket) {
-                    d("we are a server, ");
+                    logNetwork("we are a server, ");
                     return;
                 }
                 GameInputStream gameInputStream22 = new GameInputStream(packet);
@@ -3520,7 +3520,7 @@ public final class NetworkEngine {
                 a(arrayList, z10);
                 return;
             default:
-                d("we did not handle packet:" + packet.packetType);
+                logNetwork("we did not handle packet:" + packet.packetType);
                 return;
         }
     }
@@ -3609,7 +3609,7 @@ public final class NetworkEngine {
             if (this.useMasterServer && r) {
                 MasterServerClient.getOwnInfoFromMasterServerAsync();
             }
-            d("server started");
+            logNetwork("server started");
             return true;
         } catch (IOException e2) {
             e2.printStackTrace();
@@ -3728,7 +3728,7 @@ public final class NetworkEngine {
         this.networkPort = socket.getPort();
         this.networkGameActive = true;
         this.isServer = false;
-        d("connected to Server..");
+        logNetwork("connected to Server..");
         NetworkConnection networkConnection = new NetworkConnection(this, socket);
         networkConnection.allowLargeIncomingPackets = true;
         networkConnection.startWorkers();
@@ -3850,7 +3850,7 @@ public final class NetworkEngine {
     /* JADX INFO: renamed from: X */
     public void sendRegisterConnectionsToAll() {
         if (this.isServer) {
-            d("registerConnection: We are a server");
+            logNetwork("registerConnection: We are a server");
         }
         Iterator it = this.sendQueue.iterator();
         while (it.hasNext()) {
@@ -4033,9 +4033,9 @@ public final class NetworkEngine {
     /* JADX INFO: renamed from: j */
     public void sendSystemMessage(String str) {
         if (!this.isServer) {
-            d("cannot send sendSystemMessage:" + str + ", we are not a server");
+            logNetwork("cannot send sendSystemMessage:" + str + ", we are not a server");
         } else if (!this.networkGameActive || this.singleplayerServer) {
-            d("cannot send sendSystemMessage:" + str + ", not networked");
+            logNetwork("cannot send sendSystemMessage:" + str + ", not networked");
         } else {
             GameEngine.log("sendSystemMessage:" + str);
             sendChatMessage((NetworkConnection) null, (PlayerTeam) null, (String) null, str);
@@ -4753,7 +4753,7 @@ public final class NetworkEngine {
                 z = true;
                 i = PlayerTeam.getFirstFreeTeamSlotId();
                 if (i == -1) {
-                    e("No free spectator slots");
+                    logNetworkDebug("No free spectator slots");
                     return;
                 }
             }

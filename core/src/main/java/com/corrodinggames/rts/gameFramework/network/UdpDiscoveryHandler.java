@@ -26,11 +26,11 @@ final class UdpDiscoveryHandler implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         try {
-            this.networkEngine.d("starting socket for broadcast..");
+            this.networkEngine.logNetwork("starting socket for broadcast..");
             this.datagramSocket = new DatagramSocket((SocketAddress) null);
             this.datagramSocket.setReuseAddress(true);
             this.datagramSocket.bind(new InetSocketAddress(this.networkEngine.udpPort));
-            this.networkEngine.d("reading..");
+            this.networkEngine.logNetwork("reading..");
             byte[] bArr = new byte[1500];
             DatagramPacket datagramPacket = new DatagramPacket(bArr, bArr.length);
             TimerTask timerTask = new TimerTask() { // from class: com.corrodinggames.rts.gameFramework.j.af.1
@@ -46,16 +46,16 @@ final class UdpDiscoveryHandler implements Runnable {
             while (this.isRunning) {
                 this.datagramSocket.receive(datagramPacket);
                 String str = new String(datagramPacket.getData(), datagramPacket.getOffset(), datagramPacket.getLength());
-                this.networkEngine.d("accepted udp socket..");
+                this.networkEngine.logNetwork("accepted udp socket..");
                 GameInputStream gameInputStream = new GameInputStream(str);
                 if (!gameInputStream.readUTF().equals("com.corrodinggames.rts")) {
-                    this.networkEngine.d("ignoring udp packet: MAGIC_GAME_ID doesn't match");
+                    this.networkEngine.logNetwork("ignoring udp packet: MAGIC_GAME_ID doesn't match");
                 } else {
                     int i = gameInputStream.readInt();
                     gameInputStream.readInt();
                     String utf = gameInputStream.readUTF();
                     if (utf.equals("ping")) {
-                        this.networkEngine.d("got ping");
+                        this.networkEngine.logNetwork("got ping");
                         if (this.networkEngine.isServer) {
                             GameOutputStream gameOutputStream = new GameOutputStream();
                             gameOutputStream.writeStringUTF("com.corrodinggames.rts");
@@ -66,10 +66,10 @@ final class UdpDiscoveryHandler implements Runnable {
                             String bufferAsString = gameOutputStream.getBufferAsString();
                             this.datagramSocket.send(new DatagramPacket(bufferAsString.getBytes(), bufferAsString.length(), datagramPacket.getAddress(), this.networkEngine.udpPort));
                         } else {
-                            this.networkEngine.d("not server");
+                            this.networkEngine.logNetwork("not server");
                         }
                     } else if (!utf.equals("pong")) {
-                        this.networkEngine.d("got pong");
+                        this.networkEngine.logNetwork("got pong");
                         ServerInfo serverInfo = new ServerInfo();
                         serverInfo.isLanServer = true;
                         serverInfo.port = gameInputStream.readInt();
@@ -77,7 +77,7 @@ final class UdpDiscoveryHandler implements Runnable {
                         serverInfo.gameVersionCodeText = VariableScope.nullOrMissingString + i;
                         this.networkEngine.a(serverInfo);
                     } else {
-                        this.networkEngine.d("ignoring udp packet: unknown mode:" + utf);
+                        this.networkEngine.logNetwork("ignoring udp packet: unknown mode:" + utf);
                     }
                 }
             }
@@ -92,14 +92,14 @@ final class UdpDiscoveryHandler implements Runnable {
     }
 
     public void a() {
-        this.networkEngine.d("sending ping");
+        this.networkEngine.logNetwork("sending ping");
         if (this.datagramSocket == null) {
-            this.networkEngine.d("failed to send a broadcast ping: datagramSocket is null");
+            this.networkEngine.logNetwork("failed to send a broadcast ping: datagramSocket is null");
             return;
         }
         InetAddress broadcastAddress = this.networkEngine.getUdpBroadcastAddress();
         if (broadcastAddress == null) {
-            this.networkEngine.d("failed to send a broadcast ping: could not get a broadcast address");
+            this.networkEngine.logNetwork("failed to send a broadcast ping: could not get a broadcast address");
             return;
         }
         try {
@@ -109,11 +109,11 @@ final class UdpDiscoveryHandler implements Runnable {
             gameOutputStream.writeInt(0);
             gameOutputStream.writeStringUTF("ping");
             String bufferAsString = gameOutputStream.getBufferAsString();
-            this.networkEngine.d("sending ping on :" + broadcastAddress.toString());
+            this.networkEngine.logNetwork("sending ping on :" + broadcastAddress.toString());
             this.datagramSocket.send(new DatagramPacket(bufferAsString.getBytes(), bufferAsString.length(), broadcastAddress, this.networkEngine.udpPort));
         } catch (IOException e) {
             e.printStackTrace();
-            this.networkEngine.d("failed to send a broadcast ping, IOException");
+            this.networkEngine.logNetwork("failed to send a broadcast ping, IOException");
         }
     }
 

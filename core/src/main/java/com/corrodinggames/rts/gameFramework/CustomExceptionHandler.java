@@ -94,7 +94,7 @@ public class CustomExceptionHandler implements Thread.UncaughtExceptionHandler {
                     }
                     if (gameEngine.networkEngine != null && gameEngine.networkEngine.networkGameActive) {
                         GameEngine.log("Sending disconnect");
-                        gameEngine.networkEngine.c("Game crash");
+                        gameEngine.networkEngine.broadcastToAll("Game crash");
                     }
                 }
                 if (!GameEngine.isDesktopVersion) {
