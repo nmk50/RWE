@@ -1,0 +1,12 @@
+self.classes=11
+self.methods=832
+self.diff=0
+self.missing=0
+self.extra=0
+self.fields=0
+fixture.classes=2
+fixture.methods=3
+fixture.diff=1
+fixture.missing=1
+fixture.extra=1
+fixture.fields=1

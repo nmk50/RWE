@@ -1,0 +1,12 @@
+@@CLASS A
+CLASS public final class A {
+MEMBER M a ()V :: public void a()
+  aload_0
+  athrow
+MEMBER M d ()V :: public void d()
+  return
+@@CLASS B
+CLASS class B
+MEMBER M c ()I :: public int c()
+  iconst_1
+  ireturn

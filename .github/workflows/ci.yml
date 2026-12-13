@@ -47,6 +47,9 @@ jobs:
       - name: Check rewritten bytecode baseline
         run: python3 scripts/bytecode-baseline.py --check
 
+      - name: Gate regression snapshot
+        run: python3 scripts/gate-regression.py
+
       - name: Self-test the gates
         run: bash scripts/self-test-gates.sh
 

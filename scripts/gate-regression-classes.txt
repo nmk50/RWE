@@ -1,0 +1,13 @@
+# 门禁回归快照的固定类集合。
+# 覆盖大类、接口、枚举、工具类与匿名内部类，用来发现分段和归一化的漂移。
+com.corrodinggames.rts.gameFramework.GameEngine
+com.corrodinggames.rts.gameFramework.GameSaver
+com.corrodinggames.rts.gameFramework.utility.UnitList
+com.corrodinggames.rts.gameFramework.utility.UnitListIterator
+com.corrodinggames.rts.game.ai.AIController$1
+com.corrodinggames.rts.game.units.BaseUnit
+com.corrodinggames.rts.game.units.OrderableUnit
+com.corrodinggames.rts.game.units.UnitTypeEnum
+com.corrodinggames.rts.game.units.custom.CustomUnitConfig
+com.corrodinggames.rts.game.units.custom.logic.actions.AttachmentAction
+com.corrodinggames.rts.debug.DebugSocketServer$1

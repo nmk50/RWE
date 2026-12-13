@@ -61,6 +61,7 @@ fi
 
 run_step "语义化 API 门禁" env SEMANTIC=1 bash scripts/verify-api-rewritten.sh
 run_step "自动字节码门禁" bash scripts/verify-bytecode-rewritten.sh
+run_step "门禁回归快照" python3 scripts/gate-regression.py
 run_step "门禁自检" bash scripts/self-test-gates.sh
 run_step "原版/重写版差分冒烟" bash scripts/run-differential-smoke.sh
 if [ "${HEADLESS:-0}" = "1" ]; then
