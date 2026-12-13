@@ -158,13 +158,15 @@ def extract_evidence(body):
     ev = {}
     if not body:
         return ev
-    for old, new in re.findall(r"([\w$]+)(?:\([^)]*\))?\s*(?:->|→)\s*([\w$]+)", body):
+    for m in re.finditer(r"([\w$]+)(?:\([^)]*\))?\s*(?:->|→)\s*([\w$]+)", body):
+        old, new = m.group(1), m.group(2)
         if not is_semantic(new, old):
             continue
-        # 取包含该配对的片段：按中英文标点切分
-        parts = re.split(r"[、；;，,]|(?:——)", body)
-        frag = next((p.strip() for p in parts if new in p), body.strip())
-        desc = frag[:140] + ("…" if len(frag) > 140 else "")
+        # 从配对起点截到下一个顿号/句号/分号/换行，得到该条改名自己的片段
+        tail = body[m.start():]
+        cut = re.search(r"[、。；\n]", tail)
+        frag = (tail[:cut.start()] if cut else tail).strip()
+        desc = frag[:130] + ("…" if len(frag) > 130 else "")
         ev.setdefault((old, new), set()).add(desc)
     return ev
 

@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1098 条映射，覆盖 18 个包。
+共 1100 条映射，覆盖 18 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -16,55 +16,55 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `O(): void` | `drawWaypoints(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
-| `P(): boolean` | `usesCustomRendering(): boolean` | 用在 markForDeath 过滤与 AI 排除。\n4) P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `P(): boolean` | `usesCustomRendering(): boolean` | P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径，而 FireUnit 自带 f() 绘制 | BaseUnit 的 u/t/q/P 四个判定方法 |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
-| `bG(): void` | `commitUnitList(): void` | bG()->commitUnitList（静态 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `bG(): void` | `commitUnitList(): void` | bG()->commitUnitList（静态，注释：提交全局单位列表的待增删 flush） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `bI(): boolean` | `isBuildingInstance(): boolean` | bI()->isBuildingInstance（BaseBuilding 返回 true | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
-| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
-| `bM(): int` | `computeTypeHash(): int` | 6 个语义明确的方法：bM()->computeTypeHash | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
-| `bO(): boolean` | `isBioUnit(): boolean` | 可闭环的 5 个方法：bO()->isBioUnit | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
+| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
+| `bM(): int` | `computeTypeHash(): int` | bM()->computeTypeHash | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
+| `bO(): boolean` | `isBioUnit(): boolean` | bO()->isBioUnit | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
 | `bP(): boolean` | `isBugUnit(): boolean` | bP()->isBugUnit（据 CustomUnit 覆盖返回 unitConfig.isBio/isBug 与编辑器 bio 过滤器确认） | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
 | `bQ(): float` | `getPushResistance(): float` | bQ()->getPushResistance（Projectile 中作为 pushResistance） | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
 | `bR(): void` | `recomputeCollisionGroup(): void` | bR()->recomputeCollisionGroup（源码注释：重算碰撞分组） | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
-| `bS(): void` | `resetToLevelOne(): void` | bS()->resetToLevelOne（setUnitLevel(1)）。覆盖点同步：CustomUnit | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
+| `bS(): void` | `resetToLevelOne(): void` | bS()->resetToLevelOne（setUnitLevel(1)） | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
 | `bU(): boolean` | `canShowHealthChange(): boolean` | bU()->canShowHealthChange | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
-| `bV(): float` | `getBuildProgressBar(): float` | 续批 BaseUnit 共享短方法：bV()->getBuildProgressBar（建造进度条值 | BaseUnit 的 bV 建造进度条方法 |
-| `bd(): float` | `getMaxEnergy(): float` | bd()->getMaxEnergy（CustomUnit 返回 maxEnergy | BaseUnit 的中立/能量/渲染开关短方法 |
+| `bV(): float` | `getBuildProgressBar(): float` | bV()->getBuildProgressBar（建造进度条值，-1 表示隐藏，与相邻 getSecondaryBarProgress 对应） | BaseUnit 的 bV 建造进度条方法 |
+| `bd(): float` | `getMaxEnergy(): float` | bd()->getMaxEnergy（CustomUnit 返回 maxEnergy，其余为 0） | BaseUnit 的中立/能量/渲染开关短方法 |
 | `bt(): void` | `onRemovedFromGame(): void` | bt()->onRemovedFromGame（移除后空钩子） | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
 | `bu(): void` | `markDeadAndCleanup(): void` | bu()->markDeadAndCleanup（标记死亡+基础清理） | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
-| `bv(): void` | `runDeathFlow(): void` | bv()->runDeathFlow（死亡流程 | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
+| `bv(): void` | `runDeathFlow(): void` | bv()->runDeathFlow（死亡流程，源码注释明确） | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
 | `bw(): int` | `computeMassHealthHash(): int` | bw()->computeMassHealthHash | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
 | `c(BaseUnit): float` | `getNanoRepairSpeed(BaseUnit): float` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `cL(): int` | `getUpgradeCost(): int` | cL()->getUpgradeCost | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `cb(): void` | `drawRangeIndicators(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
-| `cc(): Rect` | `getFootprintBounds(): Rect` | 续批 BaseUnit 共享短方法：cc()->getFootprintBounds | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
+| `cc(): Rect` | `getFootprintBounds(): Rect` | cc()->getFootprintBounds | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `cd(): Rect` | `getFootprintSize(): Rect` | cd()->getFootprintSize（footprint Rect） | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(BaseUnit, boolean): boolean` | `canLoadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
 | `d(PlayerTeam): boolean` | `isVisibleToTeam(PlayerTeam): boolean` | — | o(float) 改名 setCurrentHealth, d(PlayerTeam) 改名 isVisibleToTeam, f(PlayerTeam) 改名 applyUnitTeam |
 | `dk(): boolean` | `isImageSmoothingWhenZoomedIn(): boolean` | dk()->isImageSmoothingWhenZoomedIn（unitConfig.imageSmoothingWhenZoomedIn） | BaseUnit 的中立/能量/渲染开关短方法 |
 | `dl(): boolean` | `isLowHpFireDisabled(): boolean` | dl()->isLowHpFireDisabled | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
-| `dm(): boolean` | `isLowHpSmokeDisabled(): boolean` | dm()->isLowHpSmokeDisabled（据 CustomUnit 覆盖的 disableLowHpFire/disableLowHpSmoke 确认）。全局宽松正则批量替换 50 处 | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
+| `dm(): boolean` | `isLowHpSmokeDisabled(): boolean` | dm()->isLowHpSmokeDisabled（据 CustomUnit 覆盖的 disableLowHpFire/disableLowHpSmoke 确认） | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `dn(): AttachmentSlotDefinition` | `getAttachmentData(): AttachmentSlotDefinition` | dn()->getAttachmentData（返回 attachmentData） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `dp(): boolean` | `isShowSelectionIndicator(): boolean` | dp()->isShowSelectionIndicator（unitConfig.showSelectionIndicator）。o(float)/p(float) 为不同元数 | BaseUnit 的中立/能量/渲染开关短方法 |
-| `dq(): UnitPrice` | `getCustomUnitPrice(): UnitPrice` | dq()->getCustomUnitPrice（返回 unitCustomData | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `dr(): BaseUnit` | `getParentUnit(): BaseUnit` | dr()->getParentUnit（parentEntity/transportContainer）。流程：只改 BaseUnit 声明 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `dp(): boolean` | `isShowSelectionIndicator(): boolean` | dp()->isShowSelectionIndicator（unitConfig.showSelectionIndicator） | BaseUnit 的中立/能量/渲染开关短方法 |
+| `dq(): UnitPrice` | `getCustomUnitPrice(): UnitPrice` | dq()->getCustomUnitPrice（返回 unitCustomData，UnitPrice 类型） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `dr(): BaseUnit` | `getParentUnit(): BaseUnit` | dr()->getParentUnit（parentEntity/transportContainer） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(BaseUnit, boolean): boolean` | `loadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
 | `f(PlayerTeam): void` | `applyUnitTeam(PlayerTeam): void` | — | o(float) 改名 setCurrentHealth, d(PlayerTeam) 改名 isVisibleToTeam, f(PlayerTeam) 改名 applyUnitTeam |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `n(): void` | `onAddedToGame(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
-| `o(): boolean` | `isStayNeutral(): boolean` | 5 个由子类覆盖实现确证语义的方法：o()->isStayNeutral（CustomUnit 返回 unitConfig.stayNeutral | BaseUnit 的中立/能量/渲染开关短方法 |
+| `o(): boolean` | `isStayNeutral(): boolean` | o()->isStayNeutral（CustomUnit 返回 unitConfig.stayNeutral | BaseUnit 的中立/能量/渲染开关短方法 |
 | `o(float): void` | `setCurrentHealth(float): void` | — | o(float) 改名 setCurrentHealth, d(PlayerTeam) 改名 isVisibleToTeam, f(PlayerTeam) 改名 applyUnitTeam |
 | `p(): boolean` | `isCreateNeutral(): boolean` | p()->isCreateNeutral（unitConfig.createNeutral） | BaseUnit 的中立/能量/渲染开关短方法 |
-| `q(): boolean` | `isUnrepairable(): boolean` | 取证过程（这批专门读了全部覆盖实现与调用点）：\n1) q()->isUnrepairable：CustomUnit 实现直接返回 unitConfig.isUnrepairableUnit | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `r(): UnitType` | `getUnitType(): UnitType` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `t(): boolean` | `isUnselectable(): boolean` | 且 canRepairTarget/canRepairUnit 开头都是 if (baseUnit.q()) return false。\n2) t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记… | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `u(): boolean` | `isHelperObject(): boolean` | 所有调用点都是排除可选中/可控单位。\n3) u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `q(): boolean` | `isUnrepairable(): boolean` | q()->isUnrepairable：CustomUnit 实现直接返回 unitConfig.isUnrepairableUnit，且 canRepairTarget/canRepairUnit 开头都是 if (baseUnit.q()) return … | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `r(): UnitType` | `getUnitType(): UnitType` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `t(): boolean` | `isUnselectable(): boolean` | t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记），所有调用点都是排除可选中/可控单位 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `u(): boolean` | `isHelperObject(): boolean` | u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner，均为编辑器或辅助实体 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `v(BaseUnit): int` | `getReclaimRange(BaseUnit): int` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `w(BaseUnit): boolean` | `isReclaimRangeMelee(BaseUnit): boolean` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
-| `x(): float` | `getHealthRatio(): float` | x()->getHealthRatio（源码注释：生命比例 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `x(): float` | `getHealthRatio(): float` | x()->getHealthRatio（源码注释：生命比例，满血返回 -1） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `x(BaseUnit): boolean` | `isRepairRangeMelee(BaseUnit): boolean` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `y(): int` | `getBuildRange(): int` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `y(BaseUnit): boolean` | `isResourceNode(BaseUnit): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
@@ -92,27 +92,27 @@
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `n(): void` | `onAddedToGame(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
-| `o(): boolean` | `isStayNeutral(): boolean` | 5 个由子类覆盖实现确证语义的方法：o()->isStayNeutral（CustomUnit 返回 unitConfig.stayNeutral | BaseUnit 的中立/能量/渲染开关短方法 |
+| `o(): boolean` | `isStayNeutral(): boolean` | o()->isStayNeutral（CustomUnit 返回 unitConfig.stayNeutral | BaseUnit 的中立/能量/渲染开关短方法 |
 | `p(): boolean` | `isCreateNeutral(): boolean` | p()->isCreateNeutral（unitConfig.createNeutral） | BaseUnit 的中立/能量/渲染开关短方法 |
-| `q(): boolean` | `isUnrepairable(): boolean` | 取证过程（这批专门读了全部覆盖实现与调用点）：\n1) q()->isUnrepairable：CustomUnit 实现直接返回 unitConfig.isUnrepairableUnit | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `q(): boolean` | `isUnrepairable(): boolean` | q()->isUnrepairable：CustomUnit 实现直接返回 unitConfig.isUnrepairableUnit，且 canRepairTarget/canRepairUnit 开头都是 if (baseUnit.q()) return … | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### DamageZone
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `s(): int` | `getVisionRadiusTiles(): int` | 8 个注释已明确语义的方法：s()->getVisionRadiusTiles（单位提供视野半径 | OrderableUnit 的视野/粒子/挂载短方法 |
-| `t(): boolean` | `isUnselectable(): boolean` | 且 canRepairTarget/canRepairUnit 开头都是 if (baseUnit.q()) return false。\n2) t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记… | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `u(): boolean` | `isHelperObject(): boolean` | 所有调用点都是排除可选中/可控单位。\n3) u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `s(): int` | `getVisionRadiusTiles(): int` | s()->getVisionRadiusTiles（单位提供视野半径，格） | OrderableUnit 的视野/粒子/挂载短方法 |
+| `t(): boolean` | `isUnselectable(): boolean` | t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记），所有调用点都是排除可选中/可控单位 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `u(): boolean` | `isHelperObject(): boolean` | u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner，均为编辑器或辅助实体 | BaseUnit 的 u/t/q/P 四个判定方法 |
 
 ### DummyNonUnitWithTeam
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `r(): UnitType` | `getUnitType(): UnitType` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitType` | `getUnitType(): UnitType` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### DummyUnit
 
@@ -122,7 +122,7 @@
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
-| `P(): boolean` | `usesCustomRendering(): boolean` | 用在 markForDeath 过滤与 AI 排除。\n4) P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `P(): boolean` | `usesCustomRendering(): boolean` | P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径，而 FireUnit 自带 f() 绘制 | BaseUnit 的 u/t/q/P 四个判定方法 |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -133,9 +133,9 @@
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `u(): boolean` | `isHelperObject(): boolean` | 所有调用点都是排除可选中/可控单位。\n3) u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `u(): boolean` | `isHelperObject(): boolean` | u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner，均为编辑器或辅助实体 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ### EditorOrBuilder
 
@@ -146,7 +146,7 @@
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `O(): void` | `drawWaypoints(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
-| `P(): boolean` | `usesCustomRendering(): boolean` | 用在 markForDeath 过滤与 AI 排除。\n4) P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `P(): boolean` | `usesCustomRendering(): boolean` | P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径，而 FireUnit 自带 f() 绘制 | BaseUnit 的 u/t/q/P 四个判定方法 |
 | `b(BaseUnit): boolean` | `isAvailableWithoutQueue(BaseUnit): boolean` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(BaseUnit): float` | `getNanoRepairSpeed(BaseUnit): float` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
@@ -158,32 +158,32 @@
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `u(): boolean` | `isHelperObject(): boolean` | 所有调用点都是排除可选中/可控单位。\n3) u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `u(): boolean` | `isHelperObject(): boolean` | u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner，均为编辑器或辅助实体 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `y(): int` | `getBuildRange(): int` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 
 ### FireUnit
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `P(): boolean` | `usesCustomRendering(): boolean` | 用在 markForDeath 过滤与 AI 排除。\n4) P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `P(): boolean` | `usesCustomRendering(): boolean` | P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径，而 FireUnit 自带 f() 绘制 | BaseUnit 的 u/t/q/P 四个判定方法 |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `n(): void` | `onAddedToGame(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `x(): float` | `getHealthRatio(): float` | x()->getHealthRatio（源码注释：生命比例 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `x(): float` | `getHealthRatio(): float` | x()->getHealthRatio（源码注释：生命比例，满血返回 -1） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### FogRevealer
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `s(): int` | `getVisionRadiusTiles(): int` | 8 个注释已明确语义的方法：s()->getVisionRadiusTiles（单位提供视野半径 | OrderableUnit 的视野/粒子/挂载短方法 |
-| `t(): boolean` | `isUnselectable(): boolean` | 且 canRepairTarget/canRepairUnit 开头都是 if (baseUnit.q()) return false。\n2) t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记… | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `u(): boolean` | `isHelperObject(): boolean` | 所有调用点都是排除可选中/可控单位。\n3) u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `s(): int` | `getVisionRadiusTiles(): int` | s()->getVisionRadiusTiles（单位提供视野半径，格） | OrderableUnit 的视野/粒子/挂载短方法 |
+| `t(): boolean` | `isUnselectable(): boolean` | t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记），所有调用点都是排除可选中/可控单位 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `u(): boolean` | `isHelperObject(): boolean` | u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner，均为编辑器或辅助实体 | BaseUnit 的 u/t/q/P 四个判定方法 |
 
 ### ModFilterAction
 
@@ -215,30 +215,30 @@
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `I(int): float` | `getTurretRecoilInTime(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `J(int): float` | `getTurretRecoilOutTime(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
-| `M(int): void` | `refreshTurretShadowJitter(int): void` | M(int)->refreshTurretShadowJitter（-1 刷新全部炮塔阴影抖动 | OrderableUnit 的视野/粒子/挂载短方法 |
-| `S(): void` | `refreshTextures(): void` | 8 个方法语义化：S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `M(int): void` | `refreshTurretShadowJitter(int): void` | M(int)->refreshTurretShadowJitter（-1 刷新全部炮塔阴影抖动，递归调用同步） | OrderableUnit 的视野/粒子/挂载短方法 |
+| `S(): void` | `refreshTextures(): void` | S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `T(): Texture` | `getSpecialTurretTexture(): Texture` | T()->getSpecialTurretTexture | OrderableUnit 的炮塔访问器与纹理刷新 |
-| `U(): void` | `logDebugInfo(): void` | 可闭环的方法族：OrderableUnit.U()->logDebugInfo（调试日志） | OrderableUnit 的 U/W 共享短方法族 |
-| `W(): void` | `logUnitUpgraded(): void` | W()->logUnitUpgraded（记录升级到战争日志）。CustomUnit.U() 覆盖同步改名为 logDebugInfo。调用点 18 处同步更新（TurretFactory 4 处带前缀 | OrderableUnit 的 U/W 共享短方法族 |
-| `aG(): boolean` | `isPathStuck(): boolean` | OrderableUnit.aG()->isPathStuck（注释：外部提供者驱动的路径不算卡住 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `U(): void` | `logDebugInfo(): void` | U()->logDebugInfo（调试日志） | OrderableUnit 的 U/W 共享短方法族 |
+| `W(): void` | `logUnitUpgraded(): void` | W()->logUnitUpgraded（记录升级到战争日志） | OrderableUnit 的 U/W 共享短方法族 |
+| `aG(): boolean` | `isPathStuck(): boolean` | aG()->isPathStuck（注释：外部提供者驱动的路径不算卡住，快速单位阈值 150 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `aS(): boolean` | `canAcceptCommands(): boolean` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
 | `b(BaseUnit, int): void` | `onTurretWarmupStart(BaseUnit, int): void` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bb(): boolean` | `canReverse(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
-| `bd(): float` | `getMaxEnergy(): float` | bd()->getMaxEnergy（CustomUnit 返回 maxEnergy | BaseUnit 的中立/能量/渲染开关短方法 |
+| `bd(): float` | `getMaxEnergy(): float` | bd()->getMaxEnergy（CustomUnit 返回 maxEnergy，其余为 0） | BaseUnit 的中立/能量/渲染开关短方法 |
 | `be(): UnitBehaviorType` | `getBehaviorType(): UnitBehaviorType` | be()->getBehaviorType | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `bf(): boolean` | `isPassiveTargetingEnabled(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `bg(): boolean` | `joinsGroupFormations(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `bm(): boolean` | `isTurretRotateWithBody(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
-| `bn(): Vector3D` | `getMainTurretAimPoint(): Vector3D` | bn()->getMainTurretAimPoint（主炮塔 3D 朝向点）。Kotlin 1 处（UnitWorldImpl 的 unit.br()） | OrderableUnit 的视野/粒子/挂载短方法 |
+| `bn(): Vector3D` | `getMainTurretAimPoint(): Vector3D` | bn()->getMainTurretAimPoint（主炮塔 3D 朝向点） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `bo(): void` | `spawnBloodParticles(): void` | bo()->spawnBloodParticles（按规模决定血液粒子数量与缩放） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `bp(): int` | `getBloodParticleCount(): int` | bp()->getBloodParticleCount（实验/建筑/普通分别 8/7/4） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `bq(): void` | `spawnScorchMark(): void` | bq()->spawnScorchMark（液体表面不留焦痕） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `br(): void` | `clearDebrisAroundFootprint(): void` | br()->clearDebrisAroundFootprint（占地矩形外扩 10 清理残骸与树木） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `bt(): void` | `onRemovedFromGame(): void` | bt()->onRemovedFromGame（移除后空钩子） | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
 | `bu(): void` | `markDeadAndCleanup(): void` | bu()->markDeadAndCleanup（标记死亡+基础清理） | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
-| `bv(): void` | `runDeathFlow(): void` | bv()->runDeathFlow（死亡流程 | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
+| `bv(): void` | `runDeathFlow(): void` | bv()->runDeathFlow（死亡流程，源码注释明确） | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
 | `bw(): int` | `computeMassHealthHash(): int` | bw()->computeMassHealthHash | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
 | `bx(): void` | `detachFromParent(): void` | bx()->detachFromParent（父实体拒绝时强制清空） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -247,16 +247,16 @@
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `h(int): float` | `getTurretOffsetX(int): float` | h(int)->getTurretOffsetX | OrderableUnit 的炮塔访问器与纹理刷新 |
-| `i(int): float` | `getTurretOffsetY(int): float` | i(int)->getTurretOffsetY（炮塔横/纵偏移 | OrderableUnit 的炮塔访问器与纹理刷新 |
-| `j(float): void` | `setTurretBaseAngle(float): void` | j(float)->setTurretBaseAngle（设各层目标角为 baseAngle+该层偏移）。\n\n关键教训（本批踩坑）：j 有两处重载 与 (float)。只改 (int) 版本后 | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `i(int): float` | `getTurretOffsetY(int): float` | i(int)->getTurretOffsetY（炮塔横/纵偏移，注释明确） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `j(float): void` | `setTurretBaseAngle(float): void` | j(float)->setTurretBaseAngle（设各层目标角为 baseAngle+该层偏移） | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `j(int): void` | `broadcastMovementLevelValue(int): void` | j(int)->broadcastMovementLevelValue（向所有移动层广播参数） | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `m(BaseUnit): void` | `onUnitConstructed(BaseUnit): void` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
 | `p(int): float` | `getTurretImageScale(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `r(int): boolean` | `canTurretShoot(int): boolean` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `s(): int` | `getVisionRadiusTiles(): int` | 8 个注释已明确语义的方法：s()->getVisionRadiusTiles（单位提供视野半径 | OrderableUnit 的视野/粒子/挂载短方法 |
+| `s(): int` | `getVisionRadiusTiles(): int` | s()->getVisionRadiusTiles（单位提供视野半径，格） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `s(int): boolean` | `isTurretWarmupNoReset(int): boolean` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `t(int): float` | `getTurretWarmupShootDelayTransfer(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `u(int): boolean` | `isTurretActive(int): boolean` | u(int)->isTurretActive（共用炮塔跟随主炮塔激活状态） | OrderableUnit 的炮塔访问器与纹理刷新 |
@@ -285,10 +285,10 @@
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `n(): void` | `onAddedToGame(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
-| `q(): boolean` | `isUnrepairable(): boolean` | 取证过程（这批专门读了全部覆盖实现与调用点）：\n1) q()->isUnrepairable：CustomUnit 实现直接返回 unitConfig.isUnrepairableUnit | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `t(): boolean` | `isUnselectable(): boolean` | 且 canRepairTarget/canRepairUnit 开头都是 if (baseUnit.q()) return false。\n2) t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记… | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `x(): float` | `getHealthRatio(): float` | x()->getHealthRatio（源码注释：生命比例 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `q(): boolean` | `isUnrepairable(): boolean` | q()->isUnrepairable：CustomUnit 实现直接返回 unitConfig.isUnrepairableUnit，且 canRepairTarget/canRepairUnit 开头都是 if (baseUnit.q()) return … | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `t(): boolean` | `isUnselectable(): boolean` | t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记），所有调用点都是排除可选中/可控单位 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `x(): float` | `getHealthRatio(): float` | x()->getHealthRatio（源码注释：生命比例，满血返回 -1） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### UnitSpawner
 
@@ -307,10 +307,10 @@
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `u(): boolean` | `isHelperObject(): boolean` | 所有调用点都是排除可选中/可控单位。\n3) u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `u(): boolean` | `isHelperObject(): boolean` | u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner，均为编辑器或辅助实体 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `y(): int` | `getBuildRange(): int` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 
 ### UnitTypeEnum
@@ -319,11 +319,11 @@
 |---|---|---|---|
 | `B(): UnitPrice` | `getStreamingCost(): UnitPrice` | B()->getStreamingCost | UnitType 接口的查询类短方法 |
 | `D(): float` | `getBuildSpeed(): float` | D()->getBuildSpeed（52 个覆盖） | UnitType 接口的创建与价格类短方法（收尾） |
-| `a(): BaseUnit` | `createUnitInstance(): BaseUnit` | a()->createUnitInstance（createUnit 已被 UnitTypeEnum 的 boolean 方法占用 | UnitType 接口的创建与价格类短方法（收尾） |
-| `a(BaseUnit): int` | `getExtraBuildRange(BaseUnit): int` | a(BaseUnit)->getExtraBuildRange。a 有 3 个重载且文本不可区分 | UnitType 接口的创建与价格类短方法（收尾） |
+| `a(): BaseUnit` | `createUnitInstance(): BaseUnit` | a()->createUnitInstance（createUnit 已被 UnitTypeEnum 的 boolean 方法占用，故加 Instance 后缀） | UnitType 接口的创建与价格类短方法（收尾） |
+| `a(BaseUnit): int` | `getExtraBuildRange(BaseUnit): int` | a(BaseUnit)->getExtraBuildRange；a(this)->getExtraBuildRange，其余整型实参->getSpecialActions，共判 25 行 | UnitType 接口的创建与价格类短方法（收尾） |
 | `a(int): ArrayList` | `getSpecialActions(int): ArrayList` | a(int)->getSpecialActions | UnitType 接口的创建与价格类短方法（收尾） |
 | `b(int): int` | `getUnitCostAtLevel(int): int` | b(int)->getUnitCostAtLevel | UnitType 接口的查询类短方法 |
-| `c(): int` | `getUnitCost(): int` | 接口至此无短名：c()->getUnitCost（53 个枚举常量覆盖同步） | UnitType 接口的创建与价格类短方法（收尾） |
+| `c(): int` | `getUnitCost(): int` | c()->getUnitCost（53 个枚举常量覆盖同步） | UnitType 接口的创建与价格类短方法（收尾） |
 | `d(): SelectUnitTypeAction` | `getSelectAction(): SelectUnitTypeAction` | d()->getSelectAction | UnitType 接口的查询类短方法 |
 | `d(int): UnitPrice` | `getUnitPriceAtLevel(int): UnitPrice` | d(int)->getUnitPriceAtLevel | UnitType 接口的查询类短方法 |
 | `f(): String` | `getUnitDescription(): String` | f()->getUnitDescription | UnitType 接口的查询类短方法 |
@@ -337,8 +337,8 @@
 | `p(): boolean` | `isPlaceOnlyOnResPool(): boolean` | p()->isPlaceOnlyOnResPool | UnitType 接口的查询类短方法 |
 | `q(): PlacementRules` | `getPlacementRules(): PlacementRules` | q()->getPlacementRules | UnitType 接口的查询类短方法 |
 | `u(): UnitPrice` | `getUnitPrice(): UnitPrice` | u()->getUnitPrice | UnitType 接口的查询类短方法 |
-| `v(): String` | `getTypeId(): String` | v()->getTypeId。命名依据 CustomUnitConfig 字段直读实现与枚举常量覆盖（l 仅 builder/builderShip/editorOrBuilder 为 true）。流程：rename-plan 映射文件改声明 57 处 -> 编译 178 错 -… | UnitType 接口的查询类短方法 |
-| `w(): boolean` | `isLocked(): boolean` | 编译器可全程校验）。20 个方法语义化：w->isLocked | UnitType 接口的查询类短方法 |
+| `v(): String` | `getTypeId(): String` | v()->getTypeId | UnitType 接口的查询类短方法 |
+| `w(): boolean` | `isLocked(): boolean` | w->isLocked | UnitType 接口的查询类短方法 |
 | `x(): AnimationSet` | `getAnimationSet(): AnimationSet` | x()->getAnimationSet | UnitType 接口的查询类短方法 |
 | `y(): boolean` | `hasCreditResourceCost(): boolean` | y()->hasCreditResourceCost | UnitType 接口的查询类短方法 |
 | `z(): Texture` | `getBuildIcon(): Texture` | z()->getBuildIcon | UnitType 接口的查询类短方法 |
@@ -434,8 +434,8 @@
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 
 ### AirUnit
@@ -443,7 +443,7 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ### AmphibiousJet
 
@@ -462,9 +462,9 @@
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `y(int): float` | `getTurretTurnSpeedDeceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 
@@ -486,8 +486,8 @@
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### Gunship
 
@@ -504,9 +504,9 @@
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### Helicopter
 
@@ -523,9 +523,9 @@
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `n(): void` | `onAddedToGame(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ## `com.corrodinggames.rts.game.units.bug`
 
@@ -536,15 +536,15 @@
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `bO(): boolean` | `isBioUnit(): boolean` | 可闭环的 5 个方法：bO()->isBioUnit | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
+| `bO(): boolean` | `isBioUnit(): boolean` | bO()->isBioUnit | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
 | `bP(): boolean` | `isBugUnit(): boolean` | bP()->isBugUnit（据 CustomUnit 覆盖返回 unitConfig.isBio/isBug 与编辑器 bio 过滤器确认） | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ## `com.corrodinggames.rts.game.units.buildings`
 
@@ -552,11 +552,11 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
+| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### AirFactoryUpgradeT2
 
@@ -570,16 +570,16 @@
 |---|---|---|---|
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `O(): void` | `drawWaypoints(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
-| `bV(): float` | `getBuildProgressBar(): float` | 续批 BaseUnit 共享短方法：bV()->getBuildProgressBar（建造进度条值 | BaseUnit 的 bV 建造进度条方法 |
+| `bV(): float` | `getBuildProgressBar(): float` | bV()->getBuildProgressBar（建造进度条值，-1 表示隐藏，与相邻 getSecondaryBarProgress 对应） | BaseUnit 的 bV 建造进度条方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `cb(): void` | `drawRangeIndicators(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ### BaseBuilding
 
@@ -588,61 +588,61 @@
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `bI(): boolean` | `isBuildingInstance(): boolean` | bI()->isBuildingInstance（BaseBuilding 返回 true | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
-| `cc(): Rect` | `getFootprintBounds(): Rect` | 续批 BaseUnit 共享短方法：cc()->getFootprintBounds | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
+| `cc(): Rect` | `getFootprintBounds(): Rect` | cc()->getFootprintBounds | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `cd(): Rect` | `getFootprintSize(): Rect` | cd()->getFootprintSize（footprint Rect） | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `onDeath(): boolean` | `playLargeExplosion(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ### CommandCenter
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `S(): void` | `refreshTextures(): void` | 8 个方法语义化：S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `S(): void` | `refreshTextures(): void` | S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
+| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `bp(): int` | `getBloodParticleCount(): int` | bp()->getBloodParticleCount（实验/建筑/普通分别 8/7/4） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `s(): int` | `getVisionRadiusTiles(): int` | 8 个注释已明确语义的方法：s()->getVisionRadiusTiles（单位提供视野半径 | OrderableUnit 的视野/粒子/挂载短方法 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `s(): int` | `getVisionRadiusTiles(): int` | s()->getVisionRadiusTiles（单位提供视野半径，格） | OrderableUnit 的视野/粒子/挂载短方法 |
 
 ### ExperimentalLandFactory
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
-| `S(): void` | `refreshTextures(): void` | 8 个方法语义化：S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
-| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
+| `S(): void` | `refreshTextures(): void` | S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### FactoryWithQueue
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `bV(): float` | `getBuildProgressBar(): float` | 续批 BaseUnit 共享短方法：bV()->getBuildProgressBar（建造进度条值 | BaseUnit 的 bV 建造进度条方法 |
-| `bv(): void` | `runDeathFlow(): void` | bv()->runDeathFlow（死亡流程 | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
+| `bV(): float` | `getBuildProgressBar(): float` | bV()->getBuildProgressBar（建造进度条值，-1 表示隐藏，与相邻 getSecondaryBarProgress 对应） | BaseUnit 的 bV 建造进度条方法 |
+| `bv(): void` | `runDeathFlow(): void` | bv()->runDeathFlow（死亡流程，源码注释明确） | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 
 ### LandFactory
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `S(): void` | `refreshTextures(): void` | 8 个方法语义化：S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
-| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
+| `S(): void` | `refreshTextures(): void` | S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### LandFactoryUpgradeAction
 
@@ -656,30 +656,30 @@
 |---|---|---|---|
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `b(BaseUnit): boolean` | `isAvailableWithoutQueue(BaseUnit): boolean` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
-| `bd(): float` | `getMaxEnergy(): float` | bd()->getMaxEnergy（CustomUnit 返回 maxEnergy | BaseUnit 的中立/能量/渲染开关短方法 |
+| `bd(): float` | `getMaxEnergy(): float` | bd()->getMaxEnergy（CustomUnit 返回 maxEnergy，其余为 0） | BaseUnit 的中立/能量/渲染开关短方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ### NukeLauncher
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
-| `bV(): float` | `getBuildProgressBar(): float` | 续批 BaseUnit 共享短方法：bV()->getBuildProgressBar（建造进度条值 | BaseUnit 的 bV 建造进度条方法 |
+| `bV(): float` | `getBuildProgressBar(): float` | bV()->getBuildProgressBar（建造进度条值，-1 表示隐藏，与相邻 getSecondaryBarProgress 对应） | BaseUnit 的 bV 建造进度条方法 |
 | `bp(): int` | `getBloodParticleCount(): int` | bp()->getBloodParticleCount（实验/建筑/普通分别 8/7/4） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ### PowerFabricator
 
@@ -691,7 +691,7 @@
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### RepairBay
 
@@ -702,8 +702,8 @@
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `y(): int` | `getBuildRange(): int` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 
 ### ResourceExtractor
@@ -711,25 +711,25 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
-| `S(): void` | `refreshTextures(): void` | 8 个方法语义化：S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `S(): void` | `refreshTextures(): void` | S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bp(): int` | `getBloodParticleCount(): int` | bp()->getBloodParticleCount（实验/建筑/普通分别 8/7/4） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### SeaFactory
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
+| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### SeaFactoryT2Upgrade
 
@@ -746,7 +746,7 @@
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### WallVertical
 
@@ -754,7 +754,7 @@
 |---|---|---|---|
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ## `com.corrodinggames.rts.game.units.buildings.turrets`
 
@@ -770,11 +770,11 @@
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `r(int): boolean` | `canTurretShoot(int): boolean` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `u(int): boolean` | `isTurretActive(int): boolean` | u(int)->isTurretActive（共用炮塔跟随主炮塔激活状态） | OrderableUnit 的炮塔访问器与纹理刷新 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ### TurretFactory
 
@@ -783,20 +783,20 @@
 | `G(int): PointF` | `getTurretMuzzlePosition(int): PointF` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `H(int): float` | `getTurretRecoilDistance(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
-| `M(int): void` | `refreshTurretShadowJitter(int): void` | M(int)->refreshTurretShadowJitter（-1 刷新全部炮塔阴影抖动 | OrderableUnit 的视野/粒子/挂载短方法 |
+| `M(int): void` | `refreshTurretShadowJitter(int): void` | M(int)->refreshTurretShadowJitter（-1 刷新全部炮塔阴影抖动，递归调用同步） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `b(BaseUnit): boolean` | `isAvailableWithoutQueue(BaseUnit): boolean` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `bV(): float` | `getBuildProgressBar(): float` | 续批 BaseUnit 共享短方法：bV()->getBuildProgressBar（建造进度条值 | BaseUnit 的 bV 建造进度条方法 |
+| `bV(): float` | `getBuildProgressBar(): float` | bV()->getBuildProgressBar（建造进度条值，-1 表示隐藏，与相邻 getSecondaryBarProgress 对应） | BaseUnit 的 bV 建造进度条方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `cL(): int` | `getUpgradeCost(): int` | cL()->getUpgradeCost | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 
 ## `com.corrodinggames.rts.game.units.custom`
@@ -818,18 +818,18 @@
 | `J(int): float` | `getTurretRecoilOutTime(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `T(): Texture` | `getSpecialTurretTexture(): Texture` | T()->getSpecialTurretTexture | OrderableUnit 的炮塔访问器与纹理刷新 |
-| `U(): void` | `logDebugInfo(): void` | 可闭环的方法族：OrderableUnit.U()->logDebugInfo（调试日志） | OrderableUnit 的 U/W 共享短方法族 |
+| `U(): void` | `logDebugInfo(): void` | U()->logDebugInfo（调试日志） | OrderableUnit 的 U/W 共享短方法族 |
 | `aS(): boolean` | `canAcceptCommands(): boolean` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
 | `b(BaseUnit, int): void` | `onTurretWarmupStart(BaseUnit, int): void` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bI(): boolean` | `isBuildingInstance(): boolean` | bI()->isBuildingInstance（BaseBuilding 返回 true | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
-| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
-| `bO(): boolean` | `isBioUnit(): boolean` | 可闭环的 5 个方法：bO()->isBioUnit | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
+| `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
+| `bO(): boolean` | `isBioUnit(): boolean` | bO()->isBioUnit | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
 | `bP(): boolean` | `isBugUnit(): boolean` | bP()->isBugUnit（据 CustomUnit 覆盖返回 unitConfig.isBio/isBug 与编辑器 bio 过滤器确认） | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
 | `bU(): boolean` | `canShowHealthChange(): boolean` | bU()->canShowHealthChange | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
-| `bV(): float` | `getBuildProgressBar(): float` | 续批 BaseUnit 共享短方法：bV()->getBuildProgressBar（建造进度条值 | BaseUnit 的 bV 建造进度条方法 |
+| `bV(): float` | `getBuildProgressBar(): float` | bV()->getBuildProgressBar（建造进度条值，-1 表示隐藏，与相邻 getSecondaryBarProgress 对应） | BaseUnit 的 bV 建造进度条方法 |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
-| `bd(): float` | `getMaxEnergy(): float` | bd()->getMaxEnergy（CustomUnit 返回 maxEnergy | BaseUnit 的中立/能量/渲染开关短方法 |
+| `bd(): float` | `getMaxEnergy(): float` | bd()->getMaxEnergy（CustomUnit 返回 maxEnergy，其余为 0） | BaseUnit 的中立/能量/渲染开关短方法 |
 | `be(): UnitBehaviorType` | `getBehaviorType(): UnitBehaviorType` | be()->getBehaviorType | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `bf(): boolean` | `isPassiveTargetingEnabled(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `bg(): boolean` | `joinsGroupFormations(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
@@ -837,19 +837,19 @@
 | `bp(): int` | `getBloodParticleCount(): int` | bp()->getBloodParticleCount（实验/建筑/普通分别 8/7/4） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `bq(): void` | `spawnScorchMark(): void` | bq()->spawnScorchMark（液体表面不留焦痕） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `bu(): void` | `markDeadAndCleanup(): void` | bu()->markDeadAndCleanup（标记死亡+基础清理） | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
-| `bv(): void` | `runDeathFlow(): void` | bv()->runDeathFlow（死亡流程 | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
+| `bv(): void` | `runDeathFlow(): void` | bv()->runDeathFlow（死亡流程，源码注释明确） | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
 | `c(BaseUnit): float` | `getNanoRepairSpeed(BaseUnit): float` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `cb(): void` | `drawRangeIndicators(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
-| `cc(): Rect` | `getFootprintBounds(): Rect` | 续批 BaseUnit 共享短方法：cc()->getFootprintBounds | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
+| `cc(): Rect` | `getFootprintBounds(): Rect` | cc()->getFootprintBounds | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `cd(): Rect` | `getFootprintSize(): Rect` | cd()->getFootprintSize（footprint Rect） | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `d(BaseUnit, boolean): boolean` | `canLoadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
 | `dk(): boolean` | `isImageSmoothingWhenZoomedIn(): boolean` | dk()->isImageSmoothingWhenZoomedIn（unitConfig.imageSmoothingWhenZoomedIn） | BaseUnit 的中立/能量/渲染开关短方法 |
 | `dl(): boolean` | `isLowHpFireDisabled(): boolean` | dl()->isLowHpFireDisabled | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
-| `dm(): boolean` | `isLowHpSmokeDisabled(): boolean` | dm()->isLowHpSmokeDisabled（据 CustomUnit 覆盖的 disableLowHpFire/disableLowHpSmoke 确认）。全局宽松正则批量替换 50 处 | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
-| `dp(): boolean` | `isShowSelectionIndicator(): boolean` | dp()->isShowSelectionIndicator（unitConfig.showSelectionIndicator）。o(float)/p(float) 为不同元数 | BaseUnit 的中立/能量/渲染开关短方法 |
+| `dm(): boolean` | `isLowHpSmokeDisabled(): boolean` | dm()->isLowHpSmokeDisabled（据 CustomUnit 覆盖的 disableLowHpFire/disableLowHpSmoke 确认） | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
+| `dp(): boolean` | `isShowSelectionIndicator(): boolean` | dp()->isShowSelectionIndicator（unitConfig.showSelectionIndicator） | BaseUnit 的中立/能量/渲染开关短方法 |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(BaseUnit): void` | `unloadUnit(BaseUnit): void` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
 | `e(BaseUnit, boolean): boolean` | `loadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
@@ -859,27 +859,27 @@
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `h(int): float` | `getTurretOffsetX(int): float` | h(int)->getTurretOffsetX | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
-| `i(int): float` | `getTurretOffsetY(int): float` | i(int)->getTurretOffsetY（炮塔横/纵偏移 | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `i(int): float` | `getTurretOffsetY(int): float` | i(int)->getTurretOffsetY（炮塔横/纵偏移，注释明确） | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `m(BaseUnit): void` | `onUnitConstructed(BaseUnit): void` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
-| `o(): boolean` | `isStayNeutral(): boolean` | 5 个由子类覆盖实现确证语义的方法：o()->isStayNeutral（CustomUnit 返回 unitConfig.stayNeutral | BaseUnit 的中立/能量/渲染开关短方法 |
+| `o(): boolean` | `isStayNeutral(): boolean` | o()->isStayNeutral（CustomUnit 返回 unitConfig.stayNeutral | BaseUnit 的中立/能量/渲染开关短方法 |
 | `p(): boolean` | `isCreateNeutral(): boolean` | p()->isCreateNeutral（unitConfig.createNeutral） | BaseUnit 的中立/能量/渲染开关短方法 |
 | `p(int): float` | `getTurretImageScale(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
-| `q(): boolean` | `isUnrepairable(): boolean` | 取证过程（这批专门读了全部覆盖实现与调用点）：\n1) q()->isUnrepairable：CustomUnit 实现直接返回 unitConfig.isUnrepairableUnit | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `q(): boolean` | `isUnrepairable(): boolean` | q()->isUnrepairable：CustomUnit 实现直接返回 unitConfig.isUnrepairableUnit，且 canRepairTarget/canRepairUnit 开头都是 if (baseUnit.q()) return … | BaseUnit 的 u/t/q/P 四个判定方法 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): CustomUnitConfig` | `getUnitType(): CustomUnitConfig` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): CustomUnitConfig` | `getUnitType(): CustomUnitConfig` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `r(int): boolean` | `canTurretShoot(int): boolean` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `s(): int` | `getVisionRadiusTiles(): int` | 8 个注释已明确语义的方法：s()->getVisionRadiusTiles（单位提供视野半径 | OrderableUnit 的视野/粒子/挂载短方法 |
+| `s(): int` | `getVisionRadiusTiles(): int` | s()->getVisionRadiusTiles（单位提供视野半径，格） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `s(int): boolean` | `isTurretWarmupNoReset(int): boolean` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
-| `t(): boolean` | `isUnselectable(): boolean` | 且 canRepairTarget/canRepairUnit 开头都是 if (baseUnit.q()) return false。\n2) t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记… | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `t(): boolean` | `isUnselectable(): boolean` | t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记），所有调用点都是排除可选中/可控单位 | BaseUnit 的 u/t/q/P 四个判定方法 |
 | `t(int): float` | `getTurretWarmupShootDelayTransfer(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `u(int): boolean` | `isTurretActive(int): boolean` | u(int)->isTurretActive（共用炮塔跟随主炮塔激活状态） | OrderableUnit 的炮塔访问器与纹理刷新 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `v(BaseUnit): int` | `getReclaimRange(BaseUnit): int` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `w(BaseUnit): boolean` | `isReclaimRangeMelee(BaseUnit): boolean` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
-| `x(): float` | `getHealthRatio(): float` | x()->getHealthRatio（源码注释：生命比例 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `x(): float` | `getHealthRatio(): float` | x()->getHealthRatio（源码注释：生命比例，满血返回 -1） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `x(BaseUnit): boolean` | `isRepairRangeMelee(BaseUnit): boolean` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `x(int): float` | `getTurretMaxAttackAngle(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `y(): int` | `getBuildRange(): int` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
@@ -926,11 +926,11 @@
 |---|---|---|---|
 | `B(): UnitPrice` | `getStreamingCost(): UnitPrice` | B()->getStreamingCost | UnitType 接口的查询类短方法 |
 | `D(): float` | `getBuildSpeed(): float` | D()->getBuildSpeed（52 个覆盖） | UnitType 接口的创建与价格类短方法（收尾） |
-| `a(): BaseUnit` | `createUnitInstance(): BaseUnit` | a()->createUnitInstance（createUnit 已被 UnitTypeEnum 的 boolean 方法占用 | UnitType 接口的创建与价格类短方法（收尾） |
-| `a(BaseUnit): int` | `getExtraBuildRange(BaseUnit): int` | a(BaseUnit)->getExtraBuildRange。a 有 3 个重载且文本不可区分 | UnitType 接口的创建与价格类短方法（收尾） |
+| `a(): BaseUnit` | `createUnitInstance(): BaseUnit` | a()->createUnitInstance（createUnit 已被 UnitTypeEnum 的 boolean 方法占用，故加 Instance 后缀） | UnitType 接口的创建与价格类短方法（收尾） |
+| `a(BaseUnit): int` | `getExtraBuildRange(BaseUnit): int` | a(BaseUnit)->getExtraBuildRange；a(this)->getExtraBuildRange，其余整型实参->getSpecialActions，共判 25 行 | UnitType 接口的创建与价格类短方法（收尾） |
 | `a(int): ArrayList<AbstractUnitAction>` | `getSpecialActions(int): ArrayList<AbstractUnitAction>` | a(int)->getSpecialActions | UnitType 接口的创建与价格类短方法（收尾） |
 | `b(int): int` | `getUnitCostAtLevel(int): int` | b(int)->getUnitCostAtLevel | UnitType 接口的查询类短方法 |
-| `c(): int` | `getUnitCost(): int` | 接口至此无短名：c()->getUnitCost（53 个枚举常量覆盖同步） | UnitType 接口的创建与价格类短方法（收尾） |
+| `c(): int` | `getUnitCost(): int` | c()->getUnitCost（53 个枚举常量覆盖同步） | UnitType 接口的创建与价格类短方法（收尾） |
 | `d(): SelectUnitTypeAction` | `getSelectAction(): SelectUnitTypeAction` | d()->getSelectAction | UnitType 接口的查询类短方法 |
 | `d(int): UnitPrice` | `getUnitPriceAtLevel(int): UnitPrice` | d(int)->getUnitPriceAtLevel | UnitType 接口的查询类短方法 |
 | `f(): String` | `getUnitDescription(): String` | f()->getUnitDescription | UnitType 接口的查询类短方法 |
@@ -944,8 +944,8 @@
 | `p(): boolean` | `isPlaceOnlyOnResPool(): boolean` | p()->isPlaceOnlyOnResPool | UnitType 接口的查询类短方法 |
 | `q(): PlacementRules` | `getPlacementRules(): PlacementRules` | q()->getPlacementRules | UnitType 接口的查询类短方法 |
 | `u(): UnitPrice` | `getUnitPrice(): UnitPrice` | u()->getUnitPrice | UnitType 接口的查询类短方法 |
-| `v(): String` | `getTypeId(): String` | v()->getTypeId。命名依据 CustomUnitConfig 字段直读实现与枚举常量覆盖（l 仅 builder/builderShip/editorOrBuilder 为 true）。流程：rename-plan 映射文件改声明 57 处 -> 编译 178 错 -… | UnitType 接口的查询类短方法 |
-| `w(): boolean` | `isLocked(): boolean` | 编译器可全程校验）。20 个方法语义化：w->isLocked | UnitType 接口的查询类短方法 |
+| `v(): String` | `getTypeId(): String` | v()->getTypeId | UnitType 接口的查询类短方法 |
+| `w(): boolean` | `isLocked(): boolean` | w->isLocked | UnitType 接口的查询类短方法 |
 | `x(): AnimationSet` | `getAnimationSet(): AnimationSet` | x()->getAnimationSet | UnitType 接口的查询类短方法 |
 | `y(): boolean` | `hasCreditResourceCost(): boolean` | y()->hasCreditResourceCost | UnitType 接口的查询类短方法 |
 | `z(): Texture` | `getBuildIcon(): Texture` | z()->getBuildIcon | UnitType 接口的查询类短方法 |
@@ -1150,8 +1150,8 @@
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### BuilderUnit
 
@@ -1168,9 +1168,9 @@
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ### ExperimentalHoverTank
 
@@ -1188,9 +1188,9 @@
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### ExperimentalTank
 
@@ -1210,8 +1210,8 @@
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 
 ### HeavyHoverTank
@@ -1226,9 +1226,9 @@
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### HeavyTankUnit
 
@@ -1246,16 +1246,16 @@
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 
 ### HoverLandUnit
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ### HoverTankUnit
 
@@ -1270,9 +1270,9 @@
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 
 ### HovercraftUnit
@@ -1290,14 +1290,14 @@
 | `e(BaseUnit): void` | `unloadUnit(BaseUnit): void` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
 | `e(BaseUnit, boolean): boolean` | `loadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### LandUnit
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ### LaserTankUnit
 
@@ -1312,9 +1312,9 @@
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### MammothTank
 
@@ -1330,8 +1330,8 @@
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 
 ### MegaTankUnit
@@ -1345,8 +1345,8 @@
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### TankDestroyer
 
@@ -1359,8 +1359,8 @@
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### TankUnit
 
@@ -1374,8 +1374,8 @@
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ## `com.corrodinggames.rts.game.units.sea`
 
@@ -1392,10 +1392,10 @@
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 
 ### BattleShip
@@ -1417,9 +1417,9 @@
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 
 ### BuilderShip
@@ -1437,9 +1437,9 @@
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `v(BaseUnit): int` | `getReclaimRange(BaseUnit): int` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `w(int): float` | `getTurretTurnSpeedAcceleration(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `y(): int` | `getBuildRange(): int` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
@@ -1455,9 +1455,9 @@
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### MissileShip
 
@@ -1471,15 +1471,15 @@
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
-| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离 | OrderableUnit 的纹理与射程访问器 |
+| `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `q(int): float` | `getDamage(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
 ### WaterUnit
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `v(): Texture` | `getBodyTexture(): Texture` | 三个由调用上下文确证的方法：BaseUnit.v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
+| `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 
 ## `com.corrodinggames.rts.gameFramework`
 
@@ -1487,12 +1487,12 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `a(): void` | `start(): void` | 对孤立的性能计时类做语义化改名（全库无外部调用点）：a()->start | ProfilerTimer 的短方法 |
+| `a(): void` | `start(): void` | a()->start | ProfilerTimer 的短方法 |
 | `b(): void` | `stop(): void` | b()->stop | ProfilerTimer 的短方法 |
 | `c(): String` | `formatStats(): String` | c()->formatStats | ProfilerTimer 的短方法 |
 | `d(): void` | `stopAndLog(): void` | d()->stopAndLog | ProfilerTimer 的短方法 |
 | `e(): void` | `logStats(): void` | e()->logStats | ProfilerTimer 的短方法 |
-| `f(): void` | `reset(): void` | f()->reset。方法体未改 | ProfilerTimer 的短方法 |
+| `f(): void` | `reset(): void` | f()->reset | ProfilerTimer 的短方法 |
 
 ### ReplayEngine
 
@@ -1501,24 +1501,24 @@
 | `a(): void` | `togglePause(): void` | a()->togglePause（gameSpeed 0<->1 切换） | 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
 | `b(): void` | `cycleGameSpeed(): void` | b()->cycleGameSpeed（1->2->4->8 档位循环） | 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
 | `c(): void` | `onCommandsExecuted(): void` | c()->onCommandsExecuted（命令执行后触发校验） | 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
-| `d(): void` | `writeGameStateChecksum(): void` | d()->writeGameStateChecksum （computeChecksums + 写入）。同步 CommandController 与 GameInterfaceRenderer 调用点。 首次使用 upgrade 后的 TOKEN 模式修调用点：5 处错误一次定位 | 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `d(): void` | `writeGameStateChecksum(): void` | d()->writeGameStateChecksum （computeChecksums + 写入） | 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
 
 ### ReplayWriter
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `a(): void` | `stop(): void` | a()->stop | ReplayWriter 的短方法与字段 |
-| `a(ReplayCommand): void` | `enqueueCommand(ReplayCommand): void` | 方法 a(ReplayCommand)->enqueueCommand | ReplayWriter 的短方法与字段 |
-| `b(): void` | `waitForCommands(): void` | b()->waitForCommands。保留 JADX renamed from 注释。同步 ReplayEngine 中 5 处调用点（含首次遗漏 | ReplayWriter 的短方法与字段 |
+| `a(ReplayCommand): void` | `enqueueCommand(ReplayCommand): void` | a(ReplayCommand)->enqueueCommand | ReplayWriter 的短方法与字段 |
+| `b(): void` | `waitForCommands(): void` | b()->waitForCommands | ReplayWriter 的短方法与字段 |
 
 ### SizedObject
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `T(int): void` | `setWidthInt(int): void` | 区别仅在 int 除法与 float 除法：T->setWidthInt | SizedObject 的 T/U/V/W 尺寸方法 |
+| `T(int): void` | `setWidthInt(int): void` | T->setWidthInt | SizedObject 的 T/U/V/W 尺寸方法 |
 | `U(int): void` | `setHeightInt(int): void` | U->setHeightInt | SizedObject 的 T/U/V/W 尺寸方法 |
 | `V(int): void` | `setWidthFloat(int): void` | V->setWidthFloat | SizedObject 的 T/U/V/W 尺寸方法 |
-| `W(int): void` | `setHeightFloat(int): void` | W->setHeightFloat。语义由类内 b(Texture)/a(Texture | SizedObject 的 T/U/V/W 尺寸方法 |
+| `W(int): void` | `setHeightFloat(int): void` | W->setHeightFloat | SizedObject 的 T/U/V/W 尺寸方法 |
 
 ## `com.corrodinggames.rts.gameFramework.mission`
 
@@ -1612,7 +1612,7 @@
 |---|---|---|---|
 | `a(GameRoomSettings): void` | `applyRoomSettings(GameRoomSettings): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `a(NetworkConnection, PacketData): void` | `sendPacketOnConnection(NetworkConnection, PacketData): void` | — | 改名批次 3：PacketData 发送族 |
-| `a(NetworkConnection, PlayerTeam, String, String): void` | `sendChatMessage(NetworkConnection, PlayerTeam, String, String): void` | NetworkConnection]) →sendChatMessage/sendChatMessageInternal | 改名批次 7：聊天与系统消息族 |
+| `a(NetworkConnection, PlayerTeam, String, String): void` | `sendChatMessage(NetworkConnection, PlayerTeam, String, String): void` | a(NetworkConnection,PlayerTeam,String,String[,NetworkConnection]) →sendChatMessage/sendChatMessageInternal | 改名批次 7：聊天与系统消息族 |
 | `a(NetworkConnection, PlayerTeam, String, String, NetworkConnection): void` | `sendChatMessageInternal(NetworkConnection, PlayerTeam, String, String, NetworkConnection): void` | — | 改名批次 7：聊天与系统消息族 |
 | `a(NetworkConnection, String): void` | `sendKick(NetworkConnection, String): void` | — | 改名批次 4：连接与团队管理族 |
 | `a(NetworkConnection, int, int): void` | `sendLegacySlotUpdatePacket(NetworkConnection, int, int): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
@@ -1622,15 +1622,17 @@
 | `a(TeamLayoutType): void` | `setTeamLayout(TeamLayoutType): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `a(boolean): void` | `shutdownNetworkSession(boolean): void` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `a(int): String` | `getFogModeName(int): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
-| `a(int, PlayerTeam): boolean` | `isPlayerColorInUse(int, PlayerTeam): boolean` | PlayerTeam)→isPlayerColorInUse（排除自身后比较 playerColorOverride）。 两个方法此前疑似死代码 | 改名批次 11：队伍颜色占用判定族 |
+| `a(int, PlayerTeam): boolean` | `isPlayerColorInUse(int, PlayerTeam): boolean` | a(int,PlayerTeam)→isPlayerColorInUse（排除自身后比较 playerColorOverride） | 改名批次 11：队伍颜色占用判定族 |
 | `a(long): void` | `setNextUnitId(long): void` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `b(GameRoomSettings): void` | `applyProxyRoomSettings(GameRoomSettings): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `b(NetworkConnection): void` | `removeConnectionFromSendQueue(NetworkConnection): void` | — | 改名批次 4：连接与团队管理族 |
-| `b(NetworkConnection, int, String, String): void` | `appendChatMessage(NetworkConnection, int, String, String): void` | String)→appendChatMessage | 改名批次 7：聊天与系统消息族 |
+| `b(NetworkConnection, String): void` | `disconnectConnection(NetworkConnection, String): void` | b(NetworkConnection,String)→disconnectConnection（服务器侧本地断连， 调 NetworkConnection.handleRemoteDisconnect） | 改名批次 12：断连族 |
+| `b(NetworkConnection, int, String, String): void` | `appendChatMessage(NetworkConnection, int, String, String): void` | b(NetworkConnection,int,String,String)→appendChatMessage | 改名批次 7：聊天与系统消息族 |
 | `b(PlayerTeam, int): void` | `requestSetPlayerTeam(PlayerTeam, int): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `b(TeamLayoutType): void` | `applyTeamLayout(TeamLayoutType): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `b(int): String` | `getAiDifficultyLabel(int): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `c(NetworkConnection): void` | `sendServerInfo(NetworkConnection): void` | — | 改名批次 4：连接与团队管理族 |
+| `c(NetworkConnection, String): void` | `disconnectRelayedClients(NetworkConnection, String): void` | c(NetworkConnection,String)→disconnectRelayedClients（断开所有 relayConnection 指向指定连接的客户端，级联断连） | 改名批次 12：断连族 |
 | `c(PlayerTeam): NetworkConnection` | `getConnectionByPlayer(PlayerTeam): NetworkConnection` | — | 改名批次 4：连接与团队管理族 |
 | `c(PlayerTeam, int): void` | `movePlayerToSlotInternal(PlayerTeam, int): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `c(String): void` | `broadcastToAll(String): void` | c(String)→broadcastToAll | 改名批次 8：日志与队列族 |
@@ -1639,12 +1641,12 @@
 | `d(PacketData): void` | `sendPacketToAll(PacketData): void` | — | 改名批次 3：PacketData 发送族 |
 | `d(PlayerTeam): NetworkConnection` | `getActiveConnectionByPlayer(PlayerTeam): NetworkConnection` | — | 改名批次 4：连接与团队管理族 |
 | `d(String): void` | `logNetwork(String): void` | d(String)→logNetwork | 改名批次 8：日志与队列族 |
-| `d(String, String): void` | `requestChatNotification(String, String): void` | String) →requestChatNotification | 改名批次 7：聊天与系统消息族 |
+| `d(String, String): void` | `requestChatNotification(String, String): void` | d(String,String) →requestChatNotification | 改名批次 7：聊天与系统消息族 |
 | `d(int): String` | `getStartingUnitsName(int): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `e(NetworkConnection): void` | `sendUpdatePlayer(NetworkConnection): void` | — | 改名批次 4：连接与团队管理族 |
 | `e(PacketData): void` | `sendPacketToAllIncludingRelay(PacketData): void` | — | 改名批次 3：PacketData 发送族 |
 | `e(PlayerTeam): void` | `kickPlayer(PlayerTeam): void` | — | 改名批次 6：踢人与胜负通知族 |
-| `e(String): void` | `logNetworkDebug(String): void` | e(String)→logNetworkDebug。同步 ConnectionAcceptor/UdpDiscoveryHandler/ GameLogic/NetworkEngine 调用点。保留 renamed from 注释。 门禁：字节码基线 282 类一致 | 改名批次 8：日志与队列族 |
+| `e(String): void` | `logNetworkDebug(String): void` | e(String)→logNetworkDebug | 改名批次 8：日志与队列族 |
 | `e(int): int` | `getStartingCreditsAmount(int): int` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `f(NetworkConnection): void` | `sendConnectRequest(NetworkConnection): void` | — | 改名批次 4：连接与团队管理族 |
 | `f(PacketData): void` | `sendPacketToServer(PacketData): void` | — | 改名批次 3：PacketData 发送族 |
@@ -1655,7 +1657,7 @@
 | `g(NetworkConnection): void` | `sendServerInstanceInfo(NetworkConnection): void` | — | 改名批次 4：连接与团队管理族 |
 | `g(PacketData): void` | `sendPacketToClientsIncludingRelay(PacketData): void` | — | 改名批次 3：PacketData 发送族 |
 | `g(PlayerTeam): void` | `markTeamVictorious(PlayerTeam): void` | — | 改名批次 6：踢人与胜负通知族 |
-| `g(int): String` | `buildRoomChecksum(int): String` | g(int)→buildRoomChecksum（起始金钱房间校验串）。 同步 MusicManager/MissionEngine/TriggerExecutor/MasterServerClient/ NetworkConnection/GameUI/PlayerTeam/L… | 改名批次 9：全局消息与文本处理族 |
+| `g(int): String` | `buildRoomChecksum(int): String` | g(int)→buildRoomChecksum（起始金钱房间校验串） | 改名批次 9：全局消息与文本处理族 |
 | `h(): String` | `getStartingUnitsDisplayName(): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `h(PacketData): void` | `sendPacketToClients(PacketData): void` | — | 改名批次 3：PacketData 发送族 |
 | `h(PlayerTeam): void` | `announceTeamDefeated(PlayerTeam): void` | — | 改名批次 6：踢人与胜负通知族 |
@@ -1673,7 +1675,7 @@
 | `n(): boolean` | `hasGameStarted(): boolean` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `o(String): void` | `addLocalChatMessage(String): void` | o(String)→addLocalChatMessage | 改名批次 7：聊天与系统消息族 |
 | `p(): long` | `getCurrentTimeMillis(): long` | — | 改名两批，GameUI 与 AIController 入严格清单 |
-| `p(String): String` | `sanitizeName(String): String` | p(String)→sanitizeName。 同步 Command/ReplayEngine/NetworkConnection/GameUI/GameSession 调用点。 门禁：字节码基线 282 类一致 | 改名批次 7：聊天与系统消息族 |
+| `p(String): String` | `sanitizeName(String): String` | p(String)→sanitizeName | 改名批次 7：聊天与系统消息族 |
 | `q(): void` | `disconnectAndResetTeams(): void` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `q(String): void` | `sendToEachConnection(String): void` | q(String)→sendToEachConnection | 改名批次 8：日志与队列族 |
 | `r(): void` | `disconnectKeepingTeams(): void` | — | 改名两批，GameUI 与 AIController 入严格清单 |
@@ -1701,9 +1703,9 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | 可编译器闭环的 6 个方法：r()->getUnitType（单位类型访问器 | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
-| `t(): boolean` | `isUnselectable(): boolean` | 且 canRepairTarget/canRepairUnit 开头都是 if (baseUnit.q()) return false。\n2) t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记… | BaseUnit 的 u/t/q/P 四个判定方法 |
-| `u(): boolean` | `isHelperObject(): boolean` | 所有调用点都是排除可选中/可控单位。\n3) u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
+| `t(): boolean` | `isUnselectable(): boolean` | t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记），所有调用点都是排除可选中/可控单位 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `u(): boolean` | `isHelperObject(): boolean` | u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner，均为编辑器或辅助实体 | BaseUnit 的 u/t/q/P 四个判定方法 |
 
 ## `com.corrodinggames.rts.gameFramework.steam`
 
@@ -1711,9 +1713,9 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `a(): DisabledSteamEngine` | `getInstance(): DisabledSteamEngine` | 17 个方法：a()->getInstance | DisabledSteamEngine 的短方法 |
+| `a(): DisabledSteamEngine` | `getInstance(): DisabledSteamEngine` | a()->getInstance | DisabledSteamEngine 的短方法 |
 | `a(ModInfo): void` | `showWorkshopMod(ModInfo): void` | a(ModInfo)->showWorkshopMod | DisabledSteamEngine 的短方法 |
-| `a(ModInfo, boolean, String): void` | `uploadWorkshopMod(ModInfo, boolean, String): void` | String)->uploadWorkshopMod。i/j/k 依 NetworkEngine 建主机/断网调用点推断 | DisabledSteamEngine 的短方法 |
+| `a(ModInfo, boolean, String): void` | `uploadWorkshopMod(ModInfo, boolean, String): void` | a(ModInfo,boolean,String)->uploadWorkshopMod | DisabledSteamEngine 的短方法 |
 | `a(float): void` | `onFrame(float): void` | a(float)->onFrame | DisabledSteamEngine 的短方法 |
 | `b(): void` | `init(): void` | b()->init | DisabledSteamEngine 的短方法 |
 | `b(ModInfo): void` | `publishWorkshopMod(ModInfo): void` | b(ModInfo)->publishWorkshopMod | DisabledSteamEngine 的短方法 |
