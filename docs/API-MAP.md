@@ -4,7 +4,7 @@
 > 数据源：git 提交历史中的声明改名 diff；依据来自工作日志与改名 TSV。
 > 格式为「旧签名 → 新签名」。同一短名在不同类中是不同成员，按类分组。
 
-共 1092 条映射，覆盖 18 个包。
+共 1096 条映射，覆盖 18 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1490,6 +1490,15 @@
 | `d(): void` | `stopAndLog(): void` | 日志: **改名**：a()->start、b()->stop、c()->formatStats、d()->stopAndLog、e()->logStats、f()->reset。`PerformanceProfiler.a()` 是另一个类的静态… | 重写 ProfilerTimer 的短方法 |
 | `e(): void` | `logStats(): void` | 日志: **改名**：a()->start、b()->stop、c()->formatStats、d()->stopAndLog、e()->logStats、f()->reset。`PerformanceProfiler.a()` 是另一个类的静态… | 重写 ProfilerTimer 的短方法 |
 | `f(): void` | `reset(): void` | 日志: f()->reset。`Performance | 重写 ProfilerTimer 的短方法 |
+
+### ReplayEngine
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(): void` | `togglePause(): void` | — | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `b(): void` | `cycleGameSpeed(): void` | — | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `c(): void` | `onCommandsExecuted(): void` | — | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `d(): void` | `writeGameStateChecksum(): void` | — | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
 
 ### ReplayWriter
 
