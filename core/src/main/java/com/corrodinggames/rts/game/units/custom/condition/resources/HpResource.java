@@ -20,11 +20,11 @@ public class HpResource extends AbstractResource {
 
     @Override // com.corrodinggames.rts.game.units.custom.resources.Resource
     public void a(BaseUnit baseUnit, double d) {
-        baseUnit.o((float) d);
+        baseUnit.setCurrentHealth((float) d);
     }
 
     @Override // com.corrodinggames.rts.game.units.custom.resources.Resource
     public void b(BaseUnit baseUnit, double d) {
-        baseUnit.o(baseUnit.currentHealth + ((float) d));
+        baseUnit.setCurrentHealth(baseUnit.currentHealth + ((float) d));
     }
 }

@@ -930,7 +930,7 @@ public abstract class BaseUnit extends SizedObject {
         this.buildProgress = gameInputStream.readFloat();
         this.isUnitParalyzed = gameInputStream.readBoolean();
         this.isUnitDisabled = gameInputStream.readBoolean();
-        o(gameInputStream.readFloat());
+        setCurrentHealth(gameInputStream.readFloat());
         this.maxHealth = gameInputStream.readFloat();
         this.isMoving = gameInputStream.readBoolean();
         this.movementLevels[0].targetX = gameInputStream.readFloat();
@@ -1120,7 +1120,7 @@ public abstract class BaseUnit extends SizedObject {
     }
 
     /** 直接设置当前生命值；传送事务期间忽略写入。 */
-    public void o(float health) {
+    public void setCurrentHealth(float health) {
         if (this.pendingPortalTransfer != null) return;
         this.currentHealth = health;
     }
@@ -1435,7 +1435,7 @@ public abstract class BaseUnit extends SizedObject {
                     float targetX = waypointAt.getTargetX();
                     float targetY = waypointAt.getTargetY();
                     BaseUnit targetUnit = waypointAt.getTargetUnit();
-                    if (targetUnit != null && waypointAt.isUnitTargetCommand() && !targetUnit.isBuildingInstance() && !targetUnit.d(gameEngine.playerTeam)) {
+                    if (targetUnit != null && waypointAt.isUnitTargetCommand() && !targetUnit.isBuildingInstance() && !targetUnit.isVisibleToTeam(gameEngine.playerTeam)) {
                         float angleBetweenPoints = Utility.getAngleBetweenPoints(f, f2, targetX, targetY);
                         targetX = f + (Utility.fastCos(angleBetweenPoints) * 400.0f);
                         targetY = f2 + (Utility.fastSin(angleBetweenPoints) * 400.0f);
@@ -1585,7 +1585,7 @@ public abstract class BaseUnit extends SizedObject {
         if (!gameEngine.bufferedVisibleWorldRectF.b(this.posX, this.posY) || this.transportContainer != null) {
             return false;
         }
-        if ((this.attachmentData != null && (this.attachmentData.I || this.attachmentData.C)) || !d(gameEngine.playerTeam)) {
+        if ((this.attachmentData != null && (this.attachmentData.I || this.attachmentData.C)) || !isVisibleToTeam(gameEngine.playerTeam)) {
             return false;
         }
         return true;
@@ -1597,14 +1597,14 @@ public abstract class BaseUnit extends SizedObject {
 
     /* JADX INFO: renamed from: cf */
     public final boolean isVisibleToLocalPlayer() {
-        return d(GameEngine.getInstance().playerTeam);
+        return isVisibleToTeam(GameEngine.getInstance().playerTeam);
     }
 
     /**
      * 该单位对指定观察队伍是否可见。
      * 自己的单位始终可见；友方挂载物/敌方单位需要检查战争迷雾，迷雾值 {@code >= 5} 为不可见。
      */
-    public boolean d(PlayerTeam viewer) {
+    public boolean isVisibleToTeam(PlayerTeam viewer) {
         TileMap tileMap = GameEngine.getInstance().tileMap;
         boolean needsFogCheck = this.team != viewer || this.parentEntity != null;
         if (!needsFogCheck || !tileMap.fogEnabled || viewer.fogOfWarData == null) {
@@ -1715,10 +1715,10 @@ public abstract class BaseUnit extends SizedObject {
             float f7 = f2 * f5;
             float f8 = this.maxHealth - this.currentHealth;
             if (f8 > f7) {
-                o(this.currentHealth + f7);
+                setCurrentHealth(this.currentHealth + f7);
                 return 0.0f;
             }
-            o(this.maxHealth);
+            setCurrentHealth(this.maxHealth);
             float f9 = f2 - f8;
             return 0.0f;
         }
@@ -1766,10 +1766,10 @@ public abstract class BaseUnit extends SizedObject {
             if (this.currentHealth < f8) {
                 f5 -= this.currentHealth;
                 float f9 = f6 + this.currentHealth;
-                o(0.0f);
+                setCurrentHealth(0.0f);
                 this.accumulatedHpChange += this.currentHealth;
             } else {
-                o(this.currentHealth - f8);
+                setCurrentHealth(this.currentHealth - f8);
                 float f10 = f6 + f8;
                 f5 -= f8;
                 this.accumulatedHpChange -= f8;
@@ -2353,7 +2353,7 @@ public abstract class BaseUnit extends SizedObject {
         return false;
     }
 
-    public void f(PlayerTeam playerTeam) {
+    public void applyUnitTeam(PlayerTeam playerTeam) {
         if (isCreateNeutral()) {
             setUnitTeam(PlayerTeam.TEAM_ALL);
         } else {
@@ -2486,13 +2486,13 @@ public abstract class BaseUnit extends SizedObject {
         }
         UnitEffectData unitEffectData = this.unitEffects[playerTeam.teamId];
         if (this.isDead) {
-            if (unitEffectData.isActive && d(playerTeam)) {
+            if (unitEffectData.isActive && isVisibleToTeam(playerTeam)) {
                 unitEffectData.isActive = false;
                 return;
             }
             return;
         }
-        if (d(playerTeam)) {
+        if (isVisibleToTeam(playerTeam)) {
             unitEffectData.isActive = true;
             unitEffectData.unitLevel = getUpgradeLevel();
         }
@@ -2506,7 +2506,7 @@ public abstract class BaseUnit extends SizedObject {
             if (unitEffectData.buildPreview != null && unitEffectData.buildPreview.isDead) {
                 unitEffectData.buildPreview = null;
             }
-            if (unitEffectData.buildPreview == null && unitEffectData.isActive && !d(gameEngine.playerTeam)) {
+            if (unitEffectData.buildPreview == null && unitEffectData.isActive && !isVisibleToTeam(gameEngine.playerTeam)) {
                 BuildPreview buildPreview = new BuildPreview();
                 unitEffectData.buildPreview = buildPreview;
                 buildPreview.unitType = getUnitType();

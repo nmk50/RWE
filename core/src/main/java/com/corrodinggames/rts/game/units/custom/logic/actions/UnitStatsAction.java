@@ -176,7 +176,7 @@ public class UnitStatsAction extends LogicAction {
             customUnit.y = customUnit.unitConfig.unitStats;
             customUnit.maxHealth = customUnit.y.maxHp;
             if (customUnit.currentHealth > customUnit.maxHealth) {
-                customUnit.o(customUnit.maxHealth);
+                customUnit.setCurrentHealth(customUnit.maxHealth);
             }
             customUnit.unitEnergyMax = customUnit.y.maxShield;
             if (customUnit.shield > customUnit.unitEnergyMax) {

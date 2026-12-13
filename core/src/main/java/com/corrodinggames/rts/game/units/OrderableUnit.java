@@ -5455,7 +5455,7 @@ public abstract class OrderableUnit extends UnitBase {
             BaseUnit otherUnit = unitsSnapshot[index];
             float otherX = otherUnit.posX;
             float otherY = otherUnit.posY;
-            if (minX <= otherX && otherX <= maxX && minY <= otherY && otherY <= maxY && otherUnit != this && ((blockOnAnyUnit || otherUnit.isBuildingInstance()) && !otherUnit.isDead && isUnitOverlappingRadius(otherUnit) && otherUnit != ignoredUnit && (playerTeam == null || otherUnit.d(playerTeam)))) {
+            if (minX <= otherX && otherX <= maxX && minY <= otherY && otherY <= maxY && otherUnit != this && ((blockOnAnyUnit || otherUnit.isBuildingInstance()) && !otherUnit.isDead && isUnitOverlappingRadius(otherUnit) && otherUnit != ignoredUnit && (playerTeam == null || otherUnit.isVisibleToTeam(playerTeam)))) {
                 return true;
             }
         }
@@ -5672,7 +5672,7 @@ public abstract class OrderableUnit extends UnitBase {
         gameEngine.tileMap.updateCursorTileIndexFromWorldPoint((targetX - building.getTileOffsetX()) + 1.0f, (targetY - building.getTileOffsetY()) + 1.0f);
         building.posX = gameEngine.tileMap.cursorTileX + building.getTileOffsetX();
         building.posY = gameEngine.tileMap.cursorTileY + building.getTileOffsetY();
-        building.f(this.team);
+        building.applyUnitTeam(this.team);
         building.setCommandTargetUnit(this);
         if (buildQueueSize != 1 && (building instanceof OrderableUnit)) {
             ((OrderableUnit) building).a(buildQueueSize);

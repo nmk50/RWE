@@ -186,7 +186,7 @@ public class UnitStats implements Cloneable {
             @Override // com.corrodinggames.rts.game.units.custom.UnitDataField, com.corrodinggames.rts.game.units.custom.CustomUnitDataField
             public void a(CustomUnit unit, double value) {
                 super.a(unit, value);
-                unit.o((float) value);
+                unit.setCurrentHealth((float) value);
             }
         });
 

@@ -135,7 +135,7 @@ public class FactoryQueueManager {
         baseUnitA.posX = this.a.posX;
         baseUnitA.posY = this.a.posY + 5.0f;
         baseUnitA.rotationSpeed = 90.0f + f2;
-        baseUnitA.f(this.a.team);
+        baseUnitA.applyUnitTeam(this.a.team);
         baseUnitA.setCommandTargetUnit(this.a);
         a(baseUnitA, f, z);
         GameEngine gameEngine = GameEngine.getInstance();

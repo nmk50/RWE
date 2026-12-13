@@ -771,9 +771,9 @@ public class Command {
                     spawnedUnit.posX = this.unitCommand.getTargetX();
                     spawnedUnit.posY = this.unitCommand.getTargetY();
                     if (this.team != null) {
-                        spawnedUnit.f(this.team);
+                        spawnedUnit.applyUnitTeam(this.team);
                     } else {
-                        spawnedUnit.f(PlayerTeam.TEAM_ALL);
+                        spawnedUnit.applyUnitTeam(PlayerTeam.TEAM_ALL);
                     }
                     spawnedUnit.setCommandTargetUnit(null);
                     if (buildQueueSize != 1 && (spawnedUnit instanceof OrderableUnit)) {

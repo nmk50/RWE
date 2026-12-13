@@ -1073,9 +1073,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         float f = this.maxHealth;
         this.maxHealth = this.y.maxHp;
         if (z || f == 0.0f) {
-            o(this.maxHealth);
+            setCurrentHealth(this.maxHealth);
         } else {
-            o((this.currentHealth / f) * this.maxHealth);
+            setCurrentHealth((this.currentHealth / f) * this.maxHealth);
         }
         float f2 = this.unitEnergyMax;
         this.unitEnergyMax = this.y.maxShield;
@@ -3305,14 +3305,14 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     if (!baseUnitA.isBuildingInstance()) {
                         baseUnitA.rotationSpeed = this.rotationSpeed;
                     }
-                    baseUnitA.f(this.team);
+                    baseUnitA.applyUnitTeam(this.team);
                     baseUnitA.setCommandTargetUnit(null);
                     float f3 = this.maxHealth;
                     float f4 = baseUnitA.maxHealth;
                     if (f3 == 0.0f) {
-                        baseUnitA.o(baseUnitA.maxHealth);
+                        baseUnitA.setCurrentHealth(baseUnitA.maxHealth);
                     } else {
-                        baseUnitA.o((this.currentHealth / f3) * f4);
+                        baseUnitA.setCurrentHealth((this.currentHealth / f3) * f4);
                     }
                     if (this.isSelected) {
                         GameEngine.getInstance().gameUI.addToSelection(baseUnitA);
@@ -3805,13 +3805,13 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void f(PlayerTeam playerTeam) {
+    public void applyUnitTeam(PlayerTeam playerTeam) {
         if (this.unitConfig.createOnAggressiveTeam) {
             setUnitTeam(PlayerTeam.TEAM_UNKNOWN);
         } else if (this.unitConfig.convertToNeutralIfNotTransporting && this.transportedUnits.size() == 0) {
             setUnitTeam(PlayerTeam.TEAM_ALL);
         } else {
-            super.f(playerTeam);
+            super.applyUnitTeam(playerTeam);
         }
     }
 
@@ -4695,7 +4695,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (this.transportContainer != null) {
             return false;
         }
-        if ((this.attachmentData != null && this.attachmentData.I) || !d(gameEngine.playerTeam) || !dG()) {
+        if ((this.attachmentData != null && this.attachmentData.I) || !isVisibleToTeam(gameEngine.playerTeam) || !dG()) {
             return false;
         }
         return true;
