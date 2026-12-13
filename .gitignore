@@ -61,3 +61,6 @@ cache/
 ### 无头测试输出 ###
 /saves/
 /crashes.txt
+
+### Python 缓存 ###
+__pycache__/

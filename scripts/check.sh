@@ -21,6 +21,7 @@
 #   MATCH_MAP        整局差分地图；默认 mission_1
 #   MATCH_TICKS      整局差分 tick 数；默认 2400
 #   MATCH_GOLDEN=1   额外运行多地图金标轨迹（只需重写版，CI 使用）
+#   CONFIG_FUZZ=1    额外运行配置解析模糊测试（只需重写版，CI 使用）
 set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -84,6 +85,14 @@ if [ "${MATCH_GOLDEN:-0}" = "1" ]; then
       -Pkotlin.compiler.execution.strategy=in-process :desktop:writeMatchRuntimeClasspath
   fi
   run_step "多地图金标轨迹" bash scripts/run-match-differential.sh --golden
+fi
+if [ "${CONFIG_FUZZ:-0}" = "1" ]; then
+  if [ ! -f desktop/build/match-runtime-classpath.txt ]; then
+    run_step "生成整局运行时 classpath" \
+      "$gradle_bin" --no-daemon --console=plain \
+      -Pkotlin.compiler.execution.strategy=in-process :desktop:writeMatchRuntimeClasspath
+  fi
+  run_step "配置解析模糊测试" bash scripts/run-config-fuzz.sh --golden
 fi
 
 echo
