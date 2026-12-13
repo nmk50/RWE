@@ -223,7 +223,7 @@ public class NetworkConnection {
         this.networkEngine.removeConnectionFromSendQueue(this);
         this.allowLargeIncomingPackets = false;
         if (this.trackLastPacket) {
-            this.networkEngine.c(this, "Closing");
+            this.networkEngine.disconnectRelayedClients(this, "Closing");
         }
     }
 

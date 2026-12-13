@@ -3471,7 +3471,7 @@ public final class NetworkEngine {
                 gameInputStream20.readByte();
                 NetworkConnection networkConnectionA = a(networkConnection17, gameInputStream20.readInt());
                 if (networkConnectionA != null) {
-                    b(networkConnectionA, (String) null);
+                    disconnectConnection(networkConnectionA, (String) null);
                     return;
                 }
                 return;
@@ -5541,14 +5541,14 @@ public final class NetworkEngine {
         }
     }
 
-    public void b(NetworkConnection networkConnection, String str) {
+    public void disconnectConnection(NetworkConnection networkConnection, String str) {
         networkConnection.handleRemoteDisconnect(false, false, str);
     }
 
-    public void c(NetworkConnection networkConnection, String str) {
+    public void disconnectRelayedClients(NetworkConnection networkConnection, String str) {
         for (NetworkConnection networkConnection2 : this.sendQueue) {
             if (networkConnection2.relayConnection == networkConnection) {
-                b(networkConnection2, str);
+                disconnectConnection(networkConnection2, str);
             }
         }
     }
