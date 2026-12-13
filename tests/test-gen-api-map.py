@@ -48,6 +48,19 @@ check("包类拆分-去源码前缀",
 check("签名种类-方法", gm.sig_kind("d(int): float"), "method")
 check("签名种类-字段", gm.sig_kind("playerCount: int"), "field")
 
+# 证据只来自提交正文（确定性关键：不得依赖 .gitignore 中的本地文件）
+body = "f(int)→isTeamColorIndexInUse（遍历敌队比较 assignedTeamColorIndex）、\n" \
+       "a(int,PlayerTeam)→isPlayerColorInUse（排除自身后比较 playerColorOverride）。"
+ev = gm.extract_evidence(body)
+check("证据-配对1存在", ("f", "isTeamColorIndexInUse") in ev, True)
+check("证据-配对2存在", ("a", "isPlayerColorInUse") in ev, True)
+check("证据-片段含语义", "assignedTeamColorIndex" in " ".join(ev[("f", "isTeamColorIndexInUse")]), True)
+check("证据-空正文无证据", gm.extract_evidence(""), {})
+check("证据-非语义配对被过滤", gm.extract_evidence("a->b，x→y"), {})
+
+# 确定性：证据函数不受工作目录/本地文件影响（纯函数，输入相同输出相同）
+check("证据-纯函数幂等", gm.extract_evidence(body), gm.extract_evidence(body))
+
 print()
 if failures:
     print(f"结果: 失败 {failures} 项")
