@@ -201,3 +201,55 @@ afterEvaluate {
             }
         }
 }
+
+// ---- 无头验证：启动测试、存档往返、原版存档读取 ----------------------------
+// CI 拿不到原版 classes，所以这里只跑重写版：
+//   1) HeadlessBoot 启动引擎并运行内置逻辑测试
+//   2) SaveRoundTrip roundtrip：进一局、存档、新进程读档、比较状态哈希
+//   3) SaveRoundTrip golden：读取原版生成的存档，比较状态哈希
+val headlessTestsDir = layout.buildDirectory.dir("headless-tests")
+
+val compileHeadlessTests by tasks.registering(JavaCompile::class) {
+    source = rootProject.fileTree("tests") {
+        include("HeadlessBoot.java", "SaveRoundTrip.java")
+    }
+    classpath = sourceSets["main"].runtimeClasspath
+    destinationDirectory.set(headlessTestsDir)
+    options.encoding = "UTF-8"
+}
+
+fun JavaExec.configureHeadless(main: String, vararg runArgs: String) {
+    dependsOn(compileHeadlessTests)
+    classpath = files(headlessTestsDir) + sourceSets["main"].runtimeClasspath
+    mainClass.set(main)
+    workingDir = rootProject.projectDir
+    jvmArgs("-Djava.awt.headless=true", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    args = runArgs.toList()
+}
+
+val headlessBoot by tasks.registering(JavaExec::class) {
+    configureHeadless("HeadlessBoot")
+}
+
+val saveRoundTrip by tasks.registering(JavaExec::class) {
+    // 无头引擎一个进程一个会话，这些任务共享 saves/ 目录，必须串行执行。
+    mustRunAfter(headlessBoot)
+    configureHeadless(
+        "SaveRoundTrip", "roundtrip",
+        "maps/normal/l010;[demo]mission_1__-__Dividing_River.tmx", "60"
+    )
+}
+
+val saveGolden by tasks.registering(JavaExec::class) {
+    mustRunAfter(saveRoundTrip)
+    configureHeadless(
+        "SaveRoundTrip", "golden",
+        "tests/saves/original-mission1-60.rwsave", "ce53b219108f3acc"
+    )
+}
+
+val headlessVerification by tasks.registering {
+    group = "verification"
+    description = "无头启动、存档往返与原版存档读取"
+    dependsOn(headlessBoot, saveRoundTrip, saveGolden)
+}

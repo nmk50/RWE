@@ -53,6 +53,9 @@ jobs:
       - name: Differential smoke against golden trace
         run: bash scripts/run-differential-smoke.sh --golden
 
+      - name: Headless boot, save round trip, original save load
+        run: ./gradlew --no-daemon :desktop:headlessVerification
+
       - name: Rewrite coverage report
         run: python3 scripts/coverage-report.py
 

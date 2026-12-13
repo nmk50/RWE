@@ -57,3 +57,7 @@ cache/
 
 ### 本地笔记与工具状态 ###
 .workbuddy/
+
+### 无头测试输出 ###
+/saves/
+/crashes.txt
