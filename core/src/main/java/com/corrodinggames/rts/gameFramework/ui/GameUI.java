@@ -1132,7 +1132,7 @@ public final class GameUI extends Serializable {
                 if (inputController.L.a()) {
                     if (gameEngine.gameSpeed != 0.0f) {
                         if (!gameEngine.replayEngine.j()) {
-                            NetworkEngine.a((String) null, "Game paused");
+                            NetworkEngine.showMessageToAll((String) null, "Game paused");
                         }
                         gameEngine.gameSpeed = 0.0f;
                     } else {
@@ -1182,7 +1182,7 @@ public final class GameUI extends Serializable {
                         }
                     }
                     if (!gameEngine.replayEngine.j()) {
-                        NetworkEngine.a((String) null, "Game speed now: " + gameEngine.gameSpeed);
+                        NetworkEngine.showMessageToAll((String) null, "Game speed now: " + gameEngine.gameSpeed);
                     }
                 }
             } else if (inputController.L.a() && gameEngine.networkEngine.isServer && gameEngine.networkEngine.gameHasBeenStarted) {

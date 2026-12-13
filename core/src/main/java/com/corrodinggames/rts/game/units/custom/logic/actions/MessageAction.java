@@ -69,13 +69,13 @@ public class MessageAction extends LogicAction {
     public boolean doAction(CustomUnit customUnit, AbstractUnitAction abstractUnitAction, PointF pointF, BaseUnit baseUnit, int i) {
         GameEngine gameEngine = GameEngine.getInstance();
         if (this.showMessageToPlayer != null && customUnit.team == gameEngine.playerTeam) {
-            NetworkEngine.a((String) null, formatMessage(customUnit, this.showMessageToPlayer.formatForUnit(customUnit)));
+            NetworkEngine.showMessageToAll((String) null, formatMessage(customUnit, this.showMessageToPlayer.formatForUnit(customUnit)));
         }
         if (this.showMessageToAllPlayers != null) {
-            NetworkEngine.a((String) null, formatMessage(customUnit, this.showMessageToAllPlayers.formatForUnit(customUnit)));
+            NetworkEngine.showMessageToAll((String) null, formatMessage(customUnit, this.showMessageToAllPlayers.formatForUnit(customUnit)));
         }
         if (this.showMessageToAllEnemyPlayers != null && gameEngine.playerTeam != null && customUnit.team.c(gameEngine.playerTeam)) {
-            NetworkEngine.a((String) null, formatMessage(customUnit, this.showMessageToAllEnemyPlayers.formatForUnit(customUnit)));
+            NetworkEngine.showMessageToAll((String) null, formatMessage(customUnit, this.showMessageToAllEnemyPlayers.formatForUnit(customUnit)));
         }
         if (this.showQuickWarLogToPlayer != null && customUnit.team == gameEngine.playerTeam) {
             gameEngine.gameUI.warLogDisplay.logMessage(formatMessage(customUnit, this.showQuickWarLogToPlayer.formatForUnit(customUnit)));
@@ -84,7 +84,7 @@ public class MessageAction extends LogicAction {
             gameEngine.gameUI.warLogDisplay.logMessage(formatMessage(customUnit, this.showQuickWarLogToAllPlayers.formatForUnit(customUnit)));
         }
         if (this.debugMessage != null && gameEngine.isGameStarted && gameEngine.isDebugTempMode) {
-            NetworkEngine.a((String) null, customUnit.getUnitType().getUnitTypeDescriptionShort() + "(" + customUnit.objectId + ") Debug: " + formatMessage(customUnit, this.debugMessage.formatForUnit(customUnit)));
+            NetworkEngine.showMessageToAll((String) null, customUnit.getUnitType().getUnitTypeDescriptionShort() + "(" + customUnit.objectId + ") Debug: " + formatMessage(customUnit, this.debugMessage.formatForUnit(customUnit)));
             return true;
         }
         return true;

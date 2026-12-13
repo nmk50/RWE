@@ -1508,7 +1508,7 @@ public final class NetworkEngine {
         }
     }
 
-    public static void a(String str, String str2) {
+    public static void showMessageToAll(String str, String str2) {
         GameEngine gameEngine = GameEngine.getInstance();
         gameEngine.replayEngine.a(-1, str, str2, gameEngine.currentTick);
         if (gameEngine.gameUI != null && gameEngine.gameUI.messageManager != null) {
@@ -1618,7 +1618,7 @@ public final class NetworkEngine {
                     this.allPlayersReadyCountdown = Utility.moveTowardsZero(this.allPlayersReadyCountdown, f);
                     if (this.allPlayersReadyCountdown == 0.0f) {
                         this.allPlayersReady = true;
-                        a(VariableScope.nullOrMissingString, "<All players ready>");
+                        showMessageToAll(VariableScope.nullOrMissingString, "<All players ready>");
                         this.callbacks.onAllPlayersReady();
                     }
                 } else {
@@ -1626,7 +1626,7 @@ public final class NetworkEngine {
                     this.allPlayersReadyReminderTimer += f;
                     if (this.allPlayersReadyWaitTimer > 900.0f) {
                         this.allPlayersReady = true;
-                        a(VariableScope.nullOrMissingString, "Starting game without all players ready!");
+                        showMessageToAll(VariableScope.nullOrMissingString, "Starting game without all players ready!");
                     } else if (this.allPlayersReadyReminderTimer > 180.0f) {
                         this.allPlayersReadyReminderTimer = 0.0f;
                         a(true, (int) ((900.0f - this.allPlayersReadyWaitTimer) / 60.0f));
@@ -2197,7 +2197,7 @@ public final class NetworkEngine {
         }
     }
 
-    public static String i(String str) {
+    public static String sanitizeText(String str) {
         if (str == null) {
             return null;
         }
@@ -2847,7 +2847,7 @@ public final class NetworkEngine {
                     return;
                 }
                 if (!this.chatOnlyMode) {
-                    String strG = g(networkConnection5.sessionRandomId);
+                    String strG = buildRoomChecksum(networkConnection5.sessionRandomId);
                     if (!strG.equals(utf3)) {
                         GameEngine.log("New Player kicked: Integrity Check Failed: expectedResponse=" + strG + " clientResponse=" + utf3);
                         sendKick(networkConnection5, "Your 'Rusted Warfare' client is different to the server. Game can not be synchronized.");
@@ -3179,7 +3179,7 @@ public final class NetworkEngine {
                 }
                 String utf7 = gameInputStream12.readUTF();
                 gameInputStream12.readByte();
-                String strI = i(utf7);
+                String strI = sanitizeText(utf7);
                 if (this.callbacks.a(networkConnection11, gameTeam.teamName, strI)) {
                     if (this.chatLog.countMessagesFrom(networkConnection11, 60000) > this.h) {
                         if (Utility.elapsedMilliseconds(networkConnection11.lastActivityTime, System.nanoTime()) > 60000) {
@@ -3250,7 +3250,7 @@ public final class NetworkEngine {
                     strMd5 = VariableScope.nullOrMissingString + MasterServerAuth.minServerVersion;
                 }
                 if (i13 == 2) {
-                    strMd5 = g(MasterServerAuth.minClientVersion);
+                    strMd5 = buildRoomChecksum(MasterServerAuth.minClientVersion);
                 }
                 if (i13 == 3) {
                     strMd5 = Utility.sha256ShortHash(MasterServerAuth.minClientVersion + "|" + MasterServerAuth.minServerVersion);
@@ -3993,7 +3993,7 @@ public final class NetworkEngine {
             gameOutputStream.writeStringUTF(gameEngine.getPackageName());
             gameOutputStream.writeStringUTF(this.mapViewerIdentity != null ? this.mapViewerIdentity : getOwnClientIdHashed());
             gameOutputStream.writeInt(gameEngine.getAllUnitsChecksum());
-            gameOutputStream.writeStringUTF(g(this.T));
+            gameOutputStream.writeStringUTF(buildRoomChecksum(this.T));
             gameOutputStream.writeStringUTF(h(this.U));
             sendPacketOnConnection(networkConnection, gameOutputStream.buildPacketData(110));
             this.registerConnectionSent = true;
@@ -4002,7 +4002,7 @@ public final class NetworkEngine {
         }
     }
 
-    public String g(int i) {
+    public String buildRoomChecksum(int i) {
         String str = (((((((((((VariableScope.nullOrMissingString + "c:" + i) + "m:" + ((i * 87) + 24)) + "0:" + (getStartingCreditsAmount(0) * 11 * i)) + "1:" + ((getStartingCreditsAmount(1) * 12) + i)) + "2:" + (getStartingCreditsAmount(2) * 13 * i)) + "3:" + ((getStartingCreditsAmount(3) * 14) + i)) + "4:" + (getStartingCreditsAmount(4) * 15 * i)) + "5:" + ((getStartingCreditsAmount(5) * 16) + i)) + "6:" + (getStartingCreditsAmount(6) * 17 * i)) + "7:" + (getStartingCreditsAmount(7) * 18 * i)) + "8:" + (getStartingCreditsAmount(8) * 19 * i)) + "t1:" + (PlayerTeam.TEAM_SELF.credits * 11.0d * ((double) i));
         int i2 = 5 * i;
         if (getStartingCreditsAmount() != getStartingCreditsAmount(this.roomSettings.startingCredits)) {
@@ -4202,7 +4202,7 @@ public final class NetworkEngine {
             z = true;
         }
         if (z) {
-            a((String) null, strConvertInlineBlocks);
+            showMessageToAll((String) null, strConvertInlineBlocks);
             return;
         }
         String strC = c((String) null, strConvertInlineBlocks);
@@ -4245,7 +4245,7 @@ public final class NetworkEngine {
             z = true;
         }
         if (z) {
-            a(str, strConvertInlineBlocks);
+            showMessageToAll(str, strConvertInlineBlocks);
             return;
         }
         String strC = c(str, strConvertInlineBlocks);

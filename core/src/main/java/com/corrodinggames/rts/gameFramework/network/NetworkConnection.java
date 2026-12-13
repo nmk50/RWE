@@ -341,7 +341,7 @@ public class NetworkConnection {
                 str3 = "The server disconnected";
             }
             if (str3 != null && str != null) {
-                str3 = str3 + "  (" + NetworkEngine.i(str) + ")";
+                str3 = str3 + "  (" + NetworkEngine.sanitizeText(str) + ")";
             }
             performDisconnectCleanup();
             if (str3 != null) {

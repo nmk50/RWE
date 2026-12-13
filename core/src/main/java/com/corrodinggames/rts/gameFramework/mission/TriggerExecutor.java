@@ -42,7 +42,7 @@ public class TriggerExecutor {
         if (debugMessage != null) {
             trigger.debugLog("Debug: " + debugMessage);
             if (engine.isGameStarted && engine.isDebugTempMode) {
-                NetworkEngine.a((String) null, "Debug: " + debugMessage);
+                NetworkEngine.showMessageToAll((String) null, "Debug: " + debugMessage);
             }
             handled = true;
         }

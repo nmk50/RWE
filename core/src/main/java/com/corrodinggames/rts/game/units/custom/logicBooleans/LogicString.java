@@ -135,7 +135,7 @@ public abstract class LogicString extends LogicBoolean {
                 if (orderableUnit != null) {
                     prefix = orderableUnit.getUnitType().getUnitTypeDescriptionShort() + "(" + orderableUnit.objectId + ") ";
                 }
-                NetworkEngine.a((String) null, prefix + "DebugPassthrough: " + this.children[0].getMatchFailReasonForPlayer(orderableUnit));
+                NetworkEngine.showMessageToAll((String) null, prefix + "DebugPassthrough: " + this.children[0].getMatchFailReasonForPlayer(orderableUnit));
             }
         }
 

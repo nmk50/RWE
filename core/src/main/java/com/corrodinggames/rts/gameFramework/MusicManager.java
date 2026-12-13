@@ -369,7 +369,7 @@ public class MusicManager {
             skipToNextTrack();
         }
         if (this.lastMessage != null) {
-            NetworkEngine.a((String) null, this.lastMessage);
+            NetworkEngine.showMessageToAll((String) null, this.lastMessage);
             this.lastMessage = null;
         }
         if (this.currentVolume != getMusicVolume()) {

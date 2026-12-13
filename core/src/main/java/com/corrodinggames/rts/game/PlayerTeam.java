@@ -1660,7 +1660,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
                             if ((unitTypeR instanceof CustomUnitConfig) && ((CustomUnitConfig) unitTypeR).canNotBeDirectlyAttacked) {
                                 str = str + " (Likely due to canNotBeDirectlyAttacked:true)";
                             }
-                            NetworkEngine.a((String) null, str);
+                            NetworkEngine.showMessageToAll((String) null, str);
                         }
                         baseUnit2.markForDeath();
                     }

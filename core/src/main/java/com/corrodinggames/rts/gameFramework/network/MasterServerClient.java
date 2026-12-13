@@ -419,10 +419,10 @@ public class MasterServerClient {
                 return Utility.truncateToLength(Utility.md5Hex("z" + i), 12);
             }
             if (i < 1000000) {
-                return Utility.truncateToLength(Utility.md5Hex("xx" + i), 13) + "-" + GameEngine.getInstance().networkEngine.g(i - 300000);
+                return Utility.truncateToLength(Utility.md5Hex("xx" + i), 13) + "-" + GameEngine.getInstance().networkEngine.buildRoomChecksum(i - 300000);
             }
             if (i < 2000000) {
-                return Utility.truncateToLength(Utility.md5Hex("yy" + i), 14) + "-" + GameEngine.getInstance().networkEngine.g(i - 1000000);
+                return Utility.truncateToLength(Utility.md5Hex("yy" + i), 14) + "-" + GameEngine.getInstance().networkEngine.buildRoomChecksum(i - 1000000);
             }
             return "NA";
         }

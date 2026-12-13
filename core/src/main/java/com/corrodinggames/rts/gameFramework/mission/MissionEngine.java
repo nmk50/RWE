@@ -145,7 +145,7 @@ public class MissionEngine extends Serializable {
 
     public void warn(String str) {
         GameEngine.log("MissionEngine", "Map warning: " + str);
-        NetworkEngine.a((String) null, "Map error: " + str);
+        NetworkEngine.showMessageToAll((String) null, "Map error: " + str);
     }
 
     @Override // com.corrodinggames.rts.gameFramework.Serializable
