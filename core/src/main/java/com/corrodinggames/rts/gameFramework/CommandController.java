@@ -108,7 +108,7 @@ public class CommandController {
         }
         this.pendingCommands.clear();
         if (i2 > 0) {
-            gameEngine.replayEngine.c();
+            gameEngine.replayEngine.onCommandsExecuted();
         }
     }
 
@@ -128,7 +128,7 @@ public class CommandController {
             }
         }
         if (i2 > 0) {
-            gameEngine.replayEngine.c();
+            gameEngine.replayEngine.onCommandsExecuted();
         }
     }
 }

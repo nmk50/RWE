@@ -2441,7 +2441,7 @@ public class GameInterfaceRenderer extends Serializable {
             }
             if (this.gameUI.isSelectionBoxActive && !this.gameUI.isInputDisabled && this.unitRect2.b((int) this.gameUI.selectionBoxStartX, (int) this.gameUI.selectionBoxStartY)) {
                 this.gameUI.isSelectionBoxActive = false;
-                this.gameEngine.replayEngine.b();
+                this.gameEngine.replayEngine.cycleGameSpeed();
             }
             if (this.gameEngine.gameSpeed != 1.0f && boolean2) {
                 this.gameEngine.renderGraphicsEngine.a("x" + this.gameEngine.gameSpeed, (float) (this.unitRect2.d() + n2 / 2), (float) this.unitRect2.e(), this.gameUI.buildingPreviewPaint);
@@ -2457,7 +2457,7 @@ public class GameInterfaceRenderer extends Serializable {
             }
             if (this.gameUI.isSelectionBoxActive && !this.gameUI.isInputDisabled && this.unitRect2.b((int) this.gameUI.selectionBoxStartX, (int) this.gameUI.selectionBoxStartY)) {
                 this.gameUI.isSelectionBoxActive = false;
-                this.gameEngine.replayEngine.a();
+                this.gameEngine.replayEngine.togglePause();
             }
             final Texture leaderboardTexture = this.leaderboardTexture;
             n3 = (int) (this.gameEngine.screenWidth - this.gameEngine.sidebarWidth - (n2 + 5));

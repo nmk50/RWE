@@ -108,7 +108,7 @@ public class ReplayEngine {
         return FileHelper.getRWFile(str, this.a, z);
     }
 
-    public void a() {
+    public void togglePause() {
         GameEngine gameEngine = GameEngine.getInstance();
         if (gameEngine.gameSpeed != 0.0f) {
             gameEngine.gameSpeed = 0.0f;
@@ -117,7 +117,7 @@ public class ReplayEngine {
         }
     }
 
-    public void b() {
+    public void cycleGameSpeed() {
         GameEngine gameEngine = GameEngine.getInstance();
         if (gameEngine.gameSpeed == 1.0f) {
             gameEngine.gameSpeed = 2.0f;
@@ -185,9 +185,9 @@ public class ReplayEngine {
         }
     }
 
-    public void c() throws IOException {
+    public void onCommandsExecuted() throws IOException {
         if (f) {
-            d();
+            writeGameStateChecksum();
         }
     }
 
@@ -214,7 +214,7 @@ public class ReplayEngine {
         }
     }
 
-    public void d() throws IOException {
+    public void writeGameStateChecksum() throws IOException {
         if (this.P && !this.isReplaying) {
             this.g.computeChecksums();
             a(this.g, true);
