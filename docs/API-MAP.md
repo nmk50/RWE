@@ -4,7 +4,7 @@
 > 数据源：git 提交历史中的声明改名 diff；依据来自工作日志与改名 TSV。
 > 格式为「旧签名 → 新签名」。同一短名在不同类中是不同成员，按类分组。
 
-共 1096 条映射，覆盖 18 个包。
+共 1098 条映射，覆盖 18 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1495,10 +1495,10 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
-| `a(): void` | `togglePause(): void` | — | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
-| `b(): void` | `cycleGameSpeed(): void` | — | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
-| `c(): void` | `onCommandsExecuted(): void` | — | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
-| `d(): void` | `writeGameStateChecksum(): void` | — | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `a(): void` | `togglePause(): void` | 日志: - a()→togglePause、b()→cycleGameSpeed、c()→onCommandsExecuted、d()→writeGameStateChecksum（命令执行后校验链） | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `b(): void` | `cycleGameSpeed(): void` | 日志: - a()→togglePause、b()→cycleGameSpeed、c()→onCommandsExecuted、d()→writeGameStateChecksum（命令执行后校验链） | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `c(): void` | `onCommandsExecuted(): void` | 日志: - a()→togglePause、b()→cycleGameSpeed、c()→onCommandsExecuted、d()→writeGameStateChecksum（命令执行后校验链） | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `d(): void` | `writeGameStateChecksum(): void` | 日志: - a()→togglePause、b()→cycleGameSpeed、c()→onCommandsExecuted、d()→writeGameStateChecksum（命令执行后校验链） | ReplayEngine 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
 
 ### ReplayWriter
 
@@ -1619,6 +1619,7 @@
 | `a(TeamLayoutType): void` | `setTeamLayout(TeamLayoutType): void` | — | NetworkEngine 改名批次 5：房间设置写入与玩家更新族 |
 | `a(boolean): void` | `shutdownNetworkSession(boolean): void` | — | NetworkEngine 改名两批，GameUI 与 AIController 入严格清单 |
 | `a(int): String` | `getFogModeName(int): String` | — | NetworkEngine 改名两批，GameUI 与 AIController 入严格清单 |
+| `a(int, PlayerTeam): boolean` | `isPlayerColorInUse(int, PlayerTeam): boolean` | — | NetworkEngine 改名批次 11：队伍颜色占用判定族 |
 | `a(long): void` | `setNextUnitId(long): void` | — | NetworkEngine 改名两批，GameUI 与 AIController 入严格清单 |
 | `b(GameRoomSettings): void` | `applyProxyRoomSettings(GameRoomSettings): void` | — | NetworkEngine 改名批次 5：房间设置写入与玩家更新族 |
 | `b(NetworkConnection): void` | `removeConnectionFromSendQueue(NetworkConnection): void` | — | NetworkEngine 改名批次 4：连接与团队管理族 |
@@ -1646,6 +1647,7 @@
 | `f(PacketData): void` | `sendPacketToServer(PacketData): void` | — | NetworkEngine 改名批次 3：PacketData 发送族 |
 | `f(PlayerTeam): void` | `kickPlayerInternal(PlayerTeam): void` | — | NetworkEngine 改名批次 6：踢人与胜负通知族 |
 | `f(String): void` | `reportNetworkProblem(String): void` | 日志: - 批次 8（我做）：d(String)→logNetwork、c(String)→broadcastToAll、q(String)→sendToEachConnection、f(String)→reportNetworkProblem、e… | NetworkEngine 改名批次 8：日志与队列族 |
+| `f(int): boolean` | `isTeamColorIndexInUse(int): boolean` | — | NetworkEngine 改名批次 11：队伍颜色占用判定族 |
 | `g(): String` | `getFogModeDisplayName(): String` | — | NetworkEngine 改名两批，GameUI 与 AIController 入严格清单 |
 | `g(NetworkConnection): void` | `sendServerInstanceInfo(NetworkConnection): void` | — | NetworkEngine 改名批次 4：连接与团队管理族 |
 | `g(PacketData): void` | `sendPacketToClientsIncludingRelay(PacketData): void` | — | NetworkEngine 改名批次 3：PacketData 发送族 |
