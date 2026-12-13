@@ -102,15 +102,33 @@ def main():
     if "--classes" in args:
         classes_file = args[args.index("--classes") + 1]
     if classes_file:
-        classes = [c.strip() for c in Path(classes_file).read_text(encoding="utf-8").splitlines() if c.strip()]
-        # 排除 norm 中不存在于两版的类
-        classes = [c for c in classes if c in orig or c in new]
+        requested = [c.strip() for c in Path(classes_file).read_text(encoding="utf-8").splitlines() if c.strip()]
+        # 去重但保留请求顺序。
+        classes = list(dict.fromkeys(requested))
     else:
         classes = sorted(set(orig) | set(new))
+
+    # 原版缺类必须失败：旧脚本会打印 [错误] 并以非零退出。
+    missing_in_orig = [c for c in classes if c not in orig]
+    for cls in missing_in_orig:
+        out.append("class " + cls)
+        out.append("  [错误] 原版中找不到该类")
+    if missing_in_orig:
+        status = 1
+
+    # 分段完整性：原版解析出的类数必须等于请求的类数。
+    # 少一个说明某段没被识别（方法会被并入上一个类，差异被漏报）。
+    if classes_file:
+        if "" in orig:
+            out.append("[错误] 原版分段出现空类名，分段不可靠")
+            status = 1
+        if len(orig) != len(classes):
+            out.append(f"[错误] 分段类数与请求数不一致: 请求 {len(classes)} / 解析 {len(orig)}")
+            status = 1
+
     for cls in classes:
         blines = orig.get(cls)
         if blines is None:
-            # 原版缺类：旧脚本输出 [错误]；但正常情况下 classes 列表来自原版，不发生。
             continue
         bheaders, bblocks, bfields, bdisp = parse_members(blines)
         cheaders, cblocks, cfields, cdisp = parse_members(new.get(cls, []))

@@ -70,6 +70,59 @@ expect "一个字段不同就判为失败" 1 python3 scripts/compare-config-dump
 printf 'unit=c.name="beta" c.maxHealth=1\n' > "$tmp/new.txt"
 expect "单位名不同就判为失败" 1 python3 scripts/compare-config-dump.py "$tmp/orig.txt" "$tmp/new.txt"
 
+echo "== 字节码差分核心"
+mkdir -p "$tmp/diff"
+printf '@@CLASS A
+CLASS A
+MEMBER M m ()V :: public void m()
+  x
+@@CLASS B
+CLASS B
+MEMBER M m ()V :: public void m()
+  x
+' > "$tmp/diff/orig.norm"
+printf '@@CLASS A
+CLASS A
+MEMBER M m ()V :: public void m()
+  x
+@@CLASS B
+CLASS B
+MEMBER M m ()V :: public void m()
+  x
+' > "$tmp/diff/new.norm"
+printf 'A
+B
+' > "$tmp/diff/classes.txt"
+expect "相同字节码判为一致" 0 python3 scripts/bytecode-diff-core.py "$tmp/diff/orig.norm" "$tmp/diff/new.norm" --classes "$tmp/diff/classes.txt"
+
+printf '@@CLASS A
+CLASS A
+MEMBER M m ()V :: public void m()
+  y
+@@CLASS B
+CLASS B
+MEMBER M m ()V :: public void m()
+  x
+' > "$tmp/diff/new-body.norm"
+expect "方法体不同就判为失败" 1 python3 scripts/bytecode-diff-core.py "$tmp/diff/orig.norm" "$tmp/diff/new-body.norm" --classes "$tmp/diff/classes.txt"
+
+printf '@@CLASS A
+CLASS A
+MEMBER M m ()V :: public void m()
+  x
+' > "$tmp/diff/orig-missing.norm"
+expect "原版缺请求的类就判为失败" 1 python3 scripts/bytecode-diff-core.py "$tmp/diff/orig-missing.norm" "$tmp/diff/new.norm" --classes "$tmp/diff/classes.txt"
+
+printf '@@CLASS A
+CLASS A
+MEMBER M m ()V :: public void m()
+  x
+CLASS B
+MEMBER M m ()V :: public void m()
+  x
+' > "$tmp/diff/orig-merged.norm"
+expect "分段少一个类就判为失败" 1 python3 scripts/bytecode-diff-core.py "$tmp/diff/orig-merged.norm" "$tmp/diff/new.norm" --classes "$tmp/diff/classes.txt"
+
 echo "== 字节码基线"
 cp scripts/bytecode-baseline.txt "$tmp/baseline.txt"
 python3 - "$tmp/baseline.txt" <<'PY'
