@@ -33,7 +33,7 @@ fun applyBattleRoomPlayerConfig(
 
     if (networkEngine.isServer) {
         if (targetSlot != null && player.teamId != targetSlot) {
-            networkEngine.a(player, targetSlot)
+            networkEngine.movePlayerToSlot(player, targetSlot)
         }
         targetTeam?.let { player.teamColorId = it }
         applyPlayerOverrides(player, startingUnits, aiDifficulty)
@@ -52,7 +52,7 @@ fun applyBattleRoomPlayerConfig(
                 targetTeam != null -> targetTeam
                 else -> null
             }
-            networkEngine.a(player, slot, teamForMove)
+            networkEngine.requestMovePlayerToSlot(player, slot, teamForMove)
         }
         if (targetSlot == null && targetTeam != null) {
             val commandTeam = if (team == BATTLE_ROOM_AUTO_TEAM_VALUE) {
@@ -60,7 +60,7 @@ fun applyBattleRoomPlayerConfig(
             } else {
                 targetTeam
             }
-            networkEngine.b(player, commandTeam)
+            networkEngine.requestSetPlayerTeam(player, commandTeam)
         }
         BattleRoomUiBridge.updateUI()
         return true

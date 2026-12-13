@@ -541,7 +541,8 @@ public final class NetworkEngine {
         return z;
     }
 
-    public void a(GameRoomSettings gameRoomSettings) {
+    /* JADX INFO: renamed from: a */
+    public void applyRoomSettings(GameRoomSettings gameRoomSettings) {
         if (this.isServer) {
             refreshAIDifficultyForTeams();
             markPlayerUpdatePending();
@@ -550,13 +551,14 @@ public final class NetworkEngine {
             return;
         }
         if (this.isProxyController) {
-            b(gameRoomSettings);
+            applyProxyRoomSettings(gameRoomSettings);
         } else {
             GameEngine.log("applyChangedSetup but not server or proxy controller");
         }
     }
 
-    private void b(GameRoomSettings gameRoomSettings) {
+    /* JADX INFO: renamed from: b */
+    private void applyProxyRoomSettings(GameRoomSettings gameRoomSettings) {
         GameEngine gameEngine = GameEngine.getInstance();
         GameEngine.log("applyProxyControl");
         GameRoomSettings gameRoomSettings2 = this.roomSettings;
@@ -1817,7 +1819,7 @@ public final class NetworkEngine {
                         this.totalBytesReceived = System.currentTimeMillis();
                         o(str);
                     }
-                    a(networkConnectionW, networkConnectionW.bytesReadSoFar, networkConnectionW.bytesReadTotalCurrentPacket);
+                    sendLegacySlotUpdatePacket(networkConnectionW, networkConnectionW.bytesReadSoFar, networkConnectionW.bytesReadTotalCurrentPacket);
                 }
             }
         }
@@ -2554,7 +2556,8 @@ public final class NetworkEngine {
         }
     }
 
-    public void a(NetworkConnection networkConnection, int i, int i2) {
+    /* JADX INFO: renamed from: a */
+    public void sendLegacySlotUpdatePacket(NetworkConnection networkConnection, int i, int i2) {
         GameOutputStream gameOutputStream = new GameOutputStream();
         try {
             gameOutputStream.writeByte(0);
@@ -4723,13 +4726,15 @@ public final class NetworkEngine {
         return z;
     }
 
-    public void a(PlayerTeam playerTeam, int i) {
+    /* JADX INFO: renamed from: a */
+    public void movePlayerToSlot(PlayerTeam playerTeam, int i) {
         synchronized (this.connectionLock) {
-            c(playerTeam, i);
+            movePlayerToSlotInternal(playerTeam, i);
         }
     }
 
-    private void c(PlayerTeam playerTeam, int i) {
+    /* JADX INFO: renamed from: c */
+    private void movePlayerToSlotInternal(PlayerTeam playerTeam, int i) {
         if (playerTeam.teamId != i) {
             int i2 = playerTeam.teamId;
             int i3 = playerTeam.teamColorId;
@@ -4762,13 +4767,15 @@ public final class NetworkEngine {
         }
     }
 
-    public void a(TeamLayoutType teamLayoutType) {
+    /* JADX INFO: renamed from: a */
+    public void setTeamLayout(TeamLayoutType teamLayoutType) {
         synchronized (this.connectionLock) {
-            b(teamLayoutType);
+            applyTeamLayout(teamLayoutType);
         }
     }
 
-    private synchronized void b(TeamLayoutType teamLayoutType) {
+    /* JADX INFO: renamed from: b */
+    private synchronized void applyTeamLayout(TeamLayoutType teamLayoutType) {
         if (!GameEngine.getInstance().networkEngine.isServer) {
             GameEngine.log("Not server");
             return;
@@ -4903,7 +4910,8 @@ public final class NetworkEngine {
         refreshTeamSortAndAiGroups();
     }
 
-    public void a(PlayerTeam playerTeam, int i, Integer num) {
+    /* JADX INFO: renamed from: a */
+    public void requestMovePlayerToSlot(PlayerTeam playerTeam, int i, Integer num) {
         String str = VariableScope.nullOrMissingString;
         if (num != null) {
             str = " " + num;
@@ -4915,7 +4923,8 @@ public final class NetworkEngine {
         }
     }
 
-    public void b(PlayerTeam playerTeam, int i) {
+    /* JADX INFO: renamed from: b */
+    public void requestSetPlayerTeam(PlayerTeam playerTeam, int i) {
         if (i != -1) {
             i++;
         }
@@ -5367,7 +5376,7 @@ public final class NetworkEngine {
                         synchronized (this.connectionLock) {
                             iIntValue = PlayerTeam.getFirstFreeTeamSlotId();
                             if (iIntValue != -1) {
-                                a(playerTeam, -3);
+                                movePlayerToSlot(playerTeam, -3);
                             }
                         }
                         z3 = true;
@@ -5384,7 +5393,7 @@ public final class NetworkEngine {
                                 a("[Cannot move '" + playerTeam.teamName + "' to slot: " + iIntValue + " - Player: " + playerTeamK.teamName + " is in that slot.]", networkConnection);
                                 return true;
                             }
-                            a(playerTeam, iIntValue - 1);
+                            movePlayerToSlot(playerTeam, iIntValue - 1);
                         }
                     }
                     playerTeam.teamColorId = i2;

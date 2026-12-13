@@ -950,7 +950,7 @@ abstract class GameSession {
             networkEngine.getEditableRoomSettings()?.let { settings ->
                 settings.gameModeType = gameModeType
                 settings.mapPath = if (isSavedGame) requestedMapPath else engine.currentMapFilename
-                networkEngine.a(settings)
+                networkEngine.applyRoomSettings(settings)
             }
             BattleRoomUiBridge.updateUI()
             true
@@ -1007,7 +1007,7 @@ abstract class GameSession {
         ) { _, networkEngine ->
             networkEngine.roomSettings = options
             val settings = networkEngine.getEditableRoomSettings() ?: options
-            networkEngine.a(settings)
+            networkEngine.applyRoomSettings(settings)
             BattleRoomUiBridge.updateUI()
             true
         }

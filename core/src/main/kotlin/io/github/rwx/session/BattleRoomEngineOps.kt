@@ -72,7 +72,7 @@ fun BattleRoomTeamLayout.toEngineTeamLayoutType(): TeamLayoutType? =
 fun NetworkEngine.applyBattleRoomTeamLayout(layout: BattleRoomTeamLayout) {
     val engineLayout = layout.toEngineTeamLayoutType()
     if (engineLayout != null) {
-        a(engineLayout)
+        setTeamLayout(engineLayout)
     } else {
         applyCustomTeamMode(layout)
     }
@@ -156,7 +156,7 @@ fun GameEngine.configureLocalBattleRoom(
         settings.mapPath = currentMapFilename
     }
     networkEngine.roomSettings = settings
-    networkEngine.a(settings)
+    networkEngine.applyRoomSettings(settings)
 
     repeat(config.aiPlayerCount.coerceAtLeast(0)) {
         networkEngine.addAIToGame()
