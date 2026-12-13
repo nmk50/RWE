@@ -197,6 +197,10 @@ expect "类路径不存在时失败" 1 \
 echo "== rename-plan token 模式（复杂参数调用点替换）"
 expect "token 模式四类参数 + 消歧 + 安全网" 0 python3 tests/test-rename-plan.py
 
+echo "== gen-api-map 语义对照文档"
+expect "API 对照文档生成器单测" 0 python3 tests/test-gen-api-map.py
+expect "API 对照文档为最新" 0 python3 scripts/gen-api-map.py --check
+
 if [ "$failures" -eq 0 ]; then
   echo "[PASS] 门禁自检"
   exit 0
