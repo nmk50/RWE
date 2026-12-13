@@ -165,3 +165,35 @@ CI 没有原版 classes，所以用两份入库基线：
 | `scripts/action-family-impact.py` | 统计一个继承族的方法调用点 |
 | `scripts/run-config-differential.sh` | 全量单位配置解析差分（原版 vs 重写版） |
 | `scripts/rename-plan.py` | 映射文件驱动的改名：plan / decl / fix / check |
+| `scripts/gates-all.sh` | **门禁统一入口**：full / quick / push 三档 |
+| `scripts/gen-api-map.py` | 从 git 历史生成语义化 API 对照文档 |
+| `scripts/install-hooks.sh` | 安装仓库内的 pre-push 钩子 |
+
+## 十一、门禁一键化与 pre-push 钩子
+
+每批收尾用统一入口，不再手动拼六个命令：
+
+```bash
+scripts/gates-all.sh full    # 全套：编译 + 对照源 + API + 字节码 + 自检 +
+                             # 差分冒烟 + 无头 + 配置差分 + 2400 tick 整局 +
+                             # 金标轨迹 + 配置模糊 + 存档语料（约 3 分钟）
+scripts/gates-all.sh quick   # 快速：编译 + 基础门禁 + 差分冒烟（开发迭代）
+scripts/gates-all.sh push    # pre-push 用：quick + 字节码基线 + API 文档最新检查
+```
+
+安装钩子（钩子模板在仓库内 `.git/hooks` 不随仓库分发，故需显式安装）：
+
+```bash
+bash scripts/install-hooks.sh          # 安装到 .git/hooks/pre-push（绝对路径软链）
+bash scripts/install-hooks.sh --force  # 覆盖已有钩子
+```
+
+跳过与升档：
+
+```bash
+RWE_SKIP_GATES=1 git push    # 紧急跳过（钩子立即放行）
+RWE_GATES_FULL=1 git push    # 推送前跑完整门禁而非 quick
+```
+
+注意：pre-push 默认只跑 push 档，完整验证由 CI 承担；不要在日常 push 中
+把 `RWE_GATES_FULL=1` 设为全局环境变量，否则每次推送都要等约 3 分钟。

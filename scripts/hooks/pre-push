@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# pre-push 钩子：推送前跑快速门禁（编译 + check.sh 基础 + 文档最新检查）。
+#
+# 安装：bash scripts/install-hooks.sh
+# 跳过：RWE_SKIP_GATES=1 git push ...
+# 完整门禁（含整局差分/存档语料）：RWE_GATES_FULL=1 git push ...
+#
+# 设计取舍：默认只跑 quick，避免每次 push 都跑 2400 tick 整局差分；
+# 完整验证由 CI 和 scripts/gates-all.sh full 承担。
+set -uo pipefail
+
+if [ "${RWE_SKIP_GATES:-0}" = "1" ]; then
+  echo "[pre-push] RWE_SKIP_GATES=1，跳过门禁"
+  exit 0
+fi
+
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$root" || exit 0
+
+mode=push
+if [ "${RWE_GATES_FULL:-0}" = "1" ]; then
+  mode=full
+fi
+
+echo "[pre-push] 运行门禁（模式 $mode），跳过用 RWE_SKIP_GATES=1"
+bash scripts/gates-all.sh "$mode"
+status=$?
+if [ "$status" -ne 0 ]; then
+  echo "[pre-push] 门禁失败，已阻止推送" >&2
+  exit 1
+fi
+echo "[pre-push] 门禁通过"
+exit 0
