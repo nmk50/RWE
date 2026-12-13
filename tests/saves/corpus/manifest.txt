@@ -1,0 +1,10 @@
+# name<TAB>file<TAB>期望哈希或 FAIL
+original-1.1.4-mission1	tests/saves/corpus/original-1.1.4-mission1.rwsave	ce53b219108f3acc
+original-1.1.4-mission3	tests/saves/corpus/original-1.1.4-mission3.rwsave	85997268927e3370
+original-1.1.4-mission6	tests/saves/corpus/original-1.1.4-mission6.rwsave	61479c488fa9f2ff
+rewrite-current-mission2	tests/saves/corpus/rewrite-current-mission2.rwsave	c0287c9c044c4e63
+truncated-header	tests/saves/corpus/truncated-header.rwsave	FAIL
+truncated-body	tests/saves/corpus/truncated-body.rwsave	FAIL
+empty-file	tests/saves/corpus/empty-file.rwsave	FAIL
+corrupt-header	tests/saves/corpus/corrupt-header.rwsave	FAIL
+version-too-new	tests/saves/corpus/version-too-new.rwsave	FAIL

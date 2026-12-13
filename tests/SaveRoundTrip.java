@@ -28,7 +28,7 @@ public final class SaveRoundTrip {
             System.exit(2);
         }
         String mode = args[0];
-        if ("roundtrip".equals(mode) || "golden".equals(mode)) {
+        if ("roundtrip".equals(mode) || "golden".equals(mode) || "corpus".equals(mode)) {
             orchestrate(mode, args);
             return;
         }
@@ -59,6 +59,11 @@ public final class SaveRoundTrip {
                 System.err.println("未知模式: " + mode);
                 System.exit(2);
             }
+        } catch (Throwable error) {
+            Throwable cause = error.getCause() == null ? error : error.getCause();
+            System.out.println("LOAD_ERROR " + cause.getClass().getSimpleName()
+                    + ": " + oneLine(cause.getMessage()));
+            System.exit(3);
         } finally {
             try {
                 sessionType.getMethod("close").invoke(session);
@@ -84,6 +89,8 @@ public final class SaveRoundTrip {
             }
             requireEqual(mode, saved, loaded);
             System.out.println("SAVE_ROUNDTRIP_OK hash=" + saved);
+        } else if ("corpus".equals(mode)) {
+            corpus(args[1]);
         } else {
             String fixture = args[1];
             String expected = args[2];
@@ -98,6 +105,37 @@ public final class SaveRoundTrip {
     }
 
     private static String runChild(String... args) throws Exception {
+        ChildResult result = runChildRaw(120L, args);
+        if (result.exitCode != 0) {
+            System.out.print(result.output);
+            System.out.println("SAVE_CHILD_FAIL exit=" + result.exitCode);
+            System.exit(1);
+        }
+        for (String line : result.output.split("\\r?\\n")) {
+            if (line.startsWith("STATE_HASH=")) {
+                return line.substring("STATE_HASH=".length()).replace("hash=", "");
+            }
+        }
+        System.out.print(result.output);
+        System.out.println("SAVE_CHILD_FAIL no STATE_HASH");
+        System.exit(1);
+        return "";
+    }
+
+    private static final class ChildResult {
+        final String output;
+        final int exitCode;
+        final boolean timedOut;
+
+        ChildResult(String output, int exitCode, boolean timedOut) {
+            this.output = output;
+            this.exitCode = exitCode;
+            this.timedOut = timedOut;
+        }
+    }
+
+    /** 子进程运行一次加载；超时则强杀，避免损坏存档把测试挂死。 */
+    private static ChildResult runChildRaw(long timeoutSeconds, String... args) throws Exception {
         List<String> command = new ArrayList<>();
         command.add(System.getProperty("java.home") + java.io.File.separator + "bin"
                 + java.io.File.separator + "java");
@@ -110,23 +148,123 @@ public final class SaveRoundTrip {
         Process process = new ProcessBuilder(command)
                 .redirectErrorStream(true)
                 .start();
-        String output = new String(process.getInputStream().readAllBytes(),
-                java.nio.charset.StandardCharsets.UTF_8);
-        int code = process.waitFor();
-        if (code != 0) {
-            System.out.print(output);
-            System.out.println("SAVE_CHILD_FAIL exit=" + code);
+        java.util.concurrent.CompletableFuture<String> reader =
+                java.util.concurrent.CompletableFuture.supplyAsync(() -> {
+                    try {
+                        return new String(process.getInputStream().readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                    } catch (java.io.IOException error) {
+                        return "";
+                    }
+                });
+        boolean finished = process.waitFor(timeoutSeconds, java.util.concurrent.TimeUnit.SECONDS);
+        if (!finished) {
+            process.destroyForcibly();
+            return new ChildResult("", -1, true);
+        }
+        return new ChildResult(reader.get(), process.exitValue(), false);
+    }
+
+    /** 存档兼容性语料库：逐个加载，比对期望哈希或期望失败。 */
+    private static void corpus(String manifestPath) throws Exception {
+        List<String> lines = java.nio.file.Files.readAllLines(
+                java.nio.file.Path.of(manifestPath), java.nio.charset.StandardCharsets.UTF_8);
+        int cases = 0;
+        int failures = 0;
+        for (String line : lines) {
+            if (line.isBlank() || line.startsWith("#")) {
+                continue;
+            }
+            String[] parts = line.split("\\t");
+            if (parts.length < 3) {
+                System.out.println("SAVE_CORPUS_FAIL bad manifest line: " + line);
+                System.exit(2);
+            }
+            cases++;
+            String name = parts[0].trim();
+            String file = new java.io.File(parts[1].trim()).getAbsolutePath();
+            String expected = parts[2].trim();
+
+            ChildResult result = new java.io.File(file).isFile()
+                    ? runChildRaw(60L, "loadfile", file)
+                    : new ChildResult("", -1, false);
+            String hash = null;
+            String category = "TIMEOUT";
+            if (!result.timedOut) {
+                if (result.exitCode == 0 && result.output.contains("LOAD_OK")) {
+                    hash = hashFrom(result.output);
+                    category = "OK";
+                } else {
+                    for (String outputLine : result.output.split("\\r?\\n")) {
+                        if (outputLine.startsWith("LOAD_ERROR ")) {
+                            category = outputLine.substring("LOAD_ERROR ".length());
+                        } else if (outputLine.startsWith("LOAD_FAIL") && "TIMEOUT".equals(category)) {
+                            category = "loadSaveFile returned false";
+                        }
+                    }
+                    if ("TIMEOUT".equals(category)) {
+                        category = "exit=" + result.exitCode;
+                    }
+                }
+            }
+            category = normalize(category);
+
+            if ("OK".equals(category)) {
+                if ("FAIL".equals(expected)) {
+                    System.out.println("case=" + name);
+                    System.out.println("result=UNEXPECTED_OK");
+                    System.out.println("error=<none>");
+                    failures++;
+                } else if (!expected.equals(hash)) {
+                    System.out.println("case=" + name);
+                    System.out.println("result=HASH_MISMATCH");
+                    System.out.println("error=expected " + expected + " got " + hash);
+                    failures++;
+                } else {
+                    System.out.println("case=" + name);
+                    System.out.println("result=OK");
+                    System.out.println("error=<none>");
+                }
+            } else {
+                boolean expectFail = "FAIL".equals(expected);
+                System.out.println("case=" + name);
+                System.out.println("result=" + (expectFail ? "FAIL" : "UNEXPECTED_FAIL"));
+                System.out.println("error=" + category);
+                if (!expectFail) {
+                    failures++;
+                }
+            }
+        }
+        System.out.println("SAVE_CORPUS_OK cases=" + cases + " failures=" + failures);
+        if (cases == 0 || failures != 0) {
+            System.out.println("SAVE_CORPUS_FAIL cases=" + cases + " failures=" + failures);
             System.exit(1);
         }
+    }
+
+    private static String hashFrom(String output) {
         for (String line : output.split("\\r?\\n")) {
             if (line.startsWith("STATE_HASH=")) {
                 return line.substring("STATE_HASH=".length()).replace("hash=", "");
             }
         }
-        System.out.print(output);
-        System.out.println("SAVE_CHILD_FAIL no STATE_HASH");
-        System.exit(1);
-        return "";
+        return "<missing>";
+    }
+
+    /** 错误类别压成一行并归一化数字，避免偏移量造成噪声。 */
+    private static String normalize(String text) {
+        if (text == null) {
+            return "<none>";
+        }
+        return text.replace('\r', ' ').replace('\n', ' ')
+                .replace('\\', '/')
+                .replaceAll("[0-9]+", "#")
+                .replaceAll("\\s+", " ")
+                .trim();
+    }
+
+    private static String oneLine(String text) {
+        return normalize(text);
     }
 
     private static boolean readSaveFile(Object saver, String filePath) throws Exception {
