@@ -96,6 +96,10 @@ def normalize_text(stdout, fqcn):
             continue
         skip_table = False
         line = re.sub(r"^ +[0-9]+: ", "", line)
+        # NONAMES：忽略字段/方法名，只保留描述符。改名不改基线，
+        # 但调用目标变了（不同重载、不同类型）仍会改变哈希。
+        line = re.sub(r"// (Method|InterfaceMethod|Field) [^:\s]+:", lambda m: "// " + m.group(1) + ":", line)
+        line = re.sub(r"// InvokeDynamic #[0-9]+:[^:]+:", "// InvokeDynamic #0:", line)
         line = re.sub(r"#[0-9]+", "#", line)
         line = re.sub(r"lambda\$[A-Za-z0-9_$]*\$[0-9]+", "lambda$L", line)
         line = re.sub(r"access\$[0-9]+", "access$N", line)

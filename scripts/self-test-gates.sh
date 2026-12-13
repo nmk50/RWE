@@ -123,6 +123,48 @@ MEMBER M m ()V :: public void m()
 ' > "$tmp/diff/orig-merged.norm"
 expect "分段少一个类就判为失败" 1 python3 scripts/bytecode-diff-core.py "$tmp/diff/orig-merged.norm" "$tmp/diff/new.norm" --classes "$tmp/diff/classes.txt"
 
+echo "== 基线归一化"
+cat > "$tmp/baseline-norm.py" <<'NORM'
+import hashlib
+import importlib.util
+import sys
+
+spec = importlib.util.spec_from_file_location("bb", sys.argv[1])
+bb = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bb)
+
+base = """class com.x.A {
+  public void foo();
+    descriptor: ()V
+  Code:
+       0: return
+       1: invokevirtual #4 // Method com/x/B.baz:()V
+       4: getfield #6 // Field com/x/B.fieldName:I
+       7: invokedynamic #8,  0 // InvokeDynamic #0:run:()Ljava/lang/Runnable;
+}
+"""
+renamed = (
+    base.replace("foo();", "bar();")
+    .replace("B.baz:", "B.qux:")
+    .replace("B.fieldName:", "B.renamedField:")
+    .replace("#0:run:", "#0:accept:")
+)
+body = base.replace("0: return", "0: athrow")
+
+
+def digest(text):
+    return hashlib.sha256(bb.normalize_text(text, "com.x.A").encode()).hexdigest()
+
+
+if digest(base) != digest(renamed):
+    print("改名改变了哈希")
+    sys.exit(1)
+if digest(base) == digest(body):
+    print("方法体改动没有改变哈希")
+    sys.exit(1)
+NORM
+expect "改名不改哈希、方法体改动改哈希" 0 python3 "$tmp/baseline-norm.py" scripts/bytecode-baseline.py
+
 echo "== 字节码基线"
 cp scripts/bytecode-baseline.txt "$tmp/baseline.txt"
 python3 - "$tmp/baseline.txt" <<'PY'
