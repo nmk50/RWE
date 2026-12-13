@@ -24,4 +24,4 @@ if [ ${#files[@]} -eq 0 ]; then
 fi
 
 echo "已重写文件: ${#files[@]} 个"
-exec "$repo_root/scripts/verify-api.sh" "${files[@]}" "$@"
+exec bash "$repo_root/scripts/verify-api.sh" "${files[@]}" "$@"
