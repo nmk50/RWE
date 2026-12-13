@@ -69,7 +69,22 @@ def load_allow(path):
     return allowed
 
 
+def force_utf8():
+    """让日志在任何终端和重定向文件里都是 UTF-8。
+
+    Windows 控制台默认 cp936，重定向时 Python 会按本地编码写文件，Git Bash、
+    CI 和编辑器再按 UTF-8 读就成了乱码。控制台直写走 Windows 原生 Unicode
+    接口，不受这里影响。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main():
+    force_utf8()
     args = sys.argv[1:]
     allow_path = None
     allow_renames = False

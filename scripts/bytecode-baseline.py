@@ -163,7 +163,17 @@ def build(javap):
     return entries
 
 
+def force_utf8():
+    """让日志在任何终端和重定向文件里都是 UTF-8，避免 Windows cp936 乱码。"""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main():
+    force_utf8()
     mode = sys.argv[1] if len(sys.argv) > 1 else "--check"
     if mode not in ("--check", "--write"):
         raise SystemExit("用法: bytecode-baseline.py [--check|--write]")
