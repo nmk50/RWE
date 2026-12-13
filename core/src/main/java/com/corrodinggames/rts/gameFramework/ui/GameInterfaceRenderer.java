@@ -670,7 +670,7 @@ public class GameInterfaceRenderer extends Serializable {
                                 if (!orderableUnit.isBuildingInstance()) {
                                     z6 = false;
                                 }
-                                if (orderableUnit.aS() && orderableUnit.canAttack()) {
+                                if (orderableUnit.canAcceptCommands() && orderableUnit.canAttack()) {
                                     z7 = false;
                                 }
                             }
@@ -904,7 +904,7 @@ public class GameInterfaceRenderer extends Serializable {
         int size3 = arrayList.size();
         for (int i2 = 0; i2 < size3; i2++) {
             BaseUnit baseUnit3 = (BaseUnit) arrayList.get(i2);
-            if (this.gameUI.canControlUnit(baseUnit3) && (baseUnit3 instanceof OrderableUnit) && !((OrderableUnit) baseUnit3).aS()) {
+            if (this.gameUI.canControlUnit(baseUnit3) && (baseUnit3 instanceof OrderableUnit) && !((OrderableUnit) baseUnit3).canAcceptCommands()) {
                 z2 = true;
             }
         }

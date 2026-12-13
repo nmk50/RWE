@@ -1430,7 +1430,7 @@ public final class AIController extends PlayerTeam {
 
     /* JADX INFO: renamed from: c */
     public AttackMode getAttackModeForUnit(OrderableUnit orderableUnit) {
-        if (orderableUnit.aS()) {
+        if (orderableUnit.canAcceptCommands()) {
             boolean z = true;
             if (orderableUnit.canUnitAttack()) {
                 z = false;

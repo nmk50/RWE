@@ -1059,7 +1059,7 @@ public final class GameUI extends Serializable {
                 for (GameObject gameObject : GameObject.fastGameObjectList) {
                     if (gameObject instanceof OrderableUnit) {
                         OrderableUnit orderableUnit = (OrderableUnit) gameObject;
-                        if (!orderableUnit.isDead && orderableUnit.team == gameEngine.playerTeam && orderableUnit.canAttack() && !orderableUnit.canMove() && orderableUnit.aS() && orderableUnit.transportContainer == null) {
+                        if (!orderableUnit.isDead && orderableUnit.team == gameEngine.playerTeam && orderableUnit.canAttack() && !orderableUnit.canMove() && orderableUnit.canAcceptCommands() && orderableUnit.transportContainer == null) {
                             selectUnit(orderableUnit);
                         }
                     }
@@ -2715,7 +2715,7 @@ public final class GameUI extends Serializable {
                             z2 = false;
                             break;
                         }
-                        if (orderableUnit.aS()) {
+                        if (orderableUnit.canAcceptCommands()) {
                             z5 = true;
                         }
                         UnitCommand currentWaypoint = orderableUnit.getCurrentWaypoint();
@@ -3851,7 +3851,7 @@ public final class GameUI extends Serializable {
         for (BaseUnit baseUnit : this.selectedUnitsList) {
             if (baseUnit instanceof OrderableUnit) {
                 OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
-                if (orderableUnit.isSelected && orderableUnit.aS() && canControlUnit(orderableUnit)) {
+                if (orderableUnit.isSelected && orderableUnit.canAcceptCommands() && canControlUnit(orderableUnit)) {
                     return true;
                 }
             }

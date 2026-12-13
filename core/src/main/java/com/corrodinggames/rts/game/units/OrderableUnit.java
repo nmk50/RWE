@@ -3505,7 +3505,7 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
 
-    public void b(BaseUnit baseUnit, int i) {
+    public void onTurretWarmupStart(BaseUnit baseUnit, int i) {
     }
 
     /* JADX INFO: renamed from: a */
@@ -3523,7 +3523,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (turretReady) {
             if (movement.speed < getTurretWarmup(i)) {
                 if (movement.speed == 0.0f) {
-                    b(baseUnit, i);
+                    onTurretWarmupStart(baseUnit, i);
                 }
                 movement.speed += f;
             } else {
@@ -3540,7 +3540,7 @@ public abstract class OrderableUnit extends UnitBase {
             if (!turretReady) {
                 if (movement.speed < getTurretWarmup(i)) {
                     if (movement.speed == 0.0f) {
-                        b(baseUnit, i);
+                        onTurretWarmupStart(baseUnit, i);
                     }
                     movement.speed += f;
                 } else {
@@ -3716,7 +3716,7 @@ public abstract class OrderableUnit extends UnitBase {
         return getUnitType().isBuilder();
     }
 
-    public void m(BaseUnit baseUnit) {
+    public void onUnitConstructed(BaseUnit baseUnit) {
     }
 
     /* JADX INFO: renamed from: al */
@@ -4814,7 +4814,7 @@ public abstract class OrderableUnit extends UnitBase {
         return isMovable();
     }
 
-    public boolean aS() {
+    public boolean canAcceptCommands() {
         return canExecuteMovementCommands();
     }
 
@@ -5723,7 +5723,7 @@ public abstract class OrderableUnit extends UnitBase {
             return insufficientFundsResult;
         }
         // 阶段 8：成功——回调、清理占地残骸、注册寻路与队伍统计。
-        m(building);
+        onUnitConstructed(building);
         if (building instanceof OrderableUnit) {
             OrderableUnit placedUnit = (OrderableUnit) building;
             placedUnit.clearDebrisAroundFootprint();

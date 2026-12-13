@@ -622,7 +622,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean aS() {
+    public boolean canAcceptCommands() {
         if (this.unitConfig.isBuildingUnit) {
             return false;
         }
@@ -2764,7 +2764,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void b(BaseUnit baseUnit, int i) {
+    public void onTurretWarmupStart(BaseUnit baseUnit, int i) {
         TurretConfig turretConfig = this.unitConfig.turrets[i];
         if (turretConfig.warmupStartEffect != null) {
             PointF pointFE = E(i);
@@ -3700,7 +3700,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void m(BaseUnit baseUnit) {
+    public void onUnitConstructed(BaseUnit baseUnit) {
         FormationGroup formationGroup;
         if (this.unitConfig.dieOnConstruct) {
             UnitCommand unitCommandAr = getCurrentWaypoint();
