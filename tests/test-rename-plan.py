@@ -100,6 +100,21 @@ log.unlink(missing_ok=True)
 check("泛型逗号不误计数",
       rp.arg_count("Map<String,Integer>, int"), 2)
 
+# --- 9b. 唯一调用 + javac 签名误报参数个数时仍替换 ---
+# 真实案例：ReplayEngine.a() 无参，javac 报「无法将方法 a 应用到给定类型」被解析成 {1}
+check("唯一调用忽略误报签名",
+      repl('this.gameEngine.replayEngine.a();', [("a", "togglePause")], {"a": {1}}),
+      'this.gameEngine.replayEngine.togglePause();')
+
+# --- 10. BOM 兼容：带 BOM 的 TSV 首行注释不应被当数据行 ---
+bom_tsv = pathlib.Path("cache/test-rename-bom.tsv")
+bom_tsv.parent.mkdir(parents=True, exist_ok=True)
+bom_tsv.write_bytes("\ufeff# 注释行\nTOKEN\tx\ty\n".encode("utf-8"))
+r, t = rp.load_map(bom_tsv)
+check("BOM-正则规则数", len(r), 0)
+check("BOM-token 规则", t, [("x", "y")])
+bom_tsv.unlink(missing_ok=True)
+
 print()
 if failures:
     print(f"结果: 失败 {failures} 项")

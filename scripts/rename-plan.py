@@ -133,7 +133,9 @@ def load_map(path):
     """返回 (正则规则, token规则)。正则规则为 4 列，token 规则为 (旧名, 新名)。"""
     rows = []
     tokens = []
-    for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
+    # utf-8-sig 兼容带 BOM 的 TSV（Windows 工具写入时常见），
+    # 否则首行 '# 注释' 的 '#' 前会多出 \ufeff，被误当作数据行。
+    for line in pathlib.Path(path).read_text(encoding="utf-8-sig").splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         parts = line.split("\t")
@@ -305,17 +307,18 @@ def replace_tokens_in_line(text, token_rules, signatures):
                 break
         if new_name is None:
             continue
+        same = [c for c in calls if c[0] == name]
         expected = signatures.get(name)
-        if expected:
-            # javac 给出了签名：按参数个数消歧
-            if argc not in expected:
-                continue
-        else:
-            # 无签名：仅当该行此名字只有一个调用时替换，避免误伤
-            same = [c for c in calls if c[0] == name]
-            if len(same) > 1:
+        if len(same) > 1:
+            # 同行多个同名调用：只有签名能消歧时才替换匹配者
+            if not expected or argc not in expected:
                 skipped.append(name)
                 continue
+        elif expected and argc not in expected:
+            # 同行仅一个调用，但 javac 报的签名与源码参数个数不符。
+            # 某些错误（如「无法将类 X 的方法 a 应用到给定类型」）会把参数
+            # 个数解析错；此时报错行上的唯一同名调用就是要改的目标，仍替换。
+            pass
         edits.append((start, end, new_name))
     for start, end, new_name in reversed(edits):
         text = text[:start] + new_name + text[end:]
