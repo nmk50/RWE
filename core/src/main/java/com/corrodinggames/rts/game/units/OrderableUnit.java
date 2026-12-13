@@ -2418,11 +2418,11 @@ public abstract class OrderableUnit extends UnitBase {
         int interactionRange;
         boolean isMeleeInteraction;
         if (unitCommand.commandType == UnitCommandType.reclaim) {
-            interactionRange = v(targetUnit);
-            isMeleeInteraction = w(targetUnit);
+            interactionRange = getReclaimRange(targetUnit);
+            isMeleeInteraction = isReclaimRangeMelee(targetUnit);
         } else {
             interactionRange = getRepairRange(targetUnit);
-            isMeleeInteraction = x(targetUnit);
+            isMeleeInteraction = isRepairRangeMelee(targetUnit);
         }
         if (this.transportedBy != null) {
             int transportedRange = interactionRange + 80;
@@ -2558,7 +2558,7 @@ public abstract class OrderableUnit extends UnitBase {
                 return;
             }
             a(targetUnit, f, turretIndex);
-            targetUnit.currentHealth += c(targetUnit) * f;
+            targetUnit.currentHealth += getNanoRepairSpeed(targetUnit) * f;
             if (targetUnit.currentHealth > targetUnit.maxHealth) {
                 targetUnit.currentHealth = targetUnit.maxHealth;
                 advanceWaypoint();

@@ -2253,12 +2253,12 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean w(BaseUnit baseUnit) {
+    public boolean isReclaimRangeMelee(BaseUnit baseUnit) {
         return this.unitConfig.nanoRangeForReclaimIsMelee;
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public boolean x(BaseUnit baseUnit) {
+    public boolean isRepairRangeMelee(BaseUnit baseUnit) {
         return this.unitConfig.nanoRangeForRepairIsMelee;
     }
 
@@ -2269,7 +2269,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public float c(BaseUnit baseUnit) {
+    public float getNanoRepairSpeed(BaseUnit baseUnit) {
         return this.unitConfig.nanoRepairSpeed;
     }
 
@@ -3117,7 +3117,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public int v(BaseUnit baseUnit) {
+    public int getReclaimRange(BaseUnit baseUnit) {
         int iA = baseUnit.getUnitType().getExtraBuildRange(this);
         if (this.unitConfig.nanoRangeForReclaim != -1) {
             if (this.unitConfig.nanoRangeForReclaimIsMelee) {

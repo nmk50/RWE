@@ -268,7 +268,7 @@ public class UnitSpawner extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public float c(BaseUnit baseUnit) {
+    public float getNanoRepairSpeed(BaseUnit baseUnit) {
         return 1.0E7f;
     }
 

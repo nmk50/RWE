@@ -2096,15 +2096,15 @@ public abstract class BaseUnit extends SizedObject {
         return getBuildRange() + baseUnit.getUnitType().getExtraBuildRange(this);
     }
 
-    public int v(BaseUnit baseUnit) {
+    public int getReclaimRange(BaseUnit baseUnit) {
         return getBuildRange() + baseUnit.getUnitType().getExtraBuildRange(this);
     }
 
-    public boolean w(BaseUnit baseUnit) {
+    public boolean isReclaimRangeMelee(BaseUnit baseUnit) {
         return false;
     }
 
-    public boolean x(BaseUnit baseUnit) {
+    public boolean isRepairRangeMelee(BaseUnit baseUnit) {
         return false;
     }
 
@@ -2113,7 +2113,7 @@ public abstract class BaseUnit extends SizedObject {
         return 1.0f;
     }
 
-    public float c(BaseUnit baseUnit) {
+    public float getNanoRepairSpeed(BaseUnit baseUnit) {
         return 0.2f;
     }
 
@@ -2127,7 +2127,7 @@ public abstract class BaseUnit extends SizedObject {
 
     /* JADX INFO: renamed from: z */
     public float calculateUnitSpeed(BaseUnit baseUnit) {
-        float fC = c(baseUnit) * 5.1f;
+        float fC = getNanoRepairSpeed(baseUnit) * 5.1f;
         if (baseUnit.getResourceRate() > 0.0f) {
             fC = baseUnit.getResourceRate();
         }

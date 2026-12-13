@@ -138,7 +138,7 @@ public class RepairBay extends BaseBuilding implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public float c(BaseUnit baseUnit) {
+    public float getNanoRepairSpeed(BaseUnit baseUnit) {
         return 0.2f;
     }
 
