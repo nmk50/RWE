@@ -2354,7 +2354,7 @@ public final class NetworkEngine {
                         int teamColorIndex = playerTeamK.getDefaultTeamColorIndex();
                         if (playerTeamK.playerColorOverride != null) {
                             teamColorIndex = playerTeamK.playerColorOverride.intValue();
-                        } else if (a(teamColorIndex, (PlayerTeam) null)) {
+                        } else if (isPlayerColorInUse(teamColorIndex, (PlayerTeam) null)) {
                             teamColorIndex = -1;
                         }
                         playerTeamK.assignedTeamColorIndex = teamColorIndex;
@@ -2372,14 +2372,14 @@ public final class NetworkEngine {
 
     public int findUnusedTeamColorIndex() {
         for (int i = 0; i < 10; i++) {
-            if (!f(i)) {
+            if (!isTeamColorIndexInUse(i)) {
                 return i;
             }
         }
         return -1;
     }
 
-    public boolean f(int i) {
+    public boolean isTeamColorIndexInUse(int i) {
         for (int i2 = 0; i2 < PlayerTeam.TEAM_ENEMIES; i2++) {
             PlayerTeam playerTeamK = PlayerTeam.k(i2);
             if (playerTeamK != null && playerTeamK.assignedTeamColorIndex == i && !playerTeamK.isSpectatorTeamColor()) {
@@ -2389,7 +2389,7 @@ public final class NetworkEngine {
         return false;
     }
 
-    public boolean a(int i, PlayerTeam playerTeam) {
+    public boolean isPlayerColorInUse(int i, PlayerTeam playerTeam) {
         for (int i2 = 0; i2 < PlayerTeam.TEAM_ENEMIES; i2++) {
             PlayerTeam playerTeamK = PlayerTeam.k(i2);
             if (playerTeamK != null && playerTeamK != playerTeam && playerTeamK.playerColorOverride != null && playerTeamK.playerColorOverride.intValue() == i && !playerTeamK.isSpectatorTeamColor()) {
