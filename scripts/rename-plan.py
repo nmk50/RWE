@@ -13,6 +13,16 @@
 - 正则里可用反斜杠分组，例如 `\\.b\\(([^(),]*)\\)` -> `.isAvailableWithoutQueue(\\1)`。
 - 某一列留空表示这一步不做。
 
+【token 模式】—— 推荐用于调用点，避免复杂参数导致的正则漏网：
+
+    TOKEN<TAB>旧方法名<TAB>新方法名
+
+token 模式只替换方法名标识符，不解析参数结构，因此天然支持字符串拼接、
+this.field、强制转换、嵌套调用等任意参数形式。它利用 javac 错误信息中的
+方法签名（如「对于 d(String,String), 找不到合适的方法」「符号: 方法 g(int)」）
+对同一行内的多个同名调用做参数个数消歧；签名不可得时只在该行仅有一个同名
+调用时替换，其余情况打印 [跳过] 交人工确认。
+
 用法:
 
     # 1. 看影响面：短成员和调用点数量
@@ -41,6 +51,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CLASSES = pathlib.Path(os.environ.get("NEW_CLASSES", ROOT / "core/build/classes/java/main"))
 if not CLASSES.is_absolute():
     CLASSES = ROOT / CLASSES
+
+TOKEN_MARK = "TOKEN"
 
 
 def javap_bin():
@@ -118,15 +130,23 @@ def plan(targets):
 
 
 def load_map(path):
+    """返回 (正则规则, token规则)。正则规则为 4 列，token 规则为 (旧名, 新名)。"""
     rows = []
+    tokens = []
     for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         parts = line.split("\t")
+        if parts[0].strip() == TOKEN_MARK:
+            old = parts[1].strip() if len(parts) > 1 else ""
+            new = parts[2].strip() if len(parts) > 2 else ""
+            if old and new:
+                tokens.append((old, new))
+            continue
         while len(parts) < 4:
             parts.append("")
         rows.append(parts[:4])
-    return rows
+    return rows, tokens
 
 
 def apply_decl(rows, files):
@@ -148,18 +168,194 @@ def apply_decl(rows, files):
     print(f"声明替换 {total} 处")
 
 
+ERROR_LINE = re.compile(r"(.+?):(\d+): (?:错误|error)", re.I)
+# javac 中文/英文错误里的方法签名
+SIG_PATTERNS = [
+    re.compile(r"对于([\w$]+)\(([^)]*)\),?\s*找不到合适的方法"),
+    re.compile(r"no suitable method found for ([\w$]+)\(([^)]*)\)", re.I),
+    re.compile(r"符号:\s*方法\s+([\w$]+)\(([^)]*)\)"),
+    re.compile(r"symbol:\s*method\s+([\w$]+)\(([^)]*)\)", re.I),
+]
+# 只有方法名、参数签名不可得（如「不兼容的类型」「无法将类 X 的方法 f 应用到给定类型」）
+NAME_ONLY_PATTERNS = [
+    re.compile(r"无法将类\s+[\w.$]+中的方法\s+([\w$]+)\s*应用到给定类型"),
+    re.compile(r"method\s+([\w$]+)\s+in\s+class\s+[\w.$]+\s+cannot be applied", re.I),
+]
+
+
+def arg_count(sig_args):
+    """按参数签名字符串统计参数个数（忽略 < > 内的逗号）。"""
+    text = sig_args.strip()
+    if not text:
+        return 0
+    depth = 0
+    count = 1
+    for ch in text:
+        if ch in "<(":
+            depth += 1
+        elif ch in ">)":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            count += 1
+    return count
+
+
 def error_lines(log_path):
+    """兼容旧接口：返回 {文件: {行号}}。"""
     files = {}
-    for line in pathlib.Path(log_path).read_text(encoding="utf-8", errors="replace").splitlines():
-        match = re.match(r"(.+?):(\d+): (?:错误|error)", line.strip())
-        if match:
-            files.setdefault(match.group(1), set()).add(int(match.group(2)))
+    for path, info in error_signatures(log_path).items():
+        files[path] = set(info.keys())
     return files
 
 
-def apply_calls(rows, log_path):
-    files = error_lines(log_path)
+def error_signatures(log_path):
+    """解析编译日志，返回 {文件: {行号: {方法名: {参数个数集合}}}}。
+
+    签名不可得的方法名用空集合表示，交给调用方决定如何处理。
+    """
+    result = {}
+    cur_file = None
+    cur_line = None
+    for raw in pathlib.Path(log_path).read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw.strip()
+        err = ERROR_LINE.match(line)
+        if err:
+            cur_file, cur_line = err.group(1), int(err.group(2))
+            result.setdefault(cur_file, {}).setdefault(cur_line, {})
+            for pattern in SIG_PATTERNS:
+                m = pattern.search(line)
+                if m:
+                    result[cur_file][cur_line].setdefault(m.group(1), set()).add(arg_count(m.group(2)))
+            for pattern in NAME_ONLY_PATTERNS:
+                m = pattern.search(line)
+                if m:
+                    result[cur_file][cur_line].setdefault(m.group(1), set())
+            continue
+        if cur_file is None or cur_line is None:
+            continue
+        # 「符号:」/「symbol:」行归属于最近的错误行
+        for pattern in SIG_PATTERNS[2:]:
+            m = pattern.search(line)
+            if m:
+                result[cur_file][cur_line].setdefault(m.group(1), set()).add(arg_count(m.group(2)))
+    return result
+
+
+# 匹配「标识符 (」，前置不能是标识符字符（允许 '.'，以覆盖 receiver.name( 形式）
+CALL_TOKEN = re.compile(r"(?<![\w$])([A-Za-z_$][\w$]*)(\s*\()")
+
+
+def _scan_calls(text):
+    """扫描一行源码里的调用 token。
+
+    返回 [(name, name_start, name_end, argcount)]。括号与字符串感知，
+    因此字符串字面量里的括号不会被误当作嵌套。
+    """
+    calls = []
+    n = len(text)
+    for m in CALL_TOKEN.finditer(text):
+        name = m.group(1)
+        open_idx = m.end() - 1  # '(' 的位置
+        depth = 0
+        i = open_idx
+        str_ch = None
+        escaped = False
+        commas = 0
+        closed = -1
+        while i < n:
+            ch = text[i]
+            if str_ch:
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == str_ch:
+                    str_ch = None
+            else:
+                if ch in ('"', "'"):
+                    str_ch = ch
+                elif ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0:
+                        closed = i
+                        break
+                elif ch == "," and depth == 1:
+                    commas += 1
+            i += 1
+        if closed < 0:
+            continue  # 跨行调用，本行无法处理
+        inner = text[open_idx + 1:closed].strip()
+        argc = 0 if not inner else commas + 1
+        calls.append((name, m.start(1), m.end(1), argc))
+    return calls
+
+
+def replace_tokens_in_line(text, token_rules, signatures):
+    """对单行做 token 替换。返回 (新文本, 替换数, 跳过说明列表)。"""
+    calls = _scan_calls(text)
+    edits = []
+    skipped = []
+    for name, start, end, argc in calls:
+        new_name = None
+        for old, new in token_rules:
+            if name == old:
+                new_name = new
+                break
+        if new_name is None:
+            continue
+        expected = signatures.get(name)
+        if expected:
+            # javac 给出了签名：按参数个数消歧
+            if argc not in expected:
+                continue
+        else:
+            # 无签名：仅当该行此名字只有一个调用时替换，避免误伤
+            same = [c for c in calls if c[0] == name]
+            if len(same) > 1:
+                skipped.append(name)
+                continue
+        edits.append((start, end, new_name))
+    for start, end, new_name in reversed(edits):
+        text = text[:start] + new_name + text[end:]
+    return text, len(edits), list(dict.fromkeys(skipped))
+
+
+def apply_token_calls(tokens, log_path):
+    """按编译错误 + token 规则替换调用点，返回替换数。"""
+    sigs = error_signatures(log_path)
     changed = 0
+    for path, info in sigs.items():
+        p = pathlib.Path(path)
+        if not p.exists():
+            continue
+        content = p.read_text(encoding="utf-8")
+        lines = content.split("\n")
+        dirty = False
+        for lineno in sorted(info):
+            if lineno - 1 >= len(lines):
+                continue
+            idx = lineno - 1
+            original = lines[idx]
+            replaced, n, skipped = replace_tokens_in_line(original, tokens, info[lineno])
+            if skipped:
+                print(f"[跳过] {p.name}:{lineno} 同名调用无法消歧: {','.join(skipped)}")
+            if n:
+                lines[idx] = replaced
+                changed += n
+                dirty = True
+        if dirty:
+            p.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+            print(f"改调用点: {path}")
+    return changed
+
+
+def apply_calls(rows, tokens, log_path):
+    changed = 0
+    if tokens:
+        changed += apply_token_calls(tokens, log_path)
+    files = error_lines(log_path)
     for path, lines in files.items():
         p = pathlib.Path(path)
         if not p.exists():
@@ -201,7 +397,7 @@ def apply_calls(rows, log_path):
     print(f"调用点替换 {changed} 处")
 
 
-def check(rows, files):
+def check(rows, tokens, files):
     paths = [pathlib.Path(f) for f in files]
     remaining = 0
     for path in paths:
@@ -213,6 +409,12 @@ def check(rows, files):
                     line = text.count("\n", 0, match.start()) + 1
                     print(f"[剩余] {path.relative_to(ROOT)}:{line}  {pattern}")
                     remaining += 1
+        for old, _ in tokens:
+            pattern = r"(?<![\w$])" + re.escape(old) + r"\s*\("
+            for match in re.finditer(pattern, text):
+                line = text.count("\n", 0, match.start()) + 1
+                print(f"[剩余] {path.relative_to(ROOT)}:{line}  TOKEN {old}")
+                remaining += 1
     print("剩余命中:", remaining)
     return 1 if remaining else 0
 
@@ -230,19 +432,18 @@ def main():
     if command == "check":
         if len(sys.argv) < 4:
             raise SystemExit("用法: rename-plan.py check <映射文件> <文件>...")
-        return check(load_map(sys.argv[2]), sys.argv[3:])
+        rows, tokens = load_map(sys.argv[2])
+        return check(rows, tokens, sys.argv[3:])
     if command in ("decl", "fix"):
         if len(sys.argv) < 4:
             raise SystemExit(f"用法: rename-plan.py {command} <映射文件> <文件或编译日志>...")
-        rows = load_map(sys.argv[2])
+        rows, tokens = load_map(sys.argv[2])
         targets = sys.argv[3:]
         if command == "decl":
             apply_decl(rows, targets)
         elif command == "fix":
             for log in targets:
-                apply_calls(rows, log)
-        else:
-            return check(rows)
+                apply_calls(rows, tokens, log)
         return 0
     print(__doc__)
     return 2

@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""rename-plan.py token 模式的单元测试（合成数据，不依赖编译产物）。
+
+覆盖历史上 fix 正则漏网的四类参数形式，以及签名消歧与安全网：
+  1. 字符串拼接参数      d("cost " + x)
+  2. this.field 参数     f(this.team)
+  3. 强制转换参数        canLoadUnit((BaseUnit) u, false)
+  4. 嵌套调用参数        setHealth(conn.readFloat())
+  5. 同签名消歧：一行两个同名调用，只改 javac 报错参数个数的那个
+  6. 安全网：签名不可得且同行多个同名调用 -> 跳过
+"""
+import importlib.util
+import pathlib
+import sys
+
+SCRIPT = pathlib.Path(__file__).resolve().parent.parent / "scripts" / "rename-plan.py"
+spec = importlib.util.spec_from_file_location("rename_plan", SCRIPT)
+rp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rp)
+
+failures = 0
+
+
+def check(name, got, want):
+    global failures
+    if got == want:
+        print(f"[PASS] {name}")
+    else:
+        print(f"[FAIL] {name}\n   期望: {want!r}\n   实际: {got!r}")
+        failures += 1
+
+
+def repl(line, rules, sigs):
+    return rp.replace_tokens_in_line(line, rules, sigs)[0]
+
+
+RULES = [("d", "logNetwork"), ("f", "applyUnitTeam"),
+         ("canLoadUnit", "canLoadUnitRenamed"), ("setHealth", "setCurrentHealth")]
+
+# --- 1. 字符串拼接参数 ---
+check("字符串拼接参数",
+      repl('this.networkEngine.d("cost " + x + " credits");', RULES, {"d": {1}}),
+      'this.networkEngine.logNetwork("cost " + x + " credits");')
+
+# --- 2. this.field 参数 ---
+check("this.field 参数",
+      repl('spawnedUnit.f(this.team);', RULES, {"f": {1}}),
+      'spawnedUnit.applyUnitTeam(this.team);')
+
+# --- 3. 强制转换参数（含逗号）---
+check("强制转换参数",
+      repl('if (biz.canLoadUnit((BaseUnit) orderableUnit, false)) {', RULES, {"canLoadUnit": {2}}),
+      'if (biz.canLoadUnitRenamed((BaseUnit) orderableUnit, false)) {')
+
+# --- 4. 嵌套调用参数 ---
+check("嵌套调用参数",
+      repl('networkEngine.setHealth(gameInputStream.readFloat());', RULES, {"setHealth": {1}}),
+      'networkEngine.setCurrentHealth(gameInputStream.readFloat());')
+
+# --- 4b. 字符串内含括号，不应误判嵌套 ---
+check("字符串内括号不误判",
+      repl('this.networkEngine.d("fast forwarding (" + tick + ")");', RULES, {"d": {1}}),
+      'this.networkEngine.logNetwork("fast forwarding (" + tick + ")");')
+
+# --- 5. 同行两个同名调用，按参数个数消歧 ---
+# javac 报 d(String) 一个参数；同行另一个 d(int,String) 两个参数不属于本次改名
+check("同签名消歧",
+      repl('other.d(7, "x"); engine.d("map error");',
+           RULES, {"d": {1}}),
+      'other.d(7, "x"); engine.logNetwork("map error");')
+
+# --- 6. 安全网：签名不可得且同行多个同名调用 -> 全部跳过 ---
+line = 'a.d(x); b.d(y);'
+new, n, skipped = rp.replace_tokens_in_line(line, RULES, {"d": set()})
+check("无签名多调用跳过-文本", new, line)
+check("无签名多调用跳过-计数", n, 0)
+check("无签名多调用跳过-报告", skipped, ["d"])
+
+# --- 7. 变量/字段名同前缀不应误伤 ---
+check("标识符前缀不误伤",
+      repl('this.myd(x) + d(y);', RULES, {"d": {1}}),
+      'this.myd(x) + logNetwork(y);')
+
+# --- 8. error_signatures 解析中文与英文 javac 输出 ---
+log = pathlib.Path("cache/test-rename-javac.log")
+log.parent.mkdir(parents=True, exist_ok=True)
+log.write_text("\n".join([
+    "Foo.java:10: 错误: 对于d(String,String), 找不到合适的方法",
+    "Bar.java:20: 错误: 找不到符号",
+    "  符号:   方法 g(int)",
+    "Baz.java:30: error: no suitable method found for f(PlayerTeam)",
+]) + "\n", encoding="utf-8")
+sigs = rp.error_signatures(log)
+check("解析-中文对于式", sigs["Foo.java"][10]["d"], {2})
+check("解析-中文符号式", sigs["Bar.java"][20]["g"], {1})
+check("解析-英文对于式", sigs["Baz.java"][30]["f"], {1})
+log.unlink(missing_ok=True)
+
+# --- 9. 泛型参数签名内的逗号不误计数 ---
+check("泛型逗号不误计数",
+      rp.arg_count("Map<String,Integer>, int"), 2)
+
+print()
+if failures:
+    print(f"结果: 失败 {failures} 项")
+    sys.exit(1)
+print("结果: 全部通过")

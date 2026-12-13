@@ -194,6 +194,9 @@ expect "目录不符时失败" 1 \
 expect "类路径不存在时失败" 1 \
   bash -c ". scripts/lib-classpath.sh; assert_classpath_source 'cache/does-not-exist' '$new_dir' com.corrodinggames.rts.gameFramework.GameEngine '$java_bin' '$javac_bin'"
 
+echo "== rename-plan token 模式（复杂参数调用点替换）"
+expect "token 模式四类参数 + 消歧 + 安全网" 0 python3 tests/test-rename-plan.py
+
 if [ "$failures" -eq 0 ]; then
   echo "[PASS] 门禁自检"
   exit 0
