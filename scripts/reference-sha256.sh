@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 对照源完整性校验：确保 RWX-main（原始反编译源）没有被改写。
+# 对照源完整性校验：确保 RWX-1.1.4（原始反编译源）没有被改写。
 #
 #   scripts/reference-sha256.sh            # 校验当前对照源与清单是否一致
 #   scripts/reference-sha256.sh --update   # 重新生成基线清单（仅在确认原版无误时使用）
@@ -9,7 +9,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REF_DIR="${REF_DIR:-$SCRIPT_DIR/../../RWX-main}"
+REF_DIR="${REF_DIR:-$SCRIPT_DIR/../../RWX-1.1.4}"
 MANIFEST="$SCRIPT_DIR/reference-sha256.txt"
 
 if [ ! -d "$REF_DIR" ]; then
