@@ -492,7 +492,7 @@ public class ReplayEngine {
         GameEngine gameEngine = GameEngine.getInstance();
         f = gameEngine.settingsEngine.replayTracing;
         if (f) {
-            gameEngine.networkEngine.j("Warning traceChecksumsWriting is on. Large replay file size will be created.");
+            gameEngine.networkEngine.sendSystemMessage("Warning traceChecksumsWriting is on. Large replay file size will be created.");
         }
         this.isStopped = false;
         this.P = true;

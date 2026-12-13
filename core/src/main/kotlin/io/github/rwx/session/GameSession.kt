@@ -1079,7 +1079,7 @@ abstract class GameSession {
     open fun sendBattleRoomSystemMessage(message: String): Boolean {
         return message.isNotBlank() && runBattleRoomCommand("send battle room system message") { _, networkEngine ->
             if (!networkEngine.isServer) return@runBattleRoomCommand false
-            networkEngine.j(message)
+            networkEngine.sendSystemMessage(message)
             true
         }
     }
@@ -1087,7 +1087,7 @@ abstract class GameSession {
 
     open fun sendBattleRoomQuickCommand(command: String): Boolean {
         return command.isNotBlank() && runBattleRoomCommand("send battle room quick command") { _, networkEngine ->
-            networkEngine.k(command)
+            networkEngine.sendCommandMessage(command)
             true
         }
     }

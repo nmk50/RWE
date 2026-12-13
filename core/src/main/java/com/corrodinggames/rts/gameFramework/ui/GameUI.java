@@ -3357,7 +3357,7 @@ public final class GameUI extends Serializable {
         createCommandForSelectedUnits().setActionTarget(pingMapAction.getActionId(), new PointF(f, f2), (BaseUnit) null);
         if (this.lastUpdateTime == 0 || this.lastUpdateTime + 15000 < System.currentTimeMillis()) {
             this.lastUpdateTime = System.currentTimeMillis();
-            gameEngine.networkEngine.l("MAP PING - [i:" + pingMapAction.K() + "]");
+            gameEngine.networkEngine.sendChatInput("MAP PING - [i:" + pingMapAction.K() + "]");
         }
     }
 

@@ -723,7 +723,7 @@ public class Command {
                         return;
                     }
                     if (gameEngine.networkEngine.isServer) {
-                        gameEngine.networkEngine.j("'" + this.team.teamName + "' has surrendered");
+                        gameEngine.networkEngine.sendSystemMessage("'" + this.team.teamName + "' has surrendered");
                     }
                     if (gameEngine.missionEngine != null && gameEngine.missionEngine.linkedWorldState != null) {
                         gameEngine.missionEngine.linkedWorldState.surrender(this.team.teamId);

@@ -353,7 +353,7 @@ public class NetworkConnection {
                     if (!this.networkEngine.isServer) {
                         this.networkEngine.f(str3);
                     } else {
-                        this.networkEngine.j(str3);
+                        this.networkEngine.sendSystemMessage(str3);
                     }
                 } else {
                     logInfo("Not sending: '" + str3 + "' still another active connection");

@@ -563,31 +563,31 @@ public final class NetworkEngine {
         GameEngine.log("applyProxyControl");
         GameRoomSettings gameRoomSettings2 = this.roomSettings;
         if (!gameRoomSettings2.mapPath.equals(gameRoomSettings.mapPath)) {
-            gameEngine.networkEngine.k("-map '" + FileHelper.fixPath(MapMetadata.getMapName(gameRoomSettings.mapPath)) + "'");
+            gameEngine.networkEngine.sendCommandMessage("-map '" + FileHelper.fixPath(MapMetadata.getMapName(gameRoomSettings.mapPath)) + "'");
         }
         if (gameRoomSettings2.revealedMap != gameRoomSettings.revealedMap) {
-            gameEngine.networkEngine.k("-revealedmap " + (!gameRoomSettings.revealedMap ? "true" : "false"));
+            gameEngine.networkEngine.sendCommandMessage("-revealedmap " + (!gameRoomSettings.revealedMap ? "true" : "false"));
         }
         if (gameRoomSettings2.fogMode != gameRoomSettings.fogMode) {
-            gameEngine.networkEngine.k("-fog " + gameEngine.networkEngine.getFogModeName(gameRoomSettings.fogMode));
+            gameEngine.networkEngine.sendCommandMessage("-fog " + gameEngine.networkEngine.getFogModeName(gameRoomSettings.fogMode));
         }
         if (gameRoomSettings2.startingCredits != gameRoomSettings.startingCredits) {
-            gameEngine.networkEngine.k("-credits " + gameEngine.networkEngine.getStartingCreditsAmount(gameRoomSettings.startingCredits));
+            gameEngine.networkEngine.sendCommandMessage("-credits " + gameEngine.networkEngine.getStartingCreditsAmount(gameRoomSettings.startingCredits));
         }
         if (!Utility.approximatelyEqualStrict(gameRoomSettings2.incomeMultiplier, gameRoomSettings.incomeMultiplier)) {
-            gameEngine.networkEngine.k("-income " + Utility.padString(gameRoomSettings.incomeMultiplier, 1));
+            gameEngine.networkEngine.sendCommandMessage("-income " + Utility.padString(gameRoomSettings.incomeMultiplier, 1));
         }
         if (gameRoomSettings2.noNukes != gameRoomSettings.noNukes) {
-            gameEngine.networkEngine.k("-nukes " + (!gameRoomSettings.noNukes ? "true" : "false"));
+            gameEngine.networkEngine.sendCommandMessage("-nukes " + (!gameRoomSettings.noNukes ? "true" : "false"));
         }
         if (gameRoomSettings2.aiDifficulty != gameRoomSettings.aiDifficulty) {
-            gameEngine.networkEngine.k("-ai " + gameRoomSettings.aiDifficulty);
+            gameEngine.networkEngine.sendCommandMessage("-ai " + gameRoomSettings.aiDifficulty);
         }
         if (gameRoomSettings2.startingUnits != gameRoomSettings.startingUnits) {
-            gameEngine.networkEngine.k("-startingunits " + gameRoomSettings.startingUnits);
+            gameEngine.networkEngine.sendCommandMessage("-startingunits " + gameRoomSettings.startingUnits);
         }
         if (gameRoomSettings2.sharedControl != gameRoomSettings.sharedControl) {
-            gameEngine.networkEngine.k("-sharedControl " + (gameRoomSettings.sharedControl ? "true" : "false"));
+            gameEngine.networkEngine.sendCommandMessage("-sharedControl " + (gameRoomSettings.sharedControl ? "true" : "false"));
         }
     }
 
@@ -1326,7 +1326,7 @@ public final class NetworkEngine {
                     str = str + networkConnection2.getPlayerDisplayName();
                 }
             }
-            j("Resyncing game for " + str + "...");
+            sendSystemMessage("Resyncing game for " + str + "...");
             resetResyncTracking();
             a(this.l, false, true);
         }
@@ -1389,7 +1389,7 @@ public final class NetworkEngine {
         for (NetworkConnection networkConnection : this.sendQueue) {
             if (networkConnection.allowLargeIncomingPackets && networkConnection.isConnected() && !networkConnection.isRelayServer && !networkConnection.D) {
                 if (z) {
-                    j("Still waiting on: " + networkConnection.getPlayerDisplayName());
+                    sendSystemMessage("Still waiting on: " + networkConnection.getPlayerDisplayName());
                     return false;
                 }
                 return false;
@@ -1466,9 +1466,9 @@ public final class NetworkEngine {
     public void f(String str) {
         Log.d("RustedWarfare", "reportProblem:" + str);
         if (this.gameHasBeenStarted) {
-            b((NetworkConnection) null, -1, (String) null, str);
+            appendChatMessage((NetworkConnection) null, -1, (String) null, str);
         } else {
-            b((NetworkConnection) null, -1, (String) null, str);
+            appendChatMessage((NetworkConnection) null, -1, (String) null, str);
         }
     }
 
@@ -1817,7 +1817,7 @@ public final class NetworkEngine {
                     gameEngine.gameUI.showDebugMessage(str);
                     if (!this.gameHasBeenStarted && this.totalBytesReceived + 4000 < System.currentTimeMillis()) {
                         this.totalBytesReceived = System.currentTimeMillis();
-                        o(str);
+                        addLocalChatMessage(str);
                     }
                     sendLegacySlotUpdatePacket(networkConnectionW, networkConnectionW.bytesReadSoFar, networkConnectionW.bytesReadTotalCurrentPacket);
                 }
@@ -2457,7 +2457,7 @@ public final class NetworkEngine {
                                 }
                                 GameEngine.log(playerTeamK.teamName + " - " + str);
                                 if (PlayerTeam.countPlayersWithTeamColor(playerTeamK.teamColorId, true) > 1) {
-                                    a((NetworkConnection) null, playerTeamK, playerTeamK.teamName, str);
+                                    sendChatMessage((NetworkConnection) null, playerTeamK, playerTeamK.teamName, str);
                                 }
                             }
                             playerTeamK.isTeamNetworkActive = z;
@@ -2795,7 +2795,7 @@ public final class NetworkEngine {
                     networkConnection5.sendPacket("kicked");
                     return;
                 }
-                String strP = p(utf);
+                String strP = sanitizeName(utf);
                 if (strP.length() < 2) {
                     sendKick(networkConnection5, "Your username is too short");
                     networkConnection5.sendPacket("kicked");
@@ -2912,7 +2912,7 @@ public final class NetworkEngine {
                                         str3 = " (Team " + existingGameTeam.getTeamSlotLabel() + ")";
                                     }
                                 }
-                                j("'" + networkConnection5.player.teamName + "' reconnected. " + str3);
+                                sendSystemMessage("'" + networkConnection5.player.teamName + "' reconnected. " + str3);
                                 networkConnection5.isForwarded = true;
                                 str2 = existingGameTeam.teamName;
                                 existingGameTeam.teamAIHint = networkConnection5.remoteId;
@@ -3184,7 +3184,7 @@ public final class NetworkEngine {
                     if (this.chatLog.countMessagesFrom(networkConnection11, 60000) > this.h) {
                         if (Utility.elapsedMilliseconds(networkConnection11.lastActivityTime, System.nanoTime()) > 60000) {
                             networkConnection11.lastActivityTime = System.nanoTime();
-                            j("Anti-spam: Too many messages from '" + networkConnection11.getPlayerDisplayName() + "'");
+                            sendSystemMessage("Anti-spam: Too many messages from '" + networkConnection11.getPlayerDisplayName() + "'");
                         }
                         if (this.debugLogging) {
                             GameEngine.log("extraDebug:" + strI);
@@ -3192,7 +3192,7 @@ public final class NetworkEngine {
                         }
                         return;
                     }
-                    a(networkConnection11, gameTeam, gameTeam.teamName, strI);
+                    sendChatMessage(networkConnection11, gameTeam, gameTeam.teamName, strI);
                     this.callbacks.b(networkConnection11, gameTeam.teamName, strI);
                     b(networkConnection11, gameTeam, gameTeam.teamName, strI);
                     return;
@@ -3212,7 +3212,7 @@ public final class NetworkEngine {
                 if (b5 >= 3) {
                     i11 = gameInputStream13.readInt();
                 }
-                b((NetworkConnection) null, i11, nullableString3, utf8);
+                appendChatMessage((NetworkConnection) null, i11, nullableString3, utf8);
                 return;
             case 150:
                 if (this.isServer) {
@@ -4030,22 +4030,25 @@ public final class NetworkEngine {
         }
     }
 
-    public void j(String str) {
+    /* JADX INFO: renamed from: j */
+    public void sendSystemMessage(String str) {
         if (!this.isServer) {
             d("cannot send sendSystemMessage:" + str + ", we are not a server");
         } else if (!this.networkGameActive || this.singleplayerServer) {
             d("cannot send sendSystemMessage:" + str + ", not networked");
         } else {
             GameEngine.log("sendSystemMessage:" + str);
-            a((NetworkConnection) null, (PlayerTeam) null, (String) null, str);
+            sendChatMessage((NetworkConnection) null, (PlayerTeam) null, (String) null, str);
         }
     }
 
-    public void k(String str) {
+    /* JADX INFO: renamed from: k */
+    public void sendCommandMessage(String str) {
         sendChatMessage("-qc " + str);
     }
 
-    public void l(String str) {
+    /* JADX INFO: renamed from: l */
+    public void sendChatInput(String str) {
         boolean z = true;
         String lowerCase = null;
         if (str != null) {
@@ -4074,10 +4077,10 @@ public final class NetworkEngine {
     public void sendChatMessage(String str) {
         if (!this.networkGameActive) {
             GameEngine.log("sendChatMessage: not networked:" + str);
-            b((NetworkConnection) null, -1, (String) null, str);
+            appendChatMessage((NetworkConnection) null, -1, (String) null, str);
         } else {
             if (this.isServer) {
-                a((NetworkConnection) null, this.localPlayerTeam, this.playerName, str);
+                sendChatMessage((NetworkConnection) null, this.localPlayerTeam, this.playerName, str);
                 b((NetworkConnection) null, this.localPlayerTeam, this.playerName, str);
                 return;
             }
@@ -4092,11 +4095,13 @@ public final class NetworkEngine {
         }
     }
 
-    public void a(NetworkConnection networkConnection, PlayerTeam playerTeam, String str, String str2) {
-        a(networkConnection, playerTeam, str, str2, null);
+    /* JADX INFO: renamed from: a */
+    public void sendChatMessage(NetworkConnection networkConnection, PlayerTeam playerTeam, String str, String str2) {
+        sendChatMessageInternal(networkConnection, playerTeam, str, str2, null);
     }
 
-    public void a(NetworkConnection networkConnection, PlayerTeam playerTeam, String str, String str2, NetworkConnection networkConnection2) {
+    /* JADX INFO: renamed from: a */
+    public void sendChatMessageInternal(NetworkConnection networkConnection, PlayerTeam playerTeam, String str, String str2, NetworkConnection networkConnection2) {
         GameTeam gameTeam;
         try {
             boolean z = false;
@@ -4144,7 +4149,7 @@ public final class NetworkEngine {
                 }
                 PlayerTeam playerTeam2 = this.localPlayerTeam;
                 if (playerTeam2 != null && playerTeam2.d(playerTeam)) {
-                    b(networkConnection, i, str, str2);
+                    appendChatMessage(networkConnection, i, str, str2);
                 }
             } else if (z2) {
                 GameEngine.logColored("info message:" + c(str, str2));
@@ -4154,7 +4159,7 @@ public final class NetworkEngine {
                 } else {
                     sendPacketToClientsIncludingRelay(packetDataBuildPacketData);
                 }
-                b(networkConnection, i, str, str2);
+                appendChatMessage(networkConnection, i, str, str2);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -4184,7 +4189,8 @@ public final class NetworkEngine {
         return str2;
     }
 
-    public void o(String str) {
+    /* JADX INFO: renamed from: o */
+    public void addLocalChatMessage(String str) {
         String strConvertInlineBlocks = Locale.convertInlineBlocks(str);
         this.chatLog.addMessage(-1, null, strConvertInlineBlocks, null);
         this.callbacks.a(-1, (String) null, strConvertInlineBlocks, (NetworkConnection) null);
@@ -4205,7 +4211,8 @@ public final class NetworkEngine {
         }
     }
 
-    private void b(NetworkConnection networkConnection, int i, String str, String str2) {
+    /* JADX INFO: renamed from: b */
+    private void appendChatMessage(NetworkConnection networkConnection, int i, String str, String str2) {
         if (!this.networkGameActive && str2.startsWith("-i ")) {
             return;
         }
@@ -4221,7 +4228,7 @@ public final class NetworkEngine {
                 }
             }
             if (1 != 0) {
-                d("New Message", str + ": " + strConvertInlineBlocks);
+                requestChatNotification("New Message", str + ": " + strConvertInlineBlocks);
             }
         }
         NetworkConnection networkConnection2 = null;
@@ -4373,7 +4380,7 @@ public final class NetworkEngine {
         GameEngine.log("onStartGameFailed");
         if (this.isServer) {
             this.gameHasBeenStarted = false;
-            j("Map load failed.");
+            sendSystemMessage("Map load failed.");
         } else {
             disconnectNetworking("Map load failed");
         }
@@ -4409,7 +4416,7 @@ public final class NetworkEngine {
         GameEngine.log("Setting up return to battleroom timer...");
         this.returnToBattleroomDelaySeconds = f;
         this.returnToBattleroomCountdownActive = true;
-        j("Game ended by host. Returning to battleroom in " + ((int) f) + " seconds...");
+        sendSystemMessage("Game ended by host. Returning to battleroom in " + ((int) f) + " seconds...");
     }
 
     /* JADX INFO: renamed from: i */
@@ -4582,7 +4589,8 @@ public final class NetworkEngine {
         }
     }
 
-    public void d(String str, String str2) {
+    /* JADX INFO: renamed from: d */
+    public void requestChatNotification(String str, String str2) {
         if (GameEngine.isNonAndroidVersion) {
             return;
         }
@@ -4661,7 +4669,7 @@ public final class NetworkEngine {
         if (this.isServer) {
             kickPlayerInternal(playerTeam);
         } else if (this.isProxyController) {
-            k("-kick " + (playerTeam.teamId + 1));
+            sendCommandMessage("-kick " + (playerTeam.teamId + 1));
         } else {
             GameEngine.logColored("kickTeamAndAttachedPlayer: but not server or proxy controller");
         }
@@ -4919,9 +4927,9 @@ public final class NetworkEngine {
             str = " " + num;
         }
         if (!this.isProxyController && this.localPlayerTeam == playerTeam) {
-            k("-self_move " + (i + 1) + str);
+            sendCommandMessage("-self_move " + (i + 1) + str);
         } else {
-            k("-move " + (playerTeam.teamId + 1) + " " + (i + 1) + str);
+            sendCommandMessage("-move " + (playerTeam.teamId + 1) + " " + (i + 1) + str);
         }
     }
 
@@ -4931,9 +4939,9 @@ public final class NetworkEngine {
             i++;
         }
         if (!this.isProxyController && this.localPlayerTeam == playerTeam) {
-            k("-self_team " + i);
+            sendCommandMessage("-self_team " + i);
         } else {
-            k("-team " + (playerTeam.teamId + 1) + " " + i);
+            sendCommandMessage("-team " + (playerTeam.teamId + 1) + " " + i);
         }
     }
 
@@ -4945,7 +4953,7 @@ public final class NetworkEngine {
             if (str == null) {
                 str = "Player - " + (playerTeam.teamId + 1) + VariableScope.nullOrMissingString;
             }
-            j(str + " is victorious!");
+            sendSystemMessage(str + " is victorious!");
         }
     }
 
@@ -4976,7 +4984,7 @@ public final class NetworkEngine {
             str = null;
         }
         if (str != null) {
-            j(str);
+            sendSystemMessage(str);
         }
         if (z) {
             PlayerTeam.markRemainingTeamsVictorious();
@@ -5018,7 +5026,7 @@ public final class NetworkEngine {
             str2 = null;
         }
         if (str2 != null) {
-            j(str2);
+            sendSystemMessage(str2);
         }
         if (z) {
             PlayerTeam.markRemainingTeamsVictorious();
@@ -5192,9 +5200,9 @@ public final class NetworkEngine {
     public void a(String str, NetworkConnection networkConnection) {
         GameEngine.log("sendCommandError: " + str);
         if (networkConnection == null) {
-            b((NetworkConnection) null, -1, (String) null, str);
+            appendChatMessage((NetworkConnection) null, -1, (String) null, str);
         } else {
-            a(null, null, null, str, networkConnection);
+            sendChatMessageInternal(null, null, null, str, networkConnection);
         }
     }
 
@@ -5321,19 +5329,19 @@ public final class NetworkEngine {
             if ("true".equalsIgnoreCase(strTrim) || "on".equalsIgnoreCase(strTrim)) {
                 if (!playerTeam.isTeamConnectionActive) {
                     playerTeam.isTeamConnectionActive = true;
-                    j("[shared control now on for " + str + "]");
+                    sendSystemMessage("[shared control now on for " + str + "]");
                     return true;
                 }
-                j("[shared control already on for " + str + "]");
+                sendSystemMessage("[shared control already on for " + str + "]");
                 return true;
             }
             if ("false".equalsIgnoreCase(strTrim) || "off".equalsIgnoreCase(strTrim)) {
                 if (playerTeam.isTeamConnectionActive) {
                     playerTeam.isTeamConnectionActive = false;
-                    j("[shared control now off for " + str + "]");
+                    sendSystemMessage("[shared control now off for " + str + "]");
                     return true;
                 }
-                j("[shared control already off for " + str + "]");
+                sendSystemMessage("[shared control already off for " + str + "]");
                 return true;
             }
             a("[Expected true or false]", networkConnection);
@@ -5417,10 +5425,10 @@ public final class NetworkEngine {
                     }
                     if (z3) {
                         if (!z4) {
-                            j("Player '" + playerTeam.teamName + "' is now a spectator");
+                            sendSystemMessage("Player '" + playerTeam.teamName + "' is now a spectator");
                         }
                     } else {
-                        j("Player '" + playerTeam.teamName + "' moved themselves to: " + iIntValue);
+                        sendSystemMessage("Player '" + playerTeam.teamName + "' moved themselves to: " + iIntValue);
                     }
                     markPlayerUpdatePending();
                     BattleRoomUiBridge.updateUI();
@@ -5499,7 +5507,7 @@ public final class NetworkEngine {
                 playerTeam.recordSurrenderVote();
                 str3 = "(Already voted) ";
             }
-            a(networkConnection, playerTeam, str, "-t " + str3 + "[Votes to surrender " + (PlayerTeam.getSurrenderVoteCount(playerTeam.teamColorId) + "/" + PlayerTeam.getSurrenderEligibleCount(playerTeam.teamColorId)) + "]");
+            sendChatMessage(networkConnection, playerTeam, str, "-t " + str3 + "[Votes to surrender " + (PlayerTeam.getSurrenderVoteCount(playerTeam.teamColorId) + "/" + PlayerTeam.getSurrenderEligibleCount(playerTeam.teamColorId)) + "]");
             return true;
         }
         return false;
@@ -5527,9 +5535,9 @@ public final class NetworkEngine {
     public void setGamePaused(boolean z) {
         this.gamePaused = z;
         if (this.gamePaused) {
-            j("Game Paused");
+            sendSystemMessage("Game Paused");
         } else {
-            j("Game unpaused");
+            sendSystemMessage("Game unpaused");
         }
     }
 
@@ -5573,7 +5581,8 @@ public final class NetworkEngine {
         return null;
     }
 
-    public static String p(String str) {
+    /* JADX INFO: renamed from: p */
+    public static String sanitizeName(String str) {
         String str2;
         String strReplace = str.trim().replace("\n", ".").replace("\r", ".").replace("\t", ".").replace("\u0000", ".").replace(" ", "_");
         while (true) {
