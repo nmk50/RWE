@@ -1,5 +1,6 @@
 .gradle
 build/
+!/buildSrc/src/**
 !gradle/wrapper/gradle-wrapper.jar
 .kotlin
 **.log
