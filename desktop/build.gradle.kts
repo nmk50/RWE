@@ -207,6 +207,21 @@ afterEvaluate {
 //   1) HeadlessBoot 启动引擎并运行内置逻辑测试
 //   2) SaveRoundTrip roundtrip：进一局、存档、新进程读档、比较状态哈希
 //   3) SaveRoundTrip golden：读取原版生成的存档，比较状态哈希
+// 整局金标轨迹用的重写版运行时 classpath。scripts/run-match-differential.sh --golden
+// 只跑重写版，CI 不需要原版 classes，也不必构建 fat jar。
+val writeMatchRuntimeClasspath by tasks.registering {
+    group = "verification"
+    description = "写出重写版运行时 classpath，供 scripts/run-match-differential.sh --golden 使用"
+    val output = layout.buildDirectory.file("match-runtime-classpath.txt")
+    outputs.file(output)
+    dependsOn(tasks.named("classes"))
+    doLast {
+        val file = output.get().asFile
+        file.parentFile.mkdirs()
+        file.writeText(sourceSets["main"].runtimeClasspath.asPath)
+    }
+}
+
 val headlessTestsDir = layout.buildDirectory.dir("headless-tests")
 
 val compileHeadlessTests by tasks.registering(JavaCompile::class) {

@@ -1,0 +1,47 @@
+orders=9 target0=1270,510 target1=718,1810
+map=maps/normal/l030;[demo]mission_3__-__Crossfire.tmx
+seed=24301
+tick=1 hash=cfcbc54d50386c03 units=67 projectiles=0
+tick=2 hash=bf1dbee5ce2c43c5 units=67 projectiles=0
+tick=3 hash=87c8454bbc50812f units=67 projectiles=0
+tick=60 hash=f4e51c72f0a272e9 units=67 projectiles=0
+tick=120 hash=260144df6296168f units=67 projectiles=0
+tick=180 hash=a0a73289124c216a units=67 projectiles=0
+tick=240 hash=84b4e3033fa439a6 units=67 projectiles=0
+tick=300 hash=8e1e3ee1919646db units=67 projectiles=0
+tick=360 hash=3260e8236210f25e units=67 projectiles=0
+tick=420 hash=50ff07c91c0b5bf7 units=67 projectiles=0
+tick=480 hash=9716da0902f94ed6 units=67 projectiles=0
+tick=540 hash=596c87a0ad54bc66 units=67 projectiles=2
+tick=600 hash=9ce41a6e5bfb843e units=67 projectiles=0
+tick=660 hash=0c10e5904a11df61 units=67 projectiles=0
+tick=720 hash=650c2d9bfc335d17 units=67 projectiles=0
+tick=780 hash=2392a0ad6289a5d4 units=67 projectiles=0
+tick=840 hash=26ec1b2efa1160c3 units=67 projectiles=2
+tick=900 hash=d9fb1f352bd1f51c units=67 projectiles=1
+tick=960 hash=b79a57c40f15a75b units=67 projectiles=2
+tick=1020 hash=2cb1db88838b3c0a units=67 projectiles=1
+tick=1080 hash=93dc8ae3600b1dd3 units=67 projectiles=1
+tick=1140 hash=52b6a847900e33b5 units=67 projectiles=0
+tick=1200 hash=cb3a4e266d047ae6 units=67 projectiles=0
+tick=1260 hash=e0069970cfaded01 units=67 projectiles=0
+tick=1320 hash=9dcb0354760271f0 units=67 projectiles=1
+tick=1380 hash=8641b22f17324816 units=67 projectiles=0
+tick=1440 hash=e54e80968e322c24 units=67 projectiles=0
+tick=1500 hash=2b253f6784bb677a units=67 projectiles=1
+tick=1560 hash=deb8c366043c53f0 units=67 projectiles=0
+tick=1620 hash=5bdae9a1e6897024 units=67 projectiles=2
+tick=1680 hash=0aeffa27e345dcd7 units=67 projectiles=3
+tick=1740 hash=9a07ed0ac29481e8 units=67 projectiles=1
+tick=1800 hash=3c6b0d86dbbf02d4 units=67 projectiles=0
+tick=1860 hash=2932fb5eb332f190 units=67 projectiles=0
+tick=1920 hash=5e893b382059c1a9 units=67 projectiles=0
+tick=1980 hash=f458cca9ca390a96 units=67 projectiles=0
+tick=2040 hash=9674e2b90f12c506 units=67 projectiles=0
+tick=2100 hash=939ae5ab533461bf units=67 projectiles=0
+tick=2160 hash=91a5461857e22edc units=67 projectiles=0
+tick=2220 hash=a714212f56953f60 units=67 projectiles=0
+tick=2280 hash=7ed3f6634723966a units=67 projectiles=0
+tick=2340 hash=bd640aeab821c27b units=67 projectiles=0
+tick=2400 hash=5fbb0f5d6ae3322f units=67 projectiles=0
+MATCH_OK ticks=2400

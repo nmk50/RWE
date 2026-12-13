@@ -59,6 +59,11 @@ jobs:
       - name: Headless boot, save round trip, original save load
         run: ./gradlew --no-daemon :desktop:headlessVerification
 
+      - name: Match golden trajectories
+        run: |
+          ./gradlew --no-daemon :desktop:writeMatchRuntimeClasspath
+          bash scripts/run-match-differential.sh --golden
+
       - name: Rewrite coverage report
         run: python3 scripts/coverage-report.py
 

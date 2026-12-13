@@ -20,6 +20,7 @@
 #   MATCH=1          额外运行整局差分（需要原版 classes 与 desktop fat jar）
 #   MATCH_MAP        整局差分地图；默认 mission_1
 #   MATCH_TICKS      整局差分 tick 数；默认 2400
+#   MATCH_GOLDEN=1   额外运行多地图金标轨迹（只需重写版，CI 使用）
 set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -75,6 +76,14 @@ if [ "${MATCH:-0}" = "1" ]; then
   match_ticks=${MATCH_TICKS:-2400}
   run_step "整局差分（$match_ticks tick）" \
     bash scripts/run-match-differential.sh "$match_map" "$match_ticks"
+fi
+if [ "${MATCH_GOLDEN:-0}" = "1" ]; then
+  if [ ! -f desktop/build/match-runtime-classpath.txt ]; then
+    run_step "生成整局运行时 classpath" \
+      "$gradle_bin" --no-daemon --console=plain \
+      -Pkotlin.compiler.execution.strategy=in-process :desktop:writeMatchRuntimeClasspath
+  fi
+  run_step "多地图金标轨迹" bash scripts/run-match-differential.sh --golden
 fi
 
 echo

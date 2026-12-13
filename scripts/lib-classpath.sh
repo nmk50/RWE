@@ -60,8 +60,9 @@ assert_classpath_source() {
     echo "classpath 预检: 无法编译 ClassPathProbe" >&2
     return 1
   }
-  local line source
-  line=$("$java_bin" -cp "$PROBE_DIR;$classpath" ClassPathProbe "$fqcn" 2>/dev/null | head -1)
+  local line source sep=';'
+  [ "$OS_KIND" = windows ] || sep=':'
+  line=$("$java_bin" -cp "$PROBE_DIR$sep$classpath" ClassPathProbe "$fqcn" 2>/dev/null | head -1)
   source=${line#*=}
   if [ -z "$source" ] || [ "$source" = "$line" ]; then
     echo "classpath 预检: 无法确定 $fqcn 的来源" >&2

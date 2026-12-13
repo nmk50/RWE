@@ -1,0 +1,47 @@
+orders=17 target0=1466,1182 target1=2340,1920
+map=maps/normal/l020;mission_2__-__Icy_Assault.tmx
+seed=24301
+tick=1 hash=b41b168a881894a5 units=51 projectiles=0
+tick=2 hash=dcb1f608b36ee86c units=51 projectiles=0
+tick=3 hash=65220f03a54788f6 units=51 projectiles=0
+tick=60 hash=afa473742b0a1dcf units=51 projectiles=0
+tick=120 hash=fa1bbfb527425ba6 units=51 projectiles=0
+tick=180 hash=f9443e0ab8627070 units=51 projectiles=0
+tick=240 hash=bdae240ca3d7e642 units=51 projectiles=0
+tick=300 hash=b67135f57e636b0f units=51 projectiles=0
+tick=360 hash=a48ed5de515e4d24 units=51 projectiles=2
+tick=420 hash=56bfeb996d5aa8cc units=51 projectiles=3
+tick=480 hash=ec93a07cd66440d3 units=51 projectiles=2
+tick=540 hash=5025b4b2eeae1ce7 units=51 projectiles=0
+tick=600 hash=e76ef11cd8fa9f8e units=51 projectiles=2
+tick=660 hash=9873297a2f6b2284 units=51 projectiles=1
+tick=720 hash=655b958e3301f5aa units=51 projectiles=1
+tick=780 hash=e52f7b87445df54e units=51 projectiles=0
+tick=840 hash=534d0ab464660b07 units=51 projectiles=2
+tick=900 hash=051fa7752bec9a36 units=51 projectiles=2
+tick=960 hash=e0c12d0d455d0765 units=51 projectiles=1
+tick=1020 hash=577940544c0cbf6e units=51 projectiles=1
+tick=1080 hash=6e5a0b243e9e720b units=51 projectiles=1
+tick=1140 hash=3acdeb2d26d76cea units=51 projectiles=0
+tick=1200 hash=943ea1e1274ce581 units=51 projectiles=1
+tick=1260 hash=7e5ce36be3fb5fa9 units=51 projectiles=2
+tick=1320 hash=59a5a07f6ad3b319 units=51 projectiles=2
+tick=1380 hash=9a1e4807a2321355 units=51 projectiles=0
+tick=1440 hash=1c8a387eafcb644f units=51 projectiles=0
+tick=1500 hash=5bab0c0f2f5ee4bf units=51 projectiles=2
+tick=1560 hash=08027a5a6ebc1a8c units=51 projectiles=3
+tick=1620 hash=bb0a0159f442ab7e units=51 projectiles=5
+tick=1680 hash=248f95cf01364361 units=51 projectiles=3
+tick=1740 hash=9e67b75cd6ba75ed units=51 projectiles=3
+tick=1800 hash=de23677eb4298bc0 units=51 projectiles=1
+tick=1860 hash=e49f23ba2f021372 units=51 projectiles=2
+tick=1920 hash=3d2d77cab8eb81ed units=51 projectiles=2
+tick=1980 hash=82e68705d75d3a25 units=51 projectiles=2
+tick=2040 hash=6f1afc82421400bf units=51 projectiles=3
+tick=2100 hash=cd7b3a453bfac6d5 units=51 projectiles=3
+tick=2160 hash=fe95e0563f6c1575 units=51 projectiles=3
+tick=2220 hash=eb4e535b99d5bccf units=51 projectiles=5
+tick=2280 hash=f3c2679f0c78ebb2 units=51 projectiles=3
+tick=2340 hash=7eb9de6684925ac5 units=51 projectiles=5
+tick=2400 hash=fcaccf0b92be92ed units=51 projectiles=4
+MATCH_OK ticks=2400

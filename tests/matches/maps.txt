@@ -1,0 +1,8 @@
+# 整局金标轨迹清单：slug<TAB>地图<TAB>tick 数
+# 用 scripts/run-match-differential.sh --record 记录，--golden 在 CI 比对。
+mission1	maps/normal/l010;[demo]mission_1__-__Dividing_River.tmx	2400
+mission2	maps/normal/l020;mission_2__-__Icy_Assault.tmx	2400
+mission3	maps/normal/l030;[demo]mission_3__-__Crossfire.tmx	2400
+mission6	maps/normal/l060;mission_6__-__Snowy_Outcrop.tmx	2400
+skirmish_big_island	maps/skirmish/[p2]Big Island (2p).tmx	2400
+unit_stress	maps/testing/unit_stress_test.tmx	2400

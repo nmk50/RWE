@@ -1,0 +1,47 @@
+orders=22 target0=1280,877 target1=1419,1973
+map=maps/normal/l060;mission_6__-__Snowy_Outcrop.tmx
+seed=24301
+tick=1 hash=d9fdd25256b02f0e units=50 projectiles=0
+tick=2 hash=1fc9266f1ae0d1e1 units=50 projectiles=0
+tick=3 hash=7621f92c6345e587 units=50 projectiles=0
+tick=60 hash=a7b93f68214c9296 units=50 projectiles=0
+tick=120 hash=6dc862dfb504f6ec units=50 projectiles=0
+tick=180 hash=5bd82bd6c613ad19 units=50 projectiles=1
+tick=240 hash=81d2a7416d391fbe units=50 projectiles=1
+tick=300 hash=5d01929be0fba89a units=50 projectiles=1
+tick=360 hash=fbf46ae214c8ff7f units=50 projectiles=2
+tick=420 hash=8ff703c495914e3c units=50 projectiles=4
+tick=480 hash=66106e5f52444473 units=50 projectiles=0
+tick=540 hash=9a1c69ceaa0408f3 units=50 projectiles=3
+tick=600 hash=96e796b0b3434a9e units=50 projectiles=5
+tick=660 hash=b058f57711473a0f units=50 projectiles=2
+tick=720 hash=124f254673a01c52 units=50 projectiles=1
+tick=780 hash=2b1159b857a265bd units=50 projectiles=3
+tick=840 hash=594960be20939720 units=50 projectiles=6
+tick=900 hash=55a7dc4c19559e37 units=50 projectiles=5
+tick=960 hash=4c719aa2b06828b9 units=50 projectiles=2
+tick=1020 hash=27d09d75f6df8c53 units=50 projectiles=4
+tick=1080 hash=f212f8cc5aac7a8c units=50 projectiles=0
+tick=1140 hash=16a9806800da9f9f units=50 projectiles=3
+tick=1200 hash=a3e8edf139fe29d7 units=50 projectiles=2
+tick=1260 hash=a0c1e30744825fb1 units=50 projectiles=1
+tick=1320 hash=1aa8d77cf2652531 units=50 projectiles=2
+tick=1380 hash=0baac8c3acca6e40 units=50 projectiles=1
+tick=1440 hash=ae5624c486a3d344 units=50 projectiles=1
+tick=1500 hash=35ea46175023faca units=50 projectiles=0
+tick=1560 hash=0052251299671871 units=50 projectiles=0
+tick=1620 hash=a4a8c35d6a33e9a6 units=50 projectiles=0
+tick=1680 hash=b60d9e42bcc5a410 units=50 projectiles=0
+tick=1740 hash=48824620f4f22817 units=50 projectiles=0
+tick=1800 hash=6772e8660f838d69 units=50 projectiles=0
+tick=1860 hash=4a447e49881e171a units=50 projectiles=0
+tick=1920 hash=729e014f4e764c34 units=50 projectiles=0
+tick=1980 hash=82ddbd7df5e15327 units=50 projectiles=1
+tick=2040 hash=fcb4682a168f95b6 units=50 projectiles=0
+tick=2100 hash=b4e8b69ba1c4bdff units=50 projectiles=2
+tick=2160 hash=fd8fa156f57197fb units=50 projectiles=2
+tick=2220 hash=7bac06b9d206a431 units=50 projectiles=3
+tick=2280 hash=5bc9eec662a02621 units=50 projectiles=1
+tick=2340 hash=076de3e917f0983f units=50 projectiles=1
+tick=2400 hash=e4f4d227dfd5a03c units=50 projectiles=2
+MATCH_OK ticks=2400
