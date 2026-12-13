@@ -34,7 +34,7 @@ class KeepAliveTimer extends TimerTask {
                     GameOutputStream gameOutputStream = new GameOutputStream();
                     gameOutputStream.writeLong(System.currentTimeMillis());
                     gameOutputStream.writeByte(0);
-                    this.networkEngine.g(gameOutputStream.buildPacketData(108));
+                    this.networkEngine.sendPacketToClientsIncludingRelay(gameOutputStream.buildPacketData(108));
                 } else {
                     this.networkEngine.markPlayerUpdatePending();
                 }

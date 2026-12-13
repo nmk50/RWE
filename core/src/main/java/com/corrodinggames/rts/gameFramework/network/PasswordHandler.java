@@ -35,7 +35,7 @@ public class PasswordHandler {
                 gameOutputStream.writeByte(1);
                 gameOutputStream.writeInt(this.requestId);
                 gameOutputStream.writeStringUTF(str);
-                gameEngine.networkEngine.d(gameOutputStream.buildPacketData(118));
+                gameEngine.networkEngine.sendPacketToAll(gameOutputStream.buildPacketData(118));
                 return;
             } catch (IOException e) {
                 throw new RuntimeException(e);

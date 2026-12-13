@@ -1690,7 +1690,7 @@ public final class NetworkEngine {
                         }
                         PacketData packetDataBuildPacketData = gameOutputStream.buildPacketData(10);
                         packetDataBuildPacketData.isUrgent = true;
-                        d(packetDataBuildPacketData);
+                        sendPacketToAll(packetDataBuildPacketData);
                         this.nextBlockingFrame = i3;
                     } catch (IOException e) {
                         throw new RuntimeException(e);
@@ -1724,7 +1724,7 @@ public final class NetworkEngine {
                         GameOutputStream gameOutputStream2 = new GameOutputStream();
                         try {
                             command3.serializeCommand(gameOutputStream2);
-                            d(gameOutputStream2.buildPacketData(20));
+                            sendPacketToAll(gameOutputStream2.buildPacketData(20));
                         } catch (IOException e2) {
                             throw new RuntimeException(e2);
                         }
@@ -1843,7 +1843,7 @@ public final class NetworkEngine {
                 while (it.hasNext()) {
                     gameOutputStream.writeLong(((ChecksumField) it.next()).value);
                 }
-                h(gameOutputStream.buildPacketData(30));
+                sendPacketToClients(gameOutputStream.buildPacketData(30));
                 if (this.debugLogging) {
                     GameEngine.log("Sent checksum to client [" + this.lastSyncedTick + "]");
                 }
@@ -2073,7 +2073,7 @@ public final class NetworkEngine {
                         gameOutputStream.writeBoolean(z);
                     }
                     if (!this.isServer) {
-                        a(networkConnection2, gameOutputStream.buildPacketData(31));
+                        sendPacketOnConnection(networkConnection2, gameOutputStream.buildPacketData(31));
                     }
                 }
                 break;
@@ -2293,7 +2293,7 @@ public final class NetworkEngine {
             gameOutputStream.writeBoolean(this.roomSettings.allowSpectators);
             gameOutputStream.writeBoolean(this.roomSettings.roomLock);
             gameOutputStream.writeInt(this.roomSettings.randomSeed);
-            a(networkConnection, gameOutputStream.buildPacketData(106));
+            sendPacketOnConnection(networkConnection, gameOutputStream.buildPacketData(106));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -2308,7 +2308,7 @@ public final class NetworkEngine {
         GameOutputStream gameOutputStream = new GameOutputStream();
         try {
             gameOutputStream.writeStringUTF(str);
-            a(networkConnection, gameOutputStream.buildPacketData(150));
+            sendPacketOnConnection(networkConnection, gameOutputStream.buildPacketData(150));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -2323,7 +2323,7 @@ public final class NetworkEngine {
         GameOutputStream gameOutputStream = new GameOutputStream();
         try {
             gameOutputStream.writeInt(0);
-            a(networkConnection, gameOutputStream.buildPacketData(113));
+            sendPacketOnConnection(networkConnection, gameOutputStream.buildPacketData(113));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -2540,7 +2540,7 @@ public final class NetworkEngine {
                         i4 = 1000;
                     }
                     networkConnection2.hasSentFullTeamUpdate = true;
-                    a(networkConnection2, gameOutputStream.buildPacketData(115, i4));
+                    sendPacketOnConnection(networkConnection2, gameOutputStream.buildPacketData(115, i4));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -2554,7 +2554,7 @@ public final class NetworkEngine {
             gameOutputStream.writeByte(0);
             gameOutputStream.writeInt(i);
             gameOutputStream.writeInt(i2);
-            a(networkConnection, gameOutputStream.buildPacketData(4));
+            sendPacketOnConnection(networkConnection, gameOutputStream.buildPacketData(4));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -2715,7 +2715,7 @@ public final class NetworkEngine {
                     fps = 130;
                 }
                 gameOutputStream.writeByte(fps);
-                a(networkConnection3, gameOutputStream.buildPacketData(109));
+                sendPacketOnConnection(networkConnection3, gameOutputStream.buildPacketData(109));
                 return;
             case 109:
                 if (!this.isServer) {
@@ -3286,7 +3286,7 @@ public final class NetworkEngine {
                 gameOutputStream2.writeInt(i13);
                 gameOutputStream2.writeStringUTF(strMd5);
                 gameOutputStream2.writeFloat(fA);
-                a(networkConnection12, gameOutputStream2.buildPacketData(152));
+                sendPacketOnConnection(networkConnection12, gameOutputStream2.buildPacketData(152));
                 return;
             case 160:
                 GameInputStream gameInputStream15 = new GameInputStream(packet);
@@ -3760,15 +3760,17 @@ public final class NetworkEngine {
         return null;
     }
 
-    public void d(PacketData packetData) {
+    /* JADX INFO: renamed from: d */
+    public void sendPacketToAll(PacketData packetData) {
         if (!this.networkGameActive) {
             GameEngine.log("Skipping sendPacketToAll, not networked");
         } else {
-            i(packetData);
+            enqueuePacketToGameClients(packetData);
         }
     }
 
-    private void i(PacketData packetData) {
+    /* JADX INFO: renamed from: i */
+    private void enqueuePacketToGameClients(PacketData packetData) {
         for (NetworkConnection networkConnection : this.sendQueue) {
             if (networkConnection.allowLargeIncomingPackets && !networkConnection.isDisconnecting && !networkConnection.isRelayServer) {
                 networkConnection.enqueuePacket(packetData);
@@ -3776,7 +3778,8 @@ public final class NetworkEngine {
         }
     }
 
-    public void e(PacketData packetData) {
+    /* JADX INFO: renamed from: e */
+    public void sendPacketToAllIncludingRelay(PacketData packetData) {
         if (!this.networkGameActive) {
             GameEngine.log("Skipping sendPacketToAllIncludingRelay, not networked");
             return;
@@ -3788,40 +3791,44 @@ public final class NetworkEngine {
         }
     }
 
-    public void f(PacketData packetData) {
+    /* JADX INFO: renamed from: f */
+    public void sendPacketToServer(PacketData packetData) {
         if (!this.networkGameActive) {
             GameEngine.log("Skipping sendPacketToServer, not networked");
         } else {
             if (this.isServer) {
                 throw new RuntimeException("We are a server");
             }
-            d(packetData);
+            sendPacketToAll(packetData);
         }
     }
 
-    public void g(PacketData packetData) {
+    /* JADX INFO: renamed from: g */
+    public void sendPacketToClientsIncludingRelay(PacketData packetData) {
         if (!this.networkGameActive) {
             GameEngine.log("Skipping sendPacketToClients, not networked");
         } else {
             if (!this.isServer) {
                 throw new RuntimeException("We are not a server");
             }
-            e(packetData);
+            sendPacketToAllIncludingRelay(packetData);
         }
     }
 
-    public void h(PacketData packetData) {
+    /* JADX INFO: renamed from: h */
+    public void sendPacketToClients(PacketData packetData) {
         if (!this.networkGameActive) {
             GameEngine.log("Skipping sendPacketToClients, not networked");
         } else {
             if (!this.isServer) {
                 throw new RuntimeException("We are not a server");
             }
-            d(packetData);
+            sendPacketToAll(packetData);
         }
     }
 
-    public void a(NetworkConnection networkConnection, PacketData packetData) {
+    /* JADX INFO: renamed from: a */
+    public void sendPacketOnConnection(NetworkConnection networkConnection, PacketData packetData) {
         if (!this.networkGameActive) {
             GameEngine.log("Skipping sendPacketOnConnection, not networked");
         } else {
@@ -3929,7 +3936,7 @@ public final class NetworkEngine {
                 str = str + "d";
             }
             gameOutputStream.writeStringUTF(str);
-            a(networkConnection, gameOutputStream.buildPacketData(160));
+            sendPacketOnConnection(networkConnection, gameOutputStream.buildPacketData(160));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -3948,7 +3955,7 @@ public final class NetworkEngine {
             gameOutputStream.writeInt(networkConnection.sessionRandomId);
             gameOutputStream.writeInt(this.W);
             gameOutputStream.writeInt(0);
-            a(networkConnection, gameOutputStream.buildPacketData(161));
+            sendPacketOnConnection(networkConnection, gameOutputStream.buildPacketData(161));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -3975,7 +3982,7 @@ public final class NetworkEngine {
             gameOutputStream.writeInt(gameEngine.getAllUnitsChecksum());
             gameOutputStream.writeStringUTF(g(this.T));
             gameOutputStream.writeStringUTF(h(this.U));
-            a(networkConnection, gameOutputStream.buildPacketData(110));
+            sendPacketOnConnection(networkConnection, gameOutputStream.buildPacketData(110));
             this.registerConnectionSent = true;
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -4004,7 +4011,7 @@ public final class NetworkEngine {
         try {
             gameOutputStream.writeBoolean(this.bG);
             gameOutputStream.writeBoolean(gameEngine.isLoading);
-            f(gameOutputStream.buildPacketData(112));
+            sendPacketToServer(gameOutputStream.buildPacketData(112));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -4065,7 +4072,7 @@ public final class NetworkEngine {
                 GameOutputStream gameOutputStream = new GameOutputStream();
                 gameOutputStream.writeStringUTF(str);
                 gameOutputStream.writeByte(0);
-                f(gameOutputStream.buildPacketData(140));
+                sendPacketToServer(gameOutputStream.buildPacketData(140));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -4130,9 +4137,9 @@ public final class NetworkEngine {
                 GameEngine.logColored("info message:" + c(str, str2));
             } else {
                 if (networkConnection2 != null) {
-                    a(networkConnection2, packetDataBuildPacketData);
+                    sendPacketOnConnection(networkConnection2, packetDataBuildPacketData);
                 } else {
-                    g(packetDataBuildPacketData);
+                    sendPacketToClientsIncludingRelay(packetDataBuildPacketData);
                 }
                 b(networkConnection, i, str, str2);
             }
@@ -4241,7 +4248,7 @@ public final class NetworkEngine {
             gameOutputStream.startBlock("gameSave");
             gameOutputStream.writeBytesRaw(bArr);
             gameOutputStream.endBlock("gameSave");
-            a(networkConnection, gameOutputStream.buildPacketData(35));
+            sendPacketOnConnection(networkConnection, gameOutputStream.buildPacketData(35));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -4264,7 +4271,7 @@ public final class NetworkEngine {
             if (z) {
             }
             PacketData packetDataBuildPacketData = gameOutputStream.buildPacketData(35);
-            d(packetDataBuildPacketData);
+            sendPacketToAll(packetDataBuildPacketData);
             if (z3) {
                 if (!this.isServer) {
                     throw new RuntimeException("sendResyncSave: reloadCreatedSave: We are not a server");
@@ -4305,7 +4312,7 @@ public final class NetworkEngine {
                 gameOutputStream.writeBytesRaw(bytes);
                 gameOutputStream.writeStringUTF("SAVE:map-view");
                 gameOutputStream.writeBoolean(true);
-                a(networkConnection, gameOutputStream.buildPacketData(120));
+                sendPacketOnConnection(networkConnection, gameOutputStream.buildPacketData(120));
                 return true;
             }
             gameOutputStream.writeEnumOrdinal(this.roomSettings.gameModeType);
@@ -4334,9 +4341,9 @@ public final class NetworkEngine {
             gameOutputStream.writeBoolean(z);
             PacketData packetDataBuildPacketData = gameOutputStream.buildPacketData(120);
             if (networkConnection == null) {
-                g(packetDataBuildPacketData);
+                sendPacketToClientsIncludingRelay(packetDataBuildPacketData);
             } else {
-                a(networkConnection, packetDataBuildPacketData);
+                sendPacketOnConnection(networkConnection, packetDataBuildPacketData);
             }
             if (!this.gameHasBeenStarted) {
                 aB();
@@ -4402,9 +4409,9 @@ public final class NetworkEngine {
             gameOutputStream.writeByte(0);
             PacketData packetDataBuildPacketData = gameOutputStream.buildPacketData(122);
             if (networkConnection == null) {
-                h(packetDataBuildPacketData);
+                sendPacketToClients(packetDataBuildPacketData);
             } else {
-                a(networkConnection, packetDataBuildPacketData);
+                sendPacketOnConnection(networkConnection, packetDataBuildPacketData);
             }
             queueReturnToBattleroom();
         } catch (IOException e) {
