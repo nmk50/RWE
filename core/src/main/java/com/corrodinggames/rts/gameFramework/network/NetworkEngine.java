@@ -4656,9 +4656,10 @@ public final class NetworkEngine {
         return i;
     }
 
-    public void e(PlayerTeam playerTeam) {
+    /* JADX INFO: renamed from: e */
+    public void kickPlayer(PlayerTeam playerTeam) {
         if (this.isServer) {
-            f(playerTeam);
+            kickPlayerInternal(playerTeam);
         } else if (this.isProxyController) {
             k("-kick " + (playerTeam.teamId + 1));
         } else {
@@ -4666,7 +4667,8 @@ public final class NetworkEngine {
         }
     }
 
-    public void f(PlayerTeam playerTeam) {
+    /* JADX INFO: renamed from: f */
+    public void kickPlayerInternal(PlayerTeam playerTeam) {
         if (playerTeam instanceof AIController) {
             playerTeam.removeFromTeamRegistry();
         } else {
@@ -4935,7 +4937,8 @@ public final class NetworkEngine {
         }
     }
 
-    public void g(PlayerTeam playerTeam) {
+    /* JADX INFO: renamed from: g */
+    public void markTeamVictorious(PlayerTeam playerTeam) {
         if (!playerTeam.isTeamAlliedVictory) {
             playerTeam.isTeamAlliedVictory = true;
             String str = playerTeam.teamName;
@@ -4946,7 +4949,8 @@ public final class NetworkEngine {
         }
     }
 
-    public void h(PlayerTeam playerTeam) {
+    /* JADX INFO: renamed from: h */
+    public void announceTeamDefeated(PlayerTeam playerTeam) {
         String str;
         GameEngine gameEngine = GameEngine.getInstance();
         boolean z = false;
@@ -4979,7 +4983,8 @@ public final class NetworkEngine {
         }
     }
 
-    public void i(PlayerTeam playerTeam) {
+    /* JADX INFO: renamed from: i */
+    public void announceTeamWipedOut(PlayerTeam playerTeam) {
         String str;
         String str2;
         GameEngine gameEngine = GameEngine.getInstance();

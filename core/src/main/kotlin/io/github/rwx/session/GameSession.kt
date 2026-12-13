@@ -1053,7 +1053,7 @@ abstract class GameSession {
             if (player == networkEngine.localPlayerTeam || player == engine.playerTeam) {
                 return@editBattleRoom false
             }
-            networkEngine.e(player)
+            networkEngine.kickPlayer(player)
             BattleRoomUiBridge.updateUI()
             true
         }

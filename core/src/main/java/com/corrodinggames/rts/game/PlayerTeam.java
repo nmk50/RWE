@@ -1665,11 +1665,11 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
                         baseUnit2.markForDeath();
                     }
                 }
-                gameEngine.networkEngine.i(this);
+                gameEngine.networkEngine.announceTeamWipedOut(this);
             }
             if (!z2 && !this.isTeamDefeatedTech && !this.isTeamWipedOut) {
                 this.isTeamDefeatedTech = true;
-                gameEngine.networkEngine.h(this);
+                gameEngine.networkEngine.announceTeamDefeated(this);
             }
         }
     }
@@ -1832,7 +1832,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
         for (int i = 0; i < TEAM_NEUTRAL; i++) {
             PlayerTeam playerTeam = teamColorArray[i];
             if (playerTeam != null && !playerTeam.isSpectatorTeamColor() && !playerTeam.isTeamWipedOut && !playerTeam.isTeamDefeatedTech && !playerTeam.isTeamVictory) {
-                GameEngine.getInstance().networkEngine.g(playerTeam);
+                GameEngine.getInstance().networkEngine.markTeamVictorious(playerTeam);
             }
         }
     }
