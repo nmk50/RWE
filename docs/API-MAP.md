@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1145 条映射，覆盖 19 个包。
+共 1159 条映射，覆盖 19 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1137,20 +1137,44 @@
 
 ## `com.corrodinggames.rts.game.units.custom.price`
 
+### DynamicResourcePrice
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(BaseUnit): void` | `pay(BaseUnit): void` | a(BaseUnit)->pay（全额支付一份）；a(BaseUnit,double)->pay（按比例支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `a(BaseUnit, double): void` | `pay(BaseUnit, double): void` | a(BaseUnit)->pay（全额支付一份）；a(BaseUnit,double)->pay（按比例支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `b(BaseUnit): boolean` | `canAfford(BaseUnit): boolean` | b(BaseUnit)->canAfford（能否支付一份）；b(BaseUnit,double)->canAfford（能否支付 scale 份） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `b(BaseUnit, double): boolean` | `canAfford(BaseUnit, double): boolean` | b(BaseUnit)->canAfford（能否支付一份）；b(BaseUnit,double)->canAfford（能否支付 scale 份） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+
+### PriceCondition
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(BaseUnit): void` | `pay(BaseUnit): void` | a(BaseUnit)->pay（全额支付一份）；a(BaseUnit,double)->pay（按比例支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `a(BaseUnit, double): void` | `pay(BaseUnit, double): void` | a(BaseUnit)->pay（全额支付一份）；a(BaseUnit,double)->pay（按比例支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `b(BaseUnit): boolean` | `canAfford(BaseUnit): boolean` | b(BaseUnit)->canAfford（能否支付一份）；b(BaseUnit,double)->canAfford（能否支付 scale 份） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `b(BaseUnit, double): boolean` | `canAfford(BaseUnit, double): boolean` | b(BaseUnit)->canAfford（能否支付一份）；b(BaseUnit,double)->canAfford（能否支付 scale 份） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `c(BaseUnit): boolean` | `tryPay(BaseUnit): boolean` | c(BaseUnit)->tryPay（能付则支付并返回 true）；c(BaseUnit,double)->tryPay（按比例尝试支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `c(BaseUnit, double): boolean` | `tryPay(BaseUnit, double): boolean` | c(BaseUnit)->tryPay（能付则支付并返回 true）；c(BaseUnit,double)->tryPay（按比例尝试支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+
 ### UnitPrice
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `a(): int` | `getCredits(): int` | a()->getCredits（金钱价格） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `a(BaseUnit): void` | `pay(BaseUnit): void` | a(BaseUnit)->pay（全额支付一份）；a(BaseUnit,double)->pay（按比例支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
 | `a(BaseUnit, BaseUnit): boolean` | `canPayFor(BaseUnit, BaseUnit): boolean` | a(BaseUnit,BaseUnit)->canPayFor（替 target 出钱判定） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `a(BaseUnit, boolean): int` | `getMaxAffordableCount(BaseUnit, boolean): int` | a(BaseUnit,boolean)->getMaxAffordableCount（最多能付几次） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `a(BaseUnit, double): void` | `pay(BaseUnit, double): void` | a(BaseUnit)->pay（全额支付一份）；a(BaseUnit,double)->pay（按比例支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
 | `a(BaseUnit, double, boolean): void` | `refund(BaseUnit, double, boolean): void` | a(BaseUnit,double,boolean)->refund（按比例退还） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `a(UnitPrice, UnitPrice): UnitPrice` | `add(UnitPrice, UnitPrice): UnitPrice` | a(UnitPrice,UnitPrice)->add | 改名批次 15：值/算术/相等族（11 个方法） |
 | `a(UnitPrice, float): UnitPrice` | `scale(UnitPrice, float): UnitPrice` | a(UnitPrice,float)->scale | 改名批次 15：值/算术/相等族（11 个方法） |
 | `a(int): UnitPrice` | `ofCredits(int): UnitPrice` | a(int)->ofCredits | 改名批次 15：值/算术/相等族（11 个方法） |
 | `a(int, int): boolean` | `isFlagSet(int, int): boolean` | a(int,int)->isFlagSet | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `b(): int` | `getTotalCreditValue(): int` | b()->getTotalCreditValue（金钱+自定义资源折算） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `b(BaseUnit): boolean` | `canAfford(BaseUnit): boolean` | b(BaseUnit)->canAfford（能否支付一份）；b(BaseUnit,double)->canAfford（能否支付 scale 份） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
 | `b(BaseUnit, boolean): boolean` | `tryPay(BaseUnit, boolean): boolean` | b(BaseUnit,boolean)->tryPay | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `b(BaseUnit, double): boolean` | `canAfford(BaseUnit, double): boolean` | b(BaseUnit)->canAfford（能否支付一份）；b(BaseUnit,double)->canAfford（能否支付 scale 份） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
 | `b(UnitPrice): boolean` | `isStructurallyEqual(UnitPrice): boolean` | b(UnitPrice)->isStructurallyEqual（结构相等） | 改名批次 15：值/算术/相等族（11 个方法） |
 | `b(UnitPrice, UnitPrice): boolean` | `arePricesEqual(UnitPrice, UnitPrice): boolean` | b(UnitPrice,UnitPrice)->arePricesEqual（null 语义相等） | 改名批次 15：值/算术/相等族（11 个方法） |
 | `b(int, int): boolean` | `hasAllFlags(int, int): boolean` | b(int,int)->hasAllFlags | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
