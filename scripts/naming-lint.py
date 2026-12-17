@@ -74,6 +74,7 @@ VERB_PREFIXES = {
     "commit", "scale", "needs", "of", "clamp", "refund", "deduct", "pay",
     "lock", "subtract", "sum", "difference", "scaled", "content", "transfer",
     "setup", "solve", "submit", "describe", "poll", "dispatch", "index",
+    "wake", "advance", "seed", "trace", "reverse",
 }
 
 # 同义词组：同一概念出现多种叫法时提示人工复核

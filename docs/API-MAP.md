@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1297 条映射，覆盖 22 个包。
+共 1314 条映射，覆盖 22 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1869,6 +1869,28 @@
 | `b(): PathOpenListNode` | `removeLast(): PathOpenListNode` | — | DirectAccessPathNodeArrayList 并加入语义化重构门禁 |
 | `b(PathOpenListNode): void` | `addFast(PathOpenListNode): void` | — | DirectAccessPathNodeArrayList 并加入语义化重构门禁 |
 | `c(int): int` | `capacityFor(int): int` | — | DirectAccessPathNodeArrayList 并加入语义化重构门禁 |
+
+### PathSolver
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(): void` | `wakeWorker(): void` | a()→wakeWorker（唤醒工作线程） b()→solveCurrentPath（求解当前路径并发布结果） c()→startWorkerThread（创建并启动高优先级守护线程） a(TileMap)→setupMap（换地图重建每格每方向数组） d(… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `a(LinkedList): LinkedList` | `reversePath(LinkedList): LinkedList` | a(LinkedList)→reversePath（反转回溯链表） f()→solveFlowField（流场求解入口） g()→buildFlowField（从终点扩散生成整张流场） 流程：precheck 0 error → decl 17 处 → 编译 … | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `a(Path): void` | `submitPath(Path): void` | a(Path)→submitPath（提交路径给求解器并绑定代价图） a()→wakeWorker（唤醒工作线程） b()→solveCurrentPath（求解当前路径并发布结果） c()→startWorkerThread（创建并启动高优先级守护线程） a… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `a(TileMap): void` | `setupMap(TileMap): void` | a(TileMap)→setupMap（换地图重建每格每方向数组） d()→advanceGeneration（推进世代基准值） a(int,int)→getTileEntryCost（单格进入代价，不可通行返回 -1） a(UnitMovementType,… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `a(UnitMovementType, Path): void` | `linkToPath(UnitMovementType, Path): void` | a(UnitMovementType,Path)→linkToPath（绑定路径与三份代价数组） a(UnitMovementType,short,short,Float)→seedStartPoint（埋入起点） a(short,short,short)→s… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `a(UnitMovementType, short, short, Float): void` | `seedStartPoint(UnitMovementType, short, short, Float): void` | a(UnitMovementType,short,short,Float)→seedStartPoint（埋入起点） a(short,short,short)→seedEndPoint（埋入终点反向侧种子） b(int,int)→computeTurnCost… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `a(byte, short, short): LinkedList` | `traceBackPath(byte, short, short): LinkedList` | a(byte,short,short)→traceBackPath（沿进入方向回溯点链表） a(LinkedList)→reversePath（反转回溯链表） f()→solveFlowField（流场求解入口） g()→buildFlowField（从终点扩… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `a(int, int): int` | `getTileEntryCost(int, int): int` | a(int,int)→getTileEntryCost（单格进入代价，不可通行返回 -1） a(UnitMovementType,Path)→linkToPath（绑定路径与三份代价数组） a(UnitMovementType,short,short,Floa… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `a(short, short, short): void` | `seedEndPoint(short, short, short): void` | a(short,short,short)→seedEndPoint（埋入终点反向侧种子） b(int,int)→computeTurnCost（普通档转向代价） c(int,int)→computeTurnCostWithFacing（起始朝向已知档转向代价）… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `b(): void` | `solveCurrentPath(): void` | b()→solveCurrentPath（求解当前路径并发布结果） c()→startWorkerThread（创建并启动高优先级守护线程） a(TileMap)→setupMap（换地图重建每格每方向数组） d()→advanceGeneration（推进世… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `b(int, int): int` | `computeTurnCost(int, int): int` | b(int,int)→computeTurnCost（普通档转向代价） c(int,int)→computeTurnCostWithFacing（起始朝向已知档转向代价） e()→findPath（双向栅格 A* 求解） a(byte,short,short)… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `c(): void` | `startWorkerThread(): void` | c()→startWorkerThread（创建并启动高优先级守护线程） a(TileMap)→setupMap（换地图重建每格每方向数组） d()→advanceGeneration（推进世代基准值） a(int,int)→getTileEntryCost（… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `c(int, int): int` | `computeTurnCostWithFacing(int, int): int` | c(int,int)→computeTurnCostWithFacing（起始朝向已知档转向代价） e()→findPath（双向栅格 A* 求解） a(byte,short,short)→traceBackPath（沿进入方向回溯点链表） a(LinkedL… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `d(): void` | `advanceGeneration(): void` | d()→advanceGeneration（推进世代基准值） a(int,int)→getTileEntryCost（单格进入代价，不可通行返回 -1） a(UnitMovementType,Path)→linkToPath（绑定路径与三份代价数组） a(Un… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `e(): LinkedList` | `findPath(): LinkedList` | e()→findPath（双向栅格 A* 求解） a(byte,short,short)→traceBackPath（沿进入方向回溯点链表） a(LinkedList)→reversePath（反转回溯链表） f()→solveFlowField（流场求解入口… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `f(): void` | `solveFlowField(): void` | f()→solveFlowField（流场求解入口） g()→buildFlowField（从终点扩散生成整张流场） 流程：precheck 0 error → decl 17 处 → 编译 36 行错误（2 文件）→ fix 34 行 + 3 处手工（see… | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
+| `g(): void` | `buildFlowField(): void` | g()→buildFlowField（从终点扩散生成整张流场） 流程：precheck 0 error → decl 17 处 → 编译 36 行错误（2 文件）→ fix 34 行 + 3 处手工（seedStartPoint 正则少匹配括号 | 改名批次 28：任务提交/线程/世代/代价/绑定/播种/转向/求解/回溯/流场族（17 个方法，短方法清空） |
 
 ## `com.corrodinggames.rts.gameFramework.statistics`
 
