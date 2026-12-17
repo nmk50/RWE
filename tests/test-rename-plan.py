@@ -167,6 +167,33 @@ try:
 except OSError:
     pass
 
+# --- 12. verify 的两个修复：新文本参数个数 / 残留检查不误报其它类同名方法 ---
+check("新文本参数个数-2", rp.argc_from_new_text(r"\1refund(BaseUnit \2, double \3, boolean \4)"), 3)
+check("新文本参数个数-0", rp.argc_from_new_text(r"\1isFree()"), 0)
+check("新文本参数个数-字段无括号", rp.argc_from_new_text(r"\1count: int"), None)
+
+d2 = pathlib.Path("cache/test-rename-residual")
+d2.mkdir(parents=True, exist_ok=True)
+a_java = d2 / "A.java"
+b_java = d2 / "B.java"
+a_java.write_text("public class A {\n    public void applyFlagChanges(BaseUnit u) { }\n}\n", encoding="utf-8")
+b_java.write_text("public class B {\n    public void e(BaseUnit u) { }\n}\n", encoding="utf-8")
+t_res = d2 / "res.tsv"
+t_res.write_text("(public\\s+void\\s+)e\\(BaseUnit (\\w+)\\)\t\\1applyFlagChanges(BaseUnit \\2)\t\t\n", encoding="utf-8")
+rows_r, tokens_r = rp.load_map(t_res)
+check("残留检查-只查新声明所在文件（不误报 B 类）",
+      rp._check_residual(rows_r, tokens_r, [str(a_java), str(b_java)]), 0)
+# A 类若同时还有旧名声明 → 报残留
+a_java.write_text("public class A {\n    public void applyFlagChanges(BaseUnit u) { }\n    public void e(BaseUnit u) { }\n}\n", encoding="utf-8")
+check("残留检查-新声明所在文件有旧名残留则报错",
+      rp._check_residual(rows_r, tokens_r, [str(a_java), str(b_java)]), 1)
+for f in (a_java, b_java, t_res):
+    f.unlink(missing_ok=True)
+try:
+    d2.rmdir()
+except OSError:
+    pass
+
 print()
 if failures:
     print(f"结果: 失败 {failures} 项")

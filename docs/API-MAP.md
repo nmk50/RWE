@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1129 条映射，覆盖 19 个包。
+共 1145 条映射，覆盖 19 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1142,16 +1142,32 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `a(): int` | `getCredits(): int` | a()->getCredits（金钱价格） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `a(BaseUnit, BaseUnit): boolean` | `canPayFor(BaseUnit, BaseUnit): boolean` | a(BaseUnit,BaseUnit)->canPayFor（替 target 出钱判定） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `a(BaseUnit, boolean): int` | `getMaxAffordableCount(BaseUnit, boolean): int` | a(BaseUnit,boolean)->getMaxAffordableCount（最多能付几次） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `a(BaseUnit, double, boolean): void` | `refund(BaseUnit, double, boolean): void` | a(BaseUnit,double,boolean)->refund（按比例退还） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `a(UnitPrice, UnitPrice): UnitPrice` | `add(UnitPrice, UnitPrice): UnitPrice` | a(UnitPrice,UnitPrice)->add | 改名批次 15：值/算术/相等族（11 个方法） |
 | `a(UnitPrice, float): UnitPrice` | `scale(UnitPrice, float): UnitPrice` | a(UnitPrice,float)->scale | 改名批次 15：值/算术/相等族（11 个方法） |
 | `a(int): UnitPrice` | `ofCredits(int): UnitPrice` | a(int)->ofCredits | 改名批次 15：值/算术/相等族（11 个方法） |
+| `a(int, int): boolean` | `isFlagSet(int, int): boolean` | a(int,int)->isFlagSet | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `b(): int` | `getTotalCreditValue(): int` | b()->getTotalCreditValue（金钱+自定义资源折算） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `b(BaseUnit, boolean): boolean` | `tryPay(BaseUnit, boolean): boolean` | b(BaseUnit,boolean)->tryPay | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `b(UnitPrice): boolean` | `isStructurallyEqual(UnitPrice): boolean` | b(UnitPrice)->isStructurallyEqual（结构相等） | 改名批次 15：值/算术/相等族（11 个方法） |
 | `b(UnitPrice, UnitPrice): boolean` | `arePricesEqual(UnitPrice, UnitPrice): boolean` | b(UnitPrice,UnitPrice)->arePricesEqual（null 语义相等） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `b(int, int): boolean` | `hasAllFlags(int, int): boolean` | b(int,int)->hasAllFlags | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `c(): boolean` | `isFree(): boolean` | c()->isFree()（2 处）；c()->isFree（无成本） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `c(BaseUnit, boolean): boolean` | `canAffordWithSnapshots(BaseUnit, boolean): boolean` | c(BaseUnit,boolean)->canAffordWithSnapshots | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `c(UnitPrice): boolean` | `hasOverlappingCosts(UnitPrice): boolean` | c(UnitPrice)->hasOverlappingCosts | 改名批次 15：值/算术/相等族（11 个方法） |
+| `c(int): int` | `computeFlagsAfterPayment(int): int` | c(int)->computeFlagsAfterPayment（支付后旗帜） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `c(int, int): boolean` | `hasAnyFlag(int, int): boolean` | c(int,int)->hasAnyFlag | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `d(): boolean` | `hasAnyConfig(): boolean` | d()->hasAnyConfig（有配置） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `d(BaseUnit): void` | `clampResources(BaseUnit): void` | d(BaseUnit)->clampResources（资源夹到合法区间） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `d(BaseUnit, boolean): void` | `deductWithSnapshots(BaseUnit, boolean): void` | d(BaseUnit,boolean)->deductWithSnapshots | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `e(): boolean` | `needsResourceDeduction(): boolean` | e()->needsResourceDeduction（需实际扣资源） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `e(BaseUnit): void` | `applyFlagChanges(BaseUnit): void` | e(BaseUnit)->applyFlagChanges（setFlag/unsetFlag 作用到 unitFlags） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `e(BaseUnit, boolean): void` | `refundWithSnapshots(BaseUnit, boolean): void` | e(BaseUnit,boolean)->refundWithSnapshots | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `f(BaseUnit): boolean` | `areFlagConditionsMet(BaseUnit): boolean` | f(BaseUnit)->areFlagConditionsMet | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `g(BaseUnit): void` | `refund(BaseUnit): void` | g(BaseUnit)->refund | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `h(BaseUnit): void` | `refundUnconditional(BaseUnit): void` | h(BaseUnit)->refundUnconditional | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 
 ## `com.corrodinggames.rts.game.units.land`
 

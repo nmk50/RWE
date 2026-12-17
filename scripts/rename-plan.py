@@ -403,6 +403,14 @@ def apply_calls(rows, tokens, log_path):
     print(f"调用点替换 {changed} 处")
 
 
+def _display_path(path):
+    """相对路径（兼容传入相对路径或绝对路径；越界时退回原样）。"""
+    try:
+        return path.resolve().relative_to(ROOT.resolve())
+    except ValueError:
+        return path
+
+
 def check(rows, tokens, files):
     paths = [pathlib.Path(f) for f in files]
     remaining = 0
@@ -413,13 +421,13 @@ def check(rows, tokens, files):
             for pattern in patterns:
                 for match in re.finditer(pattern, text):
                     line = text.count("\n", 0, match.start()) + 1
-                    print(f"[剩余] {path.relative_to(ROOT)}:{line}  {pattern}")
+                    print(f"[剩余] {_display_path(path)}:{line}  {pattern}")
                     remaining += 1
         for old, _ in tokens:
             pattern = r"(?<![\w$])" + re.escape(old) + r"\s*\("
             for match in re.finditer(pattern, text):
                 line = text.count("\n", 0, match.start()) + 1
-                print(f"[剩余] {path.relative_to(ROOT)}:{line}  TOKEN {old}")
+                print(f"[剩余] {_display_path(path)}:{line}  TOKEN {old}")
                 remaining += 1
     print("剩余命中:", remaining)
     return 1 if remaining else 0
@@ -745,6 +753,66 @@ def _git_changed_lines(path):
     return lines
 
 
+def argc_from_new_text(new_text):
+    """从声明新文本的参数列表估算参数个数（`\\1foo(int \\2, boolean \\3)` -> 2）。"""
+    t = re.sub(r"\\\d+", "", new_text)
+    i = t.find("(")
+    if i < 0:
+        return None
+    depth = 0
+    commas = 0
+    for ch in t[i:]:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                break
+        elif ch == "," and depth == 1:
+            commas += 1
+    inner = t[i + 1:t.rfind(")")].strip() if ")" in t else ""
+    return 0 if not inner else commas + 1
+
+
+def _check_residual(rows, tokens, files):
+    """源码残留检查（verify 用）。
+
+    与 check() 不同：声明正则只在该规则的「新声明所在文件」上检查
+    （按新名匹配），避免其它类同名短方法被误报；调用正则才全文件检查。
+    """
+    paths = [pathlib.Path(f) for f in files]
+    texts = {p: p.read_text(encoding="utf-8", errors="replace") for p in paths}
+    decls = {p: parse_decls(txt) for p, txt in texts.items()}
+    remaining = 0
+    for old_regex, new_text, call_old, _call_new in rows:
+        if not old_regex:
+            continue
+        new_name = new_name_from_text(new_text)
+        argc = argc_from_new_text(new_text)
+        decl_files = [p for p, ds in decls.items()
+                      if any(d["name"] == new_name and (argc is None or len(d["args"]) == argc) for d in ds)]
+        for p in decl_files:
+            for m in re.finditer(old_regex, texts[p]):
+                line = texts[p].count("\n", 0, m.start()) + 1
+                print(f"[剩余] {_display_path(p)}:{line}  {old_regex}")
+                remaining += 1
+        if call_old:
+            for p in paths:
+                for m in re.finditer(call_old, texts[p]):
+                    line = texts[p].count("\n", 0, m.start()) + 1
+                    print(f"[剩余] {_display_path(p)}:{line}  {call_old}")
+                    remaining += 1
+    for old, _ in tokens:
+        pattern = r"(?<![\w$])" + re.escape(old) + r"\s*\("
+        for p in paths:
+            for m in re.finditer(pattern, texts[p]):
+                line = texts[p].count("\n", 0, m.start()) + 1
+                print(f"[剩余] {_display_path(p)}:{line}  TOKEN {old}")
+                remaining += 1
+    print("剩余命中:", remaining)
+    return 1 if remaining else 0
+
+
 def _unexpected_changed_lines(changed, err_lines, lines, new_names):
     """改动行中既非编译错误行、也非声明行（含新名）的行号列表。"""
     out = []
@@ -764,7 +832,7 @@ def verify(map_path, files, log_path=None):
     errors = []
 
     print("== 1. 源码残留检查")
-    if check(rows, tokens, files):
+    if _check_residual(rows, tokens, files):
         errors.append("源码中仍有旧名残留")
 
     print("== 2. 字节码审计")
@@ -785,7 +853,9 @@ def verify(map_path, files, log_path=None):
                 new_name = new_name_from_text(new_text)
                 if not new_name:
                     continue
-                nd = [d for d in decls if d["name"] == new_name and d["kind"] == "method"]
+                argc = argc_from_new_text(new_text)
+                nd = [d for d in decls if d["name"] == new_name and d["kind"] == "method"
+                      and (argc is None or len(d["args"]) == argc)]
                 for d in nd:
                     key = (new_name, d["args"], d["ret"])
                     cnt = sum(cross.get(o, {}).get(key, 0) + selfc.get(o, {}).get(key, 0) for o in owners)
