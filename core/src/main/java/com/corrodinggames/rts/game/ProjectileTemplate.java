@@ -207,12 +207,12 @@ public class ProjectileTemplate {
                 if (unitFilter.a(baseUnit)) {
                     if (!z) {
                         if (unitFilter.e != null) {
-                            unitFilter.e.h(baseUnit);
+                            unitFilter.e.refundUnconditional(baseUnit);
                         }
                         f2 = unitFilter.c;
                     } else {
                         if (unitFilter.f != null) {
-                            unitFilter.f.h(baseUnit);
+                            unitFilter.f.refundUnconditional(baseUnit);
                         }
                         f2 = unitFilter.d;
                     }

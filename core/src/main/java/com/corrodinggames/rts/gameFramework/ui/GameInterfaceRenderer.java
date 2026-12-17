@@ -2282,7 +2282,7 @@ public class GameInterfaceRenderer extends Serializable {
             if (baseUnit.unitFlags != 0) {
                 String str5 = VariableScope.nullOrMissingString;
                 for (int i = 0; i < 32; i++) {
-                    if (UnitPrice.a(baseUnit.unitFlags, i)) {
+                    if (UnitPrice.isFlagSet(baseUnit.unitFlags, i)) {
                         if (str5.length() > 0) {
                             str5 = str5 + ",";
                         }

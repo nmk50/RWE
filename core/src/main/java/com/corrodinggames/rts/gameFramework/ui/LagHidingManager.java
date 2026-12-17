@@ -51,7 +51,7 @@ public class LagHidingManager {
         }
         UnitSnapshot unitSnapshotA = getOrCreateSnapshot(baseUnit);
         unitSnapshotA.ammo += unitPrice.f;
-        unitSnapshotA.unitFlags = unitPrice.c(unitSnapshotA.unitFlags);
+        unitSnapshotA.unitFlags = unitPrice.computeFlagsAfterPayment(unitSnapshotA.unitFlags);
         if (!unitPrice.k.c()) {
             unitSnapshotA.resources = StoredResources.b(unitSnapshotA.resources, unitPrice.k);
         }
@@ -64,7 +64,7 @@ public class LagHidingManager {
         }
         UnitSnapshot unitSnapshotA = getOrCreateSnapshot(baseUnit);
         unitSnapshotA.ammo -= unitPrice.f;
-        unitSnapshotA.unitFlags = unitPrice.c(unitSnapshotA.unitFlags);
+        unitSnapshotA.unitFlags = unitPrice.computeFlagsAfterPayment(unitSnapshotA.unitFlags);
         if (!unitPrice.k.c()) {
             unitSnapshotA.resources = StoredResources.a(unitSnapshotA.resources, unitPrice.k);
         }

@@ -1905,7 +1905,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     PlayerTeam.c(this);
                 }
                 if (this.p) {
-                    customUnitConfig3.generationTemplate.g(this);
+                    customUnitConfig3.generationTemplate.refund(this);
                 }
             }
         }
@@ -3176,11 +3176,11 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 z = true;
             }
             if (customActionDef.addResources != null) {
-                customActionDef.addResources.h(this);
+                customActionDef.addResources.refundUnconditional(this);
                 z = true;
             }
             if (customActionDef.addResourcesScaledByAIHandicaps != null) {
-                customActionDef.addResourcesScaledByAIHandicaps.a((BaseUnit) this, this.team.getSpectatorEnergyFactor(), true);
+                customActionDef.addResourcesScaledByAIHandicaps.refund((BaseUnit) this, this.team.getSpectatorEnergyFactor(), true);
                 z = true;
             }
             if (customActionDef.resetCustomTimer != null) {
@@ -4806,10 +4806,10 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     public void restoreBorrowedResources() {
         CustomUnitConfig customUnitConfig = this.unitConfig;
         if (!customUnitConfig.borrowResourcesWhileAlive.isFree()) {
-            customUnitConfig.borrowResourcesWhileAlive.h(this);
+            customUnitConfig.borrowResourcesWhileAlive.refundUnconditional(this);
         }
         if (!customUnitConfig.borrowResourcesWhileBuilt.isFree() && this.buildProgress >= 1.0f) {
-            customUnitConfig.borrowResourcesWhileBuilt.h(this);
+            customUnitConfig.borrowResourcesWhileBuilt.refundUnconditional(this);
         }
         super.restoreBorrowedResources();
     }

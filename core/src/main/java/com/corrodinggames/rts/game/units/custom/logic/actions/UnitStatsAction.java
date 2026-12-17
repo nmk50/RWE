@@ -185,7 +185,7 @@ public class UnitStatsAction extends LogicAction {
         }
         if (this.setUnitStats != null) {
             this.setUnitStats.writeToUnit(customUnit);
-            UnitPrice.d(customUnit);
+            UnitPrice.clampResources(customUnit);
         }
         if (this.deleteSelf) {
             customUnit.removeFromGame();

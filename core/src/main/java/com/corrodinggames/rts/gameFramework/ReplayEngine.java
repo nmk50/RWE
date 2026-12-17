@@ -618,7 +618,7 @@ public class ReplayEngine {
                 }
                 GameInputStream gameInputStream = new GameInputStream(this.gameInputStream.readBytesWithLength());
                 boolean z = false;
-                if (UnitPrice.a(gameInputStream.readByte(), 1)) {
+                if (UnitPrice.isFlagSet(gameInputStream.readByte(), 1)) {
                     z = true;
                 }
                 if (z) {

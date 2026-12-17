@@ -131,7 +131,7 @@ public class DynamicResourcePrice extends PriceCondition {
             resourceConditionEntry.a.a(orderableUnit, number);
         }
         f(orderableUnit);
-        UnitPrice.d(orderableUnit);
+        UnitPrice.clampResources(orderableUnit);
     }
 
     @Override // com.corrodinggames.rts.game.units.custom.price.PriceCondition
@@ -159,7 +159,7 @@ public class DynamicResourcePrice extends PriceCondition {
             resourceConditionEntry.a.b(orderableUnit, (-number) * d);
         }
         f(orderableUnit);
-        UnitPrice.d(orderableUnit);
+        UnitPrice.clampResources(orderableUnit);
     }
 
     public void e(BaseUnit baseUnit) {
@@ -181,7 +181,7 @@ public class DynamicResourcePrice extends PriceCondition {
             resourceConditionEntry.a.b(orderableUnit, number);
         }
         f(orderableUnit);
-        UnitPrice.d(orderableUnit);
+        UnitPrice.clampResources(orderableUnit);
     }
 
     public void f(BaseUnit baseUnit) {

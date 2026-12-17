@@ -219,7 +219,7 @@ public class TakeResourcesAction extends LogicAction {
                 baseUnit4 = baseUnit5;
             }
             if (this.takeResources_directTransferStoppingAtZero) {
-                if (!this.takeResources.a(baseUnit5, customUnit)) {
+                if (!this.takeResources.canPayFor(baseUnit5, customUnit)) {
                     continue;
                 }
             } else {
@@ -227,7 +227,7 @@ public class TakeResourcesAction extends LogicAction {
                     this.takeResources.a(baseUnit5);
                 }
                 if (!this.takeResources_discardCollected) {
-                    this.takeResources.h(customUnit);
+                    this.takeResources.refundUnconditional(customUnit);
                 }
             }
             if (this.takeResources_triggerActionForEach != null && baseUnit5 != null) {

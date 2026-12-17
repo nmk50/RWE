@@ -345,9 +345,9 @@ public class FactoryQueueManager {
     private void b(Projectile projectile) {
         if (((FactoryQueueInterface) this.a).c(projectile)) {
             if (projectile.d != null && projectile.n > 0.0d) {
-                projectile.d.a((BaseUnit) this.a, projectile.n, true);
+                projectile.d.refund((BaseUnit) this.a, projectile.n, true);
             }
-            projectile.c.h(this.a);
+            projectile.c.refundUnconditional(this.a);
         }
     }
 
@@ -457,7 +457,7 @@ public class FactoryQueueManager {
             PopupQueueAction popupQueueAction = (PopupQueueAction) abstractUnitAction;
             if (!z) {
                 if (abstractUnitAction.canAfford((BaseUnit) this.a, true)) {
-                    if ((!popupQueueAction.isHighPriority() || this.a.team.getNonBuildingUnitCountIncludingQueued() < this.a.team.getUnitCap()) && popupQueueAction.getPrice().b(this.a, abstractUnitAction.usesExtraLagHidingInUI())) {
+                    if ((!popupQueueAction.isHighPriority() || this.a.team.getNonBuildingUnitCountIncludingQueued() < this.a.team.getUnitCap()) && popupQueueAction.getPrice().tryPay(this.a, abstractUnitAction.usesExtraLagHidingInUI())) {
                         a(popupQueueAction, true);
                         return;
                     }
@@ -466,7 +466,7 @@ public class FactoryQueueManager {
                 return;
             }
             if (b(popupQueueAction, true) != null) {
-                popupQueueAction.getPrice().e(this.a, abstractUnitAction.usesExtraLagHidingInUI());
+                popupQueueAction.getPrice().refundWithSnapshots(this.a, abstractUnitAction.usesExtraLagHidingInUI());
             }
         }
     }
@@ -481,9 +481,9 @@ public class FactoryQueueManager {
             }
             if (projectile != null) {
                 if (!projectile.k) {
-                    projectile.c.e(this.a, abstractUnitAction.usesExtraLagHidingInUI());
+                    projectile.c.refundWithSnapshots(this.a, abstractUnitAction.usesExtraLagHidingInUI());
                 } else {
-                    projectile.c.d(this.a, abstractUnitAction.usesExtraLagHidingInUI());
+                    projectile.c.deductWithSnapshots(this.a, abstractUnitAction.usesExtraLagHidingInUI());
                 }
                 this.d.remove(projectile);
             }

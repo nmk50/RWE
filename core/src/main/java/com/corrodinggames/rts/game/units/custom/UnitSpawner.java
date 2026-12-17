@@ -371,7 +371,7 @@ public class UnitSpawner {
                                     }
 
                                     if (var15.addResources != null) {
-                                        var15.addResources.h(var35);
+                                        var15.addResources.refundUnconditional(var35);
                                     }
 
                                     if (var15.transportedUnitsToTransfer > 0 && var17 != null && var17 instanceof CustomUnit) {

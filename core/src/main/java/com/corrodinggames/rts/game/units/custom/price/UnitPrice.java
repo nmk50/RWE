@@ -336,7 +336,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      *
      * @param ignoreCredits true 时跳过金钱检查（例如"钱已经付过"
      */
-    public int a(BaseUnit baseUnit, boolean ignoreCredits) {
+    public int getMaxAffordableCount(BaseUnit baseUnit, boolean ignoreCredits) {
         int maxCount = 9999;
         if (!ignoreCredits && this.b > 0) {
             maxCount = Utility.min(9999, (int) (baseUnit.team.credits / ((double) this.b)));
@@ -356,7 +356,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (!this.k.c()) {
             maxCount = Utility.min(maxCount, StoredResources.a(this.k, baseUnit));
         }
-        if (!f(baseUnit)) {
+        if (!areFlagConditionsMet(baseUnit)) {
             maxCount = 0; // 标志位要求不满足
         }
         return maxCount;
@@ -377,7 +377,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (this.e > 0.0f && baseUnit.shield < ((double) this.e) * scale) {
             return false;
         }
-        if ((this.f > 0 && baseUnit.ammo < ((double) this.f) * scale) || !f(baseUnit)) {
+        if ((this.f > 0 && baseUnit.ammo < ((double) this.f) * scale) || !areFlagConditionsMet(baseUnit)) {
             return false;
         }
         if (!this.k.c() && !StoredResources.a(this.k, baseUnit, scale)) {
@@ -401,7 +401,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (this.e > 0.0f && baseUnit.shield < this.e) {
             return false;
         }
-        if ((this.f > 0 && baseUnit.ammo < this.f) || !f(baseUnit)) {
+        if ((this.f > 0 && baseUnit.ammo < this.f) || !areFlagConditionsMet(baseUnit)) {
             return false;
         }
         if (!this.k.c() && !StoredResources.b(this.k, baseUnit)) {
@@ -411,7 +411,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** {@code payer} 的资源是否够替 {@code target} 出这份钱（只查自定义资源部分） */
-    public boolean a(BaseUnit payer, BaseUnit target) {
+    public boolean canPayFor(BaseUnit payer, BaseUnit target) {
         boolean enough = false;
         if (!this.k.c() && StoredResources.a(this.k, payer, target)) {
             enough = true;
@@ -422,7 +422,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     // ==================== 五、支付 / 退还 ====================
 
     /** 把所有资源夹到合法区间（扣费后可能出现负数）；必须在每次收支后调用 */
-    public static void d(BaseUnit baseUnit) {
+    public static void clampResources(BaseUnit baseUnit) {
         if (baseUnit.currentEnergy < 0.0f) {
             baseUnit.currentEnergy = 0.0f;
         }
@@ -444,7 +444,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** 把 setFlag/unsetFlag 作用到单位的 unitFlags 上 */
-    public void e(BaseUnit baseUnit) {
+    public void applyFlagChanges(BaseUnit baseUnit) {
         if (this.h != 0) {
             baseUnit.unitFlags &= this.h ^ (-1); // 清位
         }
@@ -454,7 +454,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** 只计算"支付后旗帜会变成什么"（不改单位） */
-    public int c(int flags) {
+    public int computeFlagsAfterPayment(int flags) {
         if (this.h != 0) {
             flags &= this.h ^ (-1);
         }
@@ -465,28 +465,28 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** 单个位测试（{@code i2} 是位号） */
-    public static boolean a(int flags, int bitIndex) {
+    public static boolean isFlagSet(int flags, int bitIndex) {
         return (flags & (1 << bitIndex)) != 0;
     }
 
     /** 标志位条件：hasFlag 必须全有，hasMissingFlag 必须全无 */
-    public boolean f(BaseUnit baseUnit) {
-        if (this.i != 0 && !b(baseUnit.unitFlags, this.i)) {
+    public boolean areFlagConditionsMet(BaseUnit baseUnit) {
+        if (this.i != 0 && !hasAllFlags(baseUnit.unitFlags, this.i)) {
             return false;
         }
-        if (this.j != 0 && c(baseUnit.unitFlags, this.j)) {
+        if (this.j != 0 && hasAnyFlag(baseUnit.unitFlags, this.j)) {
             return false;
         }
         return true;
     }
 
     /** 掩码是否全部置位 */
-    public static boolean b(int flags, int mask) {
+    public static boolean hasAllFlags(int flags, int mask) {
         return (mask & flags) == mask;
     }
 
     /** 掩码是否任一置位 */
-    public static boolean c(int flags, int mask) {
+    public static boolean hasAnyFlag(int flags, int mask) {
         return (mask & flags) != 0;
     }
 
@@ -498,11 +498,11 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.currentHealth -= this.d;
         baseUnit.shield -= this.e;
         baseUnit.ammo -= this.f;
-        e(baseUnit);
+        applyFlagChanges(baseUnit);
         if (!this.k.c()) {
             StoredResources.c(this.k, baseUnit);
         }
-        d(baseUnit);
+        clampResources(baseUnit);
     }
 
     /** 按比例支付（持续消耗：每 tick 扣一小份） */
@@ -513,18 +513,18 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.currentHealth = (float) (((double) baseUnit.currentHealth) - (((double) this.d) * scale));
         baseUnit.shield = (float) (((double) baseUnit.shield) - (((double) this.e) * scale));
         baseUnit.ammo = (int) (((double) baseUnit.ammo) - (((double) this.f) * scale));
-        e(baseUnit);
+        applyFlagChanges(baseUnit);
         if (!this.k.c()) {
             StoredResources.b(this.k, baseUnit, scale);
         }
-        d(baseUnit);
+        clampResources(baseUnit);
     }
 
     /**
      * 退还一份（取消建造/回收时调用）。
      * 金钱部分走 {@code team.b()}（带积分/上限修正），其余直接加回。
      */
-    public void g(BaseUnit baseUnit) {
+    public void refund(BaseUnit baseUnit) {
         if (this.b > 0) {
             baseUnit.team.b(this.b);
         } else {
@@ -534,29 +534,29 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.currentHealth += this.d;
         baseUnit.shield += this.e;
         baseUnit.ammo += this.f;
-        e(baseUnit);
+        applyFlagChanges(baseUnit);
         if (!this.k.c()) {
             StoredResources.d(this.k, baseUnit);
         }
-        d(baseUnit);
+        clampResources(baseUnit);
     }
 
     /** 无条件退还（不经过 team.b()，用于净损失补偿） */
-    public void h(BaseUnit baseUnit) {
+    public void refundUnconditional(BaseUnit baseUnit) {
         baseUnit.team.credits += (double) this.b;
         baseUnit.currentEnergy += this.c;
         baseUnit.currentHealth += this.d;
         baseUnit.shield += this.e;
         baseUnit.ammo += this.f;
-        e(baseUnit);
+        applyFlagChanges(baseUnit);
         if (!this.k.c()) {
             StoredResources.d(this.k, baseUnit);
         }
-        d(baseUnit);
+        clampResources(baseUnit);
     }
 
     /** 按比例退还；{@code refundCredits} 为 false 时金钱不退（只退其它资源） */
-    public void a(BaseUnit baseUnit, double scale, boolean refundCredits) {
+    public void refund(BaseUnit baseUnit, double scale, boolean refundCredits) {
         if (refundCredits) {
             baseUnit.team.credits += ((double) this.b) * scale;
         }
@@ -564,11 +564,11 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.currentHealth = (float) (((double) baseUnit.currentHealth) + (((double) this.d) * scale));
         baseUnit.shield = (float) (((double) baseUnit.shield) + (((double) this.e) * scale));
         baseUnit.ammo = (int) (((double) baseUnit.ammo) + (((double) this.f) * scale));
-        e(baseUnit);
+        applyFlagChanges(baseUnit);
         if (!this.k.c()) {
             StoredResources.c(this.k, baseUnit, scale);
         }
-        d(baseUnit);
+        clampResources(baseUnit);
     }
 
     // ==================== 六、形态判定 ====================
@@ -789,8 +789,8 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     public static UnitPrice b(GameInputStream gameInputStream) throws IOException {
         UnitPrice unitPrice = new UnitPrice();
         byte flags = gameInputStream.readByte();
-        boolean hasExtra = b(flags, 1);
-        boolean hasCustomResources = b(flags, 2);
+        boolean hasExtra = hasAllFlags(flags, 1);
+        boolean hasCustomResources = hasAllFlags(flags, 2);
         unitPrice.b = gameInputStream.readInt();
         if (hasExtra) {
             unitPrice.c = gameInputStream.readFloat();
@@ -812,9 +812,9 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     // ==================== 九、LagHiding（延迟隐藏）版本 ====================
 
     /** 先从快照判断能否支付，再真正扣除（{@code useSnapshots} 决定是否走快照） */
-    public boolean b(BaseUnit baseUnit, boolean useSnapshots) {
-        if (c(baseUnit, useSnapshots)) {
-            d(baseUnit, useSnapshots);
+    public boolean tryPay(BaseUnit baseUnit, boolean useSnapshots) {
+        if (canAffordWithSnapshots(baseUnit, useSnapshots)) {
+            deductWithSnapshots(baseUnit, useSnapshots);
             return true;
         }
         return false;
@@ -824,7 +824,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      * 能否支付：先用"含防延迟信用额度的金钱"粗筛，再交给快照或普通判定。
      * 这样等待主机的玩家也能立刻下单（钱可能还在路上）。
      */
-    public boolean c(BaseUnit baseUnit, boolean useSnapshots) {
+    public boolean canAffordWithSnapshots(BaseUnit baseUnit, boolean useSnapshots) {
         if (this.b > 0 && !baseUnit.team.hasCreditsIncludingAntiLagCredit(this.b)) {
             return false;
         }
@@ -840,7 +840,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      * 并把 {@code teamUnitCount} 置 0 强制重算；这是"扣钱"与"扣电"字段混用的历史遗留，
      * 与 {@link #e(BaseUnit, boolean)} 成对，改动会让经济失衡，故保留。
      */
-    public void d(BaseUnit baseUnit, boolean useSnapshots) {
+    public void deductWithSnapshots(BaseUnit baseUnit, boolean useSnapshots) {
         baseUnit.team.energy -= (double) this.b;
         baseUnit.team.teamUnitCount = 0;
         if (useSnapshots) {
@@ -849,7 +849,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** 退回上面那笔"扣款"（同样操作 energy） */
-    public void e(BaseUnit baseUnit, boolean useSnapshots) {
+    public void refundWithSnapshots(BaseUnit baseUnit, boolean useSnapshots) {
         baseUnit.team.energy += (double) this.b;
         baseUnit.team.teamUnitCount = 0;
         if (useSnapshots) {

@@ -222,7 +222,7 @@ public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
     /* JADX INFO: renamed from: b */
     public int getActiveCount(BaseUnit baseUnit, boolean z) {
         if (this.actionDef.displayRemainingStockpile) {
-            return this.actionDef.price.a(baseUnit, true);
+            return this.actionDef.price.getMaxAffordableCount(baseUnit, true);
         }
         return super.getActiveCount(baseUnit, z);
     }

@@ -198,7 +198,7 @@ public class ConfigurableCustomAction extends UnitAction {
     @Override // com.corrodinggames.rts.game.units.UnitAction
     public void a(BaseUnit baseUnit, BaseUnit baseUnit2) {
         if (this.energyCost != null) {
-            this.energyCost.h(baseUnit);
+            this.energyCost.refundUnconditional(baseUnit);
         }
     }
 

@@ -2596,7 +2596,7 @@ public abstract class OrderableUnit extends UnitBase {
                 }
                 targetUnit.paidBuildProgress = targetUnit.buildProgress;
                 if (repairOrReclaimPrice2 != null) {
-                    repairOrReclaimPrice2.a((BaseUnit) this, reclaimStep, true);
+                    repairOrReclaimPrice2.refund((BaseUnit) this, reclaimStep, true);
                 }
                 if (targetUnit.buildProgress <= 0.0f) {
                     targetDestroyed = true;
@@ -2624,9 +2624,9 @@ public abstract class OrderableUnit extends UnitBase {
                             this.team.credits += (double) ((int) this.pendingCredits);
                             this.pendingCredits -= (int) this.pendingCredits;
                         }
-                        rewardPrice.a((BaseUnit) this, healthFraction, false);
+                        rewardPrice.refund((BaseUnit) this, healthFraction, false);
                     } else {
-                        rewardPrice.a((BaseUnit) this, healthFraction, true);
+                        rewardPrice.refund((BaseUnit) this, healthFraction, true);
                     }
                 }
                 if (targetUnit.currentHealth <= 0.0f) {
@@ -2640,16 +2640,16 @@ public abstract class OrderableUnit extends UnitBase {
                 UnitPrice reclaimRefund = targetUnit.getReclaimPrice();
                 if (reclaimRefund != null) {
                     GameEngine.log("refund: " + reclaimRefund.a(false, true, 10, true));
-                    reclaimRefund.a((BaseUnit) this, 1.0d, true);
+                    reclaimRefund.refund((BaseUnit) this, 1.0d, true);
                 } else {
                     UnitPrice buildRefund = targetUnit.getBuildPrice();
                     if (targetUnit.price != null) {
                         buildRefund = targetUnit.price;
                         GameEngine.log("refund==null overridePriceBuildCost: " + buildRefund.a(false, true, 10, true));
                     }
-                    buildRefund.a((BaseUnit) this, 0.800000011920929d, true);
+                    buildRefund.refund((BaseUnit) this, 0.800000011920929d, true);
                     if (targetUnit.buildProgress >= 1.0f && repairOrReclaimPrice2 != null) {
-                        repairOrReclaimPrice2.a((BaseUnit) this, 0.800000011920929d, true);
+                        repairOrReclaimPrice2.refund((BaseUnit) this, 0.800000011920929d, true);
                     }
                 }
             }
