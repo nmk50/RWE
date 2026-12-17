@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1255 条映射，覆盖 21 个包。
+共 1276 条映射，覆盖 22 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1904,6 +1904,15 @@
 | `l(): void` | `loadWorkshopMods(): void` | l()->loadWorkshopMods | DisabledSteamEngine 的短方法 |
 | `m(): void` | `showWorkshop(): void` | m()->showWorkshop | DisabledSteamEngine 的短方法 |
 
+## `com.corrodinggames.rts.gameFramework.ui`
+
+### GameInterfaceRenderer
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a6: Paint` | `a5: Paint` | — | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a8: Paint` | `a7: Paint` | — | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+
 ## `com.corrodinggames.rts.gameFramework.utility`
 
 ### GameObjectArrayList
@@ -1921,13 +1930,32 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `a(): Paint` | `createAntiAliasedPaint(): Paint` | a()->createAntiAliasedPaint | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(BaseUnit): boolean` | `isSingleSelected(BaseUnit): boolean` | a(BaseUnit)->isSingleSelected（唯一选中且未框选） | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(BaseUnit, OrderableUnit): void` | `unloadUnit(BaseUnit, OrderableUnit): void` | a(BaseUnit,OrderableUnit)->unloadUnit | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(BaseUnit, boolean, boolean): boolean` | `canLoadUnit(BaseUnit, boolean, boolean): boolean` | a(BaseUnit,boolean,boolean)->canLoadUnit | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(BaseUnit, float): void` | `drawRangeCircle(BaseUnit, float): void` | a(BaseUnit,float)->drawRangeCircle；a(BaseUnit,float,boolean)->drawRangeCircle | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(BaseUnit, float, boolean): void` | `drawRangeCircle(BaseUnit, float, boolean): void` | a(BaseUnit,float)->drawRangeCircle；a(BaseUnit,float,boolean)->drawRangeCircle | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(BaseUnit, float, boolean, Paint): void` | `drawRangeCircleWithPaint(BaseUnit, float, boolean, Paint): void` | a(BaseUnit,float,boolean,Paint)->drawRangeCircleWithPaint | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(BaseUnit, float, boolean, boolean): void` | `drawRangeCircle(BaseUnit, float, boolean, boolean): void` | a(BaseUnit,float)->drawRangeCircle；a(BaseUnit,float,boolean)->drawRangeCircle | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
 | `a(BaseUnit, float, float): boolean` | `canUnitMoveTo(BaseUnit, float, float): boolean` | a(BaseUnit,float,float)->canUnitMoveTo | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `a(BaseUnit, float, int, int, boolean): void` | `drawColoredRangeCircle(BaseUnit, float, int, int, boolean): void` | a(BaseUnit,float,int,int,boolean)->drawColoredRangeCircle | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(OrderableUnit): void` | `drawTechLevelIcons(OrderableUnit): void` | a(OrderableUnit)->drawTechLevelIcons | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(OrderableUnit, Texture, float, int): void` | `drawTurretEffect(OrderableUnit, Texture, float, int): void` | a(OrderableUnit,Texture,float,int)->drawTurretEffect | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(OrderableUnit, int): void` | `drawTurret(OrderableUnit, int): void` | a(OrderableUnit,int)->drawTurret | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
 | `a(PlayerTeam, PointF): void` | `findCameraFocusUnit(PlayerTeam, PointF): void` | a(PlayerTeam,PointF)->findCameraFocusUnit | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `a(Texture, float, float, float, float, float, Paint, int, int, int): void` | `drawRotatedTexture(Texture, float, float, float, float, float, Paint, int, int, int): void` | a(Texture,float x6,Paint,int,int,int)->drawRotatedTexture | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `a(float): void` | `updateDebugDrawItems(float): void` | a(float)->updateDebugDrawItems | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
 | `a(float, float): boolean` | `isInMap(float, float): boolean` | a(float,float)->isInMap | 改名批次 25：查询/计时/路径可达族（13 个方法） |
 | `a(float, float, UnitMovementType): boolean` | `isPositionBlocked(float, float, UnitMovementType): boolean` | a(float,float,UnitMovementType)->isPositionBlocked | 改名批次 25：查询/计时/路径可达族（13 个方法） |
 | `a(float, float, float, float, UnitMovementType): boolean` | `isPathPossible(float, float, float, float, UnitMovementType): boolean` | a(float,float,float,float,UnitMovementType)->isPathPossible | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `a(int, Paint.Style): Paint` | `getCachedPaint(int, Paint.Style): Paint` | a(int,Paint.Style)->getCachedPaint | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
 | `a(int, int): boolean` | `hasTimerElapsed(int, int): boolean` | a(int,int)->hasTimerElapsed | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `a(int, int, int, int, Paint.Style): Paint` | `getCachedPaint(int, int, int, int, Paint.Style): Paint` | a(int,Paint.Style)->getCachedPaint | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `b(): GamePaint` | `createSimplePaint(): GamePaint` | b()->createSimplePaint | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
+| `b(BaseUnit, float, boolean): void` | `drawSecondaryRangeCircle(BaseUnit, float, boolean): void` | b(BaseUnit,float,boolean)->drawSecondaryRangeCircle（di 画笔，最小射程/核弹范围） | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
 | `b(BaseUnit, float, float): boolean` | `canUnitReach(BaseUnit, float, float): boolean` | b(BaseUnit,float,float)->canUnitReach | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `b(float): void` | `drawDebugItems(float): void` | b(float)->drawDebugItems | 改名批次 26：覆盖层绘制/调试队列/画笔缓存/卸载族（19 个方法，短方法清空） |
 | `b(float, float): boolean` | `isOverCliff(float, float): boolean` | b(float,float)->isOverCliff | 改名批次 25：查询/计时/路径可达族（13 个方法） |
 | `b(float, float, UnitMovementType): short` | `getRegionId(float, float, UnitMovementType): short` | b(float,float,UnitMovementType)->getRegionId | 改名批次 25：查询/计时/路径可达族（13 个方法） |
 | `b(int, int): boolean` | `isWithinTimeWindow(int, int): boolean` | b(int,int)->isWithinTimeWindow | 改名批次 25：查询/计时/路径可达族（13 个方法） |
