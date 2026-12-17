@@ -22,24 +22,24 @@ public class DynamicResourcePrice extends PriceCondition {
     public int e;
     public int f;
 
-    public static DynamicResourcePrice a(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, DynamicResourcePrice dynamicResourcePrice) throws ConfigParseException {
+    public static DynamicResourcePrice parseFromIni(CustomUnitConfig customUnitConfig, IniFile iniFile, String str, String str2, DynamicResourcePrice dynamicResourcePrice) throws ConfigParseException {
         String string = iniFile.getString(str, str2, (String) null);
         if (string == null) {
             return dynamicResourcePrice;
         }
         try {
-            return a(customUnitConfig, string);
+            return parse(customUnitConfig, string);
         } catch (RuntimeException e) {
             e.printStackTrace();
             throw new ConfigParseException("[" + str + "]" + str2 + ": " + e.getMessage());
         }
     }
 
-    public static DynamicResourcePrice a(CustomUnitConfig customUnitConfig, String str) throws ConfigParseException {
-        return a(customUnitConfig, str, false);
+    public static DynamicResourcePrice parse(CustomUnitConfig customUnitConfig, String str) throws ConfigParseException {
+        return parse(customUnitConfig, str, false);
     }
 
-    public static DynamicResourcePrice a(CustomUnitConfig customUnitConfig, String str, boolean z) throws ConfigParseException {
+    public static DynamicResourcePrice parse(CustomUnitConfig customUnitConfig, String str, boolean z) throws ConfigParseException {
         String strTrim;
         String strSubstring;
         DynamicResourcePrice dynamicResourcePrice = new DynamicResourcePrice();
@@ -106,13 +106,13 @@ public class DynamicResourcePrice extends PriceCondition {
                 return false;
             }
         }
-        if (!g(orderableUnit)) {
+        if (!areFlagConditionsMet(orderableUnit)) {
             return false;
         }
         return true;
     }
 
-    public void d(BaseUnit baseUnit) {
+    public void setResources(BaseUnit baseUnit) {
         double number;
         if (!(baseUnit instanceof OrderableUnit)) {
             GameEngine.reportProblem("DynamicResourcePrice doesn't work on: " + baseUnit.getUnitShortName());
@@ -130,7 +130,7 @@ public class DynamicResourcePrice extends PriceCondition {
             }
             resourceConditionEntry.a.a(orderableUnit, number);
         }
-        f(orderableUnit);
+        applyFlagChanges(orderableUnit);
         UnitPrice.clampResources(orderableUnit);
     }
 
@@ -158,11 +158,11 @@ public class DynamicResourcePrice extends PriceCondition {
             }
             resourceConditionEntry.a.b(orderableUnit, (-number) * d);
         }
-        f(orderableUnit);
+        applyFlagChanges(orderableUnit);
         UnitPrice.clampResources(orderableUnit);
     }
 
-    public void e(BaseUnit baseUnit) {
+    public void addResources(BaseUnit baseUnit) {
         double number;
         if (!(baseUnit instanceof OrderableUnit)) {
             GameEngine.reportProblem("DynamicResourcePrice doesn't work on: " + baseUnit.getUnitShortName());
@@ -180,11 +180,11 @@ public class DynamicResourcePrice extends PriceCondition {
             }
             resourceConditionEntry.a.b(orderableUnit, number);
         }
-        f(orderableUnit);
+        applyFlagChanges(orderableUnit);
         UnitPrice.clampResources(orderableUnit);
     }
 
-    public void f(BaseUnit baseUnit) {
+    public void applyFlagChanges(BaseUnit baseUnit) {
         if (this.d != 0) {
             baseUnit.unitFlags &= this.d ^ (-1);
         }
@@ -193,21 +193,21 @@ public class DynamicResourcePrice extends PriceCondition {
         }
     }
 
-    public boolean g(BaseUnit baseUnit) {
-        if (this.e != 0 && !a(baseUnit.unitFlags, this.e)) {
+    public boolean areFlagConditionsMet(BaseUnit baseUnit) {
+        if (this.e != 0 && !hasAllFlags(baseUnit.unitFlags, this.e)) {
             return false;
         }
-        if (this.f != 0 && b(baseUnit.unitFlags, this.f)) {
+        if (this.f != 0 && hasAnyFlag(baseUnit.unitFlags, this.f)) {
             return false;
         }
         return true;
     }
 
-    public static boolean a(int i, int i2) {
+    public static boolean hasAllFlags(int i, int i2) {
         return (i2 & i) == i2;
     }
 
-    public static boolean b(int i, int i2) {
+    public static boolean hasAnyFlag(int i, int i2) {
         return (i2 & i) != 0;
     }
 }

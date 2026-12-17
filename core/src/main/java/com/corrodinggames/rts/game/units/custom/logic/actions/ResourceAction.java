@@ -45,8 +45,8 @@ public class ResourceAction extends LogicAction {
             resourceAction.resourceMultiplyBy = iniFile.getFloat(str, str2 + "resourceAmount_multiplyBy", Float.valueOf(1.0f)).floatValue();
             customActionDef.logicActions.add(resourceAction);
         }
-        DynamicResourcePrice dynamicResourcePriceA = DynamicResourcePrice.a(customUnitConfig, iniFile, str, str2 + "addResourcesWithLogic", null);
-        DynamicResourcePrice dynamicResourcePriceA2 = DynamicResourcePrice.a(customUnitConfig, iniFile, str, str2 + "setResourcesWithLogic", null);
+        DynamicResourcePrice dynamicResourcePriceA = DynamicResourcePrice.parseFromIni(customUnitConfig, iniFile, str, str2 + "addResourcesWithLogic", null);
+        DynamicResourcePrice dynamicResourcePriceA2 = DynamicResourcePrice.parseFromIni(customUnitConfig, iniFile, str, str2 + "setResourcesWithLogic", null);
         if (dynamicResourcePriceA != null || dynamicResourcePriceA2 != null) {
             ResourceAction resourceAction2 = new ResourceAction();
             resourceAction2.setResourcesWithLogic = dynamicResourcePriceA2;
@@ -71,10 +71,10 @@ public class ResourceAction extends LogicAction {
             this.resourceAmount.a(customUnit, dA * ((double) this.resourceMultiplyBy));
         }
         if (this.setResourcesWithLogic != null) {
-            this.setResourcesWithLogic.d(customUnit);
+            this.setResourcesWithLogic.setResources(customUnit);
         }
         if (this.addResourcesWithLogic != null) {
-            this.addResourcesWithLogic.e(customUnit);
+            this.addResourcesWithLogic.addResources(customUnit);
             return true;
         }
         return true;
