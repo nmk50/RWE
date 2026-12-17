@@ -43,8 +43,8 @@ public class DynamicResourcePrice extends PriceCondition {
         String strTrim;
         String strSubstring;
         DynamicResourcePrice dynamicResourcePrice = new DynamicResourcePrice();
-        for (String str2 : StringUtils.a(str, ",", "|", false)) {
-            int iA = StringUtils.a(str2, "=", ":");
+        for (String str2 : StringUtils.splitByTwoSeparators(str, ",", "|", false)) {
+            int iA = StringUtils.indexOfFirst(str2, "=", ":");
             if (iA == -1) {
                 if (!z) {
                     throw new ConfigParseException("Unknown price format:" + str);

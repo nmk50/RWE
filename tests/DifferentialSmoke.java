@@ -416,27 +416,27 @@ public final class DifferentialSmoke {
     private static List<String> stringUtils(ClassLoader loader, boolean original) throws Exception {
         List<String> out = new ArrayList<>();
         String className = "com.corrodinggames.rts.gameFramework.utility.StringUtils";
-        addStatic(out, "splitBasic", loader, className, "a",
+        addStatic(out, "splitBasic", loader, className, original ? "a" : "splitWithBrackets",
                 new Class<?>[]{String.class, String.class, boolean.class}, "one,two,,three", ",", false);
-        addStatic(out, "splitQuoted", loader, className, "a",
+        addStatic(out, "splitQuoted", loader, className, original ? "a" : "splitWithBrackets",
                 new Class<?>[]{String.class, String.class, boolean.class}, "a,\"b,c\",d", ",", false);
-        addStatic(out, "splitEscaped", loader, className, "a",
+        addStatic(out, "splitEscaped", loader, className, original ? "a" : "splitWithBrackets",
                 new Class<?>[]{String.class, String.class, boolean.class}, "a\\,b,c", ",", false);
-        addStatic(out, "splitBrackets", loader, className, "a",
+        addStatic(out, "splitBrackets", loader, className, original ? "a" : "splitWithBrackets",
                 new Class<?>[]{String.class, String.class, boolean.class}, "f(a,b),c,d(e,f)", ",", false);
-        addStatic(out, "splitWordBoundary", loader, className, "a",
+        addStatic(out, "splitWordBoundary", loader, className, original ? "a" : "splitWithBrackets",
                 new Class<?>[]{String.class, String.class, boolean.class}, "one and two AND three", "and", true);
-        addStatic(out, "splitIgnoreCase", loader, className, "a",
+        addStatic(out, "splitIgnoreCase", loader, className, original ? "a" : "splitWithQuotes",
                 new Class<?>[]{String.class, String.class, boolean.class, boolean.class}, "A and B AND C", "and", false, true);
-        addStatic(out, "splitMinus", loader, className, "a",
+        addStatic(out, "splitMinus", loader, className, original ? "a" : "splitWithBrackets",
                 new Class<?>[]{String.class, String.class, boolean.class}, "a-b*-c/d-e", "-", false);
-        addStatic(out, "splitChar", loader, className, "a",
+        addStatic(out, "splitChar", loader, className, original ? "a" : "splitByCharWithQuotes",
                 new Class<?>[]{String.class, char.class}, "a,b,,c", ',');
-        addStatic(out, "splitCharQuoted", loader, className, "a",
+        addStatic(out, "splitCharQuoted", loader, className, original ? "a" : "splitByCharWithQuotes",
                 new Class<?>[]{String.class, char.class}, "\"a,b\",c,d", ',');
-        addStatic(out, "splitCharEscaped", loader, className, "b",
+        addStatic(out, "splitCharEscaped", loader, className, original ? "b" : "splitByCharEscaped",
                 new Class<?>[]{String.class, char.class}, "a\\,b,c", ',');
-        addStatic(out, "join", loader, className, "a",
+        addStatic(out, "join", loader, className, original ? "a" : "joinEscaped",
                 new Class<?>[]{String[].class}, (Object) new String[]{"a", "b\\c", "d,e", ""});
         return out;
     }

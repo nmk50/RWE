@@ -93,7 +93,7 @@ public abstract class LogicString extends LogicBoolean {
                 validateNumberOfArguments(0);
                 return;
             }
-            ArrayList arguments = StringUtils.a(str, ",", false);
+            ArrayList arguments = StringUtils.splitWithBrackets(str, ",", false);
             validateNumberOfArguments(arguments.size());
             this.children = new LogicBoolean[arguments.size()];
             for (int index = 0; index < arguments.size(); index++) {
@@ -285,7 +285,7 @@ public abstract class LogicString extends LogicBoolean {
                 validateNumberOfArguments(0);
                 return;
             }
-            ArrayList arguments = StringUtils.a(str, ",", false);
+            ArrayList arguments = StringUtils.splitWithBrackets(str, ",", false);
             validateNumberOfArguments(arguments.size());
             this.child = LogicBooleanLoader.parseBooleanBlock(customUnitConfig, (String) arguments.get(0), false);
             if (this.child == null) {
@@ -397,7 +397,7 @@ public abstract class LogicString extends LogicBoolean {
                 validateNumberOfArguments(0);
                 return;
             }
-            ArrayList arguments = StringUtils.a(str, ",", false);
+            ArrayList arguments = StringUtils.splitWithBrackets(str, ",", false);
             validateNumberOfArguments(arguments.size());
             this.selector = LogicBooleanLoader.parseBooleanBlock(customUnitConfig, (String) arguments.get(0), true);
             if (this.selector == null) {

@@ -26,7 +26,7 @@ public class StringUtils {
      *
      * @param requireWordBoundary true 时分隔符两侧不能紧邻字母/数字
      */
-    public static ArrayList<String> a(String text, String separator1, String separator2, boolean requireWordBoundary) {
+    public static ArrayList<String> splitByTwoSeparators(String text, String separator1, String separator2, boolean requireWordBoundary) {
         int bracketDepth = 0;
         StringBuffer current = new StringBuffer();
         ArrayList<String> parts = new ArrayList();
@@ -47,7 +47,7 @@ public class StringUtils {
             if (bracketDepth == 0) {
                 if (firstChar1 == currentChar
                         && (separatorLength1 == 1 || text.indexOf(separator1, index) == index)
-                        && (!requireWordBoundary || !b(text, index - 1) && !b(text, index + separator1.length()))) {
+                        && (!requireWordBoundary || !isWordChar(text, index - 1) && !isWordChar(text, index + separator1.length()))) {
                     parts.add(current.toString());
                     current = new StringBuffer();
                     index += separator1.length() - 1;
@@ -56,7 +56,7 @@ public class StringUtils {
 
                 if (firstChar2 == currentChar
                         && (separatorLength2 == 1 || text.indexOf(separator2, index) == index)
-                        && (!requireWordBoundary || !b(text, index - 1) && !b(text, index + separator2.length()))) {
+                        && (!requireWordBoundary || !isWordChar(text, index - 1) && !isWordChar(text, index + separator2.length()))) {
                     parts.add(current.toString());
                     current = new StringBuffer();
                     index += separator2.length() - 1;
@@ -77,7 +77,7 @@ public class StringUtils {
      * @param requireWordBoundary 分隔符两侧不能紧邻字母/数字
      * @param ignoreCase          大小写不敏感匹配
      */
-    public static ArrayList<String> a(String text, String separator, boolean requireWordBoundary, boolean ignoreCase) {
+    public static ArrayList<String> splitWithQuotes(String text, String separator, boolean requireWordBoundary, boolean ignoreCase) {
         int bracketDepth = 0;
         StringBuffer current = new StringBuffer();
         ArrayList<String> parts = new ArrayList();
@@ -135,7 +135,7 @@ public class StringUtils {
                 if (bracketDepth == 0
                         && separatorFirstChar == scanChar
                         && (separatorLength == 1 || scanText.indexOf(separator, index) == index)
-                        && (!requireWordBoundary || !b(text, index - 1) && !b(text, index + separator.length()))
+                        && (!requireWordBoundary || !isWordChar(text, index - 1) && !isWordChar(text, index + separator.length()))
                         && (!separatorIsMinus
                             || (previousNonSpaceChar != '*' && previousNonSpaceChar != '/' && previousNonSpaceChar != '+'))) {
                     parts.add(current.toString());
@@ -157,7 +157,7 @@ public class StringUtils {
      * 用单个分隔符切分，同时跟踪 {@code ()} 与 {@code []} 的嵌套。
      * 不处理引号（引号内的括号也会参与计数）。
      */
-    public static ArrayList<String> a(String text, String separator, boolean requireWordBoundary) {
+    public static ArrayList<String> splitWithBrackets(String text, String separator, boolean requireWordBoundary) {
         int stackTop = 0;
         char[] bracketStack = new char[5];
         StringBuffer current = new StringBuffer();
@@ -207,7 +207,7 @@ public class StringUtils {
                 }
 
                 if (isSeparator
-                        && (!requireWordBoundary || !b(text, index - 1) && !b(text, index + separator.length()))) {
+                        && (!requireWordBoundary || !isWordChar(text, index - 1) && !isWordChar(text, index + separator.length()))) {
                     parts.add(current.toString());
                     current = new StringBuffer();
                     index += separator.length() - 1;
@@ -223,15 +223,15 @@ public class StringUtils {
     }
 
     /** {@link #a(String, String, boolean)} 的数组版本；不含分隔符时直接返回单元素数组。 */
-    public static String[] b(String text, String separator, boolean requireWordBoundary) {
+    public static String[] splitWithBracketsToArray(String text, String separator, boolean requireWordBoundary) {
         if (!text.contains(separator)) {
             return new String[]{text};
         }
-        return a(text, separator, requireWordBoundary).toArray(new String[0]);
+        return splitWithBrackets(text, separator, requireWordBoundary).toArray(new String[0]);
     }
 
     /** 从位置 {@code startIndex} 的左括号找到匹配的右括号下标；失败返回 -1。 */
-    public static int a(String text, int startIndex) {
+    public static int findMatchingBracketEnd(String text, int startIndex) {
         if (text.charAt(startIndex) != '(') {
             GameEngine.logColored("getBracketEnd: Did not start on a bracket");
             return -1;
@@ -255,7 +255,7 @@ public class StringUtils {
     }
 
     /** 计算净括号深度（忽略引号与转义内的括号）。 */
-    public static int a(String text) {
+    public static int countParenDepth(String text) {
         int depth = 0;
         boolean escaped = false;
         boolean inSingleQuote = false;
@@ -287,7 +287,7 @@ public class StringUtils {
     }
 
     /** 朴素括号深度（不处理引号/转义）。 */
-    public static int b(String text) {
+    public static int countParenDepthNaive(String text) {
         int depth = 0;
         for (int index = 0; index < text.length(); index++) {
             char currentChar = text.charAt(index);
@@ -304,7 +304,7 @@ public class StringUtils {
      * 按字符切分，跳过引号与转义内的分隔符。
      * 末尾的空段不会被加入（与 {@link #b(String, char)} 行为不同）。
      */
-    public static String[] a(String text, char separator) {
+    public static String[] splitByCharWithQuotes(String text, char separator) {
         ArrayList<String> parts = new ArrayList();
         boolean escaped = false;
         boolean inSingleQuote = false;
@@ -343,7 +343,7 @@ public class StringUtils {
      * 按字符切分，只处理反斜杠转义（转义符本身不保留，被转义的字符按普通字符处理）。
      * 结果为空时返回含一个空串的数组。
      */
-    public static String[] b(String text, char separator) {
+    public static String[] splitByCharEscaped(String text, char separator) {
         ArrayList<String> parts = new ArrayList();
         boolean escaped = false;
         StringBuilder current = new StringBuilder();
@@ -376,7 +376,7 @@ public class StringUtils {
     }
 
     /** 用逗号把数组合并成一个字符串，反斜杠与逗号会被转义。 */
-    public static String a(String[] values) {
+    public static String joinEscaped(String[] values) {
         StringBuilder builder = new StringBuilder();
         boolean first = true;
         for (String value : values) {
@@ -398,15 +398,15 @@ public class StringUtils {
     }
 
     /** 在括号深度 0 处查找分隔符（从 0 开始）。 */
-    public static int a(String text, String separator) {
-        return a(text, separator, 0);
+    public static int indexOfTopLevel(String text, String separator) {
+        return indexOfTopLevel(text, separator, 0);
     }
 
     /**
      * 在括号深度 0 处查找分隔符下标。
      * 注意：先更新深度再判断，因此分隔符本身若是括号字符会被计入。
      */
-    public static int a(String text, String separator, int startIndex) {
+    public static int indexOfTopLevel(String text, String separator, int startIndex) {
         int depth = 0;
         char separatorFirstChar = separator.charAt(0);
         int separatorLength = separator.length();
@@ -431,7 +431,7 @@ public class StringUtils {
      * 查找分隔符下标：同时跟踪 {@code ()}/{@code []} 与引号/转义。
      * 用"进入本字符前的深度"判断是否处于顶层，因此紧邻右括号之后的分隔符也能命中。
      */
-    public static int b(String text, String separator, int startIndex) {
+    public static int indexOfTopLevelWithQuotes(String text, String separator, int startIndex) {
         int stackTop = 0;
         char[] bracketStack = new char[5];
         boolean escaped = false;
@@ -498,7 +498,7 @@ public class StringUtils {
     }
 
     /** 指定位置是否为字母或数字（用作"词边界"判断）。 */
-    public static boolean b(String text, int index) {
+    public static boolean isWordChar(String text, int index) {
         if (index < 0 || index >= text.length()) {
             return false;
         }
@@ -507,7 +507,7 @@ public class StringUtils {
     }
 
     /** 返回两个字符串中先出现的那个的下标（各自不存在时返回另一个）。 */
-    public static int a(String text, String first, String second) {
+    public static int indexOfFirst(String text, String first, String second) {
         int firstIndex = text.indexOf(first);
         int secondIndex = text.indexOf(second);
         if (firstIndex == -1) {
@@ -520,10 +520,10 @@ public class StringUtils {
     }
 
     /** 返回多个候选字符串中最早出现的下标。 */
-    public static int a(String text, int startIndex, String[] candidates) {
+    public static int indexOfAny(String text, int startIndex, String[] candidates) {
         int earliestIndex = -1;
         for (String candidate : candidates) {
-            int candidateIndex = a(text, candidate, startIndex);
+            int candidateIndex = indexOfTopLevel(text, candidate, startIndex);
             if (candidateIndex != -1 && (earliestIndex > candidateIndex || earliestIndex == -1)) {
                 earliestIndex = candidateIndex;
             }
@@ -535,7 +535,7 @@ public class StringUtils {
      * 规范化带符号的数字文本：跳过前导 +/-/空格，按负号个数决定符号。
      * 例：{@code "--3" → "3"}，{@code "- 3" → "-3"}，{@code "++3" → "3"}。
      */
-    public static String c(String text) {
+    public static String normalizeSignedNumber(String text) {
         boolean negative = false;
         for (int index = 0; index < text.length(); index++) {
             char currentChar = text.charAt(index);
@@ -555,7 +555,7 @@ public class StringUtils {
     }
 
     /** 在首次出现的分隔符处切成两段；找不到返回 null。 */
-    public static String[] b(String text, String separator) {
+    public static String[] splitFirst(String text, String separator) {
         int index = text.indexOf(separator);
         if (index == -1) {
             return null;
@@ -564,8 +564,8 @@ public class StringUtils {
     }
 
     /** 同 {@link #b(String, String)}，但跳过括号与引号内部的分隔符。 */
-    public static String[] c(String text, String separator) {
-        int index = b(text, separator, 0);
+    public static String[] splitFirstTopLevel(String text, String separator) {
+        int index = indexOfTopLevelWithQuotes(text, separator, 0);
         if (index == -1) {
             return null;
         }
@@ -573,7 +573,7 @@ public class StringUtils {
     }
 
     /** 首字母大写、其余小写（null 原样返回）。 */
-    public static final String d(String text) {
+    public static final String capitalize(String text) {
         if (text == null) {
             return null;
         }
@@ -584,7 +584,7 @@ public class StringUtils {
     }
 
     /** 按逗号切分（转义感知版本）。 */
-    public static String[] e(String text) {
-        return b(text, ',');
+    public static String[] splitByComma(String text) {
+        return splitByCharEscaped(text, ',');
     }
 }

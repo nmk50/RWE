@@ -162,7 +162,7 @@ public abstract class UnitReference extends LogicBoolean implements Cloneable {
     }
 
     public static UnitReference parseSingleUnitReferenceBlock(CustomUnitConfig customUnitConfig, String str) {
-        int iB = StringUtils.b(str);
+        int iB = StringUtils.countParenDepthNaive(str);
         if (iB != 0) {
             if (iB > 0) {
                 throw new RuntimeException("Brackets unbalanced for: '" + str + "'. A '(' was not closed.");
@@ -172,7 +172,7 @@ public abstract class UnitReference extends LogicBoolean implements Cloneable {
             }
         }
         String strBreakOuterLayerBrackets = LogicBooleanLoader.breakOuterLayerBrackets(str.trim());
-        String[] strArrB = StringUtils.b(strBreakOuterLayerBrackets, ".", false);
+        String[] strArrB = StringUtils.splitWithBracketsToArray(strBreakOuterLayerBrackets, ".", false);
         ArrayList arrayList = new ArrayList();
         boolean z = false;
         for (String str2 : strArrB) {
