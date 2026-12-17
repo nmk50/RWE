@@ -784,7 +784,7 @@ public class Command {
                         OrderableUnit orderableUnit = (OrderableUnit) spawnedUnit;
                         orderableUnit.clearDebrisAroundFootprint();
                         if (spawnedUnit.isBuildingInstance()) {
-                            gameEngine.pathfindingEngine.a(orderableUnit);
+                            gameEngine.pathfindingEngine.updateDynamicCosts(orderableUnit);
                         }
                     }
                     PlayerTeam.c(spawnedUnit);

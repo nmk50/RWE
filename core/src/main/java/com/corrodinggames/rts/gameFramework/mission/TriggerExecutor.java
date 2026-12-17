@@ -186,7 +186,7 @@ public class TriggerExecutor {
         for (BaseUnit unit : toRemove) {
             unit.removeFromGame();
             if (unit instanceof OrderableUnit && unit.isBuildingInstance()) {
-                engine.pathfindingEngine.a((OrderableUnit) unit);
+                engine.pathfindingEngine.updateDynamicCosts((OrderableUnit) unit);
             }
         }
     }

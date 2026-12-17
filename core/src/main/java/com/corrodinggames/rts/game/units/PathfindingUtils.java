@@ -84,7 +84,7 @@ public final class PathfindingUtils {
 
     public static boolean a(UnitMovementType unitMovementType, float f2, float f3, float f4, float f5, int i2, int i3, int i4) {
         GameEngine gameEngine = GameEngine.getInstance();
-        gameEngine.pathfindingEngine.a(gameEngine.pathfindingEngine.getCostMap(unitMovementType), true);
+        gameEngine.pathfindingEngine.refreshCostMapIfNeeded(gameEngine.pathfindingEngine.getCostMap(unitMovementType), true);
         return canReachTargetPrepared(unitMovementType, f2, f3, f4, f5, i2, i3, i4);
     }
 

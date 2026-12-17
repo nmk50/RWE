@@ -88,7 +88,7 @@ public class TerrainAutotiler {
                 arrayList = arrayList2;
             }
             tileMap.invalidateAllLayerCells();
-            gameEngine.pathfindingEngine.a(tileMap, false);
+            gameEngine.pathfindingEngine.setupMap(tileMap, false);
         } catch (MapLoadException e2) {
             e2.printStackTrace();
         }

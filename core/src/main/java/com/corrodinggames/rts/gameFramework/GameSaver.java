@@ -827,8 +827,8 @@ public class GameSaver {
                             }
                         }
                         GameEngine.log("gameSaver", "Fixing map cost.");
-                        gameEngine.pathfindingEngine.a((OrderableUnit) null);
-                        gameEngine.pathfindingEngine.b();
+                        gameEngine.pathfindingEngine.updateDynamicCosts((OrderableUnit) null);
+                        gameEngine.pathfindingEngine.clearDynamicCosts();
                         GameEngine.log("gameSaver", "Fixing map cost done.");
                         PlayerTeam.markAllTeamsReady();
                         for (int i14 = 0; i14 < PlayerTeam.TEAM_NEUTRAL; i14++) {

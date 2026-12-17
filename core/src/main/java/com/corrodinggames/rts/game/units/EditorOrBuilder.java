@@ -2864,7 +2864,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                         if (baseUnit2.transportContainer == null && baseUnit2.parentEntity == null) {
                             baseUnit2.removeFromGame();
                             if ((baseUnit2 instanceof OrderableUnit) && baseUnit2.isBuildingInstance()) {
-                                gameEngine.pathfindingEngine.a((OrderableUnit) baseUnit2);
+                                gameEngine.pathfindingEngine.updateDynamicCosts((OrderableUnit) baseUnit2);
                             }
                         }
                     } else if (abstractUnitAction == killUnitsAction) {

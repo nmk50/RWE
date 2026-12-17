@@ -141,7 +141,7 @@ public abstract class BaseBuilding extends OrderableUnit {
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public boolean onDeath() {
-        GameEngine.getInstance().pathfindingEngine.a(this);
+        GameEngine.getInstance().pathfindingEngine.updateDynamicCosts(this);
         // 未完工建筑只留小爆炸，不触发正式死亡流程。
         if (this.buildProgress < 1.0f) {
             a(UnitSize.verysmall);

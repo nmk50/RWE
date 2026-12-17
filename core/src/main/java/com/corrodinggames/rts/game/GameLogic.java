@@ -925,7 +925,7 @@ public class GameLogic extends GameEngine {
             }
             this.gameStateData = GameStateManager.c().b(getCurrentMapPath());
             loadLevel("Preparing map systems");
-            this.pathfindingEngine.a(this.tileMap, z2);
+            this.pathfindingEngine.setupMap(this.tileMap, z2);
             this.minimap.reset(this.tileMap, z2);
             this.commandController.clearAllCommands();
             this.formationEngine.a();
@@ -1061,7 +1061,7 @@ public class GameLogic extends GameEngine {
             if (!z) {
                 this.replayEngine.g();
             }
-            this.pathfindingEngine.c();
+            this.pathfindingEngine.cancelPendingPaths();
             clearAllObjects();
             if (!isPC()) {
                 this.musicManager.pause();
@@ -1926,7 +1926,7 @@ public class GameLogic extends GameEngine {
             this.applyZoomTransform();
             this.renderGraphicsEngine.a(this.viewportClipRect);
             boolean var13 = this.shouldDrawUnitIcons();
-            this.pathfindingEngine.c(float2);
+            this.pathfindingEngine.drawDebugVisuals(float2);
             this.performanceProfiler.b(ProfilerSection.draw_setup);
             GameObject[] var14 = this.renderList.backingArray();
             int var15 = this.renderList.size();

@@ -2657,7 +2657,7 @@ public abstract class OrderableUnit extends UnitBase {
             targetUnit.unitCreationTime = gameEngine.gameTimeMillis;
             targetUnit.removeFromGame();
             if ((targetUnit instanceof OrderableUnit) && targetUnit.isBuildingInstance()) {
-                gameEngine.pathfindingEngine.a((OrderableUnit) targetUnit);
+                gameEngine.pathfindingEngine.updateDynamicCosts((OrderableUnit) targetUnit);
             }
         }
     }
@@ -5728,7 +5728,7 @@ public abstract class OrderableUnit extends UnitBase {
             OrderableUnit placedUnit = (OrderableUnit) building;
             placedUnit.clearDebrisAroundFootprint();
             if (building.isBuildingInstance()) {
-                gameEngine.pathfindingEngine.a(placedUnit);
+                gameEngine.pathfindingEngine.updateDynamicCosts(placedUnit);
             }
         }
         PlayerTeam.c(building);

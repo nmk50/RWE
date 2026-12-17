@@ -272,8 +272,8 @@ public final class PathEngine {
      * @param reuseExistingCosts 若地图尺寸与校验和都未变，只是记录日志保留旧代价图
      *                           —— 原版此处有一个空分支，代价图仍会被整体重建
      */
-    public synchronized void a(TileMap newTileMap, boolean reuseExistingCosts) {
-        d();
+    public synchronized void setupMap(TileMap newTileMap, boolean reuseExistingCosts) {
+        solvePendingPaths();
         GameEngine.log("PathEngine: Setting up map costs");
 
         boolean canKeepExisting = false;
@@ -344,7 +344,7 @@ public final class PathEngine {
      * 在可视区域绘制陆地代价图：R = 地形代价，G = 堵塞代价，B = 附加代价，
      * 未被使用的格画成 255（纯色）。
      */
-    public void a() {
+    public void drawCostMapOverlay() {
         int redChannel;
         int greenChannel;
         int blueChannel;
@@ -426,7 +426,7 @@ public final class PathEngine {
     }
 
     /** 根据当前视野内单位重算动态代价图（按队伍）。 */
-    public void a(OrderableUnit referenceUnit) {
+    public void updateDynamicCosts(OrderableUnit referenceUnit) {
         if (referenceUnit != null) {
             PlayerTeam.b(referenceUnit);
         }
@@ -440,7 +440,7 @@ public final class PathEngine {
     }
 
     /** 清空所有代价图的动态部分。 */
-    public void b() {
+    public void clearDynamicCosts() {
         for (PathCostMap costMap : this.v) {
             costMap.e();
         }
@@ -467,7 +467,7 @@ public final class PathEngine {
     // ------------------------------------------------------------------
 
     /** 放弃所有待完成路径（标记 {@code w = true} 即"已取消"）。 */
-    public void c() {
+    public void cancelPendingPaths() {
         Iterator<Path> iterator = this.I.iterator();
         while (iterator.hasNext()) {
             iterator.next().w = true;
@@ -477,7 +477,7 @@ public final class PathEngine {
     }
 
     /** 立即（阻塞）求解所有待完成路径，然后清空。 */
-    public void d() {
+    public void solvePendingPaths() {
         Iterator<Path> iterator = this.I.iterator();
         while (iterator.hasNext()) {
             a(iterator.next());
@@ -491,7 +491,7 @@ public final class PathEngine {
      *
      * @param force true 用于快速路径（阈值 30 tick），false 用于常规路径（阈值 50 tick）
      */
-    public void a(PathCostMap costMap, boolean force) {
+    public void refreshCostMapIfNeeded(PathCostMap costMap, boolean force) {
         GameEngine gameEngine = GameEngine.getInstance();
         if (!force) {
             if (costMap.k + 50 < gameEngine.currentTick) {
@@ -539,7 +539,7 @@ public final class PathEngine {
         GameEngine gameEngine = GameEngine.getInstance();
 
         // 先确保该移动类型的动态代价是最新的
-        a(getCostMap(path.movementType), forUnit);
+        refreshCostMapIfNeeded(getCostMap(path.movementType), forUnit);
 
         path.e();
         path.remainingTimeMs = 300.0f;
@@ -606,7 +606,7 @@ public final class PathEngine {
     }
 
     /** 调试：可视化被选中单位的路径，以及代价图叠加。 */
-    public void c(float deltaTime) {
+    public void drawDebugVisuals(float deltaTime) {
         if (j) {
             for (Path path : k) {
                 path.h();
@@ -631,7 +631,7 @@ public final class PathEngine {
             }
         }
         if (f) {
-            a();
+            drawCostMapOverlay();
         }
         if (h) {
         }

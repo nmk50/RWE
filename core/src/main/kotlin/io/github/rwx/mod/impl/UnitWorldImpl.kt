@@ -150,7 +150,7 @@ private class EngineUnitWorldBackend : UnitWorldBackend {
         unit.setCommandTargetUnit(null)
         if (unit is OrderableUnit) {
             unit.clearDebrisAroundFootprint()
-            if (unit.isBuildingInstance()) GameEngine.getInstance().pathfindingEngine.a(unit)
+            if (unit.isBuildingInstance()) GameEngine.getInstance().pathfindingEngine.updateDynamicCosts(unit)
         }
         PlayerTeam.c(unit)
         return UnitRuntimeRef(

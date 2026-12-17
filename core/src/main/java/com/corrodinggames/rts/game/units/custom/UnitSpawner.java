@@ -414,7 +414,7 @@ public class UnitSpawner {
 
                                     PlayerTeam.c(var35);
                                     if (var35.isBuildingInstance() && var35 instanceof OrderableUnit) {
-                                        var11.pathfindingEngine.a((OrderableUnit) var35);
+                                        var11.pathfindingEngine.updateDynamicCosts((OrderableUnit) var35);
                                     }
 
                                     if (boolean6 && !var35.isHelperObject()) {

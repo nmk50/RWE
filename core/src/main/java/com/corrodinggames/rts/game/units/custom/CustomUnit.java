@@ -831,7 +831,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         PlayerTeam playerTeam;
         GameEngine gameEngine = GameEngine.getInstance();
         if (isBuildingInstance()) {
-            gameEngine.pathfindingEngine.a(this);
+            gameEngine.pathfindingEngine.updateDynamicCosts(this);
         }
         if (this.buildProgress < 1.0f) {
             if (this.unitConfig.effectOnDeathIfUnbuilt != null && this.unitConfig.effectOnDeathIfUnbuilt.isPresent()) {
@@ -1122,7 +1122,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 }
             }
             if (z4) {
-                gameEngine.pathfindingEngine.a(this);
+                gameEngine.pathfindingEngine.updateDynamicCosts(this);
             }
         }
         this.moveSpeedMultiplier = 1.0f;
