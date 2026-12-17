@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1106 条映射，覆盖 18 个包。
+共 1118 条映射，覆盖 18 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1616,23 +1616,32 @@
 | `a(NetworkConnection, PlayerTeam, String, String): void` | `sendChatMessage(NetworkConnection, PlayerTeam, String, String): void` | a(NetworkConnection,PlayerTeam,String,String[,NetworkConnection]) →sendChatMessage/sendChatMessageInternal | 改名批次 7：聊天与系统消息族 |
 | `a(NetworkConnection, PlayerTeam, String, String, NetworkConnection): void` | `sendChatMessageInternal(NetworkConnection, PlayerTeam, String, String, NetworkConnection): void` | — | 改名批次 7：聊天与系统消息族 |
 | `a(NetworkConnection, String): void` | `sendKick(NetworkConnection, String): void` | — | 改名批次 4：连接与团队管理族 |
+| `a(NetworkConnection, boolean): boolean` | `sendStartGame(NetworkConnection, boolean): boolean` | a(NetworkConnection,boolean)→sendStartGame（Sending start game type 120） | 改名批次 14：连接/消息/房间杂项族（12 个） |
+| `a(NetworkConnection, int): NetworkConnection` | `findRelayConnection(NetworkConnection, int): NetworkConnection` | a(NetworkConnection,int)→findRelayConnection（按 relayChannelId+relayConnection 查连接） | 改名批次 14：连接/消息/房间杂项族（12 个） |
 | `a(NetworkConnection, int, int): void` | `sendLegacySlotUpdatePacket(NetworkConnection, int, int): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `a(PlayerTeam): void` | `applyTeamAiDifficulty(PlayerTeam): void` | a(PlayerTeam)→applyTeamAiDifficulty（观战队伍 AI 难度设置） | 改名批次 13：帧更新与命令调度族 |
 | `a(PlayerTeam, int): void` | `movePlayerToSlot(PlayerTeam, int): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `a(PlayerTeam, int, Integer): void` | `requestMovePlayerToSlot(PlayerTeam, int, Integer): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
+| `a(Socket): boolean` | `connectSocket(Socket): boolean` | a(Socket)→connectSocket（转发 connectGameSocket(socket, null)） | 改名批次 14：连接/消息/房间杂项族（12 个） |
+| `a(String, NetworkConnection): void` | `sendCommandError(String, NetworkConnection): void` | a(String,NetworkConnection)→sendCommandError（log sendCommandError + 发消息，38 处调用） | 改名批次 14：连接/消息/房间杂项族（12 个） |
 | `a(String, String): void` | `showMessageToAll(String, String): void` | — | 改名批次 9：全局消息与文本处理族 |
 | `a(TeamLayoutType): void` | `setTeamLayout(TeamLayoutType): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `a(boolean): void` | `shutdownNetworkSession(boolean): void` | — | 改名两批，GameUI 与 AIController 入严格清单 |
+| `a(boolean, boolean, boolean): void` | `sendResyncSave(boolean, boolean, boolean): void` | a(boolean,boolean,boolean)→sendResyncSave（构造 gameSave 包 type 35 广播） | 改名批次 14：连接/消息/房间杂项族（12 个） |
+| `a(boolean, int): boolean` | `areAllPlayersReady(boolean, int): boolean` | a(boolean,int)→areAllPlayersReady（检查连接就绪，发 Still waiting on: name） | 改名批次 14：连接/消息/房间杂项族（12 个） |
 | `a(float): void` | `tickNetwork(float): void` | a(float)→tickNetwork（每帧网络服务：map viewer 队列/returnToBattleroom 倒计时/ ping 检查/命令与 recv 队列处理） | 改名批次 13：帧更新与命令调度族 |
 | `a(float, boolean): void` | `updateFrameBlocking(float, boolean): void` | a(float,boolean)→updateFrameBlocking（nextBlockingFrame / frameUpdateBlocked 判定） | 改名批次 13：帧更新与命令调度族 |
 | `a(int): String` | `getFogModeName(int): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `a(int, PlayerTeam): boolean` | `isPlayerColorInUse(int, PlayerTeam): boolean` | a(int,PlayerTeam)→isPlayerColorInUse（排除自身后比较 playerColorOverride） | 改名批次 11：队伍颜色占用判定族 |
 | `a(long): void` | `setNextUnitId(long): void` | — | 改名两批，GameUI 与 AIController 入严格清单 |
+| `a(passwordHandler2): void` | `promptForPassword(passwordHandler2): void` | — | 改名批次 14：连接/消息/房间杂项族（12 个） |
 | `b(GameRoomSettings): void` | `applyProxyRoomSettings(GameRoomSettings): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `b(NetworkConnection): void` | `removeConnectionFromSendQueue(NetworkConnection): void` | — | 改名批次 4：连接与团队管理族 |
 | `b(NetworkConnection, String): void` | `disconnectConnection(NetworkConnection, String): void` | b(NetworkConnection,String)→disconnectConnection（服务器侧本地断连， 调 NetworkConnection.handleRemoteDisconnect） | 改名批次 12：断连族 |
 | `b(NetworkConnection, int, String, String): void` | `appendChatMessage(NetworkConnection, int, String, String): void` | b(NetworkConnection,int,String,String)→appendChatMessage | 改名批次 7：聊天与系统消息族 |
 | `b(PlayerTeam, int): void` | `requestSetPlayerTeam(PlayerTeam, int): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
+| `b(String, String): void` | `finishBattleRoom(String, String): void` | b(String,String)→finishBattleRoom（BattleRoomUiBridge.finishActivity 关房间） | 改名批次 14：连接/消息/房间杂项族（12 个） |
+| `b(String, boolean): Socket` | `connectToServer(String, boolean): Socket` | — | 改名批次 14：连接/消息/房间杂项族（12 个） |
 | `b(TeamLayoutType): void` | `applyTeamLayout(TeamLayoutType): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `b(float): void` | `monitorClientConnection(float): void` | b(float)→monitorClientConnection（客户端断线检测与大数据量提示） | 改名批次 13：帧更新与命令调度族 |
 | `b(int): String` | `getAiDifficultyLabel(int): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
@@ -1641,12 +1650,14 @@
 | `c(PlayerTeam): NetworkConnection` | `getConnectionByPlayer(PlayerTeam): NetworkConnection` | — | 改名批次 4：连接与团队管理族 |
 | `c(PlayerTeam, int): void` | `movePlayerToSlotInternal(PlayerTeam, int): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `c(String): void` | `broadcastToAll(String): void` | c(String)→broadcastToAll | 改名批次 8：日志与队列族 |
+| `c(String, String): String` | `formatChatMessage(String, String): String` | — | 改名批次 14：连接/消息/房间杂项族（12 个） |
 | `c(int): String` | `getAiDifficultyName(int): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `d(NetworkConnection): void` | `sendIncorrectPassword(NetworkConnection): void` | — | 改名批次 4：连接与团队管理族 |
 | `d(PacketData): void` | `sendPacketToAll(PacketData): void` | — | 改名批次 3：PacketData 发送族 |
 | `d(PlayerTeam): NetworkConnection` | `getActiveConnectionByPlayer(PlayerTeam): NetworkConnection` | — | 改名批次 4：连接与团队管理族 |
 | `d(String): void` | `logNetwork(String): void` | d(String)→logNetwork | 改名批次 8：日志与队列族 |
 | `d(String, String): void` | `requestChatNotification(String, String): void` | d(String,String) →requestChatNotification | 改名批次 7：聊天与系统消息族 |
+| `d(boolean): ArrayList` | `getLocalNetworkAddresses(boolean): ArrayList` | d(boolean)→getLocalNetworkAddresses（枚举非回环网络地址） | 改名批次 14：连接/消息/房间杂项族（12 个） |
 | `d(int): String` | `getStartingUnitsName(int): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `e(NetworkConnection): void` | `sendUpdatePlayer(NetworkConnection): void` | — | 改名批次 4：连接与团队管理族 |
 | `e(PacketData): void` | `sendPacketToAllIncludingRelay(PacketData): void` | — | 改名批次 3：PacketData 发送族 |
@@ -1666,6 +1677,7 @@
 | `h(): String` | `getStartingUnitsDisplayName(): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `h(PacketData): void` | `sendPacketToClients(PacketData): void` | — | 改名批次 3：PacketData 发送族 |
 | `h(PlayerTeam): void` | `announceTeamDefeated(PlayerTeam): void` | — | 改名批次 6：踢人与胜负通知族 |
+| `h(int): String` | `formatHex(int): String` | h(int)→formatHex（Utility.toHexString） | 改名批次 14：连接/消息/房间杂项族（12 个） |
 | `i(): ArrayList<Integer>` | `getStartingUnitOptionIds(): ArrayList<Integer>` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `i(PacketData): void` | `enqueuePacketToGameClients(PacketData): void` | — | 改名批次 3：PacketData 发送族 |
 | `i(PlayerTeam): void` | `announceTeamWipedOut(PlayerTeam): void` | — | 改名批次 6：踢人与胜负通知族 |
