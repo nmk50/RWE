@@ -42,7 +42,7 @@ class UnitTransferCodec(private val teamIds: Set<Int>) {
             require(unit.parentEntity == null || unit.parentEntity in group)
             checkContainment(unit, group)
             val type = unit.getUnitType()
-            if (type is CustomUnitConfig) require(type.borrowResourcesWhileAlive.c() && type.borrowResourcesWhileBuilt.c()) {
+            if (type is CustomUnitConfig) require(type.borrowResourcesWhileAlive.isFree() && type.borrowResourcesWhileBuilt.isFree()) {
                 "Borrowed team resources cannot be moved between independent resource economies"
             }
         }

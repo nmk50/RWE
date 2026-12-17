@@ -290,7 +290,7 @@ public String getMultiSelectDisplayName() {
 
         // 主花费
         UnitPrice price = getPrice();
-        if (!price.c() && displayType != ActionDisplayType.infoOnlyStockpile) {
+        if (!price.isFree() && displayType != ActionDisplayType.infoOnlyStockpile) {
             textRenderQueue.addText(" (");
             BaseUnit costColorSource = null;
             int costColor = 0;
@@ -304,7 +304,7 @@ public String getMultiSelectDisplayName() {
 
         // 附加花费（例如升级额外消耗）
         UnitPrice additionalCost = getAdditionalCost();
-        if (additionalCost != null && !additionalCost.c() && displayType != ActionDisplayType.infoOnlyStockpile) {
+        if (additionalCost != null && !additionalCost.isFree() && displayType != ActionDisplayType.infoOnlyStockpile) {
             textRenderQueue.addText(" (");
             additionalCost.a(textRenderQueue, false, true, 5, true, null, 0);
             textRenderQueue.addText(")");
@@ -339,8 +339,8 @@ public String getMultiSelectDisplayName() {
         if (amount == 0) {
             return UnitPrice.a;
         }
-        if (this.cost == null || this.cost.a() != amount) {
-            this.cost = UnitPrice.a(amount);
+        if (this.cost == null || this.cost.getCredits() != amount) {
+            this.cost = UnitPrice.ofCredits(amount);
         }
         return this.cost;
     }

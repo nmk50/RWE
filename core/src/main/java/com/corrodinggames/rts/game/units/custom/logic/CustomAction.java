@@ -41,7 +41,7 @@ public class CustomAction extends PopupQueueAction {
             if (customActionDef.fireTurretAtGroundIndex != null && customActionDef.fireTurretAtGroundOffset == null) {
                 z2 = true;
             }
-            if (customActionDef.price.d()) {
+            if (customActionDef.price.hasAnyConfig()) {
                 z = true;
                 this.actionTypeForUnit = ActionType.upgrade;
             }
@@ -352,7 +352,7 @@ public float getProgressPerTick() {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: c */
     public int getCostAmount() {
-        return getPrice().a();
+        return getPrice().getCredits();
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction

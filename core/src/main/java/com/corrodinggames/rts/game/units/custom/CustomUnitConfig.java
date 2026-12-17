@@ -1470,7 +1470,7 @@ public final class CustomUnitConfig implements UnitType {
 
     @Override // com.corrodinggames.rts.game.units.UnitType
     public int getUnitCost() {
-        return this.price.a();
+        return this.price.getCredits();
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType

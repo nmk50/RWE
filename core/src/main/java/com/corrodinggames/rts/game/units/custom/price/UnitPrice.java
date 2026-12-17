@@ -84,7 +84,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     private static final StoredResources m = new StoredResources().a();
 
     /** 零价格单例：所有"没有价格"的场合都复用它 */
-    public static final UnitPrice a = a(0);
+    public static final UnitPrice a = ofCredits(0);
 
     /** 价格文字颜色：买得起时用深绿 */
     static final int l = ArgbColor.a(255, 0, 100, 0);
@@ -92,7 +92,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     // ==================== 二、取值与算术 ====================
 
     /** 金钱价格（不含自定义资源折算） */
-    public int a() {
+    public int getCredits() {
         return this.b;
     }
 
@@ -100,7 +100,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      * 金钱价格，并把自定义资源按 {@code 资源.兑换率() × 数量} 折成金钱加进去
      * （用于"这个价格大概值多少钱"的比较与排序）。
      */
-    public int b() {
+    public int getTotalCreditValue() {
         if (this.k == m) {
             return this.b;
         }
@@ -120,7 +120,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** 价格相加（标志位不相加；自定义资源两侧都空时结果仍是空哨兵） */
-    public static UnitPrice a(UnitPrice first, UnitPrice second) {
+    public static UnitPrice add(UnitPrice first, UnitPrice second) {
         UnitPrice sum = new UnitPrice();
         sum.b = first.b + second.b;
         sum.c = first.c + second.c;
@@ -134,7 +134,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** 价格按比例缩放（金钱与弹药取整后截断，其余保留小数） */
-    public static UnitPrice a(UnitPrice price, float scale) {
+    public static UnitPrice scale(UnitPrice price, float scale) {
         UnitPrice scaled = new UnitPrice();
         scaled.b = (int) (price.b * scale);
         scaled.c = price.c * scale;
@@ -148,7 +148,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** 只含金钱的价格 */
-    public static UnitPrice a(int credits) {
+    public static UnitPrice ofCredits(int credits) {
         UnitPrice price = new UnitPrice();
         price.b = credits;
         return price;
@@ -322,7 +322,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (price.k != m) {
             price.k.a(); // 规范化资源包
         }
-        if (!price.d()) {
+        if (!price.hasAnyConfig()) {
             return a; // 全零 → 复用一个共享的零价格
         }
         return price;
@@ -574,7 +574,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     // ==================== 六、形态判定 ====================
 
     /** 是否"无成本"（只含资源部分；标志位不计） */
-    public boolean c() {
+    public boolean isFree() {
         if (this == a) {
             return true;
         }
@@ -585,7 +585,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** 是否有任何配置（含标志位与自定义资源）；零价单例返回 false */
-    public boolean d() {
+    public boolean hasAnyConfig() {
         if (this == a) {
             return false;
         }
@@ -597,7 +597,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** 是否需要实际扣除资源（不看标志位、不看自定义资源） */
-    public boolean e() {
+    public boolean needsResourceDeduction() {
         if (this == a) {
             return false;
         }
@@ -860,21 +860,21 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     // ==================== 十、价格比较 ====================
 
     /** 价格相等（允许 null 语义：两边同一对象/都为 null 视为相等） */
-    public static boolean b(UnitPrice first, UnitPrice second) {
+    public static boolean arePricesEqual(UnitPrice first, UnitPrice second) {
         if (second == first) {
             return true;
         }
         if (second == null || first == null) {
             return false;
         }
-        return second.b(first);
+        return second.isStructurallyEqual(first);
     }
 
     /**
      * 结构相等：比较金钱、血量、护盾、弹药与"有无自定义资源"，再比较资源内容。
      * 注意**不比能量 {@code c}** 与标志位 —— 原版如此，保留。
      */
-    public boolean b(UnitPrice unitPrice) {
+    public boolean isStructurallyEqual(UnitPrice unitPrice) {
         if (this.b != unitPrice.b || this.d != unitPrice.d || this.e != unitPrice.e || this.f != unitPrice.f
                 || this.k.c() != unitPrice.k.c()) {
             return false;
@@ -886,7 +886,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     }
 
     /** 两个价格是否有"重叠的成本项"（用于合并显示/判断能否互相替代） */
-    public boolean c(UnitPrice unitPrice) {
+    public boolean hasOverlappingCosts(UnitPrice unitPrice) {
         if (this.b > 0 && unitPrice.b > 0) {
             return true;
         }

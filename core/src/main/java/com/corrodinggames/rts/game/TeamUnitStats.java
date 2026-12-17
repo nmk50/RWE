@@ -90,10 +90,10 @@ public final class TeamUnitStats {
             this.j.a(unitRotationData, -1.7976931348623157E308d, 0.0d);
         }
         if (baseUnit.isIncludedInUnitValue()) {
-            int iB = baseUnit.getBuildPrice().b();
+            int iB = baseUnit.getBuildPrice().getTotalCreditValue();
             UnitPrice unitPriceB = unitTypeR.getStreamingCost();
             if (unitPriceB != null) {
-                iB += unitPriceB.b();
+                iB += unitPriceB.getTotalCreditValue();
             }
             if (unitTypeR.isBuildingUnit()) {
                 this.buildingUnitValue += iB;
@@ -141,10 +141,10 @@ public final class TeamUnitStats {
             this.j.b(unitRotationData, -1.7976931348623157E308d, 0.0d);
         }
         if (baseUnit.isIncludedInUnitValue()) {
-            int iB = baseUnit.getBuildPrice().b();
+            int iB = baseUnit.getBuildPrice().getTotalCreditValue();
             UnitPrice unitPriceB = unitTypeR.getStreamingCost();
             if (unitPriceB != null) {
-                iB += unitPriceB.b();
+                iB += unitPriceB.getTotalCreditValue();
             }
             if (unitTypeR.isBuildingUnit()) {
                 this.buildingUnitValue -= iB;

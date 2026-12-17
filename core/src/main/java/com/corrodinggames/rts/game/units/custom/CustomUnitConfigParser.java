@@ -777,7 +777,7 @@ public class CustomUnitConfigParser {
                     if (z5) {
                         UnitPrice displayText = abstractUnitAction2.getPrice();
                         UnitPrice additionalCost = abstractUnitAction2.getAdditionalCost();
-                        if (!displayText.c() && additionalCost == null) {
+                        if (!displayText.isFree() && additionalCost == null) {
                             ActionWithCost actionWithCost = new ActionWithCost(abstractUnitAction2.unitAction);
                             abstractUnitAction2.unitAction = actionWithCost;
                             actionWithCost.buildCost = UnitPrice.a;
@@ -1515,7 +1515,7 @@ public class CustomUnitConfigParser {
                 customUnitConfig.generationTemplate = UnitPrice.a(customUnitConfig, iniFile, "core", "generation_resources", true);
                 int iIntValue = iniFile.getInt("core", "generation_credits", (Integer) 0).intValue();
                 if (iIntValue != 0) {
-                    customUnitConfig.generationTemplate = UnitPrice.a(customUnitConfig.generationTemplate, UnitPrice.a(iIntValue));
+                    customUnitConfig.generationTemplate = UnitPrice.add(customUnitConfig.generationTemplate, UnitPrice.ofCredits(iIntValue));
                 }
                 customUnitConfig.generationDelay = iniFile.getInt("core", "generation_delay", (Integer) 40).intValue();
                 if (customUnitConfig.generationDelay == 0) {
@@ -1525,7 +1525,7 @@ public class CustomUnitConfigParser {
                     throw new RuntimeException("[core]generation_delay cannot be < 0");
                 }
                 customUnitConfig.generationRate = 40.0f / customUnitConfig.generationDelay;
-                if (!customUnitConfig.generationTemplate.c()) {
+                if (!customUnitConfig.generationTemplate.isFree()) {
                     customUnitConfig.generationCondition = new StoredResources();
                     customUnitConfig.generationCondition.a(customUnitConfig.generationTemplate);
                     customUnitConfig.generationCondition.a(customUnitConfig.generationRate);
@@ -2595,7 +2595,7 @@ public class CustomUnitConfigParser {
                 customActionDef.isLockedAlt2 = null;
             }
             UnitPrice unitPriceA = UnitPrice.a(customUnitConfig, iniFile, str, str2 + "addResources", true);
-            if (unitPriceA != null && unitPriceA.d()) {
+            if (unitPriceA != null && unitPriceA.hasAnyConfig()) {
                 customActionDef.addResources = unitPriceA;
             }
             customActionDef.actionType = BuildType.build;
@@ -2655,7 +2655,7 @@ public class CustomUnitConfigParser {
             if (string != null || string2 != null || f != null || string3 != null) {
                 z3 = true;
             }
-            if (unitPriceA.d() || unitPriceA2.d()) {
+            if (unitPriceA.hasAnyConfig() || unitPriceA2.hasAnyConfig()) {
                 z3 = true;
             }
             if (string4 != null || string5 != null || string6 != null || spawnEffectsAtActionTarget != null) {
@@ -2858,11 +2858,11 @@ public class CustomUnitConfigParser {
                 customActionDef.addEnergy = f;
                 z4 = true;
             }
-            if (unitPriceA != null && unitPriceA.d()) {
+            if (unitPriceA != null && unitPriceA.hasAnyConfig()) {
                 customActionDef.addResources = unitPriceA;
                 z4 = true;
             }
-            if (unitPriceA2 != null && unitPriceA2.d()) {
+            if (unitPriceA2 != null && unitPriceA2.hasAnyConfig()) {
                 customActionDef.addResourcesScaledByAIHandicaps = unitPriceA2;
                 z4 = true;
             }

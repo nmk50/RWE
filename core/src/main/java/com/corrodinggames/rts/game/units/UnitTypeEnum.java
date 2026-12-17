@@ -2405,15 +2405,15 @@ public enum UnitTypeEnum implements UnitType {
         if (iC == 0) {
             return UnitPrice.a;
         }
-        if (this.ah == null || this.ah.a() != iC) {
-            this.ah = UnitPrice.a(iC);
+        if (this.ah == null || this.ah.getCredits() != iC) {
+            this.ah = UnitPrice.ofCredits(iC);
         }
         return this.ah;
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType
     public UnitPrice getUnitPriceAtLevel(int i) {
-        return UnitPrice.a(getUnitCostAtLevel(i));
+        return UnitPrice.ofCredits(getUnitCostAtLevel(i));
     }
 
     @Override // com.corrodinggames.rts.game.units.UnitType

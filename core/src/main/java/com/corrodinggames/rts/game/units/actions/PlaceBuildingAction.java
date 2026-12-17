@@ -107,7 +107,7 @@ public class PlaceBuildingAction extends AbstractUnitAction {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: c */
     public int getCostAmount() {
-        return getPrice().a();
+        return getPrice().getCredits();
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction

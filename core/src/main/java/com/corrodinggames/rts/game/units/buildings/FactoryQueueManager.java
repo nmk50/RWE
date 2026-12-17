@@ -225,7 +225,7 @@ public class FactoryQueueManager {
         if (this.f == null || this.f.d == null) {
             return null;
         }
-        return UnitPrice.a(this.f.d, -(this.f.b * this.a.getNanoFactorySpeed() * 60.0f));
+        return UnitPrice.scale(this.f.d, -(this.f.b * this.a.getNanoFactorySpeed() * 60.0f));
     }
 
     public AbstractUnitAction d() {

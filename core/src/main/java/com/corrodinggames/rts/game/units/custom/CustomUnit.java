@@ -1108,7 +1108,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             this.rotationSpeed = -90.0f;
         }
         f_();
-        if (!z && ((this.price != null || this.additionalCost != null) && (!UnitPrice.b(this.unitConfig.price, customUnitConfig2.price) || !UnitPrice.b(this.unitConfig.streamingCost, customUnitConfig2.streamingCost)))) {
+        if (!z && ((this.price != null || this.additionalCost != null) && (!UnitPrice.arePricesEqual(this.unitConfig.price, customUnitConfig2.price) || !UnitPrice.arePricesEqual(this.unitConfig.streamingCost, customUnitConfig2.streamingCost)))) {
             this.price = null;
             this.additionalCost = null;
         }
@@ -3336,7 +3336,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     PlayerTeam.c(this);
                 }
                 z = true;
-                if (!customAction.getPrice().c()) {
+                if (!customAction.getPrice().isFree()) {
                     logUnitUpgraded();
                 }
             }
@@ -3416,14 +3416,14 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 }
                 if (customAction.actionDef.addResources != null) {
                     UnitPrice unitPrice2 = customAction.actionDef.addResources;
-                    if (!unitPrice2.c()) {
-                        unitPrice = UnitPrice.a(unitPrice, unitPrice2);
+                    if (!unitPrice2.isFree()) {
+                        unitPrice = UnitPrice.add(unitPrice, unitPrice2);
                     }
                 }
                 if (customAction.actionDef.addResourcesScaledByAIHandicaps != null) {
                     UnitPrice unitPrice3 = customAction.actionDef.addResourcesScaledByAIHandicaps;
-                    if (!unitPrice3.c()) {
-                        unitPrice = UnitPrice.a(unitPrice, unitPrice3);
+                    if (!unitPrice3.isFree()) {
+                        unitPrice = UnitPrice.add(unitPrice, unitPrice3);
                     }
                 }
             }
@@ -4792,10 +4792,10 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     /* JADX INFO: renamed from: di */
     public void applyBorrowedResources() {
         CustomUnitConfig customUnitConfig = this.unitConfig;
-        if (!customUnitConfig.borrowResourcesWhileAlive.c()) {
+        if (!customUnitConfig.borrowResourcesWhileAlive.isFree()) {
             customUnitConfig.borrowResourcesWhileAlive.a(this);
         }
-        if (!customUnitConfig.borrowResourcesWhileBuilt.c() && this.buildProgress >= 1.0f) {
+        if (!customUnitConfig.borrowResourcesWhileBuilt.isFree() && this.buildProgress >= 1.0f) {
             customUnitConfig.borrowResourcesWhileBuilt.a(this);
         }
         super.applyBorrowedResources();
@@ -4805,10 +4805,10 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     /* JADX INFO: renamed from: dj */
     public void restoreBorrowedResources() {
         CustomUnitConfig customUnitConfig = this.unitConfig;
-        if (!customUnitConfig.borrowResourcesWhileAlive.c()) {
+        if (!customUnitConfig.borrowResourcesWhileAlive.isFree()) {
             customUnitConfig.borrowResourcesWhileAlive.h(this);
         }
-        if (!customUnitConfig.borrowResourcesWhileBuilt.c() && this.buildProgress >= 1.0f) {
+        if (!customUnitConfig.borrowResourcesWhileBuilt.isFree() && this.buildProgress >= 1.0f) {
             customUnitConfig.borrowResourcesWhileBuilt.h(this);
         }
         super.restoreBorrowedResources();

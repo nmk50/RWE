@@ -2618,8 +2618,8 @@ public abstract class OrderableUnit extends UnitBase {
                     if (reclaimPrice != null) {
                         rewardPrice = reclaimPrice;
                     }
-                    if (rewardPrice.a() > 0) {
-                        this.pendingCredits += healthFraction * rewardPrice.a();
+                    if (rewardPrice.getCredits() > 0) {
+                        this.pendingCredits += healthFraction * rewardPrice.getCredits();
                         if (this.pendingCredits > 1.0f) {
                             this.team.credits += (double) ((int) this.pendingCredits);
                             this.pendingCredits -= (int) this.pendingCredits;
@@ -5658,7 +5658,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
         // 阶段 4：按动作价格创建建筑实例，并初始化建造进度。
         BaseUnit building = BaseBuilding.g(unitType);
-        if (!UnitPrice.b(unitType.getUnitPrice(), buildAction.getPrice()) || !UnitPrice.b(unitType.getStreamingCost(), buildAction.getAdditionalCost())) {
+        if (!UnitPrice.arePricesEqual(unitType.getUnitPrice(), buildAction.getPrice()) || !UnitPrice.arePricesEqual(unitType.getStreamingCost(), buildAction.getAdditionalCost())) {
             building.price = buildAction.getPrice();
             building.additionalCost = buildAction.getAdditionalCost();
         }
@@ -5813,13 +5813,13 @@ public abstract class OrderableUnit extends UnitBase {
         } else if (queuedActionPriceDelta == null) {
             combinedPriceDelta = repairOrReclaimPriceDelta;
         } else {
-            combinedPriceDelta = UnitPrice.a(repairOrReclaimPriceDelta, queuedActionPriceDelta);
+            combinedPriceDelta = UnitPrice.add(repairOrReclaimPriceDelta, queuedActionPriceDelta);
         }
         if (this.unitCustomData == null && combinedPriceDelta == null) {
             return;
         }
         // 阶段 2：价格无变化时跳过队伍资源统计刷新。
-        if (this.unitCustomData != null && combinedPriceDelta != null && this.unitCustomData.b(combinedPriceDelta)) {
+        if (this.unitCustomData != null && combinedPriceDelta != null && this.unitCustomData.isStructurallyEqual(combinedPriceDelta)) {
             return;
         }
         PlayerTeam.b((BaseUnit) this);
@@ -5842,7 +5842,7 @@ public abstract class OrderableUnit extends UnitBase {
                 UnitPrice repairPrice = getRepairOrReclaimPrice(repairTarget);
                 float repairRatePerSecond = getRepairProgressRate(repairTarget) * 60.0f;
                 if (repairPrice != null) {
-                    return UnitPrice.a(repairPrice, -repairRatePerSecond);
+                    return UnitPrice.scale(repairPrice, -repairRatePerSecond);
                 }
             }
             if (currentWaypoint.commandType != UnitCommandType.reclaim) {
@@ -5853,7 +5853,7 @@ public abstract class OrderableUnit extends UnitBase {
                 UnitPrice reclaimPrice = getRepairOrReclaimPrice(repairTarget);
                 float reclaimRatePerSecond = getReclaimRate(repairTarget) * 60.0f;
                 if (reclaimPrice != null) {
-                    return UnitPrice.a(reclaimPrice, reclaimRatePerSecond);
+                    return UnitPrice.scale(reclaimPrice, reclaimRatePerSecond);
                 }
                 return null;
             }
@@ -5865,7 +5865,7 @@ public abstract class OrderableUnit extends UnitBase {
                 if (reclaimPriceOverride != null) {
                     rewardPrice = reclaimPriceOverride;
                 }
-                return UnitPrice.a(rewardPrice, (reclaimDamagePerSecond * 60.0f) / repairTarget.maxHealth);
+                return UnitPrice.scale(rewardPrice, (reclaimDamagePerSecond * 60.0f) / repairTarget.maxHealth);
             }
             return null;
         }

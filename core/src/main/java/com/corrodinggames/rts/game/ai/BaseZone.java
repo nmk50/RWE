@@ -1342,7 +1342,7 @@ public class BaseZone extends AIStrategyNode {
             if (targetUnit == null || targetUnit.getResourceRate() <= 0.0f) {
                 continue;
             }
-            if (this.lastBuiltCustomUnit2.c(targetUnit.getBuildPrice())) {
+            if (this.lastBuiltCustomUnit2.hasOverlappingCosts(targetUnit.getBuildPrice())) {
                 continue; // 已经在收这种了
             }
             issueReclaimCommand(harvester, getRandomBuilding());
@@ -1357,7 +1357,7 @@ public class BaseZone extends AIStrategyNode {
         for (int i = 0; i < 20; i++) {
             baseUnit = this.buildingsInZone.get(Utility.getRandomIntInRange(0, this.buildingsInZone.size() - 1));
             if (baseUnit == null || this.lastBuiltCustomUnit2 == null
-                    || this.lastBuiltCustomUnit2.c(baseUnit.getBuildPrice())) {
+                    || this.lastBuiltCustomUnit2.hasOverlappingCosts(baseUnit.getBuildPrice())) {
                 break;
             }
         }

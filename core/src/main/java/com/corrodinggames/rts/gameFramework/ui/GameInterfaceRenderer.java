@@ -2119,7 +2119,7 @@ public class GameInterfaceRenderer extends Serializable {
             str2 = str2 + baseUnit.getUnitType().getUnitName() + "\n";
         }
         if (baseUnit.getResourceRate() > 0.0f) {
-            str = str2 + UnitPrice.a(baseUnit.getBuildPrice(), baseUnit.currentHealth / baseUnit.maxHealth).a(true, true, 3, false);
+            str = str2 + UnitPrice.scale(baseUnit.getBuildPrice(), baseUnit.currentHealth / baseUnit.maxHealth).a(true, true, 3, false);
         } else {
             str = str2 + ((int) Math.ceil(baseUnit.currentHealth)) + "/" + ((int) baseUnit.maxHealth) + "\n";
         }
@@ -2215,7 +2215,7 @@ public class GameInterfaceRenderer extends Serializable {
         UnitPrice unitPriceDq = baseUnit.getCustomUnitPrice();
         float fCy = baseUnit.getCreditIncomeRate();
         if (unitPriceDq != null) {
-            fCy += unitPriceDq.a();
+            fCy += unitPriceDq.getCredits();
         }
         if (fCy != 0.0f) {
             if (fCy < 0.0f) {

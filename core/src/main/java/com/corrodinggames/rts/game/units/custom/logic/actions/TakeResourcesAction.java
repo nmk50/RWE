@@ -85,13 +85,13 @@ public class TakeResourcesAction extends LogicAction {
         float fFloatValue = iniFile.getFloat(str, str2 + "takeResources_includeUnitsWithinRange", Float.valueOf(-1.0f)).floatValue();
         boolean zBooleanValue3 = iniFile.getBoolean(str, str2 + "takeResources_searchOnly", (Boolean) false).booleanValue();
         UnitPrice unitPriceA = UnitPrice.a(customUnitConfig, iniFile, str, str2 + "takeResources", true);
-        if (zBooleanValue3 && unitPriceA != null && !unitPriceA.c()) {
+        if (zBooleanValue3 && unitPriceA != null && !unitPriceA.isFree()) {
             throw new ConfigParseException("[" + str + "]takeResources not supported with takeResources_searchOnly");
         }
         boolean zBooleanValue4 = iniFile.getBoolean(str, str2 + "takeResources_saveFirstUnitToCustomTarget1", (Boolean) false).booleanValue();
         boolean zBooleanValue5 = iniFile.getBoolean(str, str2 + "takeResources_saveFirstUnitToCustomTarget2", (Boolean) false).booleanValue();
         if (!zBooleanValue && !zBooleanValue2 && fFloatValue < 0.0f && logicBoolean == null) {
-            if (unitPriceA != null && !unitPriceA.c()) {
+            if (unitPriceA != null && !unitPriceA.isFree()) {
                 throw new ConfigParseException("[" + str + "]takeResources requires an include (eg: takeResources_includeUnitsWithinRange, takeResources_includeUnitsInTransport) otherwise no results would be found");
             }
             if (zBooleanValue3) {
@@ -131,11 +131,11 @@ public class TakeResourcesAction extends LogicAction {
             throw new ConfigParseException("[" + str + "]takeResources_searchOnly shortcut expects takeResources_discardCollected and takeResources_keepResourcesOnTarget to be true");
         }
         takeResourcesAction.takeResources_excludeUnitsWithTheseResources = UnitPrice.a(customUnitConfig, iniFile, str, str2 + "takeResources_excludeUnitsWithTheseResources", true);
-        if (takeResourcesAction.takeResources_excludeUnitsWithTheseResources != null && takeResourcesAction.takeResources_excludeUnitsWithTheseResources.c()) {
+        if (takeResourcesAction.takeResources_excludeUnitsWithTheseResources != null && takeResourcesAction.takeResources_excludeUnitsWithTheseResources.isFree()) {
             takeResourcesAction.takeResources_excludeUnitsWithTheseResources = null;
         }
         if (takeResourcesAction.takeResources_directTransferStoppingAtZero) {
-            if (takeResourcesAction.takeResources.e()) {
+            if (takeResourcesAction.takeResources.needsResourceDeduction()) {
                 throw new ConfigParseException("[" + str + "]takeResources_directTransferStoppingAtZero:true only supports custom resources right now");
             }
             if (takeResourcesAction.takeResources_excludeUnitsWithoutAllResources) {
