@@ -122,7 +122,7 @@ public final class StoredResources {
     /** 用另一个资源包整体覆盖本对象 */
     public void copyFrom(StoredResources source) {
         clear();
-        b(source);
+        addAll(source);
     }
 
     /** 设置某资源数量（已存在则覆盖，不存在则新增条目） */
@@ -219,29 +219,29 @@ public final class StoredResources {
      * 把一个 {@link UnitPrice} 的资源需求并入本包：金钱写成 {@code Resource.D}，
      * 且只在 {@code [min, max]} 区间内才收（用于"部分支付/按区间抽成"）。
      */
-    public void a(UnitPrice unitPrice, double min, double max) {
+    public void mergePriceInRange(UnitPrice unitPrice, double min, double max) {
         if (unitPrice.b >= min && unitPrice.b <= max) {
             addAmountAlias(Resource.D, unitPrice.b);
         }
-        a(unitPrice.k, min, max);
+        addAllInRange(unitPrice.k, min, max);
     }
 
     /** 反向：按区间从本包扣除一个价格（金钱取负） */
-    public void b(UnitPrice unitPrice, double min, double max) {
+    public void subtractPriceInRange(UnitPrice unitPrice, double min, double max) {
         if (unitPrice.b >= min && unitPrice.b <= max) {
             addAmountAlias(Resource.D, -unitPrice.b);
         }
-        b(unitPrice.k, min, max);
+        subtractAllInRange(unitPrice.k, min, max);
     }
 
     /** 无条件并入一个价格（金钱 + 自定义资源） */
-    public void a(UnitPrice unitPrice) {
+    public void mergePrice(UnitPrice unitPrice) {
         addAmountAlias(Resource.D, unitPrice.b);
-        b(unitPrice.k);
+        addAll(unitPrice.k);
     }
 
     /** 累加另一个包（逐条目 {@link #b(Resource, double)}） */
-    public void b(StoredResources source) {
+    public void addAll(StoredResources source) {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
@@ -254,7 +254,7 @@ public final class StoredResources {
     }
 
     /** 只并入"数量落在 [min, max]"的条目 */
-    public void a(StoredResources source, double min, double max) {
+    public void addAllInRange(StoredResources source, double min, double max) {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
@@ -269,7 +269,7 @@ public final class StoredResources {
     }
 
     /** 并入另一个包，每条数量乘以系数 */
-    public void a(StoredResources source, double scale) {
+    public void addScaled(StoredResources source, double scale) {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
@@ -282,7 +282,7 @@ public final class StoredResources {
     }
 
     /** 从本包扣除另一个包 */
-    public void c(StoredResources source) {
+    public void subtractAll(StoredResources source) {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
@@ -295,7 +295,7 @@ public final class StoredResources {
     }
 
     /** 只扣除"数量落在 [min, max]"的条目 */
-    public void b(StoredResources source, double min, double max) {
+    public void subtractAllInRange(StoredResources source, double min, double max) {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
@@ -312,32 +312,32 @@ public final class StoredResources {
     // ==================== 四、静态工厂 ====================
 
     /** a + b */
-    public static StoredResources a(StoredResources first, StoredResources second) {
+    public static StoredResources sum(StoredResources first, StoredResources second) {
         StoredResources sum = new StoredResources();
-        sum.b(first);
-        sum.b(second);
+        sum.addAll(first);
+        sum.addAll(second);
         return sum;
     }
 
     /** a - b */
-    public static StoredResources b(StoredResources first, StoredResources second) {
+    public static StoredResources difference(StoredResources first, StoredResources second) {
         StoredResources difference = new StoredResources();
-        difference.b(first);
-        difference.c(second);
+        difference.addAll(first);
+        difference.subtractAll(second);
         return difference;
     }
 
     /** a × scale */
-    public static StoredResources b(StoredResources source, double scale) {
+    public static StoredResources scaled(StoredResources source, double scale) {
         StoredResources scaled = new StoredResources();
-        scaled.a(source, scale);
+        scaled.addScaled(source, scale);
         return scaled;
     }
 
     /** 深拷贝 */
-    public static StoredResources d(StoredResources source) {
+    public static StoredResources copyOf(StoredResources source) {
         StoredResources copy = new StoredResources();
-        copy.b(source);
+        copy.addAll(source);
         return copy;
     }
 
@@ -632,7 +632,7 @@ public final class StoredResources {
      * 内容相等：先比非零条目数，再逐条用 {@code Utility.b(double,double)}（带误差比较）对照。
      * 只遍历本对象的条目，所以"本对象有而对方没有"会被 {@code a()} 返回 0 抓到。
      */
-    public boolean e(StoredResources other) {
+    public boolean contentEquals(StoredResources other) {
         if (countNonZero() != other.countNonZero()) {
             return false;
         }
@@ -650,7 +650,7 @@ public final class StoredResources {
     /**
      * 是否有"重叠的资源种类"：本对象某个数量 &gt; 0 的资源，在对方那里（含子资源合计）也 &gt; 0。
      */
-    public boolean f(StoredResources other) {
+    public boolean hasOverlappingResources(StoredResources other) {
         int size = this.b.size;
         Object[] entries = this.b.a();
         for (int index = 0; index < size; index++) {
@@ -728,7 +728,7 @@ public final class StoredResources {
     /** 用另一个包整体替换（清空 + 累加） */
     public void replaceWith(StoredResources source) {
         clear();
-        b(source);
+        addAll(source);
     }
 
     /** 确保某资源有条目（不存在则插入数量 0 的占位），用于 UI 稳定排序/占位显示 */

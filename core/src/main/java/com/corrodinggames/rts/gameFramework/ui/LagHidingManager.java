@@ -53,7 +53,7 @@ public class LagHidingManager {
         unitSnapshotA.ammo += unitPrice.f;
         unitSnapshotA.unitFlags = unitPrice.computeFlagsAfterPayment(unitSnapshotA.unitFlags);
         if (!unitPrice.k.isEmpty()) {
-            unitSnapshotA.resources = StoredResources.b(unitSnapshotA.resources, unitPrice.k);
+            unitSnapshotA.resources = StoredResources.difference(unitSnapshotA.resources, unitPrice.k);
         }
     }
 
@@ -66,7 +66,7 @@ public class LagHidingManager {
         unitSnapshotA.ammo -= unitPrice.f;
         unitSnapshotA.unitFlags = unitPrice.computeFlagsAfterPayment(unitSnapshotA.unitFlags);
         if (!unitPrice.k.isEmpty()) {
-            unitSnapshotA.resources = StoredResources.a(unitSnapshotA.resources, unitPrice.k);
+            unitSnapshotA.resources = StoredResources.sum(unitSnapshotA.resources, unitPrice.k);
         }
         if (snapshots.size > 0) {
         }

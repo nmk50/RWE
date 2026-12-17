@@ -1527,7 +1527,7 @@ public class CustomUnitConfigParser {
                 customUnitConfig.generationRate = 40.0f / customUnitConfig.generationDelay;
                 if (!customUnitConfig.generationTemplate.isFree()) {
                     customUnitConfig.generationCondition = new StoredResources();
-                    customUnitConfig.generationCondition.a(customUnitConfig.generationTemplate);
+                    customUnitConfig.generationCondition.mergePrice(customUnitConfig.generationTemplate);
                     customUnitConfig.generationCondition.scaleAll(customUnitConfig.generationRate);
                     customUnitConfig.hasGenerationCondition = true;
                 }

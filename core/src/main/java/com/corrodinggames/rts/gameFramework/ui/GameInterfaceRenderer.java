@@ -2129,8 +2129,8 @@ public class GameInterfaceRenderer extends Serializable {
         UnitPrice unitPriceDq = baseUnit.getCustomUnitPrice();
         StoredResources unitAIPathfindResult = baseUnit.getResourceGenerationRates();
         if (unitPriceDq != null) {
-            unitAIPathfindResult = StoredResources.d(unitAIPathfindResult);
-            unitAIPathfindResult.a(unitPriceDq);
+            unitAIPathfindResult = StoredResources.copyOf(unitAIPathfindResult);
+            unitAIPathfindResult.mergePrice(unitPriceDq);
         }
         if (!unitAIPathfindResult.isEmpty()) {
             for (StoredResourceEntry storedResourceEntry : unitAIPathfindResult.b) {

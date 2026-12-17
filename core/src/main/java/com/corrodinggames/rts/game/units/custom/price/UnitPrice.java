@@ -128,7 +128,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         sum.e = first.e + second.e;
         sum.f = first.f + second.f;
         if (!first.k.isEmpty() || !second.k.isEmpty()) {
-            sum.k = StoredResources.a(first.k, second.k);
+            sum.k = StoredResources.sum(first.k, second.k);
         }
         return sum;
     }
@@ -142,7 +142,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         scaled.e = price.e * scale;
         scaled.f = (int) (price.f * scale);
         if (!price.k.isEmpty()) {
-            scaled.k = StoredResources.b(price.k, scale);
+            scaled.k = StoredResources.scaled(price.k, scale);
         }
         return scaled;
     }
@@ -879,7 +879,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
                 || this.k.isEmpty() != unitPrice.k.isEmpty()) {
             return false;
         }
-        if (!this.k.isEmpty() && !unitPrice.k.isEmpty() && !this.k.e(unitPrice.k)) {
+        if (!this.k.isEmpty() && !unitPrice.k.isEmpty() && !this.k.contentEquals(unitPrice.k)) {
             return false;
         }
         return true;
@@ -899,7 +899,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (this.f > 0 && unitPrice.f > 0) {
             return true;
         }
-        if (!this.k.isEmpty() && !unitPrice.k.isEmpty() && this.k.f(unitPrice.k)) {
+        if (!this.k.isEmpty() && !unitPrice.k.isEmpty() && this.k.hasOverlappingResources(unitPrice.k)) {
             return true;
         }
         return false;

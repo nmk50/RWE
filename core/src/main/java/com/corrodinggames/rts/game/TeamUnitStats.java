@@ -66,8 +66,8 @@ public final class TeamUnitStats {
         }
         UnitPrice unitPriceDq = baseUnit.getCustomUnitPrice();
         if (unitPriceDq != null) {
-            this.k.a(unitPriceDq, 0.0d, Double.MAX_VALUE);
-            this.l.a(unitPriceDq, -1.7976931348623157E308d, 0.0d);
+            this.k.mergePriceInRange(unitPriceDq, 0.0d, Double.MAX_VALUE);
+            this.l.mergePriceInRange(unitPriceDq, -1.7976931348623157E308d, 0.0d);
         }
         if (baseUnit instanceof FactoryQueueInterface) {
             FactoryQueueInterface factoryQueueInterface = (FactoryQueueInterface) baseUnit;
@@ -85,9 +85,9 @@ public final class TeamUnitStats {
         }
         StoredResources unitRotationData = baseUnit.getGlobalCustomResourceGenerationRates();
         if (!unitRotationData.isEmpty() && baseUnit.buildProgress >= 1.0f) {
-            this.h.b(unitRotationData);
-            this.i.a(unitRotationData, 0.0d, Double.MAX_VALUE);
-            this.j.a(unitRotationData, -1.7976931348623157E308d, 0.0d);
+            this.h.addAll(unitRotationData);
+            this.i.addAllInRange(unitRotationData, 0.0d, Double.MAX_VALUE);
+            this.j.addAllInRange(unitRotationData, -1.7976931348623157E308d, 0.0d);
         }
         if (baseUnit.isIncludedInUnitValue()) {
             int iB = baseUnit.getBuildPrice().getTotalCreditValue();
@@ -117,8 +117,8 @@ public final class TeamUnitStats {
         }
         UnitPrice unitPriceDq = baseUnit.getCustomUnitPrice();
         if (unitPriceDq != null) {
-            this.k.b(unitPriceDq, 0.0d, Double.MAX_VALUE);
-            this.l.b(unitPriceDq, -1.7976931348623157E308d, 0.0d);
+            this.k.subtractPriceInRange(unitPriceDq, 0.0d, Double.MAX_VALUE);
+            this.l.subtractPriceInRange(unitPriceDq, -1.7976931348623157E308d, 0.0d);
         }
         if (baseUnit instanceof FactoryQueueInterface) {
             FactoryQueueInterface factoryQueueInterface = (FactoryQueueInterface) baseUnit;
@@ -136,9 +136,9 @@ public final class TeamUnitStats {
         }
         StoredResources unitRotationData = baseUnit.getGlobalCustomResourceGenerationRates();
         if (!unitRotationData.isEmpty() && baseUnit.buildProgress >= 1.0f) {
-            this.h.c(unitRotationData);
-            this.i.b(unitRotationData, 0.0d, Double.MAX_VALUE);
-            this.j.b(unitRotationData, -1.7976931348623157E308d, 0.0d);
+            this.h.subtractAll(unitRotationData);
+            this.i.subtractAllInRange(unitRotationData, 0.0d, Double.MAX_VALUE);
+            this.j.subtractAllInRange(unitRotationData, -1.7976931348623157E308d, 0.0d);
         }
         if (baseUnit.isIncludedInUnitValue()) {
             int iB = baseUnit.getBuildPrice().getTotalCreditValue();
