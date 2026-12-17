@@ -347,7 +347,7 @@ public final class StoredResources {
      * 最多能做几次（经济上限）：只统计数量 &gt; 0 的条目，
      * 队伍级资源读 {@code team.c(resource)}，单位级读 {@code unit.a(resource)}，取最小值；上限 9999。
      */
-    public static int a(StoredResources required, BaseUnit baseUnit) {
+    public static int getMaxAffordableCount(StoredResources required, BaseUnit baseUnit) {
         double available;
         int maxCount = 9999;
         int size = required.b.size;
@@ -367,7 +367,7 @@ public final class StoredResources {
     }
 
     /** 单位/队伍是否有足够的这些资源 */
-    public static boolean b(StoredResources required, BaseUnit baseUnit) {
+    public static boolean canAfford(StoredResources required, BaseUnit baseUnit) {
         double available;
         int size = required.b.size;
         Object[] entries = required.b.a();
@@ -386,7 +386,7 @@ public final class StoredResources {
     }
 
     /** 同上，但需求按 {@code scale} 放大 */
-    public static boolean a(StoredResources required, BaseUnit baseUnit, double scale) {
+    public static boolean canAfford(StoredResources required, BaseUnit baseUnit, double scale) {
         double available;
         int size = required.b.size;
         Object[] entries = required.b.a();
@@ -408,7 +408,7 @@ public final class StoredResources {
      * 扣除（原版命名：静态 {@code c} 是"扣"、静态 {@code d} 是"加"，与实例方法的 c/d 正好相反）。
      * 队伍级资源写到 {@code team.getCustomResources()}，单位级写到 {@code unit.getCustomResources()}。
      */
-    public static void c(StoredResources required, BaseUnit baseUnit) {
+    public static void deductFromUnit(StoredResources required, BaseUnit baseUnit) {
         int size = required.b.size;
         Object[] entries = required.b.a();
         for (int index = 0; index < size; index++) {
@@ -422,7 +422,7 @@ public final class StoredResources {
     }
 
     /** 扣除，需求按 {@code scale} 放大 */
-    public static void b(StoredResources required, BaseUnit baseUnit, double scale) {
+    public static void deductFromUnit(StoredResources required, BaseUnit baseUnit, double scale) {
         int size = required.b.size;
         Object[] entries = required.b.a();
         for (int index = 0; index < size; index++) {
@@ -436,7 +436,7 @@ public final class StoredResources {
     }
 
     /** 退还/增加（见上方命名说明） */
-    public static void d(StoredResources required, BaseUnit baseUnit) {
+    public static void addToUnit(StoredResources required, BaseUnit baseUnit) {
         int size = required.b.size;
         Object[] entries = required.b.a();
         for (int index = 0; index < size; index++) {
@@ -450,7 +450,7 @@ public final class StoredResources {
     }
 
     /** 退还/增加，按 {@code scale} 放大 */
-    public static void c(StoredResources required, BaseUnit baseUnit, double scale) {
+    public static void addToUnit(StoredResources required, BaseUnit baseUnit, double scale) {
         int size = required.b.size;
         Object[] entries = required.b.a();
         for (int index = 0; index < size; index++) {
@@ -468,7 +468,7 @@ public final class StoredResources {
      * 需求为正 → 从 {@code from} 转给 {@code to}；需求为负 → 反向。
      * 每项都按"能转多少转多少"截断，只要有一条真的动了就返回 true。
      */
-    public static boolean a(StoredResources transfer, BaseUnit from, BaseUnit to) {
+    public static boolean transfer(StoredResources transfer, BaseUnit from, BaseUnit to) {
         boolean moved = false;
         int size = transfer.b.size;
         Object[] entries = transfer.b.a();
@@ -508,9 +508,9 @@ public final class StoredResources {
      * @param hideHidden 排除标记为"隐藏"的资源（{@code resource.a()} 为真）
      * @param showZero   是否显示数量为 0 的条目
      */
-    public String a(boolean lineBreak, boolean colored, int maxItems, boolean hideHidden, boolean showZero) {
+    public String formatText(boolean lineBreak, boolean colored, int maxItems, boolean hideHidden, boolean showZero) {
         TextRenderQueue textRenderQueue = new TextRenderQueue();
-        a(textRenderQueue, lineBreak, colored, maxItems, hideHidden, showZero, null, 0);
+        renderText(textRenderQueue, lineBreak, colored, maxItems, hideHidden, showZero, null, 0);
         return textRenderQueue.getText();
     }
 
@@ -518,7 +518,7 @@ public final class StoredResources {
      * 带单位上下文的版本：能判断"这项资源够不够"，不够就用 {@code missingColor} 上色；
      * 资源配了图标（{@code resource.y != null && resource.z}）时先画图标再写数量。
      */
-    public void a(TextRenderQueue textRenderQueue, boolean lineBreak, boolean colored, int maxItems, boolean hideHidden, boolean showZero, BaseUnit baseUnit, int missingColor) {
+    public void renderText(TextRenderQueue textRenderQueue, boolean lineBreak, boolean colored, int maxItems, boolean hideHidden, boolean showZero, BaseUnit baseUnit, int missingColor) {
         String separator;
         int size = this.b.size;
         if (size == 0) {
@@ -576,7 +576,7 @@ public final class StoredResources {
      * 写出：空包只写 {@code -1}；否则写 {@code 0} + 条目数(short) + 每条(资源名, double)。
      * 资源名用 {@code resource.b} 这个稳定标识（不是显示名），保证跨语言/跨版本一致。
      */
-    public void a(GameOutputStream gameOutputStream) throws IOException {
+    public void write(GameOutputStream gameOutputStream) throws IOException {
         if (this.b.size == 0) {
             gameOutputStream.writeByte(-1);
             return;
@@ -595,7 +595,7 @@ public final class StoredResources {
     /**
      * 读取：未知资源（mod 已被卸载）或数量为 0 的条目直接丢弃，避免污染资源池。
      */
-    public void a(GameInputStream gameInputStream) throws IOException {
+    public void read(GameInputStream gameInputStream) throws IOException {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
@@ -668,7 +668,7 @@ public final class StoredResources {
      * 相对某单位还缺多少：逐条比较现有量，产出差额包。
      * 没有缺口时返回共享空包 {@link #a}（所以调用方可以放心用 {@code ==} 判断）。
      */
-    public StoredResources a(BaseUnit baseUnit) {
+    public StoredResources computeMissing(BaseUnit baseUnit) {
         double available;
         StoredResources missing = new StoredResources();
         int size = this.b.size;
@@ -694,7 +694,7 @@ public final class StoredResources {
      * 缺口文本（资源显示名的拼接）。{@code maxItems} 是最多列几项，
      * 计数从 1 开始并在超过时 break —— 也就是最多列 {@code maxItems + 1} 项（原版如此）。
      */
-    public String a(BaseUnit baseUnit, String separator, int maxItems, boolean hideHidden) {
+    public String formatMissing(BaseUnit baseUnit, String separator, int maxItems, boolean hideHidden) {
         double available;
         String result = null;
         int count = 0;

@@ -459,7 +459,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
             gameOutputStream.writeBoolean(this.isTeamDefeatedTech);
             gameOutputStream.writeBoolean(true);
             writeFogState(gameOutputStream);
-            this.customResources.a(gameOutputStream);
+            this.customResources.write(gameOutputStream);
             AnimationTag.a(this.teamAnimationSet, gameOutputStream);
             gameOutputStream.writeBoolean(this.isTeamLocked);
         }
@@ -478,7 +478,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
                 readFogState(gameInputStream);
             }
             if (b >= 2) {
-                this.customResources.a(gameInputStream);
+                this.customResources.read(gameInputStream);
             }
             if (b >= 3) {
                 a(AnimationTag.a(gameInputStream));
@@ -940,22 +940,22 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
         }
         if (!this.teamStatistics.h.contentEquals(teamUnitStatsE.h)) {
             GameEngine.logColored("customIncomeRate: " + this.teamStatistics.h + "!=" + teamUnitStatsE.h + " (team:" + this.teamId + " fails: " + this.teamStatsMismatchCount + ")");
-            GameEngine.logColored("currentCaches:" + this.teamStatistics.h.a(false, true, 30, true, true));
-            GameEngine.logColored("targetUnitCache:" + teamUnitStatsE.h.a(false, true, 30, true, true));
+            GameEngine.logColored("currentCaches:" + this.teamStatistics.h.formatText(false, true, 30, true, true));
+            GameEngine.logColored("targetUnitCache:" + teamUnitStatsE.h.formatText(false, true, 30, true, true));
             this.teamStatsMismatchCount++;
             z = true;
         }
         if (!this.teamStatistics.l.contentEquals(teamUnitStatsE.l)) {
             GameEngine.logColored("streamingRateNegative (team:" + this.teamId + " fails: " + this.teamStatsMismatchCount + ")");
-            GameEngine.logColored("currentCaches:" + this.teamStatistics.l.a(false, true, 30, true, true));
-            GameEngine.logColored("targetUnitCache:" + teamUnitStatsE.l.a(false, true, 30, true, true));
+            GameEngine.logColored("currentCaches:" + this.teamStatistics.l.formatText(false, true, 30, true, true));
+            GameEngine.logColored("targetUnitCache:" + teamUnitStatsE.l.formatText(false, true, 30, true, true));
             this.teamStatsMismatchCount++;
             z = true;
         }
         if (!this.teamStatistics.k.contentEquals(teamUnitStatsE.k)) {
             GameEngine.logColored("streamingRatePositive (team:" + this.teamId + " fails: " + this.teamStatsMismatchCount + ")");
-            GameEngine.logColored("currentCaches:" + this.teamStatistics.k.a(false, true, 30, true, true));
-            GameEngine.logColored("targetUnitCache:" + teamUnitStatsE.k.a(false, true, 30, true, true));
+            GameEngine.logColored("currentCaches:" + this.teamStatistics.k.formatText(false, true, 30, true, true));
+            GameEngine.logColored("targetUnitCache:" + teamUnitStatsE.k.formatText(false, true, 30, true, true));
             this.teamStatsMismatchCount++;
             z = true;
         }

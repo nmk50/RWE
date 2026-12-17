@@ -354,7 +354,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
             maxCount = Utility.min(maxCount, baseUnit.ammo / this.f);
         }
         if (!this.k.isEmpty()) {
-            maxCount = Utility.min(maxCount, StoredResources.a(this.k, baseUnit));
+            maxCount = Utility.min(maxCount, StoredResources.getMaxAffordableCount(this.k, baseUnit));
         }
         if (!areFlagConditionsMet(baseUnit)) {
             maxCount = 0; // 标志位要求不满足
@@ -380,7 +380,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if ((this.f > 0 && baseUnit.ammo < ((double) this.f) * scale) || !areFlagConditionsMet(baseUnit)) {
             return false;
         }
-        if (!this.k.isEmpty() && !StoredResources.a(this.k, baseUnit, scale)) {
+        if (!this.k.isEmpty() && !StoredResources.canAfford(this.k, baseUnit, scale)) {
             return false;
         }
         return true;
@@ -404,7 +404,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if ((this.f > 0 && baseUnit.ammo < this.f) || !areFlagConditionsMet(baseUnit)) {
             return false;
         }
-        if (!this.k.isEmpty() && !StoredResources.b(this.k, baseUnit)) {
+        if (!this.k.isEmpty() && !StoredResources.canAfford(this.k, baseUnit)) {
             return false;
         }
         return true;
@@ -413,7 +413,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     /** {@code payer} 的资源是否够替 {@code target} 出这份钱（只查自定义资源部分） */
     public boolean canPayFor(BaseUnit payer, BaseUnit target) {
         boolean enough = false;
-        if (!this.k.isEmpty() && StoredResources.a(this.k, payer, target)) {
+        if (!this.k.isEmpty() && StoredResources.transfer(this.k, payer, target)) {
             enough = true;
         }
         return enough;
@@ -500,7 +500,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.ammo -= this.f;
         applyFlagChanges(baseUnit);
         if (!this.k.isEmpty()) {
-            StoredResources.c(this.k, baseUnit);
+            StoredResources.deductFromUnit(this.k, baseUnit);
         }
         clampResources(baseUnit);
     }
@@ -515,7 +515,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.ammo = (int) (((double) baseUnit.ammo) - (((double) this.f) * scale));
         applyFlagChanges(baseUnit);
         if (!this.k.isEmpty()) {
-            StoredResources.b(this.k, baseUnit, scale);
+            StoredResources.deductFromUnit(this.k, baseUnit, scale);
         }
         clampResources(baseUnit);
     }
@@ -536,7 +536,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.ammo += this.f;
         applyFlagChanges(baseUnit);
         if (!this.k.isEmpty()) {
-            StoredResources.d(this.k, baseUnit);
+            StoredResources.addToUnit(this.k, baseUnit);
         }
         clampResources(baseUnit);
     }
@@ -550,7 +550,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.ammo += this.f;
         applyFlagChanges(baseUnit);
         if (!this.k.isEmpty()) {
-            StoredResources.d(this.k, baseUnit);
+            StoredResources.addToUnit(this.k, baseUnit);
         }
         clampResources(baseUnit);
     }
@@ -566,7 +566,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.ammo = (int) (((double) baseUnit.ammo) + (((double) this.f) * scale));
         applyFlagChanges(baseUnit);
         if (!this.k.isEmpty()) {
-            StoredResources.c(this.k, baseUnit, scale);
+            StoredResources.addToUnit(this.k, baseUnit, scale);
         }
         clampResources(baseUnit);
     }
@@ -669,7 +669,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
             }
         }
         if (!this.k.isEmpty()) {
-            this.k.a(textRenderQueue, lineBreak, showSecondary, maxItems - shown, colored, false, baseUnit, missingColor);
+            this.k.renderText(textRenderQueue, lineBreak, showSecondary, maxItems - shown, colored, false, baseUnit, missingColor);
         }
         textRenderQueue.trimLastTextSuffix(separator);
     }
@@ -684,7 +684,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
             missing.b = this.b - ((int) baseUnit.team.credits);
         }
         if (!this.k.isEmpty()) {
-            missing.k = this.k.a(baseUnit);
+            missing.k = this.k.computeMissing(baseUnit);
         }
         return missing;
     }
@@ -704,7 +704,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
             result = result + "credits, ";
             int count = 0 + 1;
         }
-        if (!this.k.isEmpty() && (missingResourceText = this.k.a(baseUnit, ", ", maxItems, needsSomething)) != null) {
+        if (!this.k.isEmpty() && (missingResourceText = this.k.formatMissing(baseUnit, ", ", maxItems, needsSomething)) != null) {
             if (result == null) {
                 result = VariableScope.nullOrMissingString;
             }
@@ -773,7 +773,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
             gameOutputStream.writeInt(this.j);
         }
         if (hasCustomResources) {
-            this.k.a(gameOutputStream);
+            this.k.write(gameOutputStream);
         }
     }
 
@@ -804,7 +804,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         }
         if (hasCustomResources) {
             unitPrice.k = new StoredResources();
-            unitPrice.k.a(gameInputStream);
+            unitPrice.k.read(gameInputStream);
         }
         return unitPrice;
     }

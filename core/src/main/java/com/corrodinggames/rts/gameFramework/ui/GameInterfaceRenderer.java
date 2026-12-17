@@ -2332,7 +2332,7 @@ public class GameInterfaceRenderer extends Serializable {
         }
         StoredResources unitAICombatRange = baseUnit.getCustomResources();
         if (unitAICombatRange != null && !unitAICombatRange.isEmpty()) {
-            String strA = unitAICombatRange.a(z2, true, 10, z5, false);
+            String strA = unitAICombatRange.formatText(z2, true, 10, z5, false);
             if (!strA.equals(VariableScope.nullOrMissingString)) {
                 str2 = str2 + strA + str;
             }

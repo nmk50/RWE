@@ -889,7 +889,7 @@ public abstract class BaseUnit extends SizedObject {
         gameOutputStream.writeInt(this.unitCounter);
         gameOutputStream.writeBoolean(this.isBuilder);
         gameOutputStream.writeBoolean(this.isTargetable);
-        this.unitCustomEffects.a(gameOutputStream);
+        this.unitCustomEffects.write(gameOutputStream);
         this.unitCustomComponents.a(gameOutputStream);
         gameOutputStream.writeUnitIdIfAlive((BaseUnit) this.parentEntity);
         short sA = -1;
@@ -1020,7 +1020,7 @@ public abstract class BaseUnit extends SizedObject {
             this.isTargetable = gameInputStream.readBoolean();
         }
         if (b >= 19) {
-            this.unitCustomEffects.a(gameInputStream);
+            this.unitCustomEffects.read(gameInputStream);
             this.unitCustomComponents.a(this, gameInputStream);
         }
         if (b >= 20) {
