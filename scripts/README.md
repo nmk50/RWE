@@ -87,3 +87,19 @@ python3 scripts/naming-lint.py --json     # 机器可读
 - info：短局部变量统计（规范允许，仅提示）
 
 已接入 `scripts/self-test-gates.sh`（单测 + 运行通过）。
+
+## 批次候选发现
+
+```bash
+python3 scripts/find-batch.py                 # 推荐候选类 top 8
+python3 scripts/find-batch.py --top 15
+python3 scripts/find-batch.py --class NetworkEngine   # 单类全部剩余短方法明细
+python3 scripts/find-batch.py --min-evidence 60
+python3 scripts/find-batch.py --json
+python3 scripts/find-batch.py --no-calls      # 只用源码，不跑 javap（秒级）
+```
+
+扫描剩余短名方法（<=2 字符），用 `javap` 统计调用图（跨类 + self-call），
+结合源码证据打分（注释 30 / 字符串 25 / 短体 20 / @Override 15 /
+已重写文件 10 / 调用 10 / static 5），按类聚类排序推荐下一批候选。
+需要先编译 `:core:compileJava`（`--no-calls` 除外）。

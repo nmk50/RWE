@@ -205,6 +205,10 @@ echo "== naming-lint 命名一致性"
 expect "命名 lint 单测" 0 python3 tests/test-naming-lint.py
 expect "命名 lint 通过（无 error）" 0 python3 scripts/naming-lint.py
 
+echo "== find-batch 批次候选发现"
+expect "批次候选发现单测" 0 python3 tests/test-find-batch.py
+expect "批次候选发现可运行（--no-calls）" 0 python3 scripts/find-batch.py --no-calls --top 2
+
 if [ "$failures" -eq 0 ]; then
   echo "[PASS] 门禁自检"
   exit 0
