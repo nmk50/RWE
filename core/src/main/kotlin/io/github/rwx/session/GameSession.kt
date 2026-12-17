@@ -270,8 +270,8 @@ abstract class GameSession {
             }
             val target = pending ?: run {
                 if (world != null) runEngineCommand("check map view connection") { engine ->
-                    engine.networkEngine.a(0f)
-                    engine.networkEngine.b(0f)
+                    engine.networkEngine.tickNetwork(0f)
+                    engine.networkEngine.monitorClientConnection(0f)
                     if (!engine.networkEngine.networkGameActive || engine.networkEngine.getActiveServerConnection()?.isConnected != true)
                         error = java.io.IOException("Map view disconnected")
                 }
@@ -280,8 +280,8 @@ abstract class GameSession {
             if (error != null || !attached) return
             val loaded = runEngineCommand("advance map view admission") { engine ->
                 if (connection == null) return@runEngineCommand false
-                engine.networkEngine.a(0f)
-                engine.networkEngine.b(0f)
+                engine.networkEngine.tickNetwork(0f)
+                engine.networkEngine.monitorClientConnection(0f)
                 if (!engine.networkEngine.networkGameActive) {
                     error = java.io.IOException("Map viewer disconnected"); return@runEngineCommand false
                 }

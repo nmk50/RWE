@@ -142,8 +142,8 @@ class MapWorkerRuntime(
                 if (!running.get()) break
                 engine.networkEngine.updateMapWorkerMaintenance()
                 if (paused) {
-                    engine.networkEngine.a(0f)
-                    engine.networkEngine.b(0f)
+                    engine.networkEngine.tickNetwork(0f)
+                    engine.networkEngine.monitorClientConnection(0f)
                 } else {
                     engine.shouldSkipNextDraw = true
                     engine.gameLoop(1f, 16)
@@ -358,7 +358,7 @@ class MapWorkerRuntime(
         command.team = PlayerTeam.k(config.players.first().teamId)
         command.isSystemAction = true
         command.linkedWorldOperation = operation
-        engine.networkEngine.a(command)
+        engine.networkEngine.scheduleNetworkCommand(command)
     }
 
     private fun presence(): MapWorldPresence? {

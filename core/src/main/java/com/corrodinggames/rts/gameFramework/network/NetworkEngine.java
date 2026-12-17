@@ -510,14 +510,14 @@ public final class NetworkEngine {
             for (int i = 0; i < PlayerTeam.TEAM_NEUTRAL; i++) {
                 PlayerTeam playerTeamK = PlayerTeam.k(i);
                 if (playerTeamK != null) {
-                    a(playerTeamK);
+                    applyTeamAiDifficulty(playerTeamK);
                 }
             }
         }
         updateAiTeamNames();
     }
 
-    public void a(PlayerTeam playerTeam) {
+    public void applyTeamAiDifficulty(PlayerTeam playerTeam) {
         if (playerTeam.isTeamSpectator) {
             playerTeam.c("aiDifficultyOverride=" + playerTeam.teamAIDifficultyOverride);
             if (playerTeam.teamAIDifficultyOverride != null) {
@@ -754,7 +754,7 @@ public final class NetworkEngine {
         return this.gameHasBeenStarted;
     }
 
-    public boolean o() {
+    public boolean isGameStarting() {
         return this.callbacks.e();
     }
 
@@ -1177,7 +1177,7 @@ public final class NetworkEngine {
         commandCreateCommand.team = PlayerTeam.TEAM_ALL;
         commandCreateCommand.isSystemAction = true;
         commandCreateCommand.systemActionType = 200;
-        gameEngine.networkEngine.a(commandCreateCommand);
+        gameEngine.networkEngine.scheduleNetworkCommand(commandCreateCommand);
         this.quickResyncCommandPending = true;
     }
 
@@ -1522,7 +1522,7 @@ public final class NetworkEngine {
     public void updateAIDifficulty() {
     }
 
-    public void a(Command command) {
+    public void scheduleNetworkCommand(Command command) {
         GameEngine gameEngine = GameEngine.getInstance();
         command.scheduledTick = this.nextBlockingFrame;
         command.prepareForNetworkTransfer();
@@ -1571,7 +1571,7 @@ public final class NetworkEngine {
         }
     }
 
-    public void a(float f) {
+    public void tickNetwork(float f) {
         drainMapViewerPackets();
         GameEngine gameEngine = GameEngine.getInstance();
         this.at += f;
@@ -1671,7 +1671,7 @@ public final class NetworkEngine {
                             commandCreateCommand.team = PlayerTeam.TEAM_ALL;
                             commandCreateCommand.isSystemAction = true;
                             commandCreateCommand.gameSpeedChange = fFloatValue;
-                            a(commandCreateCommand);
+                            scheduleNetworkCommand(commandCreateCommand);
                         }
                         this.stepRateSampleCount = 0;
                         this.slowStepRateSampleCount = 0;
@@ -1743,7 +1743,7 @@ public final class NetworkEngine {
                         reportDesync("Skipped command issued from server");
                     } else {
                         command4.applyCommandToUnits();
-                        a(command4);
+                        scheduleNetworkCommand(command4);
                     }
                 }
             }
@@ -1793,7 +1793,7 @@ public final class NetworkEngine {
         }
     }
 
-    public void b(float f) {
+    public void monitorClientConnection(float f) {
         NetworkConnection networkConnectionW;
         GameEngine gameEngine = GameEngine.getInstance();
         if (gameEngine != null && !this.isServer && this.networkGameActive) {
@@ -1874,7 +1874,7 @@ public final class NetworkEngine {
         return false;
     }
 
-    public void a(float f, boolean z) {
+    public void updateFrameBlocking(float f, boolean z) {
         GameEngine gameEngine = GameEngine.getInstance();
         if (gameEngine.currentTick >= this.nextBlockingFrame) {
             if (gameEngine.currentTick > this.nextBlockingFrame) {
@@ -1982,7 +1982,7 @@ public final class NetworkEngine {
                         Command commandCreateCommand = gameEngine.commandController.createCommand();
                         commandCreateCommand.scheduledTick = this.nextBlockingFrame;
                         commandCreateCommand.deserializeCommand(gameInputStream);
-                        a(commandCreateCommand);
+                        scheduleNetworkCommand(commandCreateCommand);
                     }
                     if (i < this.nextBlockingFrame) {
                         reportDesync("New nextBlockingFrame:" + i + " is smaller than current step:" + this.nextBlockingFrame);
@@ -2018,7 +2018,7 @@ public final class NetworkEngine {
                             } else if (!commandCreateCommand2.prepareAndValidateCommand()) {
                                 reportDesync("Ignored command from '" + gameTeam.teamName + "', check failed");
                             } else {
-                                a(commandCreateCommand2);
+                                scheduleNetworkCommand(commandCreateCommand2);
                             }
                         }
                         break;
@@ -5356,7 +5356,7 @@ public final class NetworkEngine {
                 a("[Cannot Move '" + playerTeam.teamName + "' - Game has been started]", networkConnection);
                 return true;
             }
-            if (o()) {
+            if (isGameStarting()) {
                 a("[Cannot Move '" + playerTeam.teamName + "' - Game is starting]", networkConnection);
                 return true;
             }
@@ -5450,7 +5450,7 @@ public final class NetworkEngine {
                 a("[" + playerTeam.teamName + ": Cannot Set Team - Game has been started]", networkConnection);
                 return true;
             }
-            if (o()) {
+            if (isGameStarting()) {
                 a("[" + playerTeam.teamName + ": Cannot Set Team - Game is starting]", networkConnection);
                 return true;
             }

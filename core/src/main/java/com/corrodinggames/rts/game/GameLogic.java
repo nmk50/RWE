@@ -642,7 +642,7 @@ public class GameLogic extends GameEngine {
         this.exitGameThread = false;
         this.gameTimeMillis = 0;
         this.isLookModeEnabled = false;
-        this.networkEngine.a(1L);
+        this.networkEngine.tickNetwork(1L);
         this.currentTick = 0;
         this.globalSeed = 0;
         Utility.resetSharedRandomSeed();
@@ -1112,7 +1112,7 @@ public class GameLogic extends GameEngine {
         this.recurringGameThreadTasks.a();
         this.pendingGameThreadTasks.b();
         this.performanceProfiler.a(ProfilerSection.total);
-        this.networkEngine.b(float1);
+        this.networkEngine.monitorClientConnection(float1);
         this.activeGameView = this.pendingGameView;
         if (this.activeGameView.isActive()) {
             this.performanceProfiler.a(ProfilerSection.update);
@@ -1274,7 +1274,7 @@ public class GameLogic extends GameEngine {
                         var29 = float1 * this.replayEngine.v;
                     }
 
-                    this.networkEngine.a(var29);
+                    this.networkEngine.tickNetwork(var29);
                     if (!this.shouldSkipUpdate(true) && !this.networkEngine.frameUpdateBlocked) {
                         this.accumulator += var29;
 
@@ -1285,7 +1285,7 @@ public class GameLogic extends GameEngine {
                             }
 
                             this.accumulator = this.accumulator - this.networkEngine.getCurrentStepRate();
-                            this.networkEngine.a(this.networkEngine.getCurrentStepRate(), false);
+                            this.networkEngine.updateFrameBlocking(this.networkEngine.getCurrentStepRate(), false);
                             if (this.networkEngine.frameUpdateBlocked) {
                                 break;
                             }
@@ -1321,7 +1321,7 @@ public class GameLogic extends GameEngine {
                                 this.networkEngine.catchupSpeedupTimer += float1;
                                 if (this.networkEngine.catchupSpeedupTimer > this.networkEngine.getCurrentStepRate() * 3.0F) {
                                     this.networkEngine.catchupSpeedupTimer = 0.0F;
-                                    this.networkEngine.a(this.networkEngine.getCurrentStepRate(), true);
+                                    this.networkEngine.updateFrameBlocking(this.networkEngine.getCurrentStepRate(), true);
                                     if (!this.networkEngine.frameUpdateBlocked) {
                                         this.update(this.networkEngine.getCurrentStepRate());
                                     }
@@ -1329,28 +1329,28 @@ public class GameLogic extends GameEngine {
                             }
 
                             if (this.networkEngine.catchupFastForwardActive) {
-                                this.networkEngine.a(this.networkEngine.getCurrentStepRate(), true);
+                                this.networkEngine.updateFrameBlocking(this.networkEngine.getCurrentStepRate(), true);
                                 if (!this.networkEngine.frameUpdateBlocked) {
                                     this.update(this.networkEngine.getCurrentStepRate());
                                 }
                             }
 
                             if (this.currentTick < this.networkEngine.nextBlockingFrame - 90) {
-                                this.networkEngine.a(this.networkEngine.getCurrentStepRate(), true);
+                                this.networkEngine.updateFrameBlocking(this.networkEngine.getCurrentStepRate(), true);
                                 if (!this.networkEngine.frameUpdateBlocked) {
                                     this.update(this.networkEngine.getCurrentStepRate());
                                 }
                             }
 
                             if (this.currentTick < this.networkEngine.nextBlockingFrame - 120) {
-                                this.networkEngine.a(this.networkEngine.getCurrentStepRate(), true);
+                                this.networkEngine.updateFrameBlocking(this.networkEngine.getCurrentStepRate(), true);
                                 if (!this.networkEngine.frameUpdateBlocked) {
                                     this.update(this.networkEngine.getCurrentStepRate());
                                 }
                             }
 
                             if (this.currentTick < this.networkEngine.nextBlockingFrame - 600) {
-                                this.networkEngine.a(this.networkEngine.getCurrentStepRate(), true);
+                                this.networkEngine.updateFrameBlocking(this.networkEngine.getCurrentStepRate(), true);
                                 if (!this.networkEngine.frameUpdateBlocked) {
                                     this.update(this.networkEngine.getCurrentStepRate());
                                 }

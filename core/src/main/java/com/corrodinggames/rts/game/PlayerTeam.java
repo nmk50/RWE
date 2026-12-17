@@ -778,7 +778,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
                 commandCreateCommand.team = playerTeam;
                 commandCreateCommand.isSystemAction = true;
                 commandCreateCommand.systemActionType = 100;
-                gameEngine.networkEngine.a(commandCreateCommand);
+                gameEngine.networkEngine.scheduleNetworkCommand(commandCreateCommand);
             }
         }
     }

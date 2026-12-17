@@ -585,7 +585,7 @@ public class GameSaver {
                                     if (z) {
                                         playerTeamK2.teamAIDifficultyOverride = num;
                                         playerTeamK2.c("networkLoad aiDifficultyOverride=" + num);
-                                        gameEngine.networkEngine.a(playerTeamK2);
+                                        gameEngine.networkEngine.applyTeamAiDifficulty(playerTeamK2);
                                         gameEngine.networkEngine.updateAiTeamName(playerTeamK2);
                                     }
                                     if (playerTeamK2 != null && playerTeamK2 != playerTeamK2) {
@@ -717,9 +717,9 @@ public class GameSaver {
                                 GameEngine.logErrorColored("GameLoad: Trying to set next unit id <= 0: " + j);
                                 j = 100000;
                             }
-                            gameEngine.networkEngine.a(j);
+                            gameEngine.networkEngine.tickNetwork(j);
                         } else {
-                            gameEngine.networkEngine.a(100000L);
+                            gameEngine.networkEngine.tickNetwork(100000L);
                         }
                         if (i >= 24) {
                             gameEngine.formationEngine.a(gameInputStream);
@@ -747,7 +747,7 @@ public class GameSaver {
                                             playerTeamK5.teamAIDifficultyOverride = num2;
                                             playerTeamK5.c("networkLoad2 aiDifficultyOverride=" + num2);
                                         }
-                                        gameEngine.networkEngine.a(playerTeamK5);
+                                        gameEngine.networkEngine.applyTeamAiDifficulty(playerTeamK5);
                                         gameEngine.networkEngine.updateAiTeamName(playerTeamK5);
                                     }
                                 }
