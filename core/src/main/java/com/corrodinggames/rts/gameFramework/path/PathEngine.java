@@ -164,7 +164,7 @@ public final class PathEngine {
     // ------------------------------------------------------------------
 
     /** 按移动类型查找代价图；未登记返回 null。 */
-    public PathCostMap a(UnitMovementType movementType) {
+    public PathCostMap getCostMap(UnitMovementType movementType) {
         for (PathCostMap costMap : this.v) {
             if (costMap.a == movementType) {
                 return costMap;
@@ -175,16 +175,16 @@ public final class PathEngine {
 
     /** 该格是否不可通行（含"不可建造/不可站"标记）。 */
     public boolean isTileBlockedForMovement(UnitMovementType movementType, int tileX, int tileY) {
-        return a(a(movementType), tileX, tileY);
+        return isTileBlocked(getCostMap(movementType), tileX, tileY);
     }
 
     /** 该格是否被单位占据（忽略"不可站"标记）。 */
-    public boolean b(UnitMovementType movementType, int tileX, int tileY) {
-        return a(a(movementType), tileX, tileY, true);
+    public boolean isTileOccupied(UnitMovementType movementType, int tileX, int tileY) {
+        return isTileBlocked(getCostMap(movementType), tileX, tileY, true);
     }
 
-    public boolean a(PathCostMap costMap, int tileX, int tileY) {
-        return a(costMap, tileX, tileY, false);
+    public boolean isTileBlocked(PathCostMap costMap, int tileX, int tileY) {
+        return isTileBlocked(costMap, tileX, tileY, false);
     }
 
     /**
@@ -192,7 +192,7 @@ public final class PathEngine {
      *
      * @param ignorePlacementOnly true 时不再检查 {@code e}（"仅不可放置"）标记
      */
-    public boolean a(PathCostMap costMap, int tileX, int tileY, boolean ignorePlacementOnly) {
+    public boolean isTileBlocked(PathCostMap costMap, int tileX, int tileY, boolean ignorePlacementOnly) {
         if (!this.tileMap.isInBounds(tileX, tileY)) {
             return true;
         }
@@ -210,7 +210,7 @@ public final class PathEngine {
     /**
      * 格子综合代价：地形代价 + 单位堵塞代价 + 危险/其他代价 ×10；不可通行返回 -1。
      */
-    public final int b(PathCostMap costMap, int tileX, int tileY) {
+    public final int getTileCost(PathCostMap costMap, int tileX, int tileY) {
         if (!this.tileMap.isInBounds(tileX, tileY)) {
             return -1;
         }
@@ -225,7 +225,7 @@ public final class PathEngine {
     }
 
     /** 读取原始附加代价数组；空中单位恒为 4，缺数组返回 -1。 */
-    public final int c(PathCostMap costMap, int tileX, int tileY) {
+    public final int getRawExtraCost(PathCostMap costMap, int tileX, int tileY) {
         if (!this.tileMap.isInBounds(tileX, tileY)) {
             return -1;
         }
@@ -239,7 +239,7 @@ public final class PathEngine {
     }
 
     /** 悬崖单位专用：既不能站 D 格，又站不了水上空气格时为 true。 */
-    public boolean a(int tileX, int tileY) {
+    public boolean isWaterTile(int tileX, int tileY) {
         if (!this.tileMap.isInBounds(tileX, tileY)) {
             return true;
         }
@@ -251,7 +251,7 @@ public final class PathEngine {
     }
 
     /** 悬停单位专用：既不能站 C 格，又站不了水上悬崖格时为 true。 */
-    public boolean b(int tileX, int tileY) {
+    public boolean isOverCliff(int tileX, int tileY) {
         if (!this.tileMap.isInBounds(tileX, tileY)) {
             return true;
         }
@@ -539,7 +539,7 @@ public final class PathEngine {
         GameEngine gameEngine = GameEngine.getInstance();
 
         // 先确保该移动类型的动态代价是最新的
-        a(a(path.movementType), forUnit);
+        a(getCostMap(path.movementType), forUnit);
 
         path.e();
         path.remainingTimeMs = 300.0f;

@@ -148,7 +148,7 @@ public class Path {
     }
 
     public void e() {
-        PathCostMap pathCostMapA = this.a.a(this.movementType);
+        PathCostMap pathCostMapA = this.a.getCostMap(this.movementType);
         if (pathCostMapA == null) {
             throw new RuntimeException("Could not get costs for:" + this.movementType.toString());
         }
@@ -188,7 +188,7 @@ public class Path {
         if (this.startTileY > this.a.heightTiles - 1) {
             this.startTileY = (short) (this.a.heightTiles - 1);
         }
-        if (this.a.a(unitMovementType) == null) {
+        if (this.a.getCostMap(unitMovementType) == null) {
             throw new RuntimeException("Could not get costs for:" + unitMovementType.toString());
         }
     }

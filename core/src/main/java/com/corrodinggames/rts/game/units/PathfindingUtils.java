@@ -27,7 +27,7 @@ public final class PathfindingUtils {
     /* JADX INFO: renamed from: a */
     private static Point findPathObstacle(UnitMovementType unitMovementType, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         PathEngine pathEngine = GameEngine.getInstance().pathfindingEngine;
-        PathCostMap pathCostMapA = pathEngine.a(unitMovementType);
+        PathCostMap pathCostMapA = pathEngine.getCostMap(unitMovementType);
         int iAbs = Utility.abs(i4 - i2);
         int iAbs2 = Utility.abs(i5 - i3);
         int i9 = i2;
@@ -42,12 +42,12 @@ public final class PathfindingUtils {
         while (i11 > 0) {
             int i18 = i9;
             int i19 = i10;
-            if (i7 != 0 && pathEngine.c(pathCostMapA, i18, i19) < i7) {
+            if (i7 != 0 && pathEngine.getRawExtraCost(pathCostMapA, i18, i19) < i7) {
                 b.a(i18, i19);
                 return b;
             }
             if (i6 != 0) {
-                int iB = pathEngine.b(pathCostMapA, i18, i19);
+                int iB = pathEngine.getTileCost(pathCostMapA, i18, i19);
                 if (iB == -1) {
                     b.a(i18, i19);
                     return b;
@@ -61,7 +61,7 @@ public final class PathfindingUtils {
                     b.a(i18, i19);
                     return b;
                 }
-            } else if (pathEngine.a(pathCostMapA, i18, i19)) {
+            } else if (pathEngine.isTileBlocked(pathCostMapA, i18, i19)) {
                 b.a(i18, i19);
                 return b;
             }
@@ -84,7 +84,7 @@ public final class PathfindingUtils {
 
     public static boolean a(UnitMovementType unitMovementType, float f2, float f3, float f4, float f5, int i2, int i3, int i4) {
         GameEngine gameEngine = GameEngine.getInstance();
-        gameEngine.pathfindingEngine.a(gameEngine.pathfindingEngine.a(unitMovementType), true);
+        gameEngine.pathfindingEngine.a(gameEngine.pathfindingEngine.getCostMap(unitMovementType), true);
         return canReachTargetPrepared(unitMovementType, f2, f3, f4, f5, i2, i3, i4);
     }
 

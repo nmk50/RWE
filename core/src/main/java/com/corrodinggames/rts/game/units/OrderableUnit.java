@@ -1079,7 +1079,7 @@ public abstract class OrderableUnit extends UnitBase {
         boolean z2 = false;
         if (pointFA != null) {
             boolean z3 = false;
-            if (gameEngine.pathfindingEngine.isTileBlockedForMovement(getMovementType(), iMax, iMax2) && !gameEngine.pathfindingEngine.b(getMovementType(), iMax3, iMax4)) {
+            if (gameEngine.pathfindingEngine.isTileBlockedForMovement(getMovementType(), iMax, iMax2) && !gameEngine.pathfindingEngine.isTileOccupied(getMovementType(), iMax3, iMax4)) {
                 z3 = true;
             }
             if (!z3) {
@@ -4359,7 +4359,7 @@ public abstract class OrderableUnit extends UnitBase {
         gameEngine.tileMap.setCursorTileIndexFromWorldPoint(this.posX, this.posY);
         int tileX = gameEngine.tileMap.cursorTileX;
         int tileY = gameEngine.tileMap.cursorTileY;
-        if (gameEngine.pathfindingEngine.isTileBlockedForMovement(getMovementType(), tileX, tileY) && !gameEngine.pathfindingEngine.b(getMovementType(), tileX, tileY)) {
+        if (gameEngine.pathfindingEngine.isTileBlockedForMovement(getMovementType(), tileX, tileY) && !gameEngine.pathfindingEngine.isTileOccupied(getMovementType(), tileX, tileY)) {
             blocked = true;
         }
         return blocked;
@@ -4380,7 +4380,7 @@ public abstract class OrderableUnit extends UnitBase {
         tileMap.setCursorTileIndexFromWorldPoint(this.posX, this.posY);
         int startTileX = tileMap.cursorTileX;
         int startTileY = tileMap.cursorTileY;
-        if (pathEngine.isTileBlockedForMovement(getMovementType(), startTileX, startTileY) && !pathEngine.b(getMovementType(), startTileX, startTileY)) {
+        if (pathEngine.isTileBlockedForMovement(getMovementType(), startTileX, startTileY) && !pathEngine.isTileOccupied(getMovementType(), startTileX, startTileY)) {
             skipPathfinding = true;
             startTileBlocked = true;
         }

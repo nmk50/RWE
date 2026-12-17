@@ -220,7 +220,7 @@ public abstract class BaseBuilding extends OrderableUnit {
         }
         // 阶段 2：水上建筑只能建在水面。
         if (unitType == UnitTypeEnum.seaFactory || movementType == UnitMovementType.WATER) {
-            if (!gameEngine.pathfindingEngine.a(gameEngine.pathfindingEngine.airCostMap, tileX, tileY)) {
+            if (!gameEngine.pathfindingEngine.isTileBlocked(gameEngine.pathfindingEngine.airCostMap, tileX, tileY)) {
                 return null;
             }
             return "{3}";
@@ -238,25 +238,25 @@ public abstract class BaseBuilding extends OrderableUnit {
         }
         // 阶段 4：按移动类型检查对应的通行代价图。
         if (movementType == UnitMovementType.HOVER) {
-            if (!gameEngine.pathfindingEngine.a(gameEngine.pathfindingEngine.C, tileX, tileY)) {
+            if (!gameEngine.pathfindingEngine.isTileBlocked(gameEngine.pathfindingEngine.C, tileX, tileY)) {
                 return null;
             }
             return "{0}";
         }
         if (movementType == UnitMovementType.OVER_CLIFF) {
-            if (!gameEngine.pathfindingEngine.a(gameEngine.pathfindingEngine.D, tileX, tileY)) {
+            if (!gameEngine.pathfindingEngine.isTileBlocked(gameEngine.pathfindingEngine.D, tileX, tileY)) {
                 return null;
             }
             return "{0}";
         }
         if (movementType == UnitMovementType.OVER_CLIFF_WATER) {
-            if (!gameEngine.pathfindingEngine.a(gameEngine.pathfindingEngine.E, tileX, tileY)) {
+            if (!gameEngine.pathfindingEngine.isTileBlocked(gameEngine.pathfindingEngine.E, tileX, tileY)) {
                 return null;
             }
             return "{0}";
         }
         // 阶段 5：陆地建筑检查建筑代价图；对玩家不可见的格子视为可用。
-        if (gameEngine.pathfindingEngine.a(gameEngine.pathfindingEngine.buildingCostMap, tileX, tileY, tileVisible)) {
+        if (gameEngine.pathfindingEngine.isTileBlocked(gameEngine.pathfindingEngine.buildingCostMap, tileX, tileY, tileVisible)) {
             boolean hiddenFromTeam = false;
             if (playerTeam != null && !gameEngine.tileMap.isTileVisibleForTeam(tileX, tileY, playerTeam)) {
                 hiddenFromTeam = true;

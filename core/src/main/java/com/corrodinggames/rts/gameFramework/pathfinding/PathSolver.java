@@ -307,7 +307,7 @@ public final class PathSolver implements Runnable {
         if (unitMovementType == null) {
             throw new RuntimeException("MovementType is null");
         }
-        PathCostMap costMap = this.C.a(unitMovementType);
+        PathCostMap costMap = this.C.getCostMap(unitMovementType);
         if (costMap == null) {
             throw new RuntimeException("Could not get costs for:" + unitMovementType.toString());
         }

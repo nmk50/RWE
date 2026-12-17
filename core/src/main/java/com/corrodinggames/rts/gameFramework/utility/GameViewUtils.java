@@ -235,7 +235,7 @@ public final class GameViewUtils {
     public static short b(float worldX, float worldY, UnitMovementType movementType) {
         GameEngine gameEngine = GameEngine.getInstance();
         TileMap tileMap = gameEngine.tileMap;
-        PathCostMap costMap = gameEngine.pathfindingEngine.a(movementType);
+        PathCostMap costMap = gameEngine.pathfindingEngine.getCostMap(movementType);
         if (costMap.g == null) {
             return (short) -3;
         }
@@ -255,7 +255,7 @@ public final class GameViewUtils {
             return 0;
         }
         Integer groupSize = (Integer) GameEngine.getInstance().pathfindingEngine
-                .a(movementType).h.get(Short.valueOf(groupId));
+                .getCostMap(movementType).h.get(Short.valueOf(groupId));
         if (groupSize == null) {
             GameEngine.logColored("Could not find groupSize for:" + ((int) groupId)
                     + " at X:" + worldX + " y:" + worldY);
@@ -282,7 +282,7 @@ public final class GameViewUtils {
             GameEngine.log("isOverClift called without map loaded");
             return false;
         }
-        return gameEngine.pathfindingEngine.b(
+        return gameEngine.pathfindingEngine.isOverCliff(
                 (int) (worldX * tileMap.tileScaleX), (int) (worldY * tileMap.tileScaleY));
     }
 
@@ -294,7 +294,7 @@ public final class GameViewUtils {
             GameEngine.log("isOverWater called without map loaded");
             return false;
         }
-        return gameEngine.pathfindingEngine.a(
+        return gameEngine.pathfindingEngine.isWaterTile(
                 (int) (worldX * tileMap.tileScaleX), (int) (worldY * tileMap.tileScaleY));
     }
 
@@ -311,7 +311,7 @@ public final class GameViewUtils {
             return false;
         }
         return tile.isWater || tile.isLava
-                || gameEngine.pathfindingEngine.a(
+                || gameEngine.pathfindingEngine.isWaterTile(
                         (int) (worldX * tileMap.tileScaleX), (int) (worldY * tileMap.tileScaleY));
     }
 
