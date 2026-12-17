@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1159 条映射，覆盖 19 个包。
+共 1168 条映射，覆盖 19 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1143,8 +1143,17 @@
 |---|---|---|---|
 | `a(BaseUnit): void` | `pay(BaseUnit): void` | a(BaseUnit)->pay（全额支付一份）；a(BaseUnit,double)->pay（按比例支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
 | `a(BaseUnit, double): void` | `pay(BaseUnit, double): void` | a(BaseUnit)->pay（全额支付一份）；a(BaseUnit,double)->pay（按比例支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `a(CustomUnitConfig, IniFile, String, String, DynamicResourcePrice): DynamicResourcePrice` | `parseFromIni(CustomUnitConfig, IniFile, String, String, DynamicResourcePrice): DynamicResourcePrice` | a(CustomUnitConfig,IniFile,String,String,DynamicResourcePrice)->parseFromIni | 改名批次 18：资源/旗帜/解析族（9 个方法） |
+| `a(CustomUnitConfig, String): DynamicResourcePrice` | `parse(CustomUnitConfig, String): DynamicResourcePrice` | a(CustomUnitConfig,String)->parse；a(CustomUnitConfig,String,boolean)->parse | 改名批次 18：资源/旗帜/解析族（9 个方法） |
+| `a(CustomUnitConfig, String, boolean): DynamicResourcePrice` | `parse(CustomUnitConfig, String, boolean): DynamicResourcePrice` | a(CustomUnitConfig,String)->parse；a(CustomUnitConfig,String,boolean)->parse | 改名批次 18：资源/旗帜/解析族（9 个方法） |
+| `a(int, int): boolean` | `hasAllFlags(int, int): boolean` | a(int,int)->hasAllFlags | 改名批次 18：资源/旗帜/解析族（9 个方法） |
 | `b(BaseUnit): boolean` | `canAfford(BaseUnit): boolean` | b(BaseUnit)->canAfford（能否支付一份）；b(BaseUnit,double)->canAfford（能否支付 scale 份） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
 | `b(BaseUnit, double): boolean` | `canAfford(BaseUnit, double): boolean` | b(BaseUnit)->canAfford（能否支付一份）；b(BaseUnit,double)->canAfford（能否支付 scale 份） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `b(int, int): boolean` | `hasAnyFlag(int, int): boolean` | b(int,int)->hasAnyFlag（位掩码测试） | 改名批次 18：资源/旗帜/解析族（9 个方法） |
+| `d(BaseUnit): void` | `setResources(BaseUnit): void` | d(BaseUnit)->setResources（把每个资源设为配置值，setResourcesWithLogic） | 改名批次 18：资源/旗帜/解析族（9 个方法） |
+| `e(BaseUnit): void` | `addResources(BaseUnit): void` | e(BaseUnit)->addResources（累加配置值，addResourcesWithLogic） | 改名批次 18：资源/旗帜/解析族（9 个方法） |
+| `f(BaseUnit): void` | `applyFlagChanges(BaseUnit): void` | f(BaseUnit)->applyFlagChanges（应用 setFlag/unsetFlag 到 unitFlags） | 改名批次 18：资源/旗帜/解析族（9 个方法） |
+| `g(BaseUnit): boolean` | `areFlagConditionsMet(BaseUnit): boolean` | g(BaseUnit)->areFlagConditionsMet（hasFlag 全有 | 改名批次 18：资源/旗帜/解析族（9 个方法） |
 
 ### PriceCondition
 
