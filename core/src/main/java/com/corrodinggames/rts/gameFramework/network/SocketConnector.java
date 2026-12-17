@@ -57,7 +57,7 @@ public class SocketConnector implements Runnable {
     public void run() {
         try {
             try {
-                this.connectedSocket = NetworkEngine.b(this.serverAddress, this.useUdp);
+                this.connectedSocket = NetworkEngine.connectToServer(this.serverAddress, this.useUdp);
                 this.isConnecting = false;
                 if (!this.cancelRequested) {
                     this.onComplete.run();

@@ -826,7 +826,7 @@ abstract class GameSession {
                         }
                         runCatching {
                             networkEngine.disconnectNetworking("starting new")
-                            networkEngine.a(socket)
+                            networkEngine.connectSocket(socket)
                             networkEngine.p2pSession = p2pSession
                             BattleRoomUiBridge.updateUI()
                         }.onFailure { error ->

@@ -1052,7 +1052,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
             passwordHandler.dialogTitle = "Search units";
             passwordHandler.confirmButtonLabel = "Search";
             passwordHandler.cancelButtonLabel = "Cancel";
-            NetworkEngine.a(passwordHandler);
+            NetworkEngine.promptForPassword(passwordHandler);
             return false;
         }
     };
