@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1168 条映射，覆盖 19 个包。
+共 1183 条映射，覆盖 20 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1030,6 +1030,28 @@
 | `b(): void` | `resolveDependencies(): void` | — | custom 包的动作处理与单位类型引用 |
 | `c(): UnitType` | `getUnitType(): UnitType` | — | custom 包的动作处理与单位类型引用 |
 | `d(): String` | `getDisplayName(): String` | — | custom 包的动作处理与单位类型引用 |
+
+## `com.corrodinggames.rts.game.units.custom.condition`
+
+### StoredResources
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(): StoredResources` | `lock(): StoredResources` | a()->lock（加锁并返回自身，静态空包哨兵初始化） | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `a(Resource): double` | `getAmount(Resource): double` | a(Resource)->getAmount（精确查找） | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `a(Resource, double): void` | `setAmount(Resource, double): void` | a(Resource,double)->setAmount | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `a(StoredResources): void` | `copyFrom(StoredResources): void` | a(StoredResources)->copyFrom | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `a(double): void` | `scaleAll(double): void` | a(double)->scaleAll | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `b(): void` | `clear(): void` | b()->clear（清空） | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `b(Resource): double` | `getTotalAmount(Resource): double` | b(Resource)->getTotalAmount（含子资源合计） | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `b(Resource, double): void` | `addAmount(Resource, double): void` | b(Resource,double)->addAmount | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `c(): boolean` | `isEmpty(): boolean` | c()->isEmpty（无实际数量，34 处引用） | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `c(Resource): void` | `ensureEntry(Resource): void` | c(Resource)->ensureEntry | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `c(Resource, double): void` | `addAmountAlias(Resource, double): void` | c(Resource,double)->addAmountAlias（与 addAmount 逐行相同的同义方法） | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `d(): int` | `countNonZero(): int` | d()->countNonZero | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `d(Resource, double): void` | `subtractAmount(Resource, double): void` | d(Resource,double)->subtractAmount | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `e(): void` | `sortByDisplayOrder(): void` | e()->sortByDisplayOrder | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `g(StoredResources): void` | `replaceWith(StoredResources): void` | g(StoredResources)->replaceWith（与 copyFrom 同义的第二个签名） | 改名批次 19：基础查询与实例写入族（15 个方法） |
 
 ## `com.corrodinggames.rts.game.units.custom.logic`
 
