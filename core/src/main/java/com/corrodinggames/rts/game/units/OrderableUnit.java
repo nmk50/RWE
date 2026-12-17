@@ -4498,7 +4498,7 @@ public abstract class OrderableUnit extends UnitBase {
         GameEngine gameEngine = GameEngine.getInstance();
         PathEngine pathEngine = gameEngine.pathfindingEngine;
         TileMap tileMap = gameEngine.tileMap;
-        Path path = pathEngine.a(asyncPath);
+        Path path = pathEngine.createPath(asyncPath);
         tileMap.setCursorTileIndexFromWorldPoint(this.posX, this.posY);
         // 阶段 1：写入起点、转向速度、终点与寻路参数。
         boolean useRotation = false;
@@ -4525,7 +4525,7 @@ public abstract class OrderableUnit extends UnitBase {
                 }
             }
         }
-        pathEngine.a(path, asyncPath);
+        pathEngine.submitPath(path, asyncPath);
         this.isMoving = previousIsMoving;
         if (asyncPath && path.b()) {
             aV.add(path);

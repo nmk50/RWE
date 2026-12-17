@@ -473,17 +473,17 @@ public final class PathEngine {
             iterator.next().w = true;
         }
         this.I.clear();
-        h();
+        clearQueue();
     }
 
     /** 立即（阻塞）求解所有待完成路径，然后清空。 */
     public void solvePendingPaths() {
         Iterator<Path> iterator = this.I.iterator();
         while (iterator.hasNext()) {
-            a(iterator.next());
+            waitForPath(iterator.next());
         }
         this.I.clear();
-        h();
+        clearQueue();
     }
 
     /**
@@ -509,7 +509,7 @@ public final class PathEngine {
     }
 
     /** 创建路径对象：需要动态跟随单位的用 {@link DynamicUnitPath}。 */
-    public Path a(boolean forUnit) {
+    public Path createPath(boolean forUnit) {
         Path path;
         if (OrderableUnit.L) {
             path = new DynamicUnitPath(this, forUnit);
@@ -519,8 +519,8 @@ public final class PathEngine {
         return path;
     }
 
-    public void a(Path path, boolean forUnit) {
-        a(path, forUnit, false);
+    public void submitPath(Path path, boolean forUnit) {
+        submitPath(path, forUnit, false);
     }
 
     /**
@@ -531,7 +531,7 @@ public final class PathEngine {
      *
      * @param forceSync 即使启用了异步求解也立即同步算完
      */
-    public void a(Path path, boolean forUnit, boolean forceSync) {
+    public void submitPath(Path path, boolean forUnit, boolean forceSync) {
         if (!this.p) {
             GameEngine.log("PathEngine", "Cannot start new path, not running");
             return;
@@ -582,18 +582,18 @@ public final class PathEngine {
             this.I.add(path);
         } else {
             // 异步：先排队，等空闲求解器
-            b(path);
+            enqueuePath(path);
             this.I.add(path);
         }
     }
 
     /** 每帧推进异步求解（把排队路径分配给空闲求解器）。 */
-    public void a(float deltaTime) {
-        i();
+    public void update(float deltaTime) {
+        dispatchQueuedPaths();
     }
 
     /** 重置动态代价图后推进求解。 */
-    public void b(float deltaTime) {
+    public void resetAndUpdate(float deltaTime) {
         for (PathCostMap costMap : this.v) {
             costMap.p = 0;
             if (costMap.o) {
@@ -601,8 +601,8 @@ public final class PathEngine {
                 costMap.c(null);
             }
         }
-        i();
-        d(deltaTime);
+        dispatchQueuedPaths();
+        updateUnfinishedPaths(deltaTime);
     }
 
     /** 调试：可视化被选中单位的路径，以及代价图叠加。 */
@@ -638,7 +638,7 @@ public final class PathEngine {
     }
 
     /** 是否存在已超时且仍未解出的路径。 */
-    public boolean e() {
+    public boolean hasTimedOutPaths() {
         for (Path path : this.I) {
             if (path.remainingTimeMs <= 0.0f && !path.c()) {
                 return true;
@@ -648,7 +648,7 @@ public final class PathEngine {
     }
 
     /** 超时路径的调试摘要。 */
-    public String f() {
+    public String describeTimedOutPaths() {
         String sample = null;
         int timedOutCount = 0;
         for (Path path : this.I) {
@@ -671,7 +671,7 @@ public final class PathEngine {
      * 扣减预算并淘汰超时路径：超时后仍未解出的会同步补算一次；
      * 已解出（或被取消）的从待完成列表移除。
      */
-    private void d(float deltaTime) {
+    private void updateUnfinishedPaths(float deltaTime) {
         Iterator<Path> iterator = this.I.iterator();
         while (iterator.hasNext()) {
             Path path = iterator.next();
@@ -689,7 +689,7 @@ public final class PathEngine {
                         GameEngine.log("PathEngine",
                                 "updateUnfinishedPaths: path wasn't solved, isGoingToBlockThisFrame did not protect");
                     }
-                    a(path);
+                    waitForPath(path);
                 }
                 if (path.c()) {
                     iterator.remove();
@@ -701,7 +701,7 @@ public final class PathEngine {
     }
 
     /** 从队列里取"最紧急"（剩余预算最少）的路径。 */
-    private Path g() {
+    private Path pollMostUrgentPath() {
         Path bestPath = null;
         for (Path candidate : this.J) {
             if (bestPath == null || bestPath.remainingTimeMs > candidate.remainingTimeMs) {
@@ -718,29 +718,29 @@ public final class PathEngine {
     }
 
     /** 放入等待队列。 */
-    private void b(Path path) {
+    private void enqueuePath(Path path) {
         synchronized (this.K) {
             this.J.add(path);
         }
     }
 
     /** 清空等待队列。 */
-    private void h() {
+    private void clearQueue() {
         synchronized (this.K) {
             this.J.clear();
         }
     }
 
     /** 把排队路径尽可能多地分派给空闲求解器。 */
-    private void i() {
+    private void dispatchQueuedPaths() {
         PathSolver pathSolver;
         LinkedList<Path> queue = this.J;
         if (queue.size() > 0) {
             synchronized (this.K) {
-                while (queue.size() > 0 && (pathSolver = j()) != null) {
-                    Path path = g();
+                while (queue.size() > 0 && (pathSolver = findIdleSolver()) != null) {
+                    Path path = pollMostUrgentPath();
                     if (!path.isSolved) {
-                        a(pathSolver, path);
+                        solvePathLocked(pathSolver, path);
                     }
                 }
             }
@@ -748,7 +748,7 @@ public final class PathEngine {
     }
 
     /** 找一个空闲的求解器；全部忙碌返回 null。 */
-    private PathSolver j() {
+    private PathSolver findIdleSolver() {
         for (PathSolver pathSolver : this.H) {
             if (pathSolver.s) {
                 return pathSolver;
@@ -761,12 +761,12 @@ public final class PathEngine {
      * 阻塞等待路径解出：先确保它已被某个求解器接手，再在锁上轮询直到
      * {@code path.c()}（已解出或被取消）为真。等待超过一次超时周期会打印诊断日志。
      */
-    public void a(Path path) {
+    public void waitForPath(Path path) {
         PathSolver pathSolver;
         if (!path.isSolved) {
             while (true) {
                 synchronized (this.G) {
-                    pathSolver = j();
+                    pathSolver = findIdleSolver();
                     if (pathSolver != null) {
                         break;
                     } else {
@@ -777,7 +777,7 @@ public final class PathEngine {
                     }
                 }
             }
-            a(pathSolver, path);
+            solvePathLocked(pathSolver, path);
         }
 
         boolean waited = false;
@@ -788,7 +788,7 @@ public final class PathEngine {
                     break;
                 }
                 waited = true;
-                i();
+                dispatchQueuedPaths();
                 try {
                     this.G.wait(2000L);
                 } catch (InterruptedException ignored) {
@@ -806,7 +806,7 @@ public final class PathEngine {
     }
 
     /** 在路径对象自身上加锁后求解，避免与读取线程竞争。 */
-    private void a(PathSolver pathSolver, Path path) {
+    private void solvePathLocked(PathSolver pathSolver, Path path) {
         synchronized (path) {
             if (!path.isSolved) {
                 pathSolver.a(path);

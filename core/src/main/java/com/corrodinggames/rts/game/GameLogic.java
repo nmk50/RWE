@@ -1398,7 +1398,7 @@ public class GameLogic extends GameEngine {
                     }
                 }
 
-                this.pathfindingEngine.a(float1);
+                this.pathfindingEngine.update(float1);
                 this.soundEngine.clearPlayingSounds(float1);
                 this.musicManager.update(float1);
                 this.inputController.b();
@@ -1622,7 +1622,7 @@ public class GameLogic extends GameEngine {
         this.performanceProfiler.a(ProfilerSection.update_minimap);
         this.minimap.update(delta);
         this.performanceProfiler.b(ProfilerSection.update_minimap);
-        this.pathfindingEngine.b(delta);
+        this.pathfindingEngine.resetAndUpdate(delta);
         if (this.teamStats != null) {
             this.teamStats.update();
         }

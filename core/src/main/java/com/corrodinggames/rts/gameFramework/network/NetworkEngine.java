@@ -1860,9 +1860,9 @@ public final class NetworkEngine {
 
     public boolean shouldGameBePausedForPathfinding() {
         GameEngine gameEngine = GameEngine.getInstance();
-        if (gameEngine.pathfindingEngine.e()) {
+        if (gameEngine.pathfindingEngine.hasTimedOutPaths()) {
             if (!this.pathfindingPauseActive) {
-                GameEngine.log("shouldGameBePaused: isGoingToBlockThisFrame()==true: " + gameEngine.pathfindingEngine.f());
+                GameEngine.log("shouldGameBePaused: isGoingToBlockThisFrame()==true: " + gameEngine.pathfindingEngine.describeTimedOutPaths());
             }
             this.pathfindingPauseActive = true;
             return true;
