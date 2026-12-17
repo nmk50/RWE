@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1118 条映射，覆盖 18 个包。
+共 1129 条映射，覆盖 19 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1134,6 +1134,24 @@
 | `a(CustomUnit, float, float, BaseUnit, int): UnitCommand` | `buildWaypoint(CustomUnit, float, float, BaseUnit, int): UnitCommand` | — | 重写单位属性与寻路动作 |
 | `a(CustomUnitConfig, IniFile, String, String, CustomActionDef, String, boolean): void` | `parse(CustomUnitConfig, IniFile, String, String, CustomActionDef, String, boolean): void` | — | 重写单位属性与寻路动作 |
 | `w: UnitSearchCallback` | `sharedCommand: UnitCommand` | — | 重写单位属性与寻路动作 |
+
+## `com.corrodinggames.rts.game.units.custom.price`
+
+### UnitPrice
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(): int` | `getCredits(): int` | a()->getCredits（金钱价格） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `a(UnitPrice, UnitPrice): UnitPrice` | `add(UnitPrice, UnitPrice): UnitPrice` | a(UnitPrice,UnitPrice)->add | 改名批次 15：值/算术/相等族（11 个方法） |
+| `a(UnitPrice, float): UnitPrice` | `scale(UnitPrice, float): UnitPrice` | a(UnitPrice,float)->scale | 改名批次 15：值/算术/相等族（11 个方法） |
+| `a(int): UnitPrice` | `ofCredits(int): UnitPrice` | a(int)->ofCredits | 改名批次 15：值/算术/相等族（11 个方法） |
+| `b(): int` | `getTotalCreditValue(): int` | b()->getTotalCreditValue（金钱+自定义资源折算） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `b(UnitPrice): boolean` | `isStructurallyEqual(UnitPrice): boolean` | b(UnitPrice)->isStructurallyEqual（结构相等） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `b(UnitPrice, UnitPrice): boolean` | `arePricesEqual(UnitPrice, UnitPrice): boolean` | b(UnitPrice,UnitPrice)->arePricesEqual（null 语义相等） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `c(): boolean` | `isFree(): boolean` | c()->isFree()（2 处）；c()->isFree（无成本） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `c(UnitPrice): boolean` | `hasOverlappingCosts(UnitPrice): boolean` | c(UnitPrice)->hasOverlappingCosts | 改名批次 15：值/算术/相等族（11 个方法） |
+| `d(): boolean` | `hasAnyConfig(): boolean` | d()->hasAnyConfig（有配置） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `e(): boolean` | `needsResourceDeduction(): boolean` | e()->needsResourceDeduction（需实际扣资源） | 改名批次 15：值/算术/相等族（11 个方法） |
 
 ## `com.corrodinggames.rts.game.units.land`
 

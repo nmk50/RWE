@@ -71,7 +71,7 @@ VERB_PREFIXES = {
     "initialize", "shutdown", "await", "peek", "recompute", "wait", "alert",
     "publish", "upload", "fade", "preload", "link", "trigger", "replace",
     "shrink", "warn", "uses", "contains", "disconnect", "report", "request",
-    "commit",
+    "commit", "scale", "needs", "of",
 }
 
 # 同义词组：同一概念出现多种叫法时提示人工复核
