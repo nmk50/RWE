@@ -201,6 +201,10 @@ echo "== gen-api-map 语义对照文档"
 expect "API 对照文档生成器单测" 0 python3 tests/test-gen-api-map.py
 expect "API 对照文档为最新" 0 python3 scripts/gen-api-map.py --check
 
+echo "== naming-lint 命名一致性"
+expect "命名 lint 单测" 0 python3 tests/test-naming-lint.py
+expect "命名 lint 通过（无 error）" 0 python3 scripts/naming-lint.py
+
 if [ "$failures" -eq 0 ]; then
   echo "[PASS] 门禁自检"
   exit 0

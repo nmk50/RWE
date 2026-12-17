@@ -167,6 +167,7 @@ CI 没有原版 classes，所以用两份入库基线：
 | `scripts/rename-plan.py` | 映射文件驱动的改名：plan / decl / fix / check |
 | `scripts/gates-all.sh` | **门禁统一入口**：full / quick / push 三档 |
 | `scripts/gen-api-map.py` | 从 git 历史生成语义化 API 对照文档 |
+| `scripts/naming-lint.py` | 命名一致性 lint：新名规范 / 保留名 / 参数名 / 同义词并存 |
 | `scripts/install-hooks.sh` | 安装仓库内的 pre-push 钩子 |
 
 ## 十一、门禁一键化与 pre-push 钩子

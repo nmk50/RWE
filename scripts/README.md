@@ -68,3 +68,22 @@ python3 scripts/coverage-report.py --top 20   # 只看剩余标记最多的包
 `dump-near.py` → `triage-near.py` → `review-near.py` 执行。
 `review-near.py` 依赖 `docs/near-triage.tsv`；文件缺失时会提示先运行
 `triage-near.py`。
+
+## 命名一致性 lint
+
+```bash
+python3 scripts/naming-lint.py            # 摘要；0 error 退出 0
+python3 scripts/naming-lint.py --list     # 列出全部告警
+python3 scripts/naming-lint.py --strict   # warning 也视为失败
+python3 scripts/naming-lint.py --report   # 首词分布 + 同义词并存提示
+python3 scripts/naming-lint.py --json     # 机器可读
+```
+
+数据源是 git 历史里的改名映射（复用 `gen-api-map.py`）与 `rewritten-files.txt`：
+
+- error：非法标识符形态、与 `Object`/`Comparable` 保留名冲突
+- warn：方法首词非动词/前缀、`do` 前缀、布尔字段非标准前缀、
+  同类大小写/单复数重名、参数仍是 `z`/`i`/`str2` 等 JADX 默认名
+- info：短局部变量统计（规范允许，仅提示）
+
+已接入 `scripts/self-test-gates.sh`（单测 + 运行通过）。
