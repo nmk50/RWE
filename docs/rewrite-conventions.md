@@ -67,13 +67,20 @@
 
 ## 四、覆盖方法族的安全做法
 
-1. 先找全继承关系，包括匿名类和内部类。`scripts/action-family-impact.py` 会解析源码继承链。
+1. 用 `scripts/find-batch.py` 找候选（按证据分与调用图排序）；先找全继承关系，
+   包括匿名类和内部类。`scripts/action-family-impact.py` 会解析源码继承链。
 2. 用 `scripts/rename-plan.py plan <类名>` 看短方法和调用点数量。
-3. 写一个映射文件（TSV：声明旧正则、声明新文本、调用旧正则、调用新文本），
-   用 `scripts/rename-plan.py decl` 改声明。
-4. 编译，把错误输出存成文件，用 `scripts/rename-plan.py fix` 只改报错的行。
-5. 重复第 4 步直到编译通过，再用 `scripts/rename-plan.py check` 确认旧名字归零。
-6. 注意 Kotlin 源码：`core/src/main/kotlin` 也会调用 Java 方法。
+3. 写一个映射文件（TSV：声明旧正则、声明新文本、调用旧正则、调用新文本；或 TOKEN 行）。
+4. 预检：`scripts/rename-plan.py precheck <映射> <文件...>` —— 检查目标名占用
+   （同签名冲突）、保留名/关键字、旧名重载重绑定风险、TOKEN 冲突、Kotlin 引用。
+   `decl` 会自动先跑 precheck，有 ERROR 时拒绝执行（`--force` 可强制）。
+5. 改声明：`scripts/rename-plan.py decl <映射> <文件...>`。
+6. 编译，把错误输出存成文件，用 `scripts/rename-plan.py fix <映射> <编译日志>`
+   只改报错的行；重复直到编译通过。
+7. 验证：`scripts/rename-plan.py verify <映射> <文件...> --log <编译日志>`
+   —— 源码残留 + 字节码审计（旧签名引用必须 0）+ 改动行核对（改动行 = 错误行 + 声明行）。
+8. 注意 Kotlin 源码：`core/src/main/kotlin` 也会调用 Java 方法
+   （fix 不解析 Kotlin 编译日志，需手工同步）。
 
 ## 五、验证顺序（每个提交都要跑）
 
@@ -164,7 +171,7 @@ CI 没有原版 classes，所以用两份入库基线：
 | `scripts/coverage-report.py` | 按包统计覆盖率 |
 | `scripts/action-family-impact.py` | 统计一个继承族的方法调用点 |
 | `scripts/run-config-differential.sh` | 全量单位配置解析差分（原版 vs 重写版） |
-| `scripts/rename-plan.py` | 映射文件驱动的改名：plan / decl / fix / check |
+| `scripts/rename-plan.py` | 映射文件驱动的改名管线：precheck / plan / decl / fix / verify |
 | `scripts/gates-all.sh` | **门禁统一入口**：full / quick / push 三档 |
 | `scripts/gen-api-map.py` | 从 git 历史生成语义化 API 对照文档 |
 | `scripts/naming-lint.py` | 命名一致性 lint：新名规范 / 保留名 / 参数名 / 同义词并存 |

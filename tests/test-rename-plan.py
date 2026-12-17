@@ -115,6 +115,58 @@ check("BOM-正则规则数", len(r), 0)
 check("BOM-token 规则", t, [("x", "y")])
 bom_tsv.unlink(missing_ok=True)
 
+# --- 11. precheck / verify 辅助函数 ---
+check("新名提取-方法", rp.new_name_from_text(r"\1isTeamColorIndexInUse(int \2)"), "isTeamColorIndexInUse")
+check("新名提取-字段", rp.new_name_from_text(r"\1playerCount: int"), "playerCount")
+check("旧名提取-方法", rp.old_name_from_regex(r"(public\s+void\s+)a\(int (\w+)\)"), "a")
+check("旧名提取-字段", rp.old_name_from_regex(r"(public\s+int\s+)count\s*;"), "count")
+
+decls = rp.parse_decls("public class Foo {\n"
+                       "    public void a(int x) { }\n"
+                       "    public void a(String s) { }\n"
+                       "    private int count;\n"
+                       "}\n")
+check("parse_decls-方法数", sum(1 for d in decls if d["kind"] == "method"), 2)
+check("parse_decls-参数类型", decls[0]["args"], ("int",))
+check("parse_decls-字段", decls[2]["name"], "count")
+
+# 合成预检场景
+tmp_dir = pathlib.Path("cache/test-rename-precheck")
+tmp_dir.mkdir(parents=True, exist_ok=True)
+foo = tmp_dir / "Foo.java"
+foo.write_text("public class Foo {\n"
+               "    public void a(int x) { }\n"
+               "    public void existingName(int x) { }\n"
+               "    public void a(String s) { }\n"
+               "    private int count;\n"
+               "}\n", encoding="utf-8")
+t_conflict = tmp_dir / "conflict.tsv"
+t_conflict.write_text("(public\\s+void\\s+)a\\(int (\\w+)\\)\t\\1existingName(int \\2)\t\t\n", encoding="utf-8")
+t_reserved = tmp_dir / "reserved.tsv"
+t_reserved.write_text("(public\\s+void\\s+)a\\(int (\\w+)\\)\t\\1toString(int \\2)\t\t\n", encoding="utf-8")
+t_ok = tmp_dir / "ok.tsv"
+t_ok.write_text("(public\\s+void\\s+)a\\(int (\\w+)\\)\t\\1doSomething(int \\2)\t\t\n", encoding="utf-8")
+t_token = tmp_dir / "token.tsv"
+t_token.write_text("TOKEN\ta\tx\nTOKEN\ta\ty\n", encoding="utf-8")
+
+check("预检-目标名占用报 error", rp.precheck(t_conflict, [foo], quiet=True), 1)
+check("预检-保留名报 error", rp.precheck(t_reserved, [foo], quiet=True), 1)
+check("预检-正常改名通过", rp.precheck(t_ok, [foo], quiet=True), 0)
+check("预检-TOKEN 冲突报 error", rp.precheck(t_token, [foo], quiet=True), 1)
+
+# 改动行核对
+lines = ["line1", "foo.bar();", "public void newName() {", "other();"]
+check("改动行-错误行通过", rp._unexpected_changed_lines({2}, {2}, lines, {"newName"}), [])
+check("改动行-声明行通过", rp._unexpected_changed_lines({3}, set(), lines, {"newName"}), [])
+check("改动行-意外改动被报", rp._unexpected_changed_lines({4}, set(), lines, {"newName"}), [4])
+
+for f in (foo, t_conflict, t_reserved, t_ok, t_token):
+    f.unlink(missing_ok=True)
+try:
+    tmp_dir.rmdir()
+except OSError:
+    pass
+
 print()
 if failures:
     print(f"结果: 失败 {failures} 项")

@@ -25,7 +25,7 @@ CI 拿不到 `/tmp/rwx-orig-*` 里的原版 classes，所以用两份入库的�
 | `run-differential-smoke.sh --golden` | `tests/differential-smoke.golden.txt` | 只跑重写版，与记录的 14 个场景轨迹逐行比对 |
 | `coverage-report.py` | 无（只打印） | 按包统计文件数、剩余标记、已入清单数和短名文件数 |
 | `gate-regression.py` | 无 | 固定类集合与夹具上的门禁统计金标，发现门禁自身漂移 |
-| `rename-plan.py` | 无 | 统计短方法影响面、按映射文件改声明、按编译错误修调用点 |
+| `rename-plan.py` | 无 | 改名管线：precheck 预检 / plan 影响面 / decl 改声明 / fix 修调用点 / verify 验证 |
 
 ## 配置解析差分
 
@@ -103,3 +103,26 @@ python3 scripts/find-batch.py --no-calls      # 只用源码，不跑 javap（�
 结合源码证据打分（注释 30 / 字符串 25 / 短体 20 / @Override 15 /
 已重写文件 10 / 调用 10 / static 5），按类聚类排序推荐下一批候选。
 需要先编译 `:core:compileJava`（`--no-calls` 除外）。
+
+## 改名管线（rename-plan.py）
+
+一个映射文件（TSV）驱动整批改名，流程：预检 → 计划 → 执行 → 验证。
+
+```bash
+# 0. 预检（改声明前）：目标名占用、保留名/关键字、旧名重载重绑定、TOKEN 冲突、Kotlin 引用
+python3 scripts/rename-plan.py precheck batch.tsv core/src/main/java/.../Foo.java
+
+# 1. 看影响面
+python3 scripts/rename-plan.py plan com.foo.Foo
+
+# 2. 改声明（自动先跑 precheck；有 ERROR 拒绝执行，--force 可强制）
+python3 scripts/rename-plan.py decl batch.tsv core/src/main/java/.../Foo.java
+
+# 3. 编译后按错误修调用点（可重复）
+python3 scripts/rename-plan.py fix batch.tsv /tmp/javac.log
+
+# 4. 验证：源码残留 + 字节码审计（旧签名引用须为 0）+ 改动行核对
+python3 scripts/rename-plan.py verify batch.tsv core/src/main/java/.../Foo.java --log /tmp/javac.log
+```
+
+`verify` 的改动行核对需要工作区尚未提交（基于 `git diff -U0`）。

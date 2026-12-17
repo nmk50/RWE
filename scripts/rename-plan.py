@@ -23,19 +23,22 @@ this.field、强制转换、嵌套调用等任意参数形式。它利用 javac 
 对同一行内的多个同名调用做参数个数消歧；签名不可得时只在该行仅有一个同名
 调用时替换，其余情况打印 [跳过] 交人工确认。
 
-用法:
+用法（预检 → 计划 → 执行 → 验证）:
+
+    # 0. 预检（改声明前）：目标名占用 / 保留名 / 关键字 / 重载重绑定 / TOKEN 冲突
+    python3 scripts/rename-plan.py precheck plan.tsv core/src/main/java/.../Bar.java
 
     # 1. 看影响面：短成员和调用点数量
     python3 scripts/rename-plan.py plan com.foo.Bar com.foo.Baz
 
-    # 2. 改声明（只改指定文件）
+    # 2. 改声明（只改指定文件；decl 会自动先跑 precheck，ERROR 时拒绝执行）
     python3 scripts/rename-plan.py decl plan.tsv core/src/main/java/.../Bar.java
 
     # 3. 编译，把错误输出存成文件，然后修调用点（可重复执行）
     python3 scripts/rename-plan.py fix plan.tsv /tmp/javac.log
 
-    # 4. 确认旧声明已清空
-    python3 scripts/rename-plan.py check plan.tsv
+    # 4. 验证：源码残留 + 字节码审计（旧签名引用必须为 0）+ 改动行核对
+    python3 scripts/rename-plan.py verify plan.tsv core/src/main/java/.../Bar.java --log /tmp/javac.log
 
 环境变量:
     JAVAP         javap 路径；默认用 JAVA_HOME 或 PATH
@@ -422,6 +425,413 @@ def check(rows, tokens, files):
     return 1 if remaining else 0
 
 
+# ---------------------------------------------------------------------------
+# 预检（precheck）与验证（verify）
+# ---------------------------------------------------------------------------
+
+RESERVED_NAMES = {
+    "equals", "hashCode", "toString", "compareTo", "finalize",
+    "clone", "getClass", "notify", "notifyAll", "wait",
+}
+JAVA_KEYWORDS = {
+    "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char", "class",
+    "const", "continue", "default", "do", "double", "else", "enum", "extends", "final",
+    "finally", "float", "for", "goto", "if", "implements", "import", "instanceof", "int",
+    "interface", "long", "native", "new", "package", "private", "protected", "public",
+    "return", "short", "static", "strictfp", "super", "switch", "synchronized", "this",
+    "throw", "throws", "transient", "try", "void", "volatile", "while", "true", "false", "null",
+}
+
+METHOD_DECL = re.compile(
+    r"(?m)^[ \t]*(?P<mods>(?:(?:public|protected|private|static|final|synchronized|abstract|native|strictfp)\s+)+)"
+    r"(?P<ret>[\w$<>\[\],.?\s]+?)\s+(?P<name>[A-Za-z_$][\w$]*)\s*\((?P<args>[^;{}]*?)\)\s*"
+    r"(?:throws\s+[^;{}]+)?\{"
+)
+FIELD_DECL = re.compile(
+    r"(?m)^[ \t]*(?P<mods>(?:(?:public|protected|private|static|final|transient|volatile)\s+)+)"
+    r"(?P<type>[\w$<>\[\],.?]+)\s+(?P<name>[A-Za-z_$][\w$]*)\s*(?:=|;)"
+)
+
+JVM_CLASS_HEADER = re.compile(
+    r"^(?:public |protected |private )?(?:final |abstract |static )*(?:class|interface|enum) ([\w.$]+)")
+JVM_CALL = re.compile(r"// (?:Method|InterfaceMethod) ([\w./$]+)\.([\w$<>]+):\(([^)]*)\)(\S+)")
+JVM_SELF = re.compile(r"// (?:Method|InterfaceMethod) ([\w$<>]+):\(([^)]*)\)(\S+)")
+PRIMITIVES = {"I": "int", "J": "long", "F": "float", "D": "double", "Z": "boolean",
+              "B": "byte", "C": "char", "S": "short", "V": "void"}
+
+
+def norm_type(t):
+    t = re.sub(r"\s+", "", t)
+    while "<" in t and ">" in t:
+        nt = re.sub(r"<[^<>]*>", "", t)
+        if nt == t:
+            break
+        t = nt
+    t = t.replace("...", "[]")
+    if "." in t:
+        t = t.rsplit(".", 1)[-1]
+    return t
+
+
+def split_params(text):
+    text = re.sub(r"@\w+(?:\([^)]*\))?\s*", "", text)
+    parts, depth, cur = [], 0, ""
+    for ch in text:
+        if ch == "<":
+            depth += 1
+        elif ch == ">":
+            depth = max(0, depth - 1)
+        if ch == "," and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        parts.append(cur)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def param_type(part):
+    part = re.sub(r"^(?:final\s+)+", "", part.strip())
+    m = re.match(r"^(.*?)\s*([A-Za-z_$][\w$]*)$", part)
+    return norm_type(m.group(1)) if m else norm_type(part)
+
+
+def parse_decls(text):
+    """解析源码里的方法/字段声明（名字、参数简单类型、返回类型、行号）。"""
+    decls = []
+    for m in METHOD_DECL.finditer(text):
+        raw = m.group("args").strip()
+        args = tuple(param_type(p) for p in split_params(raw)) if raw else ()
+        decls.append({"kind": "method", "name": m.group("name"), "args": args,
+                      "ret": norm_type(m.group("ret")),
+                      "line": text.count("\n", 0, m.start()) + 1})
+    for m in FIELD_DECL.finditer(text):
+        decls.append({"kind": "field", "name": m.group("name"), "args": (),
+                      "ret": norm_type(m.group("type")),
+                      "line": text.count("\n", 0, m.start()) + 1})
+    return decls
+
+
+def new_name_from_text(new_text):
+    """从声明新文本里提取新名（如 `\\1isFoo(int \\2)` -> isFoo）。"""
+    t = re.sub(r"\\\d+", "", new_text)
+    m = re.search(r"([A-Za-z_$][\w$]*)\s*\(", t)
+    if m:
+        return m.group(1)
+    m = re.search(r"([A-Za-z_$][\w$]*)\s*(?::|;|=)", t)
+    if m:
+        return m.group(1)
+    m = re.search(r"([A-Za-z_$][\w$]*)", t)
+    return m.group(1) if m else None
+
+
+def old_name_from_regex(old_regex):
+    """从声明旧正则里提取旧名（如 `(public\\s+void\\s+)a\\(...` -> a）。"""
+    m = re.search(r"([A-Za-z_$][\w$]*)\\\(", old_regex)
+    if m:
+        return m.group(1)
+    m = re.search(r"([A-Za-z_$][\w$]*)\s*(?:\\s\*)?(?:;|=|:)", old_regex)
+    if m:
+        return m.group(1)
+    return None
+
+
+def _decl_from_match(text):
+    """从旧正则命中的声明文本里解析出 (name, args)。"""
+    m = re.search(r"([A-Za-z_$][\w$]*)\s*\(([^)]*)\)", text)
+    if m:
+        raw = m.group(2).strip()
+        args = tuple(param_type(p) for p in split_params(raw)) if raw else ()
+        return {"kind": "method", "name": m.group(1), "args": args}
+    return None
+
+
+def _kt_old_refs(old_names):
+    """Kotlin 源码里对旧名的调用（fix 不解析 Kotlin 编译日志，需提示手工同步）。"""
+    kt_dir = ROOT / "core/src/main/kotlin"
+    hits = []
+    if not kt_dir.is_dir() or not old_names:
+        return hits
+    pats = [(n, re.compile(r"(?<![\w$])" + re.escape(n) + r"\s*\(")) for n in old_names]
+    for kp in sorted(kt_dir.rglob("*.kt")):
+        ktext = kp.read_text(encoding="utf-8", errors="replace")
+        for n, pat in pats:
+            for m in pat.finditer(ktext):
+                line = ktext.count("\n", 0, m.start()) + 1
+                hits.append(f"{kp.relative_to(ROOT)}:{line} {n}(")
+    return hits
+
+
+def precheck(map_path, files, quiet=False):
+    """改声明前的静态预检：目标名占用 / 保留名 / 重载重绑定 / TOKEN 冲突 / Kotlin 引用。"""
+    rows, tokens = load_map(map_path)
+    errors, warns, notes = [], [], []
+    seen = set()
+
+    def add(bucket, msg):
+        if msg not in seen:
+            seen.add(msg)
+            bucket.append(msg)
+
+    files = [str(f) for f in files if not str(f).startswith("-")]
+    sources = {}
+    for f in files:
+        p = pathlib.Path(f)
+        if not p.exists():
+            add(errors, f"文件不存在: {f}")
+            continue
+        sources[f] = p.read_text(encoding="utf-8", errors="replace")
+    decls = {f: parse_decls(src) for f, src in sources.items()}
+
+    # TOKEN 同一旧名映射到多个不同新名（全局单映射会误改）
+    token_targets = {}
+    for old, new in tokens:
+        token_targets.setdefault(old, set()).add(new)
+    for old, news in token_targets.items():
+        if len(news) > 1:
+            add(errors, f"TOKEN 冲突: 旧名 {old} 映射到多个新名 {sorted(news)}（TOKEN 是全局单映射，应改用声明正则或逐行替换）")
+
+    for old_regex, new_text, _, _ in rows:
+        if not old_regex:
+            continue
+        old_name = old_name_from_regex(old_regex)
+        new_name = new_name_from_text(new_text)
+        if not new_name:
+            add(warns, f"无法从新文本提取新名: {new_text!r}")
+            continue
+        if new_name in RESERVED_NAMES:
+            add(errors, f"保留名冲突: {new_name} 是 Object/Comparable 覆盖方法名，不能作为新名")
+        if new_name in JAVA_KEYWORDS:
+            add(errors, f"关键字冲突: {new_name} 是 Java 关键字")
+        if old_name and old_name == new_name:
+            add(warns, f"新名与旧名相同: {old_name}")
+
+        matched_any = False
+        for f, src in sources.items():
+            for m in re.finditer(old_regex, src):
+                matched_any = True
+                decl = _decl_from_match(m.group(0))
+                if decl and old_name:
+                    # 旧名的其他重载：改名后调用点可能静默绑定到它们
+                    for d in decls.get(f, []):
+                        if d["kind"] == decl["kind"] and d["name"] == old_name and d["args"] != decl["args"]:
+                            add(warns, f"重绑定风险: {f} 中旧名 {old_name} 还有其他重载 {d['name']}({', '.join(d['args'])}) 行 {d['line']}，调用点可能静默绑定")
+                for d in decls.get(f, []):
+                    if d["name"] == new_name:
+                        if decl and d["kind"] == decl["kind"] and d["args"] == decl["args"]:
+                            add(errors, f"目标名占用: {f} 已有同签名声明 {new_name}({', '.join(d['args'])}) 行 {d['line']}")
+                        else:
+                            add(warns, f"目标名已存在同名声明: {f}:{d['line']} {new_name}")
+        if not matched_any and sources:
+            add(warns, f"旧正则未匹配任何声明: {old_regex[:70]}")
+
+    for old, new in tokens:
+        if new in RESERVED_NAMES:
+            add(errors, f"保留名冲突: {new} 是 Object/Comparable 覆盖方法名")
+        if new in JAVA_KEYWORDS:
+            add(errors, f"关键字冲突: {new} 是 Java 关键字")
+        for f, ds in decls.items():
+            for d in ds:
+                if d["name"] == new:
+                    add(warns, f"目标名已存在同名声明: {f}:{d['line']} {new}（TOKEN {old}→{new}）")
+
+    old_names = {old for old, _ in tokens} | {old_name_from_regex(r[0]) for r in rows if r[0]}
+    old_names.discard(None)
+    # 短旧名（<=2 字符）grep 命中太多、噪声大，只做整体提示；长名才逐条列
+    long_old = {n for n in old_names if len(n) >= 3}
+    short_old = old_names - long_old
+    if short_old:
+        add(notes, f"存在短旧名（{', '.join(sorted(short_old))}），Kotlin 侧可能有调用，fix 不解析 Kotlin 编译日志，需留意")
+    kt_hits = _kt_old_refs(long_old)
+    if kt_hits:
+        add(notes, f"Kotlin 侧有 {len(kt_hits)} 处旧名调用（fix 不解析 Kotlin 编译日志，需手工同步）")
+        for h in kt_hits[:10]:
+            add(notes, "   " + h)
+
+    if not quiet:
+        print(f"预检: {map_path}  (正则规则 {len(rows)} 条 + TOKEN {len(tokens)} 条，文件 {len(files)} 个)")
+        for e in errors:
+            print(f"  [ERROR] {e}")
+        for w in warns:
+            print(f"  [WARN] {w}")
+        for n in notes:
+            print(f"  [NOTE] {n}")
+        print(f"预检结果: {len(errors)} error, {len(warns)} warn")
+    return 1 if errors else 0
+
+
+def _desc_type(desc, i):
+    if i >= len(desc):
+        return "?", i
+    if desc[i] == "[":
+        t, j = _desc_type(desc, i + 1)
+        return t + "[]", j
+    if desc[i] == "L":
+        j = desc.find(";", i)
+        if j < 0:
+            return "?", len(desc)
+        name = desc[i + 1:j].rsplit("/", 1)[-1].rsplit("$", 1)[-1]
+        return name, j + 1
+    return PRIMITIVES.get(desc[i], desc[i]), i + 1
+
+
+def _desc_args(desc):
+    out, i = [], 0
+    while i < len(desc):
+        t, i = _desc_type(desc, i)
+        out.append(t)
+    return tuple(out)
+
+
+def _desc_ret(desc):
+    return _desc_type(desc, 0)[0]
+
+
+def bytecode_refs():
+    """全量 javap，返回 (cross, self) 两个 {owner: {(name,args,ret): count}}。"""
+    if not CLASSES.is_dir():
+        return {}, {}
+    names = [".".join(p.relative_to(CLASSES).with_suffix("").parts) for p in sorted(CLASSES.rglob("*.class"))]
+    javap = javap_bin()
+    env = {"PATH": os.environ.get("PATH", ""), "HOME": os.environ.get("HOME", ""),
+           "JAVA_HOME": os.environ.get("JAVA_HOME", ""),
+           "SystemRoot": os.environ.get("SystemRoot", ""),
+           "TEMP": os.environ.get("TEMP", ""), "TMP": os.environ.get("TMP", "")}
+    cross = {}
+    selfc = {}
+    cur = None
+    for i in range(0, len(names), 60):
+        r = subprocess.run([javap, "-p", "-c", "-classpath", str(CLASSES)] + names[i:i + 60],
+                           capture_output=True, env=env)
+        for line in r.stdout.decode("utf-8", errors="replace").splitlines():
+            m = JVM_CLASS_HEADER.match(line)
+            if m:
+                cur = m.group(1)
+                continue
+            m = JVM_CALL.search(line)
+            if m:
+                owner, name, args, ret = m.groups()
+                owner = owner.replace("/", ".")
+                key = (name, _desc_args(args), _desc_ret(ret))
+                d = cross.setdefault(owner, {})
+                d[key] = d.get(key, 0) + 1
+                continue
+            m = JVM_SELF.search(line)
+            if m and cur:
+                name, args, ret = m.groups()
+                key = (name, _desc_args(args), _desc_ret(ret))
+                d = selfc.setdefault(cur, {})
+                d[key] = d.get(key, 0) + 1
+    return cross, selfc
+
+
+def derive_class_name(path):
+    p = pathlib.Path(path)
+    text = p.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"(?m)^\s*package\s+([\w.]+)\s*;", text)
+    return (m.group(1) + "." + p.stem) if m else p.stem
+
+
+def _git_changed_lines(path):
+    r = subprocess.run(["git", "-C", str(ROOT), "diff", "-U0", "--", path],
+                       capture_output=True)
+    out = r.stdout.decode("utf-8", errors="replace")
+    lines = set()
+    for m in re.finditer(r"(?m)^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", out):
+        start = int(m.group(1))
+        cnt = int(m.group(2) or 1)
+        lines.update(range(start, start + cnt))
+    return lines
+
+
+def _unexpected_changed_lines(changed, err_lines, lines, new_names):
+    """改动行中既非编译错误行、也非声明行（含新名）的行号列表。"""
+    out = []
+    for ln in sorted(changed):
+        if ln in err_lines:
+            continue
+        if 1 <= ln <= len(lines) and any(n in lines[ln - 1] for n in new_names):
+            continue
+        out.append(ln)
+    return out
+
+
+def verify(map_path, files, log_path=None):
+    """改声明 + fix 之后的自动验证：源码残留 / 字节码审计 / 改动行核对。"""
+    rows, tokens = load_map(map_path)
+    files = [str(f) for f in files if not str(f).startswith("-")]
+    errors = []
+
+    print("== 1. 源码残留检查")
+    if check(rows, tokens, files):
+        errors.append("源码中仍有旧名残留")
+
+    print("== 2. 字节码审计")
+    if not CLASSES.is_dir():
+        print("  跳过：找不到编译产物（先编译 :core:compileJava）")
+    else:
+        cross, selfc = bytecode_refs()
+        all_owners = set(cross) | set(selfc)
+        for f in files:
+            cls = derive_class_name(f)
+            text = pathlib.Path(f).read_text(encoding="utf-8", errors="replace")
+            decls = parse_decls(text)
+            owners = [o for o in all_owners if o == cls or o.startswith(cls + "$")]
+            for old_regex, new_text, _, _ in rows:
+                if not old_regex:
+                    continue
+                old_name = old_name_from_regex(old_regex)
+                new_name = new_name_from_text(new_text)
+                if not new_name:
+                    continue
+                nd = [d for d in decls if d["name"] == new_name and d["kind"] == "method"]
+                for d in nd:
+                    key = (new_name, d["args"], d["ret"])
+                    cnt = sum(cross.get(o, {}).get(key, 0) + selfc.get(o, {}).get(key, 0) for o in owners)
+                    oldcnt = 0
+                    if old_name:
+                        okey = (old_name, d["args"], d["ret"])
+                        oldcnt = sum(cross.get(o, {}).get(okey, 0) + selfc.get(o, {}).get(okey, 0) for o in owners)
+                    print(f"  {cls.rsplit('.', 1)[-1]}.{new_name}({', '.join(d['args'])}): "
+                          f"新签名引用 {cnt}，旧签名引用 {oldcnt}")
+                    if oldcnt:
+                        errors.append(f"字节码仍引用旧签名: {cls}.{old_name}({', '.join(d['args'])}) x{oldcnt}")
+                    if cnt == 0:
+                        print(f"    [WARN] 新名在字节码中无引用（0 引用方法或尚未编译）")
+
+    if log_path:
+        print("== 3. 改动行核对（git diff vs 编译错误行）")
+        sigs = error_signatures(log_path)
+        err_map = {str(pathlib.Path(k).resolve()): set(v.keys()) for k, v in sigs.items()}
+        new_names = set()
+        for row in rows:
+            n = new_name_from_text(row[1])
+            if n:
+                new_names.add(n)
+        for t in tokens:
+            new_names.add(t[1])
+        for f in files:
+            changed = _git_changed_lines(f)
+            if not changed:
+                continue
+            errset = err_map.get(str(pathlib.Path(f).resolve()), set())
+            lines = pathlib.Path(f).read_text(encoding="utf-8", errors="replace").split("\n")
+            unexpected = _unexpected_changed_lines(changed, errset, lines, new_names)
+            if unexpected:
+                for ln in unexpected[:10]:
+                    src = lines[ln - 1].strip()[:100] if 1 <= ln <= len(lines) else ""
+                    print(f"  [WARN] 意外改动行 {f}:{ln} {src}")
+                errors.append(f"{f} 有 {len(unexpected)} 处改动行既非编译错误行也非声明行")
+            else:
+                print(f"  {f}: 改动行核对通过（{len(changed)} 行 = 错误行 + 声明行）")
+
+    print(f"验证结果: {'通过' if not errors else '失败'}")
+    for e in errors:
+        print(f"  [ERROR] {e}")
+    return 1 if errors else 0
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -437,13 +847,33 @@ def main():
             raise SystemExit("用法: rename-plan.py check <映射文件> <文件>...")
         rows, tokens = load_map(sys.argv[2])
         return check(rows, tokens, sys.argv[3:])
+    if command == "precheck":
+        if len(sys.argv) < 4:
+            raise SystemExit("用法: rename-plan.py precheck <映射文件> <文件>...")
+        return precheck(sys.argv[2], sys.argv[3:])
+    if command == "verify":
+        args = sys.argv[2:]
+        log_path = None
+        if "--log" in args:
+            i = args.index("--log")
+            log_path = args[i + 1] if i + 1 < len(args) else None
+            del args[i:i + 2]
+        if len(args) < 2:
+            raise SystemExit("用法: rename-plan.py verify <映射文件> <文件>... [--log <编译日志>]")
+        return verify(args[0], args[1:], log_path=log_path)
     if command in ("decl", "fix"):
         if len(sys.argv) < 4:
             raise SystemExit(f"用法: rename-plan.py {command} <映射文件> <文件或编译日志>...")
         rows, tokens = load_map(sys.argv[2])
         targets = sys.argv[3:]
         if command == "decl":
-            apply_decl(rows, targets)
+            force = "--force" in targets
+            tfiles = [t for t in targets if t != "--force"]
+            if not force:
+                if precheck(sys.argv[2], tfiles) != 0:
+                    print("预检未通过，未执行 decl（--force 可强制）")
+                    return 1
+            apply_decl(rows, tfiles)
         elif command == "fix":
             for log in targets:
                 apply_calls(rows, tokens, log)
