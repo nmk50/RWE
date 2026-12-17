@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1197 条映射，覆盖 20 个包。
+共 1211 条映射，覆盖 20 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1038,19 +1038,30 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `a(): StoredResources` | `lock(): StoredResources` | a()->lock（加锁并返回自身，静态空包哨兵初始化） | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `a(BaseUnit): StoredResources` | `computeMissing(BaseUnit): StoredResources` | a(BaseUnit)->computeMissing | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
+| `a(BaseUnit, String, int, boolean): String` | `formatMissing(BaseUnit, String, int, boolean): String` | a(BaseUnit,String,int,boolean)->formatMissing | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
+| `a(GameInputStream): void` | `read(GameInputStream): void` | a(GameInputStream)->read | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
+| `a(GameOutputStream): void` | `write(GameOutputStream): void` | a(GameOutputStream)->write | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
 | `a(Resource): double` | `getAmount(Resource): double` | a(Resource)->getAmount（精确查找） | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `a(Resource, double): void` | `setAmount(Resource, double): void` | a(Resource,double)->setAmount | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `a(StoredResources): void` | `copyFrom(StoredResources): void` | a(StoredResources)->copyFrom | 改名批次 19：基础查询与实例写入族（15 个方法） |
+| `a(StoredResources, BaseUnit): int` | `getMaxAffordableCount(StoredResources, BaseUnit): int` | a(SR,BaseUnit)->getMaxAffordableCount（经济上限 9999） | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
+| `a(StoredResources, BaseUnit, BaseUnit): boolean` | `transfer(StoredResources, BaseUnit, BaseUnit): boolean` | a(SR,BaseUnit,BaseUnit)->transfer（单位间转移） | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
+| `a(StoredResources, BaseUnit, double): boolean` | `canAfford(StoredResources, BaseUnit, double): boolean` | a(SR,BaseUnit,double)->canAfford（按 scale 放大） | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
 | `a(StoredResources, StoredResources): StoredResources` | `sum(StoredResources, StoredResources): StoredResources` | a(SR,SR)->sum（a+b） | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
 | `a(StoredResources, double): void` | `addScaled(StoredResources, double): void` | a(StoredResources,double)->addScaled | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
 | `a(StoredResources, double, double): void` | `addAllInRange(StoredResources, double, double): void` | a(StoredResources,double,double)->addAllInRange | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
+| `a(TextRenderQueue, boolean, boolean, int, boolean, boolean, BaseUnit, int): void` | `renderText(TextRenderQueue, boolean, boolean, int, boolean, boolean, BaseUnit, int): void` | a(TextRenderQueue,...)->renderText | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
 | `a(UnitPrice): void` | `mergePrice(UnitPrice): void` | a(UnitPrice)->mergePrice | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
 | `a(UnitPrice, double, double): void` | `mergePriceInRange(UnitPrice, double, double): void` | a(UnitPrice,double,double)->mergePriceInRange | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
+| `a(boolean, boolean, int, boolean, boolean): String` | `formatText(boolean, boolean, int, boolean, boolean): String` | a(boolean x5)->formatText | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
 | `a(double): void` | `scaleAll(double): void` | a(double)->scaleAll | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `b(): void` | `clear(): void` | b()->clear（清空） | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `b(Resource): double` | `getTotalAmount(Resource): double` | b(Resource)->getTotalAmount（含子资源合计） | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `b(Resource, double): void` | `addAmount(Resource, double): void` | b(Resource,double)->addAmount | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `b(StoredResources): void` | `addAll(StoredResources): void` | b(StoredResources)->addAll | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
+| `b(StoredResources, BaseUnit): boolean` | `canAfford(StoredResources, BaseUnit): boolean` | b(SR,BaseUnit)->canAfford | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
+| `b(StoredResources, BaseUnit, double): void` | `deductFromUnit(StoredResources, BaseUnit, double): void` | b(SR,BaseUnit,double)->deductFromUnit | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
 | `b(StoredResources, StoredResources): StoredResources` | `difference(StoredResources, StoredResources): StoredResources` | b(SR,SR)->difference（a-b） | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
 | `b(StoredResources, double): StoredResources` | `scaled(StoredResources, double): StoredResources` | b(SR,double)->scaled（a×scale） | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
 | `b(StoredResources, double, double): void` | `subtractAllInRange(StoredResources, double, double): void` | b(StoredResources,double,double)->subtractAllInRange | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
@@ -1059,9 +1070,12 @@
 | `c(Resource): void` | `ensureEntry(Resource): void` | c(Resource)->ensureEntry | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `c(Resource, double): void` | `addAmountAlias(Resource, double): void` | c(Resource,double)->addAmountAlias（与 addAmount 逐行相同的同义方法） | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `c(StoredResources): void` | `subtractAll(StoredResources): void` | c(StoredResources)->subtractAll | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
+| `c(StoredResources, BaseUnit): void` | `deductFromUnit(StoredResources, BaseUnit): void` | c(SR,BaseUnit)->deductFromUnit | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
+| `c(StoredResources, BaseUnit, double): void` | `addToUnit(StoredResources, BaseUnit, double): void` | c(SR,BaseUnit,double)->addToUnit | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
 | `d(): int` | `countNonZero(): int` | d()->countNonZero | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `d(Resource, double): void` | `subtractAmount(Resource, double): void` | d(Resource,double)->subtractAmount | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `d(StoredResources): StoredResources` | `copyOf(StoredResources): StoredResources` | d(SR)->copyOf（深拷贝） | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
+| `d(StoredResources, BaseUnit): void` | `addToUnit(StoredResources, BaseUnit): void` | d(SR,BaseUnit)->addToUnit | 改名批次 21：单位收支/显示/序列化/缺口族（14 个方法，短方法清空） |
 | `e(): void` | `sortByDisplayOrder(): void` | e()->sortByDisplayOrder | 改名批次 19：基础查询与实例写入族（15 个方法） |
 | `e(StoredResources): boolean` | `contentEquals(StoredResources): boolean` | e(StoredResources)->contentEquals | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
 | `f(StoredResources): boolean` | `hasOverlappingResources(StoredResources): boolean` | f(StoredResources)->hasOverlappingResources | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
