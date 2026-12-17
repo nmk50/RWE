@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1219 条映射，覆盖 21 个包。
+共 1227 条映射，覆盖 21 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1825,14 +1825,22 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `a(): void` | `drawCostMapOverlay(): void` | a()->drawCostMapOverlay（调试：陆地代价图叠加渲染） | 改名批次 23：地图/代价图生命周期与调试渲染（8 个方法） |
+| `a(OrderableUnit): void` | `updateDynamicCosts(OrderableUnit): void` | a(OrderableUnit)->updateDynamicCosts（按视野内单位重算动态代价图）；a(unit) →updateDynamicCosts）修正 → 编译 20 行 Java 错误 → 逐行精确替换 → verify 通过 （8 新签名引用数与调用点一致 | 改名批次 23：地图/代价图生命周期与调试渲染（8 个方法） |
+| `a(PathCostMap, boolean): void` | `refreshCostMapIfNeeded(PathCostMap, boolean): void` | a(PathCostMap,boolean)->refreshCostMapIfNeeded（按需刷新动态代价图） | 改名批次 23：地图/代价图生命周期与调试渲染（8 个方法） |
 | `a(PathCostMap, int, int): boolean` | `isTileBlocked(PathCostMap, int, int): boolean` | a(PathCostMap,int,int)->isTileBlocked（含不可放置标记）；a(PathCostMap,int,int,boolean)->isTileBlocked（可忽略 placement-only） | 改名批次 22：查询族（8 个方法） |
 | `a(PathCostMap, int, int, boolean): boolean` | `isTileBlocked(PathCostMap, int, int, boolean): boolean` | a(PathCostMap,int,int)->isTileBlocked（含不可放置标记）；a(PathCostMap,int,int,boolean)->isTileBlocked（可忽略 placement-only） | 改名批次 22：查询族（8 个方法） |
+| `a(TileMap, boolean): void` | `setupMap(TileMap, boolean): void` | a(TileMap,boolean)->setupMap（绑定地图并重建全部代价图） | 改名批次 23：地图/代价图生命周期与调试渲染（8 个方法） |
 | `a(UnitMovementType): PathCostMap` | `getCostMap(UnitMovementType): PathCostMap` | a(UnitMovementType)->getCostMap（按移动类型查找代价图） | 改名批次 22：查询族（8 个方法） |
 | `a(int, int): boolean` | `isWaterTile(int, int): boolean` | a(int,int)->isWaterTile（对 OVER_CLIFF 不可通行且对 WATER 可通行 = 水面） | 改名批次 22：查询族（8 个方法） |
+| `b(): void` | `clearDynamicCosts(): void` | b()->clearDynamicCosts（清空所有代价图动态部分） | 改名批次 23：地图/代价图生命周期与调试渲染（8 个方法） |
 | `b(PathCostMap, int, int): int` | `getTileCost(PathCostMap, int, int): int` | b(PathCostMap,int,int)->getTileCost（地形+堵塞+附加×10 综合代价） | 改名批次 22：查询族（8 个方法） |
 | `b(UnitMovementType, int, int): boolean` | `isTileOccupied(UnitMovementType, int, int): boolean` | b(UnitMovementType,int,int)->isTileOccupied（该格是否被单位占据，忽略不可站标记） | 改名批次 22：查询族（8 个方法） |
 | `b(int, int): boolean` | `isOverCliff(int, int): boolean` | b(int,int)->isOverCliff（对 HOVER 不可通行且对 OVER_CLIFF_WATER 可通行 = 悬崖） | 改名批次 22：查询族（8 个方法） |
+| `c(): void` | `cancelPendingPaths(): void` | c()->cancelPendingPaths（放弃所有待完成路径） | 改名批次 23：地图/代价图生命周期与调试渲染（8 个方法） |
 | `c(PathCostMap, int, int): int` | `getRawExtraCost(PathCostMap, int, int): int` | c(PathCostMap,int,int)->getRawExtraCost（原始附加代价） | 改名批次 22：查询族（8 个方法） |
+| `c(float): void` | `drawDebugVisuals(float): void` | c(float)->drawDebugVisuals（调试可视化：超时路径/选中路径/代价图叠加） | 改名批次 23：地图/代价图生命周期与调试渲染（8 个方法） |
+| `d(): void` | `solvePendingPaths(): void` | d()->solvePendingPaths（立即阻塞求解待完成路径后清空） | 改名批次 23：地图/代价图生命周期与调试渲染（8 个方法） |
 
 ## `com.corrodinggames.rts.gameFramework.pathfinding`
 
