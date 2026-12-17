@@ -175,7 +175,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
                     float f6 = f4 + customUnit.posX;
                     float f7 = f5 + customUnit.posY;
                     float f8 = customUnit.posZ + attachmentSlotDefinition2.e;
-                    if (GameViewUtils.b(orderableUnit.attachmentStartTimeMillis, (int) attachmentSlotDefinition2.G)) {
+                    if (GameViewUtils.isWithinTimeWindow(orderableUnit.attachmentStartTimeMillis, (int) attachmentSlotDefinition2.G)) {
                         orderableUnit.posX += (f6 - orderableUnit.posX) * 0.05f;
                         orderableUnit.posY += (f7 - orderableUnit.posY) * 0.05f;
                         orderableUnit.posZ += (f8 - orderableUnit.posZ) * 0.05f;

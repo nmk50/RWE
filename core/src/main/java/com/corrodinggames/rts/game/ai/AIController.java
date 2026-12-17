@@ -323,8 +323,8 @@ public final class AIController extends PlayerTeam {
         if (unitMovementType == UnitMovementType.AIR || unitMovementType == UnitMovementType.NONE) {
             return true;
         }
-        short sB = GameViewUtils.b(f, f2, unitMovementType);
-        short sB2 = GameViewUtils.b(f3, f4, unitMovementType);
+        short sB = GameViewUtils.getRegionId(f, f2, unitMovementType);
+        short sB2 = GameViewUtils.getRegionId(f3, f4, unitMovementType);
         if (sB == -3 || sB2 == -3) {
             String strName = "null";
             if (unitMovementType != null) {
@@ -958,7 +958,7 @@ public final class AIController extends PlayerTeam {
             return false;
         }
         PointF nearestTileToPosition = getNearestTileToPosition(pointF.x, pointF.y);
-        if ((nearestTileToPosition != null && Utility.distanceSq(pointF.x, pointF.y, nearestTileToPosition.x, nearestTileToPosition.y) < 160000.0f) || GameViewUtils.d(pointF.x, pointF.y) || GameViewUtils.d(pointF.x + 60.0f, pointF.y) || GameViewUtils.d(pointF.x, pointF.y + 60.0f) || GameViewUtils.d(pointF.x - 60.0f, pointF.y) || GameViewUtils.d(pointF.x, pointF.y + 60.0f)) {
+        if ((nearestTileToPosition != null && Utility.distanceSq(pointF.x, pointF.y, nearestTileToPosition.x, nearestTileToPosition.y) < 160000.0f) || GameViewUtils.isOverLiquid(pointF.x, pointF.y) || GameViewUtils.isOverLiquid(pointF.x + 60.0f, pointF.y) || GameViewUtils.isOverLiquid(pointF.x, pointF.y + 60.0f) || GameViewUtils.isOverLiquid(pointF.x - 60.0f, pointF.y) || GameViewUtils.isOverLiquid(pointF.x, pointF.y + 60.0f)) {
             return false;
         }
         return true;

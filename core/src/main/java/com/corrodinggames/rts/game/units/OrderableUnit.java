@@ -1969,7 +1969,7 @@ public abstract class OrderableUnit extends UnitBase {
 
         // 3) 800000 是“无限建造距离”的哨兵值
         boolean withinBuildRange = buildRange > 800000.0f || distanceSq <= buildRange * buildRange;
-        boolean actionOnCooldown = !GameViewUtils.a(this.lastAttackTick, 200);
+        boolean actionOnCooldown = !GameViewUtils.hasTimerElapsed(this.lastAttackTick, 200);
 
         if (!withinBuildRange || tooHigh) {
             // 4) 还够不到：设置寻路目标并靠近

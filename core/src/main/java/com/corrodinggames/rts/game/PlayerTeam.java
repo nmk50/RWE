@@ -792,7 +792,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
                 latestSurrenderVoteTime = playerTeam.surrenderVoteTimeMillis;
             }
         }
-        if (latestSurrenderVoteTime >= 0 && GameViewUtils.a(latestSurrenderVoteTime, 120000)) {
+        if (latestSurrenderVoteTime >= 0 && GameViewUtils.hasTimerElapsed(latestSurrenderVoteTime, 120000)) {
             for (PlayerTeam playerTeam : teamColorArray) {
                 if (playerTeam != null && playerTeam.teamColorId == teamColorId) {
                     playerTeam.surrenderVoteTimeMillis = -9999;
@@ -1782,13 +1782,13 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
                         }
                         boolean shouldDestroy = false;
                         int destroyBudget = 1;
-                        if (GameViewUtils.a(team.teamVictoryCleanupStartTimeMillis, 10000)) {
+                        if (GameViewUtils.hasTimerElapsed(team.teamVictoryCleanupStartTimeMillis, 10000)) {
                             shouldDestroy = true;
                             destroyBudget = 50;
-                        } else if (GameViewUtils.a(team.teamVictoryCleanupStartTimeMillis, 6000)) {
+                        } else if (GameViewUtils.hasTimerElapsed(team.teamVictoryCleanupStartTimeMillis, 6000)) {
                             shouldDestroy = Utility.getDeterministicRandomInt(unit, 0, 100) > 90;
                             destroyBudget = 20;
-                        } else if (GameViewUtils.a(team.teamVictoryCleanupStartTimeMillis, 2000)) {
+                        } else if (GameViewUtils.hasTimerElapsed(team.teamVictoryCleanupStartTimeMillis, 2000)) {
                             shouldDestroy = Utility.getDeterministicRandomInt(unit, 0, 100) > 98;
                             destroyBudget = 2;
                         }

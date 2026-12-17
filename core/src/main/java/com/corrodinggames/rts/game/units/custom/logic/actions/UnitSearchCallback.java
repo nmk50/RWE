@@ -71,7 +71,7 @@ public class UnitSearchCallback extends FilteredUnitCallback {
                 if (this.teamFilter != null && !orderableUnit.team.a(this.teamFilter, baseUnit.team)) {
                     return;
                 }
-                if (this.mapMustBeReachable && !GameViewUtils.b(orderableUnit, baseUnit.posX, baseUnit.posY)) {
+                if (this.mapMustBeReachable && !GameViewUtils.canUnitReach(orderableUnit, baseUnit.posX, baseUnit.posY)) {
                     return;
                 }
                 if (!this.collectMultipleUnits) {

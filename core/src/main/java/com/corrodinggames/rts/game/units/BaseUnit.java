@@ -2279,17 +2279,17 @@ public abstract class BaseUnit extends SizedObject {
 
     /* JADX INFO: renamed from: cI */
     public boolean isOverCliff() {
-        return GameViewUtils.b(this.posX, this.posY);
+        return GameViewUtils.isOverCliff(this.posX, this.posY);
     }
 
     /* JADX INFO: renamed from: cJ */
     public boolean isOverWater() {
-        return GameViewUtils.c(this.posX, this.posY);
+        return GameViewUtils.isOverWater(this.posX, this.posY);
     }
 
     /* JADX INFO: renamed from: cK */
     public boolean isOverLiquid() {
-        return GameViewUtils.d(this.posX, this.posY);
+        return GameViewUtils.isOverLiquid(this.posX, this.posY);
     }
 
     public int computeMassHealthHash() {

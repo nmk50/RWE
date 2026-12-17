@@ -1531,7 +1531,7 @@ public class Projectile extends PositionedObject {
                                     fireEmitter.duration = 980 + (index * 800);
                                 }
                             }
-                            if (!GameViewUtils.d(this.hitX, this.hitY)) {
+                            if (!GameViewUtils.isOverLiquid(this.hitX, this.hitY)) {
                                 ScorchMark.a(this.hitX, this.hitY, ExplosionType.nuke);
                             }
                             // 水面冲击波。

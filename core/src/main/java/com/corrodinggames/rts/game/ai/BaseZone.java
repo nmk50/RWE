@@ -967,7 +967,7 @@ public class BaseZone extends AIStrategyNode {
 
         // 海厂要求落点附近有足够的水域（水格数 < 3000 直接放弃）
         if (unitType == UnitTypeEnum.seaFactory) {
-            int waterTiles = GameViewUtils.c(buildPoint.x, buildPoint.y, UnitMovementType.WATER);
+            int waterTiles = GameViewUtils.getRegionUnitCount(buildPoint.x, buildPoint.y, UnitMovementType.WATER);
             this.aiController.getClass();
             if (waterTiles < 3000) {
                 return false;
@@ -1181,7 +1181,7 @@ public class BaseZone extends AIStrategyNode {
             return;
         }
         PointF target = getRandomPointInside();
-        if (!GameViewUtils.a(helper, target.x, target.y)) {
+        if (!GameViewUtils.canUnitMoveTo(helper, target.x, target.y)) {
             return;
         }
         boolean pathPossible = this.aiController.isPathPossibleForUnit(helper, target.x, target.y);

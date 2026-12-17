@@ -200,7 +200,7 @@ public abstract class AIStrategyNode extends Serializable {
                 gameEngine.tileMap.setCursorTileIndexFromWorldPoint(pointF.x, pointF.y);
                 int i4 = gameEngine.tileMap.cursorTileX;
                 int i5 = gameEngine.tileMap.cursorTileY;
-                if (gameEngine.tileMap.isInBounds(i4, i5) && (((iC = GameViewUtils.c(i4, i5, unitMovementType)) > 5 || iC == 0) && BaseBuilding.canBuildingBePlacedAt(unitType, pointF.x, pointF.y, this.aiController))) {
+                if (gameEngine.tileMap.isInBounds(i4, i5) && (((iC = GameViewUtils.getRegionUnitCount(i4, i5, unitMovementType)) > 5 || iC == 0) && BaseBuilding.canBuildingBePlacedAt(unitType, pointF.x, pointF.y, this.aiController))) {
                     return pointF;
                 }
                 if (unitType == UnitTypeEnum.seaFactory) {

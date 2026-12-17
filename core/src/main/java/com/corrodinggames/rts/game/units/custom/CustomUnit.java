@@ -738,21 +738,21 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         float fFastCos2 = fFastCos + (Utility.fastCos(this.rotationSpeed + 90.0f) * (z2 ? -7.0f : 7.0f));
         float fFastSin2 = fFastSin + (Utility.fastSin(this.rotationSpeed + 90.0f) * (z2 ? -7.0f : 7.0f));
         if (!z && !isBuildingInstance()) {
-            if (!GameViewUtils.a(baseUnit, fFastCos2, fFastSin2)) {
+            if (!GameViewUtils.canUnitMoveTo(baseUnit, fFastCos2, fFastSin2)) {
                 fFastCos2 += 10.0f;
             }
-            if (!GameViewUtils.a(baseUnit, fFastCos2, fFastSin2)) {
+            if (!GameViewUtils.canUnitMoveTo(baseUnit, fFastCos2, fFastSin2)) {
                 fFastCos2 -= 20.0f;
             }
-            if (!GameViewUtils.a(baseUnit, fFastCos2, fFastSin2)) {
+            if (!GameViewUtils.canUnitMoveTo(baseUnit, fFastCos2, fFastSin2)) {
                 fFastCos2 -= 10.0f;
                 fFastSin2 += 10.0f;
             }
-            if (!GameViewUtils.a(baseUnit, fFastCos2, fFastSin2)) {
+            if (!GameViewUtils.canUnitMoveTo(baseUnit, fFastCos2, fFastSin2)) {
                 fFastSin2 -= 20.0f;
             }
         }
-        if (!z && !GameViewUtils.a(baseUnit, fFastCos2, fFastSin2) && !isBuildingInstance()) {
+        if (!z && !GameViewUtils.canUnitMoveTo(baseUnit, fFastCos2, fFastSin2) && !isBuildingInstance()) {
             z3 = false;
         } else {
             z3 = true;
@@ -918,7 +918,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     float f = this.posX + legInstance.b;
                     float f2 = this.posY + legInstance.c;
                     if (legConfig.J && !legConfig.p && (legConfig.q == null || !legConfig.q.read(this))) {
-                        if (!GameViewUtils.d(f, f2) && !this.unitConfig.hideScorchMark) {
+                        if (!GameViewUtils.isOverLiquid(f, f2) && !this.unitConfig.hideScorchMark) {
                             ScorchMark.a(f, f2);
                         }
                         gameEngine.effectManager.createSmallExplosion(f, f2, 0.0f);
@@ -3061,7 +3061,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 if (!a(this.unitConfig.turrets[customAction.actionDef.fireTurretAtGroundIndex.intValue()], customAction.actionDef.fireTurretAtGroundIndex.intValue(), f, f2, true)) {
                     return false;
                 }
-                if (customAction.actionDef.fireTurretAtGroundTerrainFilter != null && GameViewUtils.a(f, f2, customAction.actionDef.fireTurretAtGroundTerrainFilter)) {
+                if (customAction.actionDef.fireTurretAtGroundTerrainFilter != null && GameViewUtils.isPositionBlocked(f, f2, customAction.actionDef.fireTurretAtGroundTerrainFilter)) {
                     if (this.team == gameEngine.playerTeam) {
                         gameEngine.gameUI.showMediumPriorityMessage("Invalid map location (Must be passable by " + customAction.actionDef.fireTurretAtGroundTerrainFilter.name() + ")");
                         return false;

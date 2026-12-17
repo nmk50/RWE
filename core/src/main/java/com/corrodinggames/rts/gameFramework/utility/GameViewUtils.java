@@ -214,12 +214,12 @@ public final class GameViewUtils {
     }
 
     /** 该单位能否移动到指定世界坐标（按它的移动类型判断）。 */
-    public static boolean a(BaseUnit unit, float worldX, float worldY) {
-        return !a(worldX, worldY, unit.getMovementType());
+    public static boolean canUnitMoveTo(BaseUnit unit, float worldX, float worldY) {
+        return !isPositionBlocked(worldX, worldY, unit.getMovementType());
     }
 
     /** 指定移动类型在目标瓦片是否被阻挡。 */
-    public static boolean a(float worldX, float worldY, UnitMovementType movementType) {
+    public static boolean isPositionBlocked(float worldX, float worldY, UnitMovementType movementType) {
         GameEngine gameEngine = GameEngine.getInstance();
         PathEngine pathEngine = gameEngine.pathfindingEngine;
         TileMap tileMap = gameEngine.tileMap;
@@ -232,7 +232,7 @@ public final class GameViewUtils {
      * 目标瓦片所属的连通区域 id。
      * 返回 -3 表示该移动类型没有区域数据，-2 表示坐标越界。
      */
-    public static short b(float worldX, float worldY, UnitMovementType movementType) {
+    public static short getRegionId(float worldX, float worldY, UnitMovementType movementType) {
         GameEngine gameEngine = GameEngine.getInstance();
         TileMap tileMap = gameEngine.tileMap;
         PathCostMap costMap = gameEngine.pathfindingEngine.getCostMap(movementType);
@@ -249,8 +249,8 @@ public final class GameViewUtils {
     }
 
     /** 目标瓦片所属连通区域的单位数量；无效区域返回 0。 */
-    public static int c(float worldX, float worldY, UnitMovementType movementType) {
-        short groupId = b(worldX, worldY, movementType);
+    public static int getRegionUnitCount(float worldX, float worldY, UnitMovementType movementType) {
+        short groupId = getRegionId(worldX, worldY, movementType);
         if (groupId == -3 || groupId == -2 || groupId == -1 || groupId == 0) {
             return 0;
         }
@@ -265,7 +265,7 @@ public final class GameViewUtils {
     }
 
     /** 世界坐标是否落在地图范围内（地图未加载时返回 false）。 */
-    public static boolean a(float worldX, float worldY) {
+    public static boolean isInMap(float worldX, float worldY) {
         TileMap tileMap = GameEngine.getInstance().tileMap;
         if (tileMap == null) {
             GameEngine.log("isInMap called without map loaded");
@@ -275,7 +275,7 @@ public final class GameViewUtils {
     }
 
     /** 世界坐标所在的瓦片是否为悬崖（地图未加载时返回 false）。 */
-    public static boolean b(float worldX, float worldY) {
+    public static boolean isOverCliff(float worldX, float worldY) {
         GameEngine gameEngine = GameEngine.getInstance();
         TileMap tileMap = gameEngine.tileMap;
         if (tileMap == null) {
@@ -287,7 +287,7 @@ public final class GameViewUtils {
     }
 
     /** 世界坐标所在的瓦片是否为水面（地图未加载时返回 false）。 */
-    public static boolean c(float worldX, float worldY) {
+    public static boolean isOverWater(float worldX, float worldY) {
         GameEngine gameEngine = GameEngine.getInstance();
         TileMap tileMap = gameEngine.tileMap;
         if (tileMap == null) {
@@ -299,7 +299,7 @@ public final class GameViewUtils {
     }
 
     /** 世界坐标所在的瓦片是否为液体（水或岩浆）。 */
-    public static boolean d(float worldX, float worldY) {
+    public static boolean isOverLiquid(float worldX, float worldY) {
         GameEngine gameEngine = GameEngine.getInstance();
         TileMap tileMap = gameEngine.tileMap;
         if (tileMap == null) {
@@ -405,13 +405,13 @@ public final class GameViewUtils {
      * 从 {@code startTimeMillis} 起、持续 {@code durationMillis} 的计时是否已结束。
      * 时钟回退超过 1 秒也视为结束，避免暂停/重连后计时卡死。
      */
-    public static final boolean a(int startTimeMillis, int durationMillis) {
+    public static final boolean hasTimerElapsed(int startTimeMillis, int durationMillis) {
         int now = GameEngine.getInstance().gameTimeMillis;
         return startTimeMillis + durationMillis < now || now < startTimeMillis - 1000;
     }
 
     /** 当前时间是否仍落在 {@code [startTimeMillis, startTimeMillis + durationMillis]} 内。 */
-    public static final boolean b(int startTimeMillis, int durationMillis) {
+    public static final boolean isWithinTimeWindow(int startTimeMillis, int durationMillis) {
         int now = GameEngine.getInstance().gameTimeMillis;
         return startTimeMillis >= 0
                 && startTimeMillis + durationMillis >= now
@@ -422,12 +422,12 @@ public final class GameViewUtils {
      * 起点与终点是否在同一连通区域内（空中/无移动类型视为永远可达）。
      * 两端都必须是有效、未阻挡且区域 id 相同的瓦片。
      */
-    public static boolean a(float startX, float startY, float endX, float endY, UnitMovementType movementType) {
+    public static boolean isPathPossible(float startX, float startY, float endX, float endY, UnitMovementType movementType) {
         if (movementType == UnitMovementType.AIR || movementType == UnitMovementType.NONE) {
             return true;
         }
-        short startGroup = b(startX, startY, movementType);
-        short endGroup = b(endX, endY, movementType);
+        short startGroup = getRegionId(startX, startY, movementType);
+        short endGroup = getRegionId(endX, endY, movementType);
         if (startGroup == -3 || endGroup == -3) {
             String typeName = movementType == null ? "null" : movementType.name();
             GameEngine.logWarningAndStack("pathPossible: no isolatedGroups found! (" + typeName + ")");
@@ -438,15 +438,15 @@ public final class GameViewUtils {
     }
 
     /** 单位当前位置到目标世界坐标是否可达。 */
-    public static boolean b(BaseUnit unit, float worldX, float worldY) {
-        return a(unit.posX, unit.posY, worldX, worldY, unit.getMovementType());
+    public static boolean canUnitReach(BaseUnit unit, float worldX, float worldY) {
+        return isPathPossible(unit.posX, unit.posY, worldX, worldY, unit.getMovementType());
     }
 
     /**
      * 寻找一个适合作为镜头焦点的队伍单位：优先建造单位，其次可攻击单位，最后任意存活单位；
      * 都没有时返回地图中心。结果写入 {@code outPoint}。
      */
-    public static void a(PlayerTeam team, PointF outPoint) {
+    public static void findCameraFocusUnit(PlayerTeam team, PointF outPoint) {
         GameEngine gameEngine = GameEngine.getInstance();
         for (int pass = 0; pass <= 2; pass++) {
             for (BaseUnit unit : BaseUnit.getGlobalUnitList()) {

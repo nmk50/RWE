@@ -379,7 +379,7 @@ public class LogicBooleanGameFunctions {
         @Override // com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean
         public boolean read(OrderableUnit orderableUnit) {
             boolean z = false;
-            if (GameViewUtils.a(orderableUnit.posX, orderableUnit.posY)) {
+            if (GameViewUtils.isInMap(orderableUnit.posX, orderableUnit.posY)) {
                 z = true;
             }
             return z;
@@ -472,7 +472,7 @@ public class LogicBooleanGameFunctions {
         public boolean read(OrderableUnit orderableUnit) {
             boolean z = false;
             GameEngine.getInstance();
-            if (!GameViewUtils.a(orderableUnit.posX, orderableUnit.posY, this.movementType)) {
+            if (!GameViewUtils.isPositionBlocked(orderableUnit.posX, orderableUnit.posY, this.movementType)) {
                 z = true;
             }
             return z;
