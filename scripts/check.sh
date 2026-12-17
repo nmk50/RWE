@@ -3,7 +3,7 @@
 #
 # 依次执行：
 #   1. 对照源完整性校验
-#   2. :core:compileJava
+#   2. :core:compileJava + :desktop:compileKotlin（含 Kotlin 调用点）
 #   3. 语义化 API 门禁（SEMANTIC=1）
 #   4. 自动字节码门禁（NONAMES + ALLOW_RENAMES）
 #   5. 原版/重写版差分冒烟
@@ -57,9 +57,9 @@ if [ "${SKIP_REFERENCE:-0}" != "1" ]; then
 fi
 
 if [ "${SKIP_COMPILE:-0}" != "1" ]; then
-  run_step "编译 :core:compileJava" \
+  run_step "编译 :core:compileJava :desktop:compileKotlin" \
     "$gradle_bin" --no-daemon --console=plain \
-    -Pkotlin.compiler.execution.strategy=in-process :core:compileJava
+    -Pkotlin.compiler.execution.strategy=in-process :core:compileJava :desktop:compileKotlin
 fi
 
 run_step "语义化 API 门禁" env SEMANTIC=1 bash scripts/verify-api-rewritten.sh
