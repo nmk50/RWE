@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1242 条映射，覆盖 21 个包。
+共 1255 条映射，覆盖 21 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1916,6 +1916,24 @@
 | `b(): void` | `clearFast(): void` | — | GameObjectArrayList 及其迭代器 |
 | `c(int): int` | `capacityFor(int): int` | — | GameObjectArrayList 及其迭代器 |
 | `c: GameObject[]` | `elements: GameObject[]` | — | GameObjectArrayList 及其迭代器 |
+
+### GameViewUtils
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(BaseUnit, float, float): boolean` | `canUnitMoveTo(BaseUnit, float, float): boolean` | a(BaseUnit,float,float)->canUnitMoveTo | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `a(PlayerTeam, PointF): void` | `findCameraFocusUnit(PlayerTeam, PointF): void` | a(PlayerTeam,PointF)->findCameraFocusUnit | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `a(float, float): boolean` | `isInMap(float, float): boolean` | a(float,float)->isInMap | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `a(float, float, UnitMovementType): boolean` | `isPositionBlocked(float, float, UnitMovementType): boolean` | a(float,float,UnitMovementType)->isPositionBlocked | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `a(float, float, float, float, UnitMovementType): boolean` | `isPathPossible(float, float, float, float, UnitMovementType): boolean` | a(float,float,float,float,UnitMovementType)->isPathPossible | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `a(int, int): boolean` | `hasTimerElapsed(int, int): boolean` | a(int,int)->hasTimerElapsed | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `b(BaseUnit, float, float): boolean` | `canUnitReach(BaseUnit, float, float): boolean` | b(BaseUnit,float,float)->canUnitReach | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `b(float, float): boolean` | `isOverCliff(float, float): boolean` | b(float,float)->isOverCliff | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `b(float, float, UnitMovementType): short` | `getRegionId(float, float, UnitMovementType): short` | b(float,float,UnitMovementType)->getRegionId | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `b(int, int): boolean` | `isWithinTimeWindow(int, int): boolean` | b(int,int)->isWithinTimeWindow | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `c(float, float): boolean` | `isOverWater(float, float): boolean` | c(float,float)->isOverWater | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `c(float, float, UnitMovementType): int` | `getRegionUnitCount(float, float, UnitMovementType): int` | c(float,float,UnitMovementType)->getRegionUnitCount | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+| `d(float, float): boolean` | `isOverLiquid(float, float): boolean` | d(float,float)->isOverLiquid | 改名批次 25：查询/计时/路径可达族（13 个方法） |
 
 ### TransactionalArrayList
 
