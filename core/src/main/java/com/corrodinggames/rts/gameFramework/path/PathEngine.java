@@ -238,7 +238,7 @@ public final class PathEngine {
         return costMap.j[(tileX * this.heightTiles) + tileY];
     }
 
-    /** 悬崖单位专用：既不能站 D 格，又站不了水上空气格时为 true。 */
+    /** 水面判定：对 OVER_CLIFF 不可通行但对 WATER 可通行时为 true。 */
     public boolean isWaterTile(int tileX, int tileY) {
         if (!this.tileMap.isInBounds(tileX, tileY)) {
             return true;
@@ -250,7 +250,7 @@ public final class PathEngine {
         return true;
     }
 
-    /** 悬停单位专用：既不能站 C 格，又站不了水上悬崖格时为 true。 */
+    /** 悬崖判定：对 HOVER 不可通行但对 OVER_CLIFF_WATER 可通行时为 true。 */
     public boolean isOverCliff(int tileX, int tileY) {
         if (!this.tileMap.isInBounds(tileX, tileY)) {
             return true;
