@@ -14,17 +14,17 @@ import java.util.LinkedList;
 
 /**
  * 单条路径的求解器。每个 {@link PathEngine} 持有一批 PathSolver，每个求解器跑在自己的守护线程上，
- * 通过 {@link #a(Path)} 提交任务、由工作线程在 {@link #run()} 里取出求解、把结果写回 Path，
+ * 通过 {@link #submitPath(Path)} 提交任务、由工作线程在 {@link #run()} 里取出求解、把结果写回 Path，
  * 再 {@code notifyAll} 唤醒等待方（{@code PathEngine.G} 这把锁）。
  *
  * <p>求解分两种：
  * <ul>
- *   <li>普通 {@link Path}：双向栅格 A*（{@link #e()}），两侧各自从起点/终点生长，在某一格"对上"即停止；</li>
- *   <li>{@link DynamicUnitPath}：一次性生成整张 {@link FlowField} 流场（{@link #g()}），
+ *   <li>普通 {@link Path}：双向栅格 A*（{@link #findPath()}），两侧各自从起点/终点生长，在某一格"对上"即停止；</li>
+ *   <li>{@link DynamicUnitPath}：一次性生成整张 {@link FlowField} 流场（{@link #buildFlowField()}），
  *       之后单位只需查表得到前进方向，适合大量单位共享同一目标。</li>
  * </ul>
  *
- * <p>方向用 0..7 表示（{@link #b(int,int)}、{@link #c(int,int)} 与 PathPoint 的 m 低 3 位一致）：
+ * <p>方向用 0..7 表示（{@link #computeTurnCost(int,int)}、{@link #computeTurnCostWithFacing(int,int)} 与 PathPoint 的 m 低 3 位一致）：
  * <pre>
  *   5(+x-y) 6(0,-y) 7(+x,-y)      按顺时针排列：
  *   4(-x)    +       0(+x)        0=东 1=东南 2=南 3=西南 4=西 5=西北 6=北 7=东北
@@ -96,7 +96,7 @@ public final class PathSolver implements Runnable {
     /** 本求解器的编号 */
     int v;
 
-    /** 工作线程，由 {@link #c()} 创建 */
+    /** 工作线程，由 {@link #startWorkerThread()} 创建 */
     Thread w;
 
     /** 本次求解开始时间（毫秒），用于调试日志 */
@@ -109,7 +109,7 @@ public final class PathSolver implements Runnable {
     boolean a = true;
 
     /**
-     * 世代基准值。每次求解调用 {@link #d()} 把它加上"地图格数 × 42 + 1"，
+     * 世代基准值。每次求解调用 {@link #advanceGeneration()} 把它加上"地图格数 × 42 + 1"，
      * 于是上一轮的标记自动"过期"，无需清空 {@code l}/{@code m}。
      */
     int i = 5;
@@ -150,19 +150,19 @@ public final class PathSolver implements Runnable {
      * 提交一条路径给本求解器，并立即绑定代价图。
      * 同一求解器同时只能有一条路径在算，否则直接抛错（调用方保证不会并发提交）。
      */
-    public void a(Path path) {
+    public void submitPath(Path path) {
         if (!this.s) {
             throw new RuntimeException("setupNewPath: last path not yet finished");
         }
         this.s = false;
-        a(path.movementType, path);
-        // 这里只是"已绑定"，真正的求解在 run() → b() 里做
+        linkToPath(path.movementType, path);
+        // 这里只是"已绑定"，真正的求解在 run() → solveCurrentPath() 里做
         path.isSolved = true;
         this.D = path;
     }
 
     /** 唤醒工作线程（提交路径后由调用方调用；{@code w} 必须已创建） */
-    public void a() {
+    public void wakeWorker() {
         if (this.w == null) {
             throw new RuntimeException("thread==null");
         }
@@ -189,7 +189,7 @@ public final class PathSolver implements Runnable {
                 }
             }
             if (this.D != null) {
-                b();
+                solveCurrentPath();
             }
         }
     }
@@ -206,14 +206,14 @@ public final class PathSolver implements Runnable {
      * 求解当前路径并发布结果。
      * 先算，再在 {@code PathEngine.G} 锁内把点链表交给 Path、清空代价引用、置空闲，最后唤醒所有等待者。
      */
-    public void b() {
+    public void solveCurrentPath() {
         LinkedList result;
         if (this.D instanceof DynamicUnitPath) {
             // 动态单位路径：算流场，瓦片路径给占位常量
-            f();
+            solveFlowField();
             result = t;
         } else {
-            result = e();
+            result = findPath();
         }
         synchronized (this.C.G) {
             this.D.f(); // 释放 Path 持有的代价数组引用
@@ -239,7 +239,7 @@ public final class PathSolver implements Runnable {
     }
 
     /** 创建并启动工作线程（高优先级、守护线程） */
-    public synchronized void c() {
+    public synchronized void startWorkerThread() {
         if (this.w != null) {
             throw new RuntimeException("thread!=null");
         }
@@ -253,12 +253,12 @@ public final class PathSolver implements Runnable {
     // ==================== 三、地图尺寸与世代推进 ====================
 
     /** 换地图时重建"每格 × 每方向"的两组数组 */
-    public void a(TileMap tileMap) {
+    public void setupMap(TileMap tileMap) {
         this.g = tileMap.groundLayer.widthTiles;
         this.h = tileMap.groundLayer.heightTiles;
         this.l = new int[2][this.g * this.h];
         this.m = new byte[2][this.g * this.h];
-        d();
+        advanceGeneration();
     }
 
     /**
@@ -268,7 +268,7 @@ public final class PathSolver implements Runnable {
      *
      * <p>原版的判断里还挂着恒为假的 {@code 0 != 0}（反编译遗留的常量折叠残留），保留原样。
      */
-    public void d() {
+    public void advanceGeneration() {
         int step = (this.g * this.h * 42) + 1;
         this.i += step;
         if (this.i > Integer.MAX_VALUE - step || this.i < 0 || 0 != 0) {
@@ -289,7 +289,7 @@ public final class PathSolver implements Runnable {
      * 某格能否站上去：三份代价任一为 -1 即不可通行。
      * 可通行时返回"进入该格的额外代价"（地形 + 建筑 + 物体 × 10）。
      */
-    public final int a(int x, int y) {
+    public final int getTileEntryCost(int x, int y) {
         int index = (x * this.h) + y;
         if (this.b[index] == -1 || this.c[index] == -1 || this.d[index] == -1) {
             return -1;
@@ -303,7 +303,7 @@ public final class PathSolver implements Runnable {
      * 绑定路径：取出该移动类型的代价图，并把路径上预先算好的各份代价数组挂到本求解器。
      * 三份代价数组缺一不可（Path 侧应已调用过 e() 填充）。
      */
-    public void a(UnitMovementType unitMovementType, Path path) {
+    public void linkToPath(UnitMovementType unitMovementType, Path path) {
         if (unitMovementType == null) {
             throw new RuntimeException("MovementType is null");
         }
@@ -335,7 +335,7 @@ public final class PathSolver implements Runnable {
      * @param facingAngle 起始朝向（度），null 表示不关心朝向（方向按 0 处理）。
      *                    它只影响第一步的转向惩罚与流场起点方向，不限制出发点。
      */
-    public void a(UnitMovementType unitMovementType, short startX, short startY, Float facingAngle) {
+    public void seedStartPoint(UnitMovementType unitMovementType, short startX, short startY, Float facingAngle) {
         if (PathEngine.a) {
             Log.d("RustedWarfare", "path start is:" + ((int) startX) + "," + ((int) startY));
         }
@@ -355,7 +355,7 @@ public final class PathSolver implements Runnable {
      * 埋入终点（反向侧的种子）。同样标记为端点、开放。
      * {@code goalRadius} 由调用方单独通过字段/参数传入求解过程，这里不写入格子。
      */
-    public void a(short endX, short endY, short goalRadius) {
+    public void seedEndPoint(short endX, short endY, short goalRadius) {
         if (PathEngine.a) {
             Log.d("RustedWarfare", "path end is:" + ((int) endX) + "," + ((int) endY) + " size:" + ((int) goalRadius));
         }
@@ -372,7 +372,7 @@ public final class PathSolver implements Runnable {
      * 转向代价（普通档）：方向差按环形取最小，直行 0、45° 4、90° 21、135° 25。
      * 八方向差 0..4，4 以上取 8-差（即反向绕回来）。
      */
-    static int b(int fromDirection, int toDirection) {
+    static int computeTurnCost(int fromDirection, int toDirection) {
         if (fromDirection == toDirection) {
             return 0;
         }
@@ -391,10 +391,10 @@ public final class PathSolver implements Runnable {
 
     /**
      * 转向代价（"起始朝向已知"档，Path.k 为 true 时使用）。
-     * 与 {@link #b(int,int)} 的差别：90° 给 21、135° 给 25，但 180° 与 135°(=差 3/5) 给更小的值，
+     * 与 {@link #computeTurnCost(int,int)} 的差别：90° 给 21、135° 给 25，但 180° 与 135°(=差 3/5) 给更小的值，
      * 也就是对"掉头"更宽容——这是原版针对已知朝向的坦克类单位调出来的表，保留原样。
      */
-    static int c(int fromDirection, int toDirection) {
+    static int computeTurnCostWithFacing(int fromDirection, int toDirection) {
         if (fromDirection == toDirection) {
             return 0;
         }
@@ -438,7 +438,7 @@ public final class PathSolver implements Runnable {
      *
      * <p>注意：取消（{@code path.w}）是在循环里轮询的，所以一条长路径可能跑好几十 tick 才返回空结果。
      */
-    public LinkedList e() {
+    public LinkedList findPath() {
         // --- 7.1 参数整理 ---
         if (PathEngine.l && !GameEngine.getInstance().isMenuBackgroundMap) {
             Debug.startMethodTracing("pathTrace", 110000000);
@@ -461,8 +461,8 @@ public final class PathSolver implements Runnable {
         short startY = path.startTileY;
         boolean useEightWayTurnCost = path.k; // 起始朝向已知 → 用 c() 那张更宽容的转向表
 
-        this.d();
-        this.a(path.movementType, path.startTileX, path.startTileY, path.j);
+        this.advanceGeneration();
+        this.seedStartPoint(path.movementType, path.startTileX, path.startTileY, path.j);
 
         int targetX = path.endTileX;
         int targetY = path.endTileY;
@@ -569,7 +569,7 @@ public final class PathSolver implements Runnable {
         endScan:
         for (int scanX = searchEndX - endRadius; scanX <= searchEndX + endRadius; scanX = (short) (scanX + 1)) {
             for (int scanY = searchEndY - endRadius; scanY <= searchEndY + endRadius; scanY = (short) (scanY + 1)) {
-                if (scanX < 0 || scanX >= width || scanY < 0 || scanY >= height || this.a(scanX, scanY) == -1) {
+                if (scanX < 0 || scanX >= width || scanY < 0 || scanY >= height || this.getTileEntryCost(scanX, scanY) == -1) {
                     continue;
                 }
                 noOpenEndTile = false;
@@ -588,7 +588,7 @@ public final class PathSolver implements Runnable {
             // 半径 9 内找最近的"可站立且本世代访问过"的格子
             for (int scanX = (short) (searchEndX - 9); scanX <= searchEndX + 9; scanX = (short) (scanX + 1)) {
                 for (int scanY = searchEndY - 9; scanY <= searchEndY + 9; scanY = (short) (scanY + 1)) {
-                    if (scanX < 0 || scanX >= width || scanY < 0 || scanY >= height || this.a(scanX, scanY) == -1) {
+                    if (scanX < 0 || scanX >= width || scanY < 0 || scanY >= height || this.getTileEntryCost(scanX, scanY) == -1) {
                         continue;
                     }
                     float distance = Utility.distanceSq(scanX, scanY, searchEndX, searchEndY);
@@ -605,7 +605,7 @@ public final class PathSolver implements Runnable {
             if (bestDistance == -1.0f) {
                 for (int scanX = 0; scanX < width; scanX = (short) (scanX + 1)) {
                     for (short scanY = 0; scanY < height; scanY = (short) ((short) (scanY + 1))) {
-                        if (this.a(scanX, scanY) == -1) {
+                        if (this.getTileEntryCost(scanX, scanY) == -1) {
                             continue;
                         }
                         float distance = Utility.distanceSq(scanX, scanY, searchEndX, searchEndY);
@@ -637,7 +637,7 @@ public final class PathSolver implements Runnable {
         this.o.a(searchEndX, searchEndY);
         this.o.a(0, startX, startY);
         this.p.a(startX, startY);
-        this.a((short) searchEndX, (short) searchEndY, endRadius);
+        this.seedEndPoint((short) searchEndX, (short) searchEndY, endRadius);
         this.p.a(0, (short) searchEndX, (short) searchEndY);
 
         // --- 7.5 双向交替扩展 ---
@@ -824,7 +824,7 @@ public final class PathSolver implements Runnable {
                 int newCost;
                 if (scratchEnd.tileX != current.tileX && scratchEnd.tileY != current.tileY) {
                     // 斜向：两个相邻直角格都必须可通行，否则会"切角"穿墙
-                    if (this.a(scratchEnd.tileX, current.tileY) == -1 || this.a(current.tileX, scratchEnd.tileY) == -1) {
+                    if (this.getTileEntryCost(scratchEnd.tileX, current.tileY) == -1 || this.getTileEntryCost(current.tileX, scratchEnd.tileY) == -1) {
                         continue;
                     }
                     newCost = currentCost + (14 + terrainCost) + 1;
@@ -834,12 +834,12 @@ public final class PathSolver implements Runnable {
 
                 if (currentDirection != step) {
                     if (isEndpoint == 0) {
-                        newCost += PathSolver.b(currentDirection, step);
+                        newCost += PathSolver.computeTurnCost(currentDirection, step);
                     } else if (runFromOppositeSide == 0) {
-                        // 起点格的具体朝向交给 c()/b() 两张表之一
+                        // 起点格的具体朝向交给 computeTurnCostWithFacing()/computeTurnCost() 两张表之一
                         newCost = useEightWayTurnCost
-                                ? newCost + PathSolver.c(currentDirection, step)
-                                : newCost + PathSolver.b(currentDirection, step);
+                                ? newCost + PathSolver.computeTurnCostWithFacing(currentDirection, step)
+                                : newCost + PathSolver.computeTurnCost(currentDirection, step);
                     }
                 }
 
@@ -905,12 +905,12 @@ public final class PathSolver implements Runnable {
         result.clear();
         if (foundX != -1 && foundY != -1) {
             // 正常侧：从衔接点回溯到起点，再反转成正向
-            LinkedList normalHalf = this.a((byte) 0, (short) foundX, foundY);
-            result.addAll(this.a(normalHalf));
+            LinkedList normalHalf = this.traceBackPath((byte) 0, (short) foundX, foundY);
+            result.addAll(this.reversePath(normalHalf));
         }
         if (oppositeX != -1 && oppositeY != -1) {
             // 反向侧：从衔接点回溯到终点，方向本来就是正向，不用反转
-            LinkedList oppositeHalf = this.a((byte) 1, oppositeX, oppositeY);
+            LinkedList oppositeHalf = this.traceBackPath((byte) 1, oppositeX, oppositeY);
             result.addAll(oppositeHalf);
         }
         if (result.size() > 1) {
@@ -933,7 +933,7 @@ public final class PathSolver implements Runnable {
      * 从 (x, y) 起沿指定侧的"进入方向"一路回溯到起点/终点，返回点链表（起点侧为逆序）。
      * 单向链表式回溯，遇到没有前驱（f() 返回 null）即停。
      */
-    public LinkedList a(byte side, short x, short y) {
+    public LinkedList traceBackPath(byte side, short x, short y) {
         LinkedList points = new LinkedList();
         PathPoint point = new PathPoint(x, y);
         points.add(point);
@@ -949,7 +949,7 @@ public final class PathSolver implements Runnable {
     }
 
     /** 把回溯得到的链表反转（addFirst 逐个插入，等价于 Collections.reverse 但不改入参） */
-    public LinkedList a(LinkedList points) {
+    public LinkedList reversePath(LinkedList points) {
         LinkedList reversed = new LinkedList();
         Iterator it = points.iterator();
         while (it.hasNext()) {
@@ -961,23 +961,23 @@ public final class PathSolver implements Runnable {
     // ==================== 八、流场求解（DynamicUnitPath） ====================
 
     /** 流场求解入口（历史入口名，保留以兼容调用方） */
-    public void f() {
-        g();
+    public void solveFlowField() {
+        buildFlowField();
     }
 
     /**
      * 为 {@link DynamicUnitPath} 生成整张 {@link FlowField}：从终点反推每个格子的"下一步方向"。
      *
-     * <p>与 {@link #e()} 的区别：
+     * <p>与 {@link #findPath()} 的区别：
      * <ul>
      *   <li>只扩展**反向**一侧（从终点向全图扩散），得到的是到终点距离场，而不是一条路径；</li>
      *   <li>没有"两侧衔接"的概念，扩散到堆空即结束，剩下的格子没有方向（流向值为 0）；</li>
      *   <li>结果写进 {@code path.flowField} 并存到 {@code PathEngine.e} 供单位查询。</li>
      * </ul>
      *
-     * <p>终点修正（孤岛分组 + 通行性）与 {@link #e()} 完全同构，这里只做批注不复述。
+     * <p>终点修正（孤岛分组 + 通行性）与 {@link #findPath()} 完全同构，这里只做批注不复述。
      */
-    public void g() {
+    public void buildFlowField() {
         DynamicUnitPath dynamicPath = (DynamicUnitPath) this.D;
         FlowField field = new FlowField(this.g, this.h);
         if (PathEngine.l && !GameEngine.getInstance().isMenuBackgroundMap) {
@@ -998,8 +998,8 @@ public final class PathSolver implements Runnable {
 
         short startX = dynamicPath.startTileX;
         short startY = dynamicPath.startTileY;
-        this.d();
-        this.a(dynamicPath.movementType, dynamicPath.startTileX, dynamicPath.startTileY, dynamicPath.j);
+        this.advanceGeneration();
+        this.seedStartPoint(dynamicPath.movementType, dynamicPath.startTileX, dynamicPath.startTileY, dynamicPath.j);
 
         short targetX = dynamicPath.endTileX;
         short targetY = dynamicPath.endTileY;
@@ -1087,7 +1087,7 @@ public final class PathSolver implements Runnable {
         endScan:
         for (short scanX = (short) (searchEndX - endRadius); scanX <= searchEndX + endRadius; ++scanX) {
             for (short scanY = (short) (searchEndY - endRadius); scanY <= searchEndY + endRadius; ++scanY) {
-                if (scanX >= 0 && scanX < width && scanY >= 0 && scanY < height && this.a(scanX, scanY) != -1) {
+                if (scanX >= 0 && scanX < width && scanY >= 0 && scanY < height && this.getTileEntryCost(scanX, scanY) != -1) {
                     noOpenEndTile = 0;
                     break endScan;
                 }
@@ -1104,7 +1104,7 @@ public final class PathSolver implements Runnable {
 
             for (short scanX = (short) (searchEndX - 9); scanX <= searchEndX + 9; ++scanX) {
                 for (short scanY = (short) (searchEndY - 9); scanY <= searchEndY + 9; ++scanY) {
-                    if (scanX >= 0 && scanX < width && scanY >= 0 && scanY < height && this.a(scanX, scanY) != -1) {
+                    if (scanX >= 0 && scanX < width && scanY >= 0 && scanY < height && this.getTileEntryCost(scanX, scanY) != -1) {
                         float distance = Utility.distanceSq(scanX, scanY, searchEndX, searchEndY);
                         if (bestDistance == -1.0f || distance < bestDistance) {
                             bestDistance = distance;
@@ -1119,7 +1119,7 @@ public final class PathSolver implements Runnable {
             if (bestDistance == -1.0f) {
                 for (short scanX = 0; scanX < width; ++scanX) {
                     for (short scanY = 0; scanY < height; ++scanY) {
-                        if (this.a(scanX, scanY) != -1) {
+                        if (this.getTileEntryCost(scanX, scanY) != -1) {
                             float distance = Utility.distanceSq(scanX, scanY, searchEndX, searchEndY);
                             if (bestDistance == -1.0f || distance < bestDistance) {
                                 bestDistance = distance;
@@ -1147,7 +1147,7 @@ public final class PathSolver implements Runnable {
         this.o.a(searchEndX, searchEndY);
         this.o.a(0, startX, startY);
         this.p.a(startX, startY);
-        this.a(searchEndX, searchEndY, endRadius);
+        this.seedEndPoint(searchEndX, searchEndY, endRadius);
         this.p.a(0, searchEndX, searchEndY);
 
         // --- 8.4 从终点向全图扩散 ---
@@ -1250,10 +1250,10 @@ public final class PathSolver implements Runnable {
 
                 int newCost;
                 if (scratchNeighbor.tileX != current.tileX && scratchNeighbor.tileY != current.tileY) {
-                    if (this.a(scratchNeighbor.tileX, current.tileY) == -1) {
+                    if (this.getTileEntryCost(scratchNeighbor.tileX, current.tileY) == -1) {
                         continue;
                     }
-                    if (this.a(current.tileX, scratchNeighbor.tileY) == -1) {
+                    if (this.getTileEntryCost(current.tileX, scratchNeighbor.tileY) == -1) {
                         continue;
                     }
                     newCost = currentCost + (14 + terrainCost) + 1;
@@ -1262,7 +1262,7 @@ public final class PathSolver implements Runnable {
                 }
 
                 if (currentDirection != step && !isEndpoint) {
-                    newCost += PathSolver.b(currentDirection, step);
+                    newCost += PathSolver.computeTurnCost(currentDirection, step);
                 }
                 if (this.f != null) {
                     newCost += (4 - this.f[scratchNeighbor.tileX * height + scratchNeighbor.tileY]) * clearanceWeight;

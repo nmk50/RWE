@@ -330,9 +330,9 @@ public final class PathEngine {
 
         Iterator<PathSolver> solverIterator = this.H.iterator();
         while (solverIterator.hasNext()) {
-            solverIterator.next().a(newTileMap);
+            solverIterator.next().setupMap(newTileMap);
         }
-        this.o.a(newTileMap);
+        this.o.setupMap(newTileMap);
         GameEngine.log("PathEngine: Ready");
     }
 
@@ -458,7 +458,7 @@ public final class PathEngine {
         }
         Iterator<PathSolver> solverIterator = this.H.iterator();
         while (solverIterator.hasNext()) {
-            solverIterator.next().c();
+            solverIterator.next().startWorkerThread();
         }
     }
 
@@ -577,8 +577,8 @@ public final class PathEngine {
 
         if (!this.n || forceSync) {
             // 同步：用主求解器当场算完
-            this.o.a(path);
-            this.o.b();
+            this.o.submitPath(path);
+            this.o.solveCurrentPath();
             this.I.add(path);
         } else {
             // 异步：先排队，等空闲求解器
@@ -809,8 +809,8 @@ public final class PathEngine {
     private void solvePathLocked(PathSolver pathSolver, Path path) {
         synchronized (path) {
             if (!path.isSolved) {
-                pathSolver.a(path);
-                pathSolver.a();
+                pathSolver.submitPath(path);
+                pathSolver.wakeWorker();
             }
         }
     }
