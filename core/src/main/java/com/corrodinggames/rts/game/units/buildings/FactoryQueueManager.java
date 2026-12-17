@@ -266,7 +266,7 @@ public class FactoryQueueManager {
                 if (d2 > 0.0d && this.a.team.resourceShortageTracker.a(projectile.d)) {
                     z2 = true;
                 }
-                if (!z2 && (d2 <= 0.0d || projectile.d.c(this.a, d2))) {
+                if (!z2 && (d2 <= 0.0d || projectile.d.tryPay(this.a, d2))) {
                     projectile.n += d2;
                 } else {
                     if (!z2) {
@@ -434,7 +434,7 @@ public class FactoryQueueManager {
             PopupQueueAction popupQueueAction = (PopupQueueAction) abstractUnitAction;
             if (!z) {
                 if (abstractUnitAction.canAfford((BaseUnit) this.a, false) && abstractUnitAction.isAvailableWithoutQueue(this.a)) {
-                    if ((!popupQueueAction.isHighPriority() || this.a.team.getNonBuildingUnitCountIncludingQueued() < this.a.team.getUnitCap()) && popupQueueAction.getPrice().c(this.a)) {
+                    if ((!popupQueueAction.isHighPriority() || this.a.team.getNonBuildingUnitCountIncludingQueued() < this.a.team.getUnitCap()) && popupQueueAction.getPrice().tryPay(this.a)) {
                         return a(popupQueueAction, false, pointF, baseUnit);
                     }
                     return null;

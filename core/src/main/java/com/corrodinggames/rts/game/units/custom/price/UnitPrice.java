@@ -364,7 +364,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
 
     /** 能否支付 {@code scale} 份（比例支付/持续扣费用） */
     @Override // com.corrodinggames.rts.game.units.custom.price.PriceCondition
-    public boolean b(BaseUnit baseUnit, double scale) {
+    public boolean canAfford(BaseUnit baseUnit, double scale) {
         if (this.b > 0 && !baseUnit.team.hasCredits(((double) this.b) * scale)) {
             return false;
         }
@@ -388,7 +388,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
 
     /** 能否支付一份 */
     @Override // com.corrodinggames.rts.game.units.custom.price.PriceCondition
-    public boolean b(BaseUnit baseUnit) {
+    public boolean canAfford(BaseUnit baseUnit) {
         if (this.b > 0 && !baseUnit.team.hasCredits(this.b)) {
             return false;
         }
@@ -492,7 +492,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
 
     /** 全额支付一份 */
     @Override // com.corrodinggames.rts.game.units.custom.price.PriceCondition
-    public void a(BaseUnit baseUnit) {
+    public void pay(BaseUnit baseUnit) {
         baseUnit.team.credits -= (double) this.b;
         baseUnit.currentEnergy -= this.c;
         baseUnit.currentHealth -= this.d;
@@ -507,7 +507,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
 
     /** 按比例支付（持续消耗：每 tick 扣一小份） */
     @Override // com.corrodinggames.rts.game.units.custom.price.PriceCondition
-    public void a(BaseUnit baseUnit, double scale) {
+    public void pay(BaseUnit baseUnit, double scale) {
         baseUnit.team.credits -= ((double) this.b) * scale;
         baseUnit.currentEnergy = (float) (((double) baseUnit.currentEnergy) - (((double) this.c) * scale));
         baseUnit.currentHealth = (float) (((double) baseUnit.currentHealth) - (((double) this.d) * scale));
@@ -831,7 +831,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (useSnapshots) {
             return LagHidingManager.canAffordWithSnapshots(baseUnit, this);
         }
-        return b(baseUnit);
+        return canAfford(baseUnit);
     }
 
     /**

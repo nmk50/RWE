@@ -3075,7 +3075,7 @@ public final class GameUI extends Serializable {
             if (baseUnit instanceof OrderableUnit) {
                 OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
                 if (canControlUnit(orderableUnit) && (abstractUnitActionA = orderableUnit.validateActionId(actionId)) != null) {
-                    if (abstractUnitActionA.getPrice() != null && !abstractUnitActionA.getPrice().b(orderableUnit)) {
+                    if (abstractUnitActionA.getPrice() != null && !abstractUnitActionA.getPrice().canAfford(orderableUnit)) {
                         String strA = abstractUnitActionA.getPrice().a((BaseUnit) orderableUnit, 4, true);
                         if (strA != null) {
                             str = strA;

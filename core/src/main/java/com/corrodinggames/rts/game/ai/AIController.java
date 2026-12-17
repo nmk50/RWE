@@ -2338,7 +2338,7 @@ public final class AIController extends PlayerTeam {
 
     /* JADX INFO: renamed from: a */
     public boolean canUnitReachPoint(UnitPrice unitPrice, BaseUnit baseUnit, boolean z) {
-        return unitPrice.b(baseUnit);
+        return unitPrice.canAfford(baseUnit);
     }
 
     /* JADX INFO: renamed from: a */

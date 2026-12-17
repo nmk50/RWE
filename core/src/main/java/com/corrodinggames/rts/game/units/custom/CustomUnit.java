@@ -1366,7 +1366,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (turretConfig.u > 0.0f && (turretConfig.u > this.currentEnergy || this.v)) {
             return false;
         }
-        if (turretConfig.resourceUsage != null && !turretConfig.resourceUsage.b(this)) {
+        if (turretConfig.resourceUsage != null && !turretConfig.resourceUsage.canAfford(this)) {
             return false;
         }
         return true;
@@ -1380,7 +1380,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             }
         }
         if (turretConfig.resourceUsage != null) {
-            turretConfig.resourceUsage.a(this);
+            turretConfig.resourceUsage.pay(this);
         }
     }
 
@@ -4793,10 +4793,10 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     public void applyBorrowedResources() {
         CustomUnitConfig customUnitConfig = this.unitConfig;
         if (!customUnitConfig.borrowResourcesWhileAlive.isFree()) {
-            customUnitConfig.borrowResourcesWhileAlive.a(this);
+            customUnitConfig.borrowResourcesWhileAlive.pay(this);
         }
         if (!customUnitConfig.borrowResourcesWhileBuilt.isFree() && this.buildProgress >= 1.0f) {
-            customUnitConfig.borrowResourcesWhileBuilt.a(this);
+            customUnitConfig.borrowResourcesWhileBuilt.pay(this);
         }
         super.applyBorrowedResources();
     }

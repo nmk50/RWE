@@ -409,7 +409,7 @@ public String getMultiSelectDisplayName() {
         if (includeQueue) {
             return getPrice().canAffordWithSnapshots(baseUnit, usesExtraLagHidingInUI());
         }
-        return getPrice().b(baseUnit);
+        return getPrice().canAfford(baseUnit);
     }
 
     /** 动作当前是否可用。 */

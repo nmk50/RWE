@@ -81,11 +81,11 @@ public class LagHidingManager {
             placeholderUnit.unitFlags = unitSnapshotA.unitFlags;
             StoredResources unitAICombatRange = placeholderUnit.getCustomResources();
             placeholderUnit.a(unitSnapshotA.resources);
-            boolean zB = unitPrice.b(placeholderUnit);
+            boolean zB = unitPrice.canAfford(placeholderUnit);
             placeholderUnit.a(unitAICombatRange);
             return zB;
         }
-        return unitPrice.b(baseUnit);
+        return unitPrice.canAfford(baseUnit);
     }
 
     /* JADX INFO: renamed from: a */

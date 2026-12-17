@@ -82,12 +82,12 @@ public class DynamicResourcePrice extends PriceCondition {
     }
 
     @Override // com.corrodinggames.rts.game.units.custom.price.PriceCondition
-    public boolean b(BaseUnit baseUnit) {
-        return b(baseUnit, 1.0d);
+    public boolean canAfford(BaseUnit baseUnit) {
+        return canAfford(baseUnit, 1.0d);
     }
 
     @Override // com.corrodinggames.rts.game.units.custom.price.PriceCondition
-    public boolean b(BaseUnit baseUnit, double d) {
+    public boolean canAfford(BaseUnit baseUnit, double d) {
         double number;
         if (!(baseUnit instanceof OrderableUnit)) {
             return false;
@@ -135,12 +135,12 @@ public class DynamicResourcePrice extends PriceCondition {
     }
 
     @Override // com.corrodinggames.rts.game.units.custom.price.PriceCondition
-    public void a(BaseUnit baseUnit) {
-        a(baseUnit, 1.0d);
+    public void pay(BaseUnit baseUnit) {
+        pay(baseUnit, 1.0d);
     }
 
     @Override // com.corrodinggames.rts.game.units.custom.price.PriceCondition
-    public void a(BaseUnit baseUnit, double d) {
+    public void pay(BaseUnit baseUnit, double d) {
         double number;
         if (!(baseUnit instanceof OrderableUnit)) {
             GameEngine.reportProblem("DynamicResourcePrice doesn't work on: " + baseUnit.getUnitShortName());

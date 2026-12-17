@@ -2530,7 +2530,7 @@ public abstract class OrderableUnit extends UnitBase {
                     if (billableProgress > 0.0d && this.team.resourceShortageTracker.a(repairOrReclaimPrice)) {
                         resourceShortage = true;
                     }
-                    if (!resourceShortage && (billableProgress <= 0.0d || repairOrReclaimPrice.c(this, billableProgress))) {
+                    if (!resourceShortage && (billableProgress <= 0.0d || repairOrReclaimPrice.tryPay(this, billableProgress))) {
                         targetUnit.paidBuildProgress = (float) (((double) targetUnit.paidBuildProgress) + billableProgress);
                     } else {
                         if (!resourceShortage) {
@@ -5709,7 +5709,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (unitCommand.isForceMove) {
             chargePrice = UnitPrice.a;
         }
-        if (!chargePrice.c(this)) {
+        if (!chargePrice.tryPay(this)) {
             building.remove();
             TriggerDebugAction insufficientFundsResult = bn.a();
             this.lastAttackTick = gameEngine.gameTimeMillis;

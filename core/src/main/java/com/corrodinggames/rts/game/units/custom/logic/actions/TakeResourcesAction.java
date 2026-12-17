@@ -186,14 +186,14 @@ public class TakeResourcesAction extends LogicAction {
         }
         if (this.takeResources_excludeUnitsWithoutAllResources) {
             for (int size2 = fastArrayList.size() - 1; size2 >= 0; size2--) {
-                if (!this.takeResources.b((BaseUnit) fastArrayList.get(size2))) {
+                if (!this.takeResources.canAfford((BaseUnit) fastArrayList.get(size2))) {
                     fastArrayList.remove(size2);
                 }
             }
         }
         if (this.takeResources_excludeUnitsWithTheseResources != null) {
             for (int size3 = fastArrayList.size() - 1; size3 >= 0; size3--) {
-                if (this.takeResources_excludeUnitsWithTheseResources.b((BaseUnit) fastArrayList.get(size3))) {
+                if (this.takeResources_excludeUnitsWithTheseResources.canAfford((BaseUnit) fastArrayList.get(size3))) {
                     fastArrayList.remove(size3);
                 }
             }
@@ -224,7 +224,7 @@ public class TakeResourcesAction extends LogicAction {
                 }
             } else {
                 if (!this.takeResources_keepResourcesOnTarget) {
-                    this.takeResources.a(baseUnit5);
+                    this.takeResources.pay(baseUnit5);
                 }
                 if (!this.takeResources_discardCollected) {
                     this.takeResources.refundUnconditional(customUnit);

@@ -1361,7 +1361,7 @@ public class LogicBooleanGameFunctions {
         @Override // com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean
         public boolean read(OrderableUnit orderableUnit) {
             boolean z = false;
-            if (this.requiredResources.b(orderableUnit)) {
+            if (this.requiredResources.canAfford(orderableUnit)) {
                 z = true;
             }
             return z;
