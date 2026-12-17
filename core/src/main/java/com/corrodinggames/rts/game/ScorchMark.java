@@ -33,7 +33,7 @@ public class ScorchMark extends GameObject {
     int frame;
     static final Rect h = new Rect();
     static final Rect i = new Rect();
-    static final Paint j = GameViewUtils.b();
+    static final Paint j = GameViewUtils.createSimplePaint();
     static Texture k = null;
     static Texture l = null;
     static Texture m = null;

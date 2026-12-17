@@ -422,7 +422,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
         if (this.team != baseUnit.team && !z) {
             return false;
         }
-        return GameViewUtils.a(baseUnit, true, true);
+        return GameViewUtils.canLoadUnit(baseUnit, true, true);
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

@@ -436,7 +436,7 @@ public class AntiNukeLauncher extends FactoryWithQueue {
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public void drawRangeIndicators() {
-        GameViewUtils.a((BaseUnit) this, 990.0f, false, true);
+        GameViewUtils.drawRangeCircle((BaseUnit) this, 990.0f, false, true);
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.GameObject

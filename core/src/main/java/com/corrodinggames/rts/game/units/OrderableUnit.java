@@ -427,9 +427,9 @@ public abstract class OrderableUnit extends UnitBase {
         overlayFilterGreen = new BlendColorFilter(ArgbColor.a(70, 255, 70), CanvasBlendMode.Multiply);
         overlayFilterRed = new BlendColorFilter(ArgbColor.a(255, 40, 40), CanvasBlendMode.Multiply);
         overlayFilterBlue = new BlendColorFilter(ArgbColor.a(120, 120, 255), CanvasBlendMode.Multiply);
-        overlayPaint1 = GameViewUtils.b();
-        overlayPaint2 = GameViewUtils.b();
-        overlayPaint3 = GameViewUtils.b();
+        overlayPaint1 = GameViewUtils.createSimplePaint();
+        overlayPaint2 = GameViewUtils.createSimplePaint();
+        overlayPaint3 = GameViewUtils.createSimplePaint();
         tempPointF1 = new PointF();
         bf = new Vector3D();
         tempPointF2 = new PointF();

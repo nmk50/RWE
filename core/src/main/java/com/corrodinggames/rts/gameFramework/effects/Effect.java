@@ -362,7 +362,7 @@ public final class Effect {
     /** 从渲染后端取一张新的空画笔（未设置颜色）。 */
     /* JADX INFO: renamed from: a */
     public static GamePaint getFreshTexture() {
-        return GameViewUtils.b();
+        return GameViewUtils.createSimplePaint();
     }
 
     /**

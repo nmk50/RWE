@@ -209,8 +209,8 @@ public class MammothTank extends LandUnit {
         if (!super.c(f)) {
             return false;
         }
-        GameViewUtils.a((OrderableUnit) this);
-        GameViewUtils.a(this, e, this.movementLevels[0].speed / getTurretWarmup(0), 0);
+        GameViewUtils.drawTechLevelIcons((OrderableUnit) this);
+        GameViewUtils.drawTurretEffect(this, e, this.movementLevels[0].speed / getTurretWarmup(0), 0);
         return true;
     }
 

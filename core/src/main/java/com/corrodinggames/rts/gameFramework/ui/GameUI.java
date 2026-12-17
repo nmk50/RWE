@@ -4077,7 +4077,7 @@ public final class GameUI extends Serializable {
             orderableUnit.a(0.0f, false);
             float fM = orderableUnit.getAttackRange();
             if (fM > 30.0f) {
-                GameViewUtils.a((BaseUnit) orderableUnit, fM, true, true);
+                GameViewUtils.drawRangeCircle((BaseUnit) orderableUnit, fM, true, true);
             }
             orderableUnit.drawRangeIndicators();
             if (!z2) {

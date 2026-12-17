@@ -1636,8 +1636,8 @@ public class GameInterfaceRenderer extends Serializable {
                                 final int n29 = 120;
                                 final int n30 = Utility.packArgb(200, 0, 0, 150);
                                 final int j = Utility.packArgb(120, 0, 0, 230);
-                                final Paint a5 = GameViewUtils.a(n30, Paint.Style.FILL);
-                                final Paint a6 = GameViewUtils.a(j, Paint.Style.STROKE);
+                                final Paint a5 = GameViewUtils.getCachedPaint(n30, Paint.Style.FILL);
+                                final Paint a6 = GameViewUtils.getCachedPaint(j, Paint.Style.STROKE);
                                 final int n31 = 3;
                                 final int n32 = (int) (this.selectionRectF.b() / 3.0f) - 3;
                                 final int n33 = 0;
@@ -1650,8 +1650,8 @@ public class GameInterfaceRenderer extends Serializable {
                                 final int n29 = 120;
                                 final int n30 = Utility.packArgb(200, 0, 150, 0);
                                 final int j = Utility.packArgb(120, 0, 230, 0);
-                                final Paint a7 = GameViewUtils.a(n30, Paint.Style.FILL);
-                                final Paint a8 = GameViewUtils.a(j, Paint.Style.STROKE);
+                                final Paint a7 = GameViewUtils.getCachedPaint(n30, Paint.Style.FILL);
+                                final Paint a8 = GameViewUtils.getCachedPaint(j, Paint.Style.STROKE);
                                 final int n31 = 3;
                                 final int n32 = (int) (this.selectionRectF.b() / 3.0f) - 3;
                                 final int n33 = 0;

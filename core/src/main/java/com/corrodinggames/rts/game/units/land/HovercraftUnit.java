@@ -390,7 +390,7 @@ public class HovercraftUnit extends HoverLandUnit implements TransportUnitInterf
         if (this.team != baseUnit.team && !z) {
             return false;
         }
-        return GameViewUtils.a(baseUnit, true, true);
+        return GameViewUtils.canLoadUnit(baseUnit, true, true);
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

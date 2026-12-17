@@ -1612,7 +1612,7 @@ public class GameLogic extends GameEngine {
         BuildPreview.updateAll(delta);
         this.effectManager.update(delta);
         this.cloudRenderer.update(delta);
-        GameViewUtils.a(delta);
+        GameViewUtils.updateDebugDrawItems(delta);
         if (this.missionEngine != null) {
             this.missionEngine.c(delta);
         }
@@ -2043,7 +2043,7 @@ public class GameLogic extends GameEngine {
             }
 
             this.handleFloat(float2);
-            GameViewUtils.b(float2);
+            GameViewUtils.drawDebugItems(float2);
             this.unitSpatialIndex.c(float2);
             this.performanceProfiler.a(ProfilerSection.draw_end);
             this.renderGraphicsEngine.j();

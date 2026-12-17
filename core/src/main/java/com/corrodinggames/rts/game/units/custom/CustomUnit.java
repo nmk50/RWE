@@ -359,7 +359,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 return false;
             }
         }
-        return GameViewUtils.a(baseUnit, this.unitConfig.transportUnitsBlockAirAndWaterUnits, this.unitConfig.transportUnitsBlockOtherTransports);
+        return GameViewUtils.canLoadUnit(baseUnit, this.unitConfig.transportUnitsBlockAirAndWaterUnits, this.unitConfig.transportUnitsBlockOtherTransports);
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
@@ -769,7 +769,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     }
                 }
             }
-            GameViewUtils.a(baseUnit, this);
+            GameViewUtils.unloadUnit(baseUnit, this);
             float f3 = this.rotationSpeed + fFloatValue;
             if (!z4) {
                 baseUnit.posX = fFastCos2;
@@ -1560,7 +1560,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 if (this.transportedUnits != null && this.transportedUnits.size() > 0) {
                     BaseUnit baseUnit2 = (BaseUnit) this.transportedUnits.remove(this.transportedUnits.size() - 1);
                     UnitMovementData unitMovementData = this.movementLevels[i];
-                    GameViewUtils.a(baseUnit2, this);
+                    GameViewUtils.unloadUnit(baseUnit2, this);
                     baseUnit2.posX = vector3DD.x;
                     baseUnit2.posY = vector3DD.y;
                     baseUnit2.rotationSpeed = unitMovementData.targetX;
@@ -2478,7 +2478,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         RenderRegistry.drawUnit(this, gameEngine, UnitRenderLayer.OVER_UNIT);
         RenderRegistry.drawPreFire(this, gameEngine);
         RenderRegistry.drawPostFire(this, gameEngine);
-        GameViewUtils.a((OrderableUnit) this);
+        GameViewUtils.drawTechLevelIcons((OrderableUnit) this);
         if (this.legInstances != null && !z && customUnitConfig.drawLegsOverBody) {
             CustomUnitLegController.a(this, f, true, false);
         }
@@ -2512,7 +2512,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 float fE2 = this.movementLevels[i4].speed / getTurretWarmup(i4);
                 TurretConfig turretConfig = customUnitConfig.turrets[i4];
                 if (turretConfig != null && fE2 != 0.0f && turretConfig.chargeEffectImage != null) {
-                    GameViewUtils.a(this, turretConfig.chargeEffectImage, fE2, i4);
+                    GameViewUtils.drawTurretEffect(this, turretConfig.chargeEffectImage, fE2, i4);
                 }
             }
         }
@@ -2532,7 +2532,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     fClamp = 1.0f;
                 }
                 if (this.J == null) {
-                    this.J = GameViewUtils.a();
+                    this.J = GameViewUtils.createAntiAliasedPaint();
                 }
                 Paint paint = this.J;
                 paint.a((int) (fClamp * 255.0f), 255, 255, 255);
@@ -3084,9 +3084,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             if (num != null && customAction.actionDef.fireTurretAtGroundOffset == null && num.intValue() < this.unitConfig.turrets.length) {
                 TurretConfig turretConfig = this.unitConfig.turrets[num.intValue()];
                 if (turretConfig.limitingMinRange > 0.0f) {
-                    GameViewUtils.b((BaseUnit) this, turretConfig.limitingMinRange, true);
+                    GameViewUtils.drawSecondaryRangeCircle((BaseUnit) this, turretConfig.limitingMinRange, true);
                 }
-                GameViewUtils.a((BaseUnit) this, turretConfig.effectiveRange, true, true);
+                GameViewUtils.drawRangeCircle((BaseUnit) this, turretConfig.effectiveRange, true, true);
             }
             if (z && customAction.actionDef.fireTurretAtGroundGuideDecals != null) {
                 customAction.actionDef.fireTurretAtGroundGuideDecals.a(this, f, f2);
@@ -3565,15 +3565,15 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     public void drawRangeIndicators() {
         boolean z = false;
         if ((this.y.maxAttackRange > 70.0f && this.unitConfig.canAttack && this.unitConfig.showRangeUIGuide == null) || (this.unitConfig.showRangeUIGuide != null && this.unitConfig.showRangeUIGuide.booleanValue())) {
-            GameViewUtils.a((BaseUnit) this, getAttackRange(), true);
+            GameViewUtils.drawRangeCircle((BaseUnit) this, getAttackRange(), true);
             z = true;
         } else if (this.unitConfig.isBuildingUnit && this.y.nanoRange > 50 && !this.unitConfig.canAttack) {
-            GameViewUtils.a((BaseUnit) this, this.y.nanoRange, true);
+            GameViewUtils.drawRangeCircle((BaseUnit) this, this.y.nanoRange, true);
             z = true;
         }
         if (!this.unitConfig.customArms.isEmpty()) {
             for (Object object : this.unitConfig.customArms) {
-                GameViewUtils.a((BaseUnit) this, ((CustomLimitedRange) object).rangeValue, true);
+                GameViewUtils.drawRangeCircle((BaseUnit) this, ((CustomLimitedRange) object).rangeValue, true);
                 z = true;
             }
         }
@@ -3586,7 +3586,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     if (z) {
                         i2 = 40;
                     }
-                    GameViewUtils.a((BaseUnit) this, turretConfig.interceptProjectilesAndTargetingGroundUnderDistance, ArgbColor.a(i2, 35, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_TERRESTRIAL_ANALOG, 35), 1, true);
+                    GameViewUtils.drawColoredRangeCircle((BaseUnit) this, turretConfig.interceptProjectilesAndTargetingGroundUnderDistance, ArgbColor.a(i2, 35, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_TERRESTRIAL_ANALOG, 35), 1, true);
                 }
             }
         }

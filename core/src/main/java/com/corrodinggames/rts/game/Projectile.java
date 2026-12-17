@@ -1246,7 +1246,7 @@ public class Projectile extends PositionedObject {
                     for (int index = 0; index < template.unloadUpToXUnitsFromSource; index++) {
                         if (carrier.transportedUnits != null && carrier.transportedUnits.size() > 0) {
                             BaseUnit unloadedUnit = (BaseUnit) carrier.transportedUnits.remove(carrier.transportedUnits.size() - 1);
-                            GameViewUtils.a(unloadedUnit, carrier);
+                            GameViewUtils.unloadUnit(unloadedUnit, carrier);
                             unloadedUnit.posX = this.hitX;
                             unloadedUnit.posY = this.hitY;
                             unloadedUnit.rotationSpeed = this.angle;
@@ -1896,16 +1896,16 @@ public class Projectile extends PositionedObject {
             }
             // 先画阴影层（模板 C 优先，其次图集帧）。
             if (template.C != null) {
-                GameViewUtils.a(template.C, selfScreenX, selfScreenY, 0.0f, this.renderAngle, this.renderScale, bc, template.C.p, template.C.q, 0);
+                GameViewUtils.drawRotatedTexture(template.C, selfScreenX, selfScreenY, 0.0f, this.renderAngle, this.renderScale, bc, template.C.p, template.C.q, 0);
             } else if (this.frameIndex != -1 && this.renderShadow) {
-                GameViewUtils.a(texture, selfScreenX, selfScreenY, 0.0f, this.renderAngle, this.renderScale, bc, frameWidth, frameHeight, this.frameIndex);
+                GameViewUtils.drawRotatedTexture(texture, selfScreenX, selfScreenY, 0.0f, this.renderAngle, this.renderScale, bc, frameWidth, frameHeight, this.frameIndex);
             }
             if (template.B != null) {
                 texture = template.B;
                 frameWidth = template.B.p;
                 frameHeight = template.B.q;
             }
-            GameViewUtils.a(texture, selfScreenX, selfScreenY, this.posZ, this.renderAngle, this.renderScale, f(), frameWidth, frameHeight, this.textureFrame);
+            GameViewUtils.drawRotatedTexture(texture, selfScreenX, selfScreenY, this.posZ, this.renderAngle, this.renderScale, f(), frameWidth, frameHeight, this.textureFrame);
             return true;
         }
         // 阶段 7：程序化小圆点弹体（可带光晕）。

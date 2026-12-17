@@ -65,15 +65,15 @@ public final class GameViewUtils {
         h = false;
     }
 
-    public static void a(BaseUnit baseUnit, float f2) {
-        a(baseUnit, f2, false, false);
+    public static void drawRangeCircle(BaseUnit baseUnit, float f2) {
+        drawRangeCircle(baseUnit, f2, false, false);
     }
 
-    public static void a(BaseUnit baseUnit, float f2, boolean z) {
-        a(baseUnit, f2, z, false);
+    public static void drawRangeCircle(BaseUnit baseUnit, float f2, boolean z) {
+        drawRangeCircle(baseUnit, f2, z, false);
     }
 
-    public static boolean a(BaseUnit baseUnit) {
+    public static boolean isSingleSelected(BaseUnit baseUnit) {
         GameEngine gameEngine = GameEngine.getInstance();
         if (baseUnit.isSelected && gameEngine.gameUI.getSelectedUnitCount() == 1 && !gameEngine.gameUI.interfaceRenderer.isSelecting) {
             return true;
@@ -81,9 +81,9 @@ public final class GameViewUtils {
         return false;
     }
 
-    public static void a(BaseUnit baseUnit, float f2, boolean z, boolean z2) {
+    public static void drawRangeCircle(BaseUnit baseUnit, float f2, boolean z, boolean z2) {
         GameEngine gameEngine = GameEngine.getInstance();
-        if (a(baseUnit) || z) {
+        if (isSingleSelected(baseUnit) || z) {
             float f3 = baseUnit.posX - gameEngine.viewpointXSnapped;
             float f4 = baseUnit.posY - gameEngine.viewpointYSnapped;
             Paint paint = BaseUnit.dg;
@@ -94,7 +94,7 @@ public final class GameViewUtils {
         }
     }
 
-    public static void a(BaseUnit baseUnit, float f2, int i, int i2, boolean z) {
+    public static void drawColoredRangeCircle(BaseUnit baseUnit, float f2, int i, int i2, boolean z) {
         GameEngine gameEngine = GameEngine.getInstance();
         if ((baseUnit.isSelected && gameEngine.gameUI.getSelectedUnitCount() < 10) || z) {
             float f3 = baseUnit.posX - gameEngine.viewpointXSnapped;
@@ -106,18 +106,18 @@ public final class GameViewUtils {
         }
     }
 
-    public static void b(BaseUnit baseUnit, float f2, boolean z) {
-        a(baseUnit, f2, z, BaseUnit.di);
+    public static void drawSecondaryRangeCircle(BaseUnit baseUnit, float f2, boolean z) {
+        drawRangeCircleWithPaint(baseUnit, f2, z, BaseUnit.di);
     }
 
-    public static void a(BaseUnit baseUnit, float f2, boolean z, Paint paint) {
+    public static void drawRangeCircleWithPaint(BaseUnit baseUnit, float f2, boolean z, Paint paint) {
         GameEngine gameEngine = GameEngine.getInstance();
-        if (a(baseUnit) || z) {
+        if (isSingleSelected(baseUnit) || z) {
             gameEngine.renderGraphicsEngine.a(baseUnit.posX - gameEngine.viewpointXSnapped, baseUnit.posY - gameEngine.viewpointYSnapped, f2, paint);
         }
     }
 
-    public static void a(Texture texture, float f2, float f3, float f4, float f5, float f6, Paint paint, int i, int i2, int i3) {
+    public static void drawRotatedTexture(Texture texture, float f2, float f3, float f4, float f5, float f6, Paint paint, int i, int i2, int i3) {
         GameEngine gameEngine = GameEngine.getInstance();
         int i4 = 0 + (i3 * i);
         d.a(i4, 0, i4 + i, 0 + i2);
@@ -136,7 +136,7 @@ public final class GameViewUtils {
         graphicsEngine.l();
     }
 
-    public static boolean a(BaseUnit baseUnit, boolean z, boolean z2) {
+    public static boolean canLoadUnit(BaseUnit baseUnit, boolean z, boolean z2) {
         if (baseUnit.canTransportUnits() && z2) {
             return false;
         }
@@ -149,7 +149,7 @@ public final class GameViewUtils {
         return true;
     }
 
-    public static Paint a() {
+    public static Paint createAntiAliasedPaint() {
         GamePaint gamePaint = new GamePaint();
         if (GameEngine.getInstance().settingsEngine.renderAntiAlias) {
             gamePaint.a(true);
@@ -163,7 +163,7 @@ public final class GameViewUtils {
         return gamePaint;
     }
 
-    public static GamePaint b() {
+    public static GamePaint createSimplePaint() {
         GamePaint gamePaint = new GamePaint();
         gamePaint.a(false);
         gamePaint.d(false);
@@ -171,16 +171,16 @@ public final class GameViewUtils {
         return gamePaint;
     }
 
-    public static void a(OrderableUnit orderableUnit) {
+    public static void drawTechLevelIcons(OrderableUnit orderableUnit) {
         if (!orderableUnit.isDead) {
             int techLevel = orderableUnit.getTechLevel();
             for (int i = 0; i < techLevel; i++) {
-                a(orderableUnit, i);
+                drawTurret(orderableUnit, i);
             }
         }
     }
 
-    public static void a(OrderableUnit orderableUnit, Texture texture, float f2, int i) {
+    public static void drawTurretEffect(OrderableUnit orderableUnit, Texture texture, float f2, int i) {
         if (!orderableUnit.isDead && f2 != 0.0f) {
             GameEngine gameEngine = GameEngine.getInstance();
             Vector3D vector3DD = orderableUnit.D(i);
@@ -192,7 +192,7 @@ public final class GameViewUtils {
         }
     }
 
-    public static void a(OrderableUnit orderableUnit, int i) {
+    public static void drawTurret(OrderableUnit orderableUnit, int i) {
         Texture textureD = orderableUnit.d(i);
         if (textureD == null) {
             return;
@@ -316,15 +316,15 @@ public final class GameViewUtils {
     }
 
     /** 按 RGBA 分量构造（并缓存）一支画笔。 */
-    public static final Paint a(int red, int green, int blue, int alpha, Paint.Style style) {
-        return a(Utility.packArgb(red, green, blue, alpha), style);
+    public static final Paint getCachedPaint(int red, int green, int blue, int alpha, Paint.Style style) {
+        return getCachedPaint(Utility.packArgb(red, green, blue, alpha), style);
     }
 
     /**
      * 取指定颜色/样式的缓存画笔。
      * 缓存满 30 项后回退到共享画笔，并只记录一次警告。
      */
-    public static final Paint a(int color, Paint.Style style) {
+    public static final Paint getCachedPaint(int color, Paint.Style style) {
         for (int slot = 0; slot < g.length; slot++) {
             if (g[slot] == null) {
                 PaintCache cache = new PaintCache(color, style);
@@ -346,7 +346,7 @@ public final class GameViewUtils {
     }
 
     /** 推进调试绘制的剩余时间；delta 为 0 时用于暂停下的强制清理。 */
-    public static void a(float delta) {
+    public static void updateDebugDrawItems(float delta) {
         if (c.isEmpty()) {
             return;
         }
@@ -365,7 +365,7 @@ public final class GameViewUtils {
     }
 
     /** 绘制所有未过期的调试矩形/文字；参数保留用于兼容旧调用，当前未使用。 */
-    public static void b(float ignoredDelta) {
+    public static void drawDebugItems(float ignoredDelta) {
         if (c.isEmpty()) {
             return;
         }
@@ -462,7 +462,7 @@ public final class GameViewUtils {
         outPoint.a(gameEngine.tileMap.getWorldWidth() / 2.0f, gameEngine.tileMap.getWorldHeight() / 2.0f);
     }
 
-    public static void a(BaseUnit baseUnit, OrderableUnit orderableUnit) {
+    public static void unloadUnit(BaseUnit baseUnit, OrderableUnit orderableUnit) {
         baseUnit.transportContainer = null;
         if (baseUnit instanceof OrderableUnit) {
             OrderableUnit orderableUnit2 = (OrderableUnit) baseUnit;

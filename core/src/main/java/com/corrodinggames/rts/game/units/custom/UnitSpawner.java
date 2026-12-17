@@ -394,7 +394,7 @@ public class UnitSpawner {
                                                 }
 
                                                 BaseUnit var37 = (BaseUnit) var27.transportedUnits.remove(var29);
-                                                GameViewUtils.a(var37, var27);
+                                                GameViewUtils.unloadUnit(var37, var27);
                                                 var27.unloadTransportedUnit(var37);
                                                 var37.posX = var35.posX;
                                                 var37.posY = var35.posY;
