@@ -73,7 +73,7 @@ VERB_PREFIXES = {
     "shrink", "warn", "uses", "contains", "disconnect", "report", "request",
     "commit", "scale", "needs", "of", "clamp", "refund", "deduct", "pay",
     "lock", "subtract", "sum", "difference", "scaled", "content", "transfer",
-    "setup", "solve", "submit", "describe", "poll", "dispatch",
+    "setup", "solve", "submit", "describe", "poll", "dispatch", "index",
 }
 
 # 同义词组：同一概念出现多种叫法时提示人工复核

@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1276 条映射，覆盖 22 个包。
+共 1297 条映射，覆盖 22 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1962,6 +1962,32 @@
 | `c(float, float): boolean` | `isOverWater(float, float): boolean` | c(float,float)->isOverWater | 改名批次 25：查询/计时/路径可达族（13 个方法） |
 | `c(float, float, UnitMovementType): int` | `getRegionUnitCount(float, float, UnitMovementType): int` | c(float,float,UnitMovementType)->getRegionUnitCount | 改名批次 25：查询/计时/路径可达族（13 个方法） |
 | `d(float, float): boolean` | `isOverLiquid(float, float): boolean` | d(float,float)->isOverLiquid | 改名批次 25：查询/计时/路径可达族（13 个方法） |
+
+### StringUtils
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(String): int` | `countParenDepth(String): int` | a(String)->countParenDepth | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `a(String, String): int` | `indexOfTopLevel(String, String): int` | a(String,String)->indexOfTopLevel；a(String,String,int)->indexOfTopLevel | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `a(String, String, String): int` | `indexOfFirst(String, String, String): int` | a(String,String,String)->indexOfFirst | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `a(String, String, String, boolean): ArrayList<String>` | `splitByTwoSeparators(String, String, String, boolean): ArrayList<String>` | a(String,String,String,boolean)->splitByTwoSeparators | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `a(String, String, boolean): ArrayList<String>` | `splitWithBrackets(String, String, boolean): ArrayList<String>` | a(String,String,boolean)->splitWithBrackets | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `a(String, String, boolean, boolean): ArrayList<String>` | `splitWithQuotes(String, String, boolean, boolean): ArrayList<String>` | a(String,String,boolean,boolean)->splitWithQuotes | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `a(String, String, int): int` | `indexOfTopLevel(String, String, int): int` | a(String,String)->indexOfTopLevel；a(String,String,int)->indexOfTopLevel | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `a(String, char): String[]` | `splitByCharWithQuotes(String, char): String[]` | a(String,char)->splitByCharWithQuotes | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `a(String, int): int` | `findMatchingBracketEnd(String, int): int` | a(String,int)->findMatchingBracketEnd | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `a(String, int, String[]): int` | `indexOfAny(String, int, String[]): int` | a(String,int,String[])->indexOfAny | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `a(String[]): String` | `joinEscaped(String[]): String` | a(String[])->joinEscaped | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `b(String): int` | `countParenDepthNaive(String): int` | b(String)->countParenDepthNaive | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `b(String, String): String[]` | `splitFirst(String, String): String[]` | b(String,String)->splitFirst | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `b(String, String, boolean): String[]` | `splitWithBracketsToArray(String, String, boolean): String[]` | b(String,String,boolean)->splitWithBracketsToArray | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `b(String, String, int): int` | `indexOfTopLevelWithQuotes(String, String, int): int` | b(String,String,int)->indexOfTopLevelWithQuotes | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `b(String, char): String[]` | `splitByCharEscaped(String, char): String[]` | b(String,char)->splitByCharEscaped | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `b(String, int): boolean` | `isWordChar(String, int): boolean` | b(String,int)->isWordChar | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `c(String): String` | `normalizeSignedNumber(String): String` | c(String)->normalizeSignedNumber | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `c(String, String): String[]` | `splitFirstTopLevel(String, String): String[]` | c(String,String)->splitFirstTopLevel | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `d(String): String` | `capitalize(String): String` | d(String)->capitalize | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
+| `e(String): String[]` | `splitByComma(String): String[]` | e(String)->splitByComma | 改名批次 27：切分/括号深度/查找/规范化/拼接族（21 个方法，短方法清空） |
 
 ### TransactionalArrayList
 
