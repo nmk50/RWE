@@ -77,7 +77,7 @@ class HeadlessGameSession(
             engine.isStopped = !engine.hasLoadedLevel || engine.isStopped
             val gameDelta = (deltaSeconds * 60f).coerceAtMost(3f)
             if (deltaSeconds > 0f) {
-                if (!engine.hasLoadedLevel) engine.networkEngine.a(gameDelta)
+                if (!engine.hasLoadedLevel) engine.networkEngine.tickNetwork(gameDelta)
                 engine.shouldSkipNextDraw = true
                 engine.gameLoop(gameDelta, (deltaSeconds * 1000f).roundToInt())
             }
