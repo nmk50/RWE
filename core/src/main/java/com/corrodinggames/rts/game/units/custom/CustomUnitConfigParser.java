@@ -1528,16 +1528,16 @@ public class CustomUnitConfigParser {
                 if (!customUnitConfig.generationTemplate.isFree()) {
                     customUnitConfig.generationCondition = new StoredResources();
                     customUnitConfig.generationCondition.a(customUnitConfig.generationTemplate);
-                    customUnitConfig.generationCondition.a(customUnitConfig.generationRate);
+                    customUnitConfig.generationCondition.scaleAll(customUnitConfig.generationRate);
                     customUnitConfig.hasGenerationCondition = true;
                 }
-                if (!customUnitConfig.generationCondition.c()) {
+                if (!customUnitConfig.generationCondition.isEmpty()) {
                     for (StoredResourceEntry storedResourceEntry : customUnitConfig.generationCondition.b) {
                         if (!storedResourceEntry.a.c() && storedResourceEntry.a.d()) {
                             if (customUnitConfig.generationTagTemplate == StoredResources.a) {
                                 customUnitConfig.generationTagTemplate = new StoredResources();
                             }
-                            customUnitConfig.generationTagTemplate.b(storedResourceEntry.a, storedResourceEntry.b);
+                            customUnitConfig.generationTagTemplate.addAmount(storedResourceEntry.a, storedResourceEntry.b);
                         }
                     }
                 }

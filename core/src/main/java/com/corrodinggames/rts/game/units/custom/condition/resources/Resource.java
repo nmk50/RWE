@@ -317,17 +317,17 @@ public class Resource {
 
     public void a(BaseUnit baseUnit, double d) {
         if (this.t) {
-            baseUnit.team.getCustomResources().a(this, d);
+            baseUnit.team.getCustomResources().setAmount(this, d);
         } else {
-            baseUnit.getCustomResources().a(this, d);
+            baseUnit.getCustomResources().setAmount(this, d);
         }
     }
 
     public void b(BaseUnit baseUnit, double d) {
         if (this.t) {
-            baseUnit.team.getCustomResources().b(this, d);
+            baseUnit.team.getCustomResources().addAmount(this, d);
         } else {
-            baseUnit.getCustomResources().b(this, d);
+            baseUnit.getCustomResources().addAmount(this, d);
         }
     }
 }

@@ -1442,13 +1442,13 @@ public final class GameUI extends Serializable {
             highlightRect(gameEngine, playerTeam, isAily, CreditsResource.D, playerTeam.getDisplayedCreditsTotal(), (StoredResources) null, 0, (Resource) null);
         }
         if (showDetails) {
-            this.temporaryResources.g(playerTeam.getDisplayedCustomResources());
+            this.temporaryResources.replaceWith(playerTeam.getDisplayedCustomResources());
             for (Resource resource : Resource.f()) {
                 if (resource.d() && (resource.p || resource.j)) {
-                    this.temporaryResources.c(resource);
+                    this.temporaryResources.ensureEntry(resource);
                 }
             }
-            this.temporaryResources.e();
+            this.temporaryResources.sortByDisplayOrder();
             drawRect(gameEngine, playerTeam, isAily, this.temporaryResources);
         }
     }
@@ -1470,7 +1470,7 @@ public final class GameUI extends Serializable {
         boolean b = false;
         if (integer < 6 && f != null) {
             final Resource i = a4.i;
-            if (i != null && (a4.j || double5 != 0.0) && this.highlightRect(l, n, boolean3, i, f.a(i), f, integer + 1, a4)) {
+            if (i != null && (a4.j || double5 != 0.0) && this.highlightRect(l, n, boolean3, i, f.getAmount(i), f, integer + 1, a4)) {
                 b = true;
             }
         }

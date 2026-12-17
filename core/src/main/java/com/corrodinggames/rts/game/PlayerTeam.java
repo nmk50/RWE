@@ -1015,7 +1015,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
 
     /* JADX INFO: renamed from: a */
     public int getResourceDrainRate(Resource resource) {
-        return 0 - ((int) this.teamStatistics.l.a(resource));
+        return 0 - ((int) this.teamStatistics.l.getAmount(resource));
     }
 
     public int b(Resource resource) {
@@ -1023,9 +1023,9 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
         if (resource == Resource.D) {
             iA = this.teamStatistics.creditIncomeRate;
         } else {
-            iA = (int) this.teamStatistics.h.a(resource);
+            iA = (int) this.teamStatistics.h.getAmount(resource);
         }
-        int iA2 = iA + ((int) this.teamStatistics.k.a(resource));
+        int iA2 = iA + ((int) this.teamStatistics.k.getAmount(resource));
         GameEngine.getInstance();
         boolean z = false;
         if (resource == Resource.D) {
@@ -1919,7 +1919,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
     }
 
     public double c(Resource resource) {
-        return this.customResources.a(resource);
+        return this.customResources.getAmount(resource);
     }
 
     public boolean a(TeamRelation teamRelation, PlayerTeam playerTeam) {

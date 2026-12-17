@@ -81,7 +81,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     public StoredResources k = m;
 
     /** 静态空资源包（哨兵；调用 {@code c()} 判空，而不是判 null） */
-    private static final StoredResources m = new StoredResources().a();
+    private static final StoredResources m = new StoredResources().lock();
 
     /** 零价格单例：所有"没有价格"的场合都复用它 */
     public static final UnitPrice a = ofCredits(0);
@@ -127,7 +127,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         sum.d = first.d + second.d;
         sum.e = first.e + second.e;
         sum.f = first.f + second.f;
-        if (!first.k.c() || !second.k.c()) {
+        if (!first.k.isEmpty() || !second.k.isEmpty()) {
             sum.k = StoredResources.a(first.k, second.k);
         }
         return sum;
@@ -141,7 +141,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         scaled.d = price.d * scale;
         scaled.e = price.e * scale;
         scaled.f = (int) (price.f * scale);
-        if (!price.k.c()) {
+        if (!price.k.isEmpty()) {
             scaled.k = StoredResources.b(price.k, scale);
         }
         return scaled;
@@ -304,7 +304,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
                         if (price.k == m) {
                             price.k = new StoredResources();
                         }
-                        price.k.a(customResource, amount);
+                        price.k.setAmount(customResource, amount);
                     } else {
                         throw new ConfigParseException("Unknown price type:" + priceType);
                     }
@@ -320,7 +320,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
             }
         }
         if (price.k != m) {
-            price.k.a(); // 规范化资源包
+            price.k.lock(); // 锁定资源包（此后只读）
         }
         if (!price.hasAnyConfig()) {
             return a; // 全零 → 复用一个共享的零价格
@@ -353,7 +353,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (this.f > 0) {
             maxCount = Utility.min(maxCount, baseUnit.ammo / this.f);
         }
-        if (!this.k.c()) {
+        if (!this.k.isEmpty()) {
             maxCount = Utility.min(maxCount, StoredResources.a(this.k, baseUnit));
         }
         if (!areFlagConditionsMet(baseUnit)) {
@@ -380,7 +380,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if ((this.f > 0 && baseUnit.ammo < ((double) this.f) * scale) || !areFlagConditionsMet(baseUnit)) {
             return false;
         }
-        if (!this.k.c() && !StoredResources.a(this.k, baseUnit, scale)) {
+        if (!this.k.isEmpty() && !StoredResources.a(this.k, baseUnit, scale)) {
             return false;
         }
         return true;
@@ -404,7 +404,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if ((this.f > 0 && baseUnit.ammo < this.f) || !areFlagConditionsMet(baseUnit)) {
             return false;
         }
-        if (!this.k.c() && !StoredResources.b(this.k, baseUnit)) {
+        if (!this.k.isEmpty() && !StoredResources.b(this.k, baseUnit)) {
             return false;
         }
         return true;
@@ -413,7 +413,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     /** {@code payer} 的资源是否够替 {@code target} 出这份钱（只查自定义资源部分） */
     public boolean canPayFor(BaseUnit payer, BaseUnit target) {
         boolean enough = false;
-        if (!this.k.c() && StoredResources.a(this.k, payer, target)) {
+        if (!this.k.isEmpty() && StoredResources.a(this.k, payer, target)) {
             enough = true;
         }
         return enough;
@@ -499,7 +499,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.shield -= this.e;
         baseUnit.ammo -= this.f;
         applyFlagChanges(baseUnit);
-        if (!this.k.c()) {
+        if (!this.k.isEmpty()) {
             StoredResources.c(this.k, baseUnit);
         }
         clampResources(baseUnit);
@@ -514,7 +514,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.shield = (float) (((double) baseUnit.shield) - (((double) this.e) * scale));
         baseUnit.ammo = (int) (((double) baseUnit.ammo) - (((double) this.f) * scale));
         applyFlagChanges(baseUnit);
-        if (!this.k.c()) {
+        if (!this.k.isEmpty()) {
             StoredResources.b(this.k, baseUnit, scale);
         }
         clampResources(baseUnit);
@@ -535,7 +535,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.shield += this.e;
         baseUnit.ammo += this.f;
         applyFlagChanges(baseUnit);
-        if (!this.k.c()) {
+        if (!this.k.isEmpty()) {
             StoredResources.d(this.k, baseUnit);
         }
         clampResources(baseUnit);
@@ -549,7 +549,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.shield += this.e;
         baseUnit.ammo += this.f;
         applyFlagChanges(baseUnit);
-        if (!this.k.c()) {
+        if (!this.k.isEmpty()) {
             StoredResources.d(this.k, baseUnit);
         }
         clampResources(baseUnit);
@@ -565,7 +565,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         baseUnit.shield = (float) (((double) baseUnit.shield) + (((double) this.e) * scale));
         baseUnit.ammo = (int) (((double) baseUnit.ammo) + (((double) this.f) * scale));
         applyFlagChanges(baseUnit);
-        if (!this.k.c()) {
+        if (!this.k.isEmpty()) {
             StoredResources.c(this.k, baseUnit, scale);
         }
         clampResources(baseUnit);
@@ -578,7 +578,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (this == a) {
             return true;
         }
-        if (this.b != 0 || this.c != 0.0f || this.d != 0.0f || this.e != 0.0f || this.f != 0 || !this.k.c()) {
+        if (this.b != 0 || this.c != 0.0f || this.d != 0.0f || this.e != 0.0f || this.f != 0 || !this.k.isEmpty()) {
             return false;
         }
         return true;
@@ -590,7 +590,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
             return false;
         }
         if (this.b != 0 || this.c != 0.0f || this.d != 0.0f || this.e != 0.0f || this.f != 0
-                || this.g != 0 || this.h != 0 || this.i != 0 || this.j != 0 || !this.k.c()) {
+                || this.g != 0 || this.h != 0 || this.i != 0 || this.j != 0 || !this.k.isEmpty()) {
             return true;
         }
         return false;
@@ -668,7 +668,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
                 shown++;
             }
         }
-        if (!this.k.c()) {
+        if (!this.k.isEmpty()) {
             this.k.a(textRenderQueue, lineBreak, showSecondary, maxItems - shown, colored, false, baseUnit, missingColor);
         }
         textRenderQueue.trimLastTextSuffix(separator);
@@ -683,7 +683,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (this.b > 0 && baseUnit.team.credits < this.b) {
             missing.b = this.b - ((int) baseUnit.team.credits);
         }
-        if (!this.k.c()) {
+        if (!this.k.isEmpty()) {
             missing.k = this.k.a(baseUnit);
         }
         return missing;
@@ -704,7 +704,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
             result = result + "credits, ";
             int count = 0 + 1;
         }
-        if (!this.k.c() && (missingResourceText = this.k.a(baseUnit, ", ", maxItems, needsSomething)) != null) {
+        if (!this.k.isEmpty() && (missingResourceText = this.k.a(baseUnit, ", ", maxItems, needsSomething)) != null) {
             if (result == null) {
                 result = VariableScope.nullOrMissingString;
             }
@@ -750,7 +750,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (this.g != 0 || this.h != 0 || this.i != 0 || this.j != 0) {
             hasExtra = true; // 注意：原版把标志位也归到 bit0 里（与上面第一个判断共享同一个标志）
         }
-        if (!this.k.c()) {
+        if (!this.k.isEmpty()) {
             hasCustomResources = true;
         }
         byte flags = 0;
@@ -876,10 +876,10 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      */
     public boolean isStructurallyEqual(UnitPrice unitPrice) {
         if (this.b != unitPrice.b || this.d != unitPrice.d || this.e != unitPrice.e || this.f != unitPrice.f
-                || this.k.c() != unitPrice.k.c()) {
+                || this.k.isEmpty() != unitPrice.k.isEmpty()) {
             return false;
         }
-        if (!this.k.c() && !unitPrice.k.c() && !this.k.e(unitPrice.k)) {
+        if (!this.k.isEmpty() && !unitPrice.k.isEmpty() && !this.k.e(unitPrice.k)) {
             return false;
         }
         return true;
@@ -899,7 +899,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         if (this.f > 0 && unitPrice.f > 0) {
             return true;
         }
-        if (!this.k.c() && !unitPrice.k.c() && this.k.f(unitPrice.k)) {
+        if (!this.k.isEmpty() && !unitPrice.k.isEmpty() && this.k.f(unitPrice.k)) {
             return true;
         }
         return false;

@@ -2150,7 +2150,7 @@ public abstract class BaseUnit extends SizedObject {
             return StoredResources.a;
         }
         StoredResources storedResources = new StoredResources();
-        storedResources.b(Resource.D, fCy);
+        storedResources.addAmount(Resource.D, fCy);
         return storedResources;
     }
 
@@ -2583,7 +2583,7 @@ public abstract class BaseUnit extends SizedObject {
     }
 
     public double a(Resource resource) {
-        return this.unitCustomEffects.a(resource);
+        return this.unitCustomEffects.getAmount(resource);
     }
 
     /* JADX INFO: renamed from: dg */

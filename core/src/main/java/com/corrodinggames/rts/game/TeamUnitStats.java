@@ -84,7 +84,7 @@ public final class TeamUnitStats {
             this.creditIncomeRate = (int) (this.creditIncomeRate + fCy);
         }
         StoredResources unitRotationData = baseUnit.getGlobalCustomResourceGenerationRates();
-        if (!unitRotationData.c() && baseUnit.buildProgress >= 1.0f) {
+        if (!unitRotationData.isEmpty() && baseUnit.buildProgress >= 1.0f) {
             this.h.b(unitRotationData);
             this.i.a(unitRotationData, 0.0d, Double.MAX_VALUE);
             this.j.a(unitRotationData, -1.7976931348623157E308d, 0.0d);
@@ -135,7 +135,7 @@ public final class TeamUnitStats {
             this.creditIncomeRate = (int) (this.creditIncomeRate - fCy);
         }
         StoredResources unitRotationData = baseUnit.getGlobalCustomResourceGenerationRates();
-        if (!unitRotationData.c() && baseUnit.buildProgress >= 1.0f) {
+        if (!unitRotationData.isEmpty() && baseUnit.buildProgress >= 1.0f) {
             this.h.c(unitRotationData);
             this.i.b(unitRotationData, 0.0d, Double.MAX_VALUE);
             this.j.b(unitRotationData, -1.7976931348623157E308d, 0.0d);

@@ -591,7 +591,7 @@ public class GameSaver {
                                     if (playerTeamK2 != null && playerTeamK2 != playerTeamK2) {
                                         playerTeamK2.c("Transfering team stats");
                                         playerTeamK2.credits = playerTeamK2.credits;
-                                        playerTeamK2.getCustomResources().a(playerTeamK2.getCustomResources());
+                                        playerTeamK2.getCustomResources().copyFrom(playerTeamK2.getCustomResources());
                                     }
                                 }
                             } else if (z && !gameEngine.replayEngine.j()) {

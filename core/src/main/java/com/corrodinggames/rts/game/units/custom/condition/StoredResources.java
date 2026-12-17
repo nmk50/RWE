@@ -42,7 +42,7 @@ import java.util.Collections;
 public final class StoredResources {
 
     /** 全局共享的空资源包（已锁定，只读）；同时充当"没有自定义资源"的哨兵 */
-    public static final StoredResources a = new StoredResources().a();
+    public static final StoredResources a = new StoredResources().lock();
 
     /** 资源条目表（资源 + 数量），线性结构，元素通常 < 8 个 */
     public final FastArrayList<StoredResourceEntry> b = new FastArrayList();
@@ -53,13 +53,13 @@ public final class StoredResources {
     // ==================== 一、基础查询 ====================
 
     /** 加锁并返回自身（只在构造静态空包时用一次链式调用） */
-    public StoredResources a() {
+    public StoredResources lock() {
         this.c = true;
         return this;
     }
 
     /** 清空（不加锁检查：这是唯一一个不检查锁的写方法） */
-    public void b() {
+    public void clear() {
         this.b.clear();
     }
 
@@ -67,7 +67,7 @@ public final class StoredResources {
      * 是否"没有实际数量"：没有条目，或所有条目数量都为 0。
      * 注意这里用 {@code size == 0} 判断而不是 {@code size()}，所以"条目存在但为 0"也算空。
      */
-    public boolean c() {
+    public boolean isEmpty() {
         if (this.b.size == 0) {
             return true;
         }
@@ -82,7 +82,7 @@ public final class StoredResources {
     }
 
     /** 精确查找某资源的数量（同一资源只认第一个条目） */
-    public double a(Resource resource) {
+    public double getAmount(Resource resource) {
         int size = this.b.size;
         Object[] entries = this.b.a();
         for (int index = 0; index < size; index++) {
@@ -101,7 +101,7 @@ public final class StoredResources {
      * <p><b>原版怪癖</b>：累加用的是 {@code int} 累加器，再转回 double，
      * 小数数量会被逐步截断成一个整数，亏损修正。保留原样。
      */
-    public double b(Resource resource) {
+    public double getTotalAmount(Resource resource) {
         int size = this.b.size;
         Object[] entries = this.b.a();
         int sum = 0;
@@ -120,13 +120,13 @@ public final class StoredResources {
     // ==================== 二、写入（全部受锁保护） ====================
 
     /** 用另一个资源包整体覆盖本对象 */
-    public void a(StoredResources source) {
-        b();
+    public void copyFrom(StoredResources source) {
+        clear();
         b(source);
     }
 
     /** 设置某资源数量（已存在则覆盖，不存在则新增条目） */
-    public void a(Resource resource, double amount) {
+    public void setAmount(Resource resource, double amount) {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
@@ -145,7 +145,7 @@ public final class StoredResources {
     }
 
     /** 全部数量乘以一个系数（规范化用，例如把价格按比例缩放） */
-    public void a(double scale) {
+    public void scaleAll(double scale) {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
@@ -157,7 +157,7 @@ public final class StoredResources {
     }
 
     /** 累加某资源数量（增量为 0 时直接返回） */
-    public void b(Resource resource, double delta) {
+    public void addAmount(Resource resource, double delta) {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
@@ -183,7 +183,7 @@ public final class StoredResources {
      * 与 {@link #b(Resource, double)} 逐行相同（连日志与分支都一样）。
      * 原版保留了两个同义方法，调用点分别使用；合并会改变签名面，故原样保留。
      */
-    public void c(Resource resource, double delta) {
+    public void addAmountAlias(Resource resource, double delta) {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
@@ -206,11 +206,11 @@ public final class StoredResources {
     }
 
     /** 扣除某资源（增量取负） */
-    public void d(Resource resource, double amount) {
+    public void subtractAmount(Resource resource, double amount) {
         if (this.c) {
             throw new RuntimeException("StoredResources are locked");
         }
-        b(resource, -amount);
+        addAmount(resource, -amount);
     }
 
     // ==================== 三、价格合并（含金钱那一项） ====================
@@ -221,7 +221,7 @@ public final class StoredResources {
      */
     public void a(UnitPrice unitPrice, double min, double max) {
         if (unitPrice.b >= min && unitPrice.b <= max) {
-            c(Resource.D, unitPrice.b);
+            addAmountAlias(Resource.D, unitPrice.b);
         }
         a(unitPrice.k, min, max);
     }
@@ -229,14 +229,14 @@ public final class StoredResources {
     /** 反向：按区间从本包扣除一个价格（金钱取负） */
     public void b(UnitPrice unitPrice, double min, double max) {
         if (unitPrice.b >= min && unitPrice.b <= max) {
-            c(Resource.D, -unitPrice.b);
+            addAmountAlias(Resource.D, -unitPrice.b);
         }
         b(unitPrice.k, min, max);
     }
 
     /** 无条件并入一个价格（金钱 + 自定义资源） */
     public void a(UnitPrice unitPrice) {
-        c(Resource.D, unitPrice.b);
+        addAmountAlias(Resource.D, unitPrice.b);
         b(unitPrice.k);
     }
 
@@ -249,7 +249,7 @@ public final class StoredResources {
         Object[] entries = source.b.a();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
-            b(entry.a, entry.b);
+            addAmount(entry.a, entry.b);
         }
     }
 
@@ -263,7 +263,7 @@ public final class StoredResources {
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.b >= min && entry.b <= max) {
-                b(entry.a, entry.b);
+                addAmount(entry.a, entry.b);
             }
         }
     }
@@ -277,7 +277,7 @@ public final class StoredResources {
         Object[] entries = source.b.a();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
-            b(entry.a, entry.b * scale);
+            addAmount(entry.a, entry.b * scale);
         }
     }
 
@@ -290,7 +290,7 @@ public final class StoredResources {
         Object[] entries = source.b.a();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
-            d(entry.a, entry.b);
+            subtractAmount(entry.a, entry.b);
         }
     }
 
@@ -304,7 +304,7 @@ public final class StoredResources {
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.b >= min && entry.b <= max) {
-                d(entry.a, entry.b);
+                subtractAmount(entry.a, entry.b);
             }
         }
     }
@@ -414,9 +414,9 @@ public final class StoredResources {
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
-                baseUnit.team.getCustomResources().d(entry.a, entry.b);
+                baseUnit.team.getCustomResources().subtractAmount(entry.a, entry.b);
             } else {
-                baseUnit.getCustomResources().d(entry.a, entry.b);
+                baseUnit.getCustomResources().subtractAmount(entry.a, entry.b);
             }
         }
     }
@@ -428,9 +428,9 @@ public final class StoredResources {
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
-                baseUnit.team.getCustomResources().d(entry.a, entry.b * scale);
+                baseUnit.team.getCustomResources().subtractAmount(entry.a, entry.b * scale);
             } else {
-                baseUnit.getCustomResources().d(entry.a, entry.b * scale);
+                baseUnit.getCustomResources().subtractAmount(entry.a, entry.b * scale);
             }
         }
     }
@@ -442,9 +442,9 @@ public final class StoredResources {
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
-                baseUnit.team.getCustomResources().b(entry.a, entry.b);
+                baseUnit.team.getCustomResources().addAmount(entry.a, entry.b);
             } else {
-                baseUnit.getCustomResources().b(entry.a, entry.b);
+                baseUnit.getCustomResources().addAmount(entry.a, entry.b);
             }
         }
     }
@@ -456,9 +456,9 @@ public final class StoredResources {
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
-                baseUnit.team.getCustomResources().b(entry.a, entry.b * scale);
+                baseUnit.team.getCustomResources().addAmount(entry.a, entry.b * scale);
             } else {
-                baseUnit.getCustomResources().b(entry.a, entry.b * scale);
+                baseUnit.getCustomResources().addAmount(entry.a, entry.b * scale);
             }
         }
     }
@@ -616,7 +616,7 @@ public final class StoredResources {
     // ==================== 八、比较与排序 ====================
 
     /** 非零条目的个数 */
-    public int d() {
+    public int countNonZero() {
         int count = 0;
         int size = this.b.size;
         Object[] entries = this.b.a();
@@ -633,14 +633,14 @@ public final class StoredResources {
      * 只遍历本对象的条目，所以"本对象有而对方没有"会被 {@code a()} 返回 0 抓到。
      */
     public boolean e(StoredResources other) {
-        if (d() != other.d()) {
+        if (countNonZero() != other.countNonZero()) {
             return false;
         }
         int size = this.b.size;
         Object[] entries = this.b.a();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
-            if (!Utility.b(entry.b, other.a(entry.a))) {
+            if (!Utility.b(entry.b, other.getAmount(entry.a))) {
                 return false;
             }
         }
@@ -655,7 +655,7 @@ public final class StoredResources {
         Object[] entries = this.b.a();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
-            if (entry.b > 0.0d && other.b(entry.a) > 0.0d) {
+            if (entry.b > 0.0d && other.getTotalAmount(entry.a) > 0.0d) {
                 return true;
             }
         }
@@ -681,10 +681,10 @@ public final class StoredResources {
                 available = baseUnit.a(entry.a);
             }
             if (available < entry.b) {
-                missing.b(entry.a, entry.b - available);
+                missing.addAmount(entry.a, entry.b - available);
             }
         }
-        if (missing.c()) {
+        if (missing.isEmpty()) {
             return a;
         }
         return missing;
@@ -726,13 +726,13 @@ public final class StoredResources {
     }
 
     /** 用另一个包整体替换（清空 + 累加） */
-    public void g(StoredResources source) {
-        b();
+    public void replaceWith(StoredResources source) {
+        clear();
         b(source);
     }
 
     /** 确保某资源有条目（不存在则插入数量 0 的占位），用于 UI 稳定排序/占位显示 */
-    public void c(Resource resource) {
+    public void ensureEntry(Resource resource) {
         FastArrayList entriesList = this.b;
         int size = entriesList.size;
         Object[] entries = entriesList.a();
@@ -747,7 +747,7 @@ public final class StoredResources {
     }
 
     /** 按资源的显示顺序 {@code resource.x} 排序（UI 列表顺序）；资源为 null 的条目视为相等 */
-    public void e() {
+    public void sortByDisplayOrder() {
         // 原版这里是匿名 Comparator 内部类，改成等价的 lambda，排序语义不变
         Collections.sort(this.b, (storedResourceEntry, storedResourceEntry2) -> {
             if (storedResourceEntry.a == null || storedResourceEntry2.a == null) {

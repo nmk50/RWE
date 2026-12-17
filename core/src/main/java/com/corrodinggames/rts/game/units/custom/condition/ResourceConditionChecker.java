@@ -29,7 +29,7 @@ public class ResourceConditionChecker {
     }
 
     public void a(UnitPrice unitPrice, BaseUnit baseUnit, double d) {
-        if (!unitPrice.k.c()) {
+        if (!unitPrice.k.isEmpty()) {
             a(unitPrice.k, baseUnit, d);
         }
         if (unitPrice.b > 0 && baseUnit.team.credits < ((double) unitPrice.b) * d) {
@@ -52,7 +52,7 @@ public class ResourceConditionChecker {
         if (unitPrice.b > 0 && this.a.contains(AbstractResource.D)) {
             return true;
         }
-        if (!unitPrice.k.c() && a(unitPrice.k)) {
+        if (!unitPrice.k.isEmpty() && a(unitPrice.k)) {
             return true;
         }
         return false;

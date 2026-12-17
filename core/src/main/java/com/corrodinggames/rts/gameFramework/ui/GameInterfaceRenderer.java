@@ -2132,7 +2132,7 @@ public class GameInterfaceRenderer extends Serializable {
             unitAIPathfindResult = StoredResources.d(unitAIPathfindResult);
             unitAIPathfindResult.a(unitPriceDq);
         }
-        if (!unitAIPathfindResult.c()) {
+        if (!unitAIPathfindResult.isEmpty()) {
             for (StoredResourceEntry storedResourceEntry : unitAIPathfindResult.b) {
                 if (storedResourceEntry.b != 0.0d && !storedResourceEntry.a.a()) {
                     str = str + storedResourceEntry.a.a(storedResourceEntry.b, true, false) + "\n";
@@ -2331,7 +2331,7 @@ public class GameInterfaceRenderer extends Serializable {
             z5 = true;
         }
         StoredResources unitAICombatRange = baseUnit.getCustomResources();
-        if (unitAICombatRange != null && !unitAICombatRange.c()) {
+        if (unitAICombatRange != null && !unitAICombatRange.isEmpty()) {
             String strA = unitAICombatRange.a(z2, true, 10, z5, false);
             if (!strA.equals(VariableScope.nullOrMissingString)) {
                 str2 = str2 + strA + str;
