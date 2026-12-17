@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1100 条映射，覆盖 18 个包。
+共 1106 条映射，覆盖 18 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1610,17 +1610,21 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `a(Command): void` | `scheduleNetworkCommand(Command): void` | a(Command)→scheduleNetworkCommand（设置 scheduledTick | 改名批次 13：帧更新与命令调度族 |
 | `a(GameRoomSettings): void` | `applyRoomSettings(GameRoomSettings): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `a(NetworkConnection, PacketData): void` | `sendPacketOnConnection(NetworkConnection, PacketData): void` | — | 改名批次 3：PacketData 发送族 |
 | `a(NetworkConnection, PlayerTeam, String, String): void` | `sendChatMessage(NetworkConnection, PlayerTeam, String, String): void` | a(NetworkConnection,PlayerTeam,String,String[,NetworkConnection]) →sendChatMessage/sendChatMessageInternal | 改名批次 7：聊天与系统消息族 |
 | `a(NetworkConnection, PlayerTeam, String, String, NetworkConnection): void` | `sendChatMessageInternal(NetworkConnection, PlayerTeam, String, String, NetworkConnection): void` | — | 改名批次 7：聊天与系统消息族 |
 | `a(NetworkConnection, String): void` | `sendKick(NetworkConnection, String): void` | — | 改名批次 4：连接与团队管理族 |
 | `a(NetworkConnection, int, int): void` | `sendLegacySlotUpdatePacket(NetworkConnection, int, int): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
+| `a(PlayerTeam): void` | `applyTeamAiDifficulty(PlayerTeam): void` | a(PlayerTeam)→applyTeamAiDifficulty（观战队伍 AI 难度设置） | 改名批次 13：帧更新与命令调度族 |
 | `a(PlayerTeam, int): void` | `movePlayerToSlot(PlayerTeam, int): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `a(PlayerTeam, int, Integer): void` | `requestMovePlayerToSlot(PlayerTeam, int, Integer): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `a(String, String): void` | `showMessageToAll(String, String): void` | — | 改名批次 9：全局消息与文本处理族 |
 | `a(TeamLayoutType): void` | `setTeamLayout(TeamLayoutType): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `a(boolean): void` | `shutdownNetworkSession(boolean): void` | — | 改名两批，GameUI 与 AIController 入严格清单 |
+| `a(float): void` | `tickNetwork(float): void` | a(float)→tickNetwork（每帧网络服务：map viewer 队列/returnToBattleroom 倒计时/ ping 检查/命令与 recv 队列处理） | 改名批次 13：帧更新与命令调度族 |
+| `a(float, boolean): void` | `updateFrameBlocking(float, boolean): void` | a(float,boolean)→updateFrameBlocking（nextBlockingFrame / frameUpdateBlocked 判定） | 改名批次 13：帧更新与命令调度族 |
 | `a(int): String` | `getFogModeName(int): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `a(int, PlayerTeam): boolean` | `isPlayerColorInUse(int, PlayerTeam): boolean` | a(int,PlayerTeam)→isPlayerColorInUse（排除自身后比较 playerColorOverride） | 改名批次 11：队伍颜色占用判定族 |
 | `a(long): void` | `setNextUnitId(long): void` | — | 改名两批，GameUI 与 AIController 入严格清单 |
@@ -1630,6 +1634,7 @@
 | `b(NetworkConnection, int, String, String): void` | `appendChatMessage(NetworkConnection, int, String, String): void` | b(NetworkConnection,int,String,String)→appendChatMessage | 改名批次 7：聊天与系统消息族 |
 | `b(PlayerTeam, int): void` | `requestSetPlayerTeam(PlayerTeam, int): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
 | `b(TeamLayoutType): void` | `applyTeamLayout(TeamLayoutType): void` | — | 改名批次 5：房间设置写入与玩家更新族 |
+| `b(float): void` | `monitorClientConnection(float): void` | b(float)→monitorClientConnection（客户端断线检测与大数据量提示） | 改名批次 13：帧更新与命令调度族 |
 | `b(int): String` | `getAiDifficultyLabel(int): String` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `c(NetworkConnection): void` | `sendServerInfo(NetworkConnection): void` | — | 改名批次 4：连接与团队管理族 |
 | `c(NetworkConnection, String): void` | `disconnectRelayedClients(NetworkConnection, String): void` | c(NetworkConnection,String)→disconnectRelayedClients（断开所有 relayConnection 指向指定连接的客户端，级联断连） | 改名批次 12：断连族 |
@@ -1673,6 +1678,7 @@
 | `l(String): void` | `sendChatInput(String): void` | l(String)→sendChatInput | 改名批次 7：聊天与系统消息族 |
 | `m(): void` | `initializePlatformDebugState(): void` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `n(): boolean` | `hasGameStarted(): boolean` | — | 改名两批，GameUI 与 AIController 入严格清单 |
+| `o(): boolean` | `isGameStarting(): boolean` | o()→isGameStarting（callbacks.e() 钩子，聊天命令判定 Game is starting） | 改名批次 13：帧更新与命令调度族 |
 | `o(String): void` | `addLocalChatMessage(String): void` | o(String)→addLocalChatMessage | 改名批次 7：聊天与系统消息族 |
 | `p(): long` | `getCurrentTimeMillis(): long` | — | 改名两批，GameUI 与 AIController 入严格清单 |
 | `p(String): String` | `sanitizeName(String): String` | p(String)→sanitizeName | 改名批次 7：聊天与系统消息族 |
