@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1329 条映射，覆盖 22 个包。
+共 1359 条映射，覆盖 22 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -956,6 +956,16 @@
 |---|---|---|---|
 | `d: float` | `frameValue: float` | — | 重写关键帧、动画引用、生成列表与声音列表 |
 
+### CustomUnitDataField
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(): LogicBoolean.ReturnType` | `getReturnType(): LogicBoolean.ReturnType` | a()→getReturnType（字段返回值类型） a(CustomUnit,LogicBoolean,Operator)→applyOperator（按运算符读写字段） 流程：precheck 0 error → decl 4 文件 30 处 → 编译 1… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(CustomUnit, LogicBoolean, VariableScope.CachedWriter.Operator): void` | `applyOperator(CustomUnit, LogicBoolean, VariableScope.CachedWriter.Operator): void` | a(CustomUnit,LogicBoolean,Operator)→applyOperator（按运算符读写字段） 流程：precheck 0 error → decl 4 文件 30 处 → 编译 118 条错误（9 文件）→ fix 57 处 → 编译… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(CustomUnit, UnitStats): double` | `getValue(CustomUnit, UnitStats): double` | a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)…；a(CustomUnit,UnitStats)→getValue（读取字段值） a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,doubl… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(CustomUnit, double): void` | `setValue(CustomUnit, double): void` | a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b(…；a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b()→isInstanceField（该字段是否为实例字段） a()→getRe… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `b(): boolean` | `isInstanceField(): boolean` | b()→isInstanceField（该字段是否为实例字段） a()→getReturnType（字段返回值类型） a(CustomUnit,LogicBoolean,Operator)→applyOperator（按运算符读写字段） 流程：precheck… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+
 ### CustomUnitDirectionConfig
 
 | 旧签名 | 新签名 | 依据 | 批次 |
@@ -1022,6 +1032,46 @@
 | `a(float): void` | `setVolume(float): void` | — | 重写关键帧、动画引用、生成列表与声音列表 |
 | `a(float, float, float): boolean` | `play(float, float, float): boolean` | — | 重写关键帧、动画引用、生成列表与声音列表 |
 | `a(float, float, float, boolean): boolean` | `play(float, float, float, boolean): boolean` | — | 重写关键帧、动画引用、生成列表与声音列表 |
+
+### UnitDataField
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(CustomUnit): double` | `getValue(CustomUnit): double` | a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)…；a(CustomUnit,UnitStats)→getValue（读取字段值） a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,doubl… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(CustomUnit, UnitStats): double` | `getValue(CustomUnit, UnitStats): double` | a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)…；a(CustomUnit,UnitStats)→getValue（读取字段值） a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,doubl… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(CustomUnit, double): void` | `setValue(CustomUnit, double): void` | a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b(…；a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b()→isInstanceField（该字段是否为实例字段） a()→getRe… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `b(): boolean` | `isInstanceField(): boolean` | b()→isInstanceField（该字段是否为实例字段） a()→getReturnType（字段返回值类型） a(CustomUnit,LogicBoolean,Operator)→applyOperator（按运算符读写字段） 流程：precheck… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `b(CustomUnit, double): void` | `setRawValue(CustomUnit, double): void` | b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b()→isInstanceField（该字段是否为实例字段） a()→getReturnType（字段返回值类型） a(CustomUnit,LogicBoolean,… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+
+### UnitStats
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(CustomUnit): double` | `getValue(CustomUnit): double` | a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)…；a(CustomUnit,UnitStats)→getValue（读取字段值） a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,doubl… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(CustomUnit, GameInputStream, int): void` | `readChanges(CustomUnit, GameInputStream, int): void` | a(CustomUnit,GameInputStream,int)→readChanges（读取增量字段并应用） a(IniFile,String,String,CustomUnitDataField[])→parseFieldListFromIni（从 in… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(CustomUnit, UnitStats, CustomUnitConfig): void` | `applyNewStats(CustomUnit, UnitStats, CustomUnitConfig): void` | a(CustomUnit,UnitStats,CustomUnitConfig)→applyNewStats（单位切换到另一份 stats 时应用差异） a(UnitStats,CustomUnit,GameOutputStream)→writeChanges… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(CustomUnit, UnitStats, CustomUnitDataField[]): void` | `applyFieldChanges(CustomUnit, UnitStats, CustomUnitDataField[]): void` | a(CustomUnit,UnitStats,CustomUnitDataField[])→applyFieldChanges（把指定字段差异同步到单位） a(CustomUnit,UnitStats,CustomUnitConfig)→applyNewSta… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(CustomUnit, double): void` | `setValue(CustomUnit, double): void` | a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b(…；a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b()→isInstanceField（该字段是否为实例字段） a()→getRe… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(IniFile, String, String, CustomUnitDataField[]): CustomUnitDataField[]` | `parseFieldListFromIni(IniFile, String, String, CustomUnitDataField[]): CustomUnitDataField[]` | a(IniFile,String,String,CustomUnitDataField[])→parseFieldListFromIni（从 ini 读字段名列表） a(String,CustomUnitDataField[])→parseFieldList（… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(LinkedHashMap, CustomUnitDataField): void` | `registerField(LinkedHashMap, CustomUnitDataField): void` | a(LinkedHashMap,CustomUnitDataField)→registerField（注册字段到注册表） b()→copy（返回标记为派生的独立副本） a(int)→getFieldById（按数字 id 查字段） a(CustomUnit,U… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(String, CustomUnitConfig, String, String): VariableScope.CachedWriter` | `createDataWriter(String, CustomUnitConfig, String, String): VariableScope.CachedWriter` | a(String,CustomUnitConfig,String,String)→createDataWriter（创建可缓存的 setUnitData 写入器） a(LinkedHashMap,CustomUnitDataField)→registerFie… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(String, CustomUnitDataField[]): CustomUnitDataField[]` | `parseFieldList(String, CustomUnitDataField[]): CustomUnitDataField[]` | a(String,CustomUnitDataField[])→parseFieldList（按名字解析字段列表） 数据字段类族（CustomUnitDataField / UnitDataField / UnitStatsDataField 及 UnitSt… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(UnitStats): double` | `getValue(UnitStats): double` | a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)…；a(CustomUnit,UnitStats)→getValue（读取字段值） a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,doubl… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(UnitStats, CustomUnit, GameOutputStream): void` | `writeChanges(UnitStats, CustomUnit, GameOutputStream): void` | a(UnitStats,CustomUnit,GameOutputStream)→writeChanges（增量序列化差异字段） a(CustomUnit,GameInputStream,int)→readChanges（读取增量字段并应用） a(IniFil… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(UnitStats, double): void` | `setValue(UnitStats, double): void` | a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b(…；a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b()→isInstanceField（该字段是否为实例字段） a()→getRe… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(int): CustomUnitDataField` | `getFieldById(int): CustomUnitDataField` | a(int)→getFieldById（按数字 id 查字段） a(CustomUnit,UnitStats,CustomUnitDataField[])→applyFieldChanges（把指定字段差异同步到单位） a(CustomUnit,UnitSta… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `b(): UnitStats` | `copy(): UnitStats` | b()→copy（返回标记为派生的独立副本） a(int)→getFieldById（按数字 id 查字段） a(CustomUnit,UnitStats,CustomUnitDataField[])→applyFieldChanges（把指定字段差异同步到单… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `b(CustomUnit, double): void` | `setRawValue(CustomUnit, double): void` | b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b()→isInstanceField（该字段是否为实例字段） a()→getReturnType（字段返回值类型） a(CustomUnit,LogicBoolean,… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+
+### UnitStatsDataField
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(CustomUnit, UnitStats): double` | `getValue(CustomUnit, UnitStats): double` | a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)…；a(CustomUnit,UnitStats)→getValue（读取字段值） a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,doubl… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(CustomUnit, double): void` | `setValue(CustomUnit, double): void` | a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b(…；a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b()→isInstanceField（该字段是否为实例字段） a()→getRe… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(UnitStats): double` | `getValue(UnitStats): double` | a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)…；a(CustomUnit,UnitStats)→getValue（读取字段值） a(CustomUnit)→getValue（读取单位实例字段值） a(UnitStats)→getValue（读取模板 stats 字段值） a(CustomUnit,doubl… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `a(UnitStats, double): void` | `setValue(UnitStats, double): void` | a(CustomUnit,double)→setValue（写入字段并标脏） a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b(…；a(UnitStats,double)→setValue（写入模板 stats 字段） b(CustomUnit,double)→setRawValue（不标脏的原始实例写入） b()→isInstanceField（该字段是否为实例字段） a()→getRe… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
+| `b(): boolean` | `isInstanceField(): boolean` | b()→isInstanceField（该字段是否为实例字段） a()→getReturnType（字段返回值类型） a(CustomUnit,LogicBoolean,Operator)→applyOperator（按运算符读写字段） 流程：precheck… | 改名批次 30：注册表/序列化/字段解析 + 数据字段类族全部短方法清空 |
 
 ### UnitTypeReference
 
