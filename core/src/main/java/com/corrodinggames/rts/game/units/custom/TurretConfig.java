@@ -563,7 +563,7 @@ public class TurretConfig {
                 Integer.valueOf(config.unloadUnitsAndGiveAttackOrderCount)).intValue();
 
         // 阶段 7：资源消耗
-        UnitPrice price = UnitPrice.a(unitConfig, ini, section, "resourceUsage", true);
+        UnitPrice price = UnitPrice.parsePriceFromIni(unitConfig, ini, section, "resourceUsage", true);
         if (price != null && price.hasAnyConfig()) {
             config.resourceUsage = price;
             unitConfig.a(price);

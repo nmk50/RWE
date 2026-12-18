@@ -161,13 +161,13 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      * @param allowMissing 注意原版语义与直觉相反：该值为 <b>false</b> 时缺键会抛 RuntimeException，
      *                     为 true 时缺键返回零价单例（调用方在本仓库里都传 true 以外的语义化常量，保留原判断）
      */
-    public static UnitPrice a(CustomUnitConfig customUnitConfig, IniFile iniFile, String section, String key, boolean allowMissing) throws ConfigParseException {
+    public static UnitPrice parsePriceFromIni(CustomUnitConfig customUnitConfig, IniFile iniFile, String section, String key, boolean allowMissing) throws ConfigParseException {
         String raw = iniFile.getString(section, key, (String) null);
         if (raw == null && !allowMissing) {
             throw new RuntimeException("Could not find " + key + " in configuration file under:" + section);
         }
         try {
-            return b(customUnitConfig, raw);
+            return parsePrice(customUnitConfig, raw);
         } catch (ConfigParseException e) {
             throw new ConfigParseException("[" + section + "]" + key + ": " + e.getMessage());
         }
@@ -178,33 +178,33 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      * 注意：它调用的是 {@link #b(CustomUnitConfig, String)}（允许弹药），
      * 与下面 {@link #b(CustomUnitConfig, IniFile, String, String, UnitPrice)} 的"禁止弹药"版本不同。
      */
-    public static UnitPrice a(CustomUnitConfig customUnitConfig, IniFile iniFile, String section, String key, UnitPrice defaultValue) throws ConfigParseException {
+    public static UnitPrice parsePriceFromIniOrDefault(CustomUnitConfig customUnitConfig, IniFile iniFile, String section, String key, UnitPrice defaultValue) throws ConfigParseException {
         String raw = iniFile.getString(section, key, (String) null);
         if (raw == null) {
             return defaultValue;
         }
         try {
-            return b(customUnitConfig, raw);
+            return parsePrice(customUnitConfig, raw);
         } catch (ConfigParseException e) {
             throw new ConfigParseException("[" + section + "]" + key + ": " + e.getMessage());
         }
     }
 
     /** 同上，但走"不允许弹药"的 {@link #a(CustomUnitConfig, String)}（流式价格用） */
-    public static UnitPrice b(CustomUnitConfig customUnitConfig, IniFile iniFile, String section, String key, UnitPrice defaultValue) throws ConfigParseException {
+    public static UnitPrice parseStreamingPriceOrDefault(CustomUnitConfig customUnitConfig, IniFile iniFile, String section, String key, UnitPrice defaultValue) throws ConfigParseException {
         String raw = iniFile.getString(section, key, (String) null);
         if (raw == null) {
             return defaultValue;
         }
         try {
-            return a(customUnitConfig, raw);
+            return parseStreamingPrice(customUnitConfig, raw);
         } catch (ConfigParseException e) {
             throw new ConfigParseException("[" + section + "]" + key + ": " + e.getMessage());
         }
     }
 
     /** 单个标志位 id 必须在 0..31（用 int 存 32 位掩码） */
-    public static void b(int flagId) throws ConfigParseException {
+    public static void validateFlagId(int flagId) throws ConfigParseException {
         if (flagId < 0 || flagId > 31) {
             throw new ConfigParseException("Flag id must be between 0-31 (is:" + flagId + ")");
         }
@@ -215,7 +215,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      * 区间两端都必须合法且 end ≥ start。
      * <p>注意 1 &lt;&lt; 31 会让掩码变成负数，原版允许（id 上界就是 31），保留。
      */
-    public static int a(int currentMask, String spec) throws ConfigParseException {
+    public static int parseFlagMask(int currentMask, String spec) throws ConfigParseException {
         if (spec.contains("-")) {
             String[] parts = Utility.splitByChar(spec, '-');
             if (parts.length != 2) {
@@ -223,8 +223,8 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
             }
             int start = Integer.parseInt(parts[0]);
             int end = Integer.parseInt(parts[1]);
-            b(start);
-            b(end);
+            validateFlagId(start);
+            validateFlagId(end);
             if (end < start) {
                 throw new ConfigParseException("end<start in flag id: " + spec);
             }
@@ -234,13 +234,13 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
             return currentMask;
         }
         int flagId = Integer.parseInt(spec);
-        b(flagId);
+        validateFlagId(flagId);
         return currentMask | (1 << flagId);
     }
 
     /** 解析"流式价格"（持续消耗，逐 tick 扣）：不支持弹药 */
-    public static UnitPrice a(CustomUnitConfig customUnitConfig, String raw) throws ConfigParseException {
-        UnitPrice price = b(customUnitConfig, raw);
+    public static UnitPrice parseStreamingPrice(CustomUnitConfig customUnitConfig, String raw) throws ConfigParseException {
+        UnitPrice price = parsePrice(customUnitConfig, raw);
         if (price != null && price.f != 0) {
             throw new ConfigParseException("Ammo not supported on streaming price:" + raw);
         }
@@ -255,7 +255,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      * 未知键名会当作用户自定义资源去查；仍查不到则报错。
      * 解析完会规范化资源包，并对"什么都没配"的价格返回零价单例。
      */
-    public static UnitPrice b(CustomUnitConfig customUnitConfig, String raw) throws ConfigParseException {
+    public static UnitPrice parsePrice(CustomUnitConfig customUnitConfig, String raw) throws ConfigParseException {
         String priceType;
         String priceValue;
         if (raw == null) {
@@ -290,13 +290,13 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
                 } else if (priceType.equals("ammo")) {
                     price.f = Integer.parseInt(priceValue);
                 } else if (priceType.equals("hasFlag")) {
-                    price.i = a(price.i, priceValue);
+                    price.i = parseFlagMask(price.i, priceValue);
                 } else if (priceType.equals("hasMissingFlag")) {
-                    price.j = a(price.j, priceValue);
+                    price.j = parseFlagMask(price.j, priceValue);
                 } else if (priceType.equals("setFlag")) {
-                    price.g = a(price.g, priceValue);
+                    price.g = parseFlagMask(price.g, priceValue);
                 } else if (priceType.equals("unsetFlag")) {
-                    price.h = a(price.h, priceValue);
+                    price.h = parseFlagMask(price.h, priceValue);
                 } else {
                     Resource customResource = customUnitConfig.findCustomResourceInList(priceType);
                     if (customResource != null) {
@@ -611,20 +611,20 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     // ==================== 七、显示 ====================
 
     /** 价格转文本（用于 UI 提示与调试） */
-    public String a(boolean lineBreak, boolean showSecondary, int maxItems, boolean colored) {
+    public String formatPriceText(boolean lineBreak, boolean showSecondary, int maxItems, boolean colored) {
         TextRenderQueue textRenderQueue = new TextRenderQueue();
-        a(textRenderQueue, lineBreak, showSecondary, maxItems, colored);
+        renderPriceText(textRenderQueue, lineBreak, showSecondary, maxItems, colored);
         return textRenderQueue.getText();
     }
 
     /** 带单位上下文的版本（能判断"钱够不够"从而标红） */
-    public void a(TextRenderQueue textRenderQueue, boolean lineBreak, boolean showSecondary, int maxItems, boolean colored, BaseUnit baseUnit, int missingColor) {
-        b(textRenderQueue, lineBreak, showSecondary, maxItems, colored, baseUnit, missingColor);
+    public void renderPriceTextWithUnit(TextRenderQueue textRenderQueue, boolean lineBreak, boolean showSecondary, int maxItems, boolean colored, BaseUnit baseUnit, int missingColor) {
+        renderPriceTextInternal(textRenderQueue, lineBreak, showSecondary, maxItems, colored, baseUnit, missingColor);
     }
 
     /** 不带单位上下文：internalMissingColor 传 0（不会被用到） */
-    private void a(TextRenderQueue textRenderQueue, boolean lineBreak, boolean showSecondary, int maxItems, boolean colored) {
-        b(textRenderQueue, lineBreak, showSecondary, maxItems, colored, null, 0);
+    private void renderPriceText(TextRenderQueue textRenderQueue, boolean lineBreak, boolean showSecondary, int maxItems, boolean colored) {
+        renderPriceTextInternal(textRenderQueue, lineBreak, showSecondary, maxItems, colored, null, 0);
     }
 
     /**
@@ -634,7 +634,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      *
      * @param maxItems 最多显示几项（0 表示该项不显示）
      */
-    private void b(TextRenderQueue textRenderQueue, boolean lineBreak, boolean showSecondary, int maxItems, boolean colored, BaseUnit baseUnit, int missingColor) {
+    private void renderPriceTextInternal(TextRenderQueue textRenderQueue, boolean lineBreak, boolean showSecondary, int maxItems, boolean colored, BaseUnit baseUnit, int missingColor) {
         String separator;
         if (lineBreak) {
             separator = "\n";
@@ -678,7 +678,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      * 计算"还差多少"的价格：把当前付不起的部分差额做成一个新价格返回
      * （金钱差额 + 自定义资源差额）。用给 AI/提示显示"缺哪些资源"。
      */
-    public UnitPrice i(BaseUnit baseUnit) {
+    public UnitPrice computeMissingPrice(BaseUnit baseUnit) {
         UnitPrice missing = new UnitPrice();
         if (this.b > 0 && baseUnit.team.credits < this.b) {
             missing.b = this.b - ((int) baseUnit.team.credits);
@@ -694,7 +694,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      *
      * @param maxItems 最多列几项；{@code needsSomething} 参与是否追加逗号（原版逻辑）
      */
-    public String a(BaseUnit baseUnit, int maxItems, boolean needsSomething) {
+    public String formatMissingResources(BaseUnit baseUnit, int maxItems, boolean needsSomething) {
         String missingResourceText;
         String result = null;
         if (this.b > 0 && 0 < maxItems && baseUnit.team.credits < this.b) {
@@ -726,7 +726,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     // ==================== 八、序列化 ====================
 
     /** 可空序列化：先写"是否存在" */
-    public static void a(GameOutputStream gameOutputStream, UnitPrice unitPrice) throws IOException {
+    public static void writeNullablePrice(GameOutputStream gameOutputStream, UnitPrice unitPrice) throws IOException {
         gameOutputStream.writeBoolean(unitPrice != null);
         if (unitPrice != null) {
             unitPrice.a(gameOutputStream);
@@ -780,13 +780,13 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
     /** 可空读取：null 价格 */
     public static UnitPrice a(GameInputStream gameInputStream) throws IOException {
         if (gameInputStream.readBoolean()) {
-            return b(gameInputStream);
+            return readPrice(gameInputStream);
         }
         return null;
     }
 
     /** 读取，按标志字节还原 */
-    public static UnitPrice b(GameInputStream gameInputStream) throws IOException {
+    public static UnitPrice readPrice(GameInputStream gameInputStream) throws IOException {
         UnitPrice unitPrice = new UnitPrice();
         byte flags = gameInputStream.readByte();
         boolean hasExtra = hasAllFlags(flags, 1);

@@ -139,7 +139,7 @@ public class UnitSpawner {
                                     throw new ConfigParseException("[" + str2 + "]" + str3 + " addResources not supported from here");
                                 }
                                 try {
-                                    spawnConfig.addResources = UnitPrice.b(customUnitConfig, strTrim4);
+                                    spawnConfig.addResources = UnitPrice.parsePrice(customUnitConfig, strTrim4);
                                 } catch (ConfigParseException e) {
                                     e.printStackTrace();
                                     throw new ConfigParseException("[" + str2 + "]" + str3 + " addResources:" + e.getMessage());

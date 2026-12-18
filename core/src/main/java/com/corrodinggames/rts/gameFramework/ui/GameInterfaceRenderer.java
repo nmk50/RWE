@@ -2119,7 +2119,7 @@ public class GameInterfaceRenderer extends Serializable {
             str2 = str2 + baseUnit.getUnitType().getUnitName() + "\n";
         }
         if (baseUnit.getResourceRate() > 0.0f) {
-            str = str2 + UnitPrice.scale(baseUnit.getBuildPrice(), baseUnit.currentHealth / baseUnit.maxHealth).a(true, true, 3, false);
+            str = str2 + UnitPrice.scale(baseUnit.getBuildPrice(), baseUnit.currentHealth / baseUnit.maxHealth).formatPriceText(true, true, 3, false);
         } else {
             str = str2 + ((int) Math.ceil(baseUnit.currentHealth)) + "/" + ((int) baseUnit.maxHealth) + "\n";
         }

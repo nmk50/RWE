@@ -2639,13 +2639,13 @@ public abstract class OrderableUnit extends UnitBase {
             if (!awardsCredits) {
                 UnitPrice reclaimRefund = targetUnit.getReclaimPrice();
                 if (reclaimRefund != null) {
-                    GameEngine.log("refund: " + reclaimRefund.a(false, true, 10, true));
+                    GameEngine.log("refund: " + reclaimRefund.formatPriceText(false, true, 10, true));
                     reclaimRefund.refund((BaseUnit) this, 1.0d, true);
                 } else {
                     UnitPrice buildRefund = targetUnit.getBuildPrice();
                     if (targetUnit.price != null) {
                         buildRefund = targetUnit.price;
-                        GameEngine.log("refund==null overridePriceBuildCost: " + buildRefund.a(false, true, 10, true));
+                        GameEngine.log("refund==null overridePriceBuildCost: " + buildRefund.formatPriceText(false, true, 10, true));
                     }
                     buildRefund.refund((BaseUnit) this, 0.800000011920929d, true);
                     if (targetUnit.buildProgress >= 1.0f && repairOrReclaimPrice2 != null) {

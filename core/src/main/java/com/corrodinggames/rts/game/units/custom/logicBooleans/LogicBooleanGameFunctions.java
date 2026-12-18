@@ -1352,7 +1352,7 @@ public class LogicBooleanGameFunctions {
         @Override // com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean
         public void setArgumentsRaw(String str, CustomUnitConfig customUnitConfig, String str2) {
             try {
-                this.requiredResources = UnitPrice.b(this.meta, str);
+                this.requiredResources = UnitPrice.parsePrice(this.meta, str);
             } catch (ConfigParseException e) {
                 throw new BooleanParseException(e.getMessage(), e);
             }
@@ -1369,7 +1369,7 @@ public class LogicBooleanGameFunctions {
 
         @Override // com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean
         public String getMatchFailReasonForPlayer(OrderableUnit orderableUnit) {
-            return "HasResources(" + this.requiredResources.a(false, true, 8, true) + ")";
+            return "HasResources(" + this.requiredResources.formatPriceText(false, true, 8, true) + ")";
         }
     }
 

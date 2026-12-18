@@ -56,13 +56,13 @@ public class DynamicResourcePrice extends PriceCondition {
                 strSubstring = str2.substring(iA + 1);
             }
             if (strTrim.equals("hasFlag")) {
-                dynamicResourcePrice.e = UnitPrice.a(dynamicResourcePrice.e, strSubstring);
+                dynamicResourcePrice.e = UnitPrice.parseFlagMask(dynamicResourcePrice.e, strSubstring);
             } else if (strTrim.equals("hasMissingFlag")) {
-                dynamicResourcePrice.f = UnitPrice.a(dynamicResourcePrice.f, strSubstring);
+                dynamicResourcePrice.f = UnitPrice.parseFlagMask(dynamicResourcePrice.f, strSubstring);
             } else if (strTrim.equals("setFlag")) {
-                dynamicResourcePrice.c = UnitPrice.a(dynamicResourcePrice.c, strSubstring);
+                dynamicResourcePrice.c = UnitPrice.parseFlagMask(dynamicResourcePrice.c, strSubstring);
             } else if (strTrim.equals("unsetFlag")) {
-                dynamicResourcePrice.d = UnitPrice.a(dynamicResourcePrice.d, strSubstring);
+                dynamicResourcePrice.d = UnitPrice.parseFlagMask(dynamicResourcePrice.d, strSubstring);
             } else {
                 Resource resourceFindOrCreateCustomResource = customUnitConfig.findOrCreateCustomResource(strTrim);
                 if (resourceFindOrCreateCustomResource == null) {

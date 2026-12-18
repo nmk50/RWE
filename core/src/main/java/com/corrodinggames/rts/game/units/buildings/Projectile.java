@@ -53,7 +53,7 @@ public class Projectile extends Serializable {
         gameOutputStream.writeFloat(this.m);
         gameOutputStream.writeUnitTypeId(this.unitType);
         this.c.a(gameOutputStream);
-        UnitPrice.a(gameOutputStream, this.d);
+        UnitPrice.writeNullablePrice(gameOutputStream, this.d);
         AnimationTag.a(this.e, gameOutputStream);
     }
 
@@ -88,7 +88,7 @@ public class Projectile extends Serializable {
             this.unitType = gameInputStream.q();
         }
         if (gameInputStream.getProtocolVersion() >= 73) {
-            this.c = UnitPrice.b(gameInputStream);
+            this.c = UnitPrice.readPrice(gameInputStream);
         } else {
             this.c = UnitPrice.ofCredits(i);
         }

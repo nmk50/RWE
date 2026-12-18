@@ -988,7 +988,7 @@ public class BaseZone extends AIStrategyNode {
             // 只有"路径不可达"时才记下价格，供收获机以后改目标
             if (!this.aiController.isPathPossibleBetweenPoints(buildAction.getPrice(), builder)) {
                 this.lastBuiltCustomUnit = buildAction.getPrice();
-                this.lastBuiltCustomUnit2 = this.lastBuiltCustomUnit.i(builder);
+                this.lastBuiltCustomUnit2 = this.lastBuiltCustomUnit.computeMissingPrice(builder);
                 return true;
             }
             return true;
@@ -1852,7 +1852,7 @@ public class BaseZone extends AIStrategyNode {
             this.lastBuiltCustomUnit2 = null;
         } else {
             this.lastBuiltFactoryCustomUnit = unitPrice;
-            this.lastBuiltCustomUnit2 = unitPrice.i(orderableUnit);
+            this.lastBuiltCustomUnit2 = unitPrice.computeMissingPrice(orderableUnit);
         }
     }
 }

@@ -298,7 +298,7 @@ public String getMultiSelectDisplayName() {
                 costColorSource = baseUnit;
                 costColor = costPaint.e();
             }
-            price.a(textRenderQueue, false, true, 5, true, costColorSource, costColor);
+            price.renderPriceTextWithUnit(textRenderQueue, false, true, 5, true, costColorSource, costColor);
             textRenderQueue.addText(")");
         }
 
@@ -306,7 +306,7 @@ public String getMultiSelectDisplayName() {
         UnitPrice additionalCost = getAdditionalCost();
         if (additionalCost != null && !additionalCost.isFree() && displayType != ActionDisplayType.infoOnlyStockpile) {
             textRenderQueue.addText(" (");
-            additionalCost.a(textRenderQueue, false, true, 5, true, null, 0);
+            additionalCost.renderPriceTextWithUnit(textRenderQueue, false, true, 5, true, null, 0);
             textRenderQueue.addText(")");
         }
     }

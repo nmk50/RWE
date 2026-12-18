@@ -84,7 +84,7 @@ public class TakeResourcesAction extends LogicAction {
         LogicBoolean logicBoolean = iniFile.getInt(customUnitConfig, str, str2 + "takeResources_includeReference", null);
         float fFloatValue = iniFile.getFloat(str, str2 + "takeResources_includeUnitsWithinRange", Float.valueOf(-1.0f)).floatValue();
         boolean zBooleanValue3 = iniFile.getBoolean(str, str2 + "takeResources_searchOnly", (Boolean) false).booleanValue();
-        UnitPrice unitPriceA = UnitPrice.a(customUnitConfig, iniFile, str, str2 + "takeResources", true);
+        UnitPrice unitPriceA = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, str, str2 + "takeResources", true);
         if (zBooleanValue3 && unitPriceA != null && !unitPriceA.isFree()) {
             throw new ConfigParseException("[" + str + "]takeResources not supported with takeResources_searchOnly");
         }
@@ -130,7 +130,7 @@ public class TakeResourcesAction extends LogicAction {
         if (zBooleanValue3 && (!takeResourcesAction.takeResources_discardCollected || !takeResourcesAction.takeResources_keepResourcesOnTarget)) {
             throw new ConfigParseException("[" + str + "]takeResources_searchOnly shortcut expects takeResources_discardCollected and takeResources_keepResourcesOnTarget to be true");
         }
-        takeResourcesAction.takeResources_excludeUnitsWithTheseResources = UnitPrice.a(customUnitConfig, iniFile, str, str2 + "takeResources_excludeUnitsWithTheseResources", true);
+        takeResourcesAction.takeResources_excludeUnitsWithTheseResources = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, str, str2 + "takeResources_excludeUnitsWithTheseResources", true);
         if (takeResourcesAction.takeResources_excludeUnitsWithTheseResources != null && takeResourcesAction.takeResources_excludeUnitsWithTheseResources.isFree()) {
             takeResourcesAction.takeResources_excludeUnitsWithTheseResources = null;
         }

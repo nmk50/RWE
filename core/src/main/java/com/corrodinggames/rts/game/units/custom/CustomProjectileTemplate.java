@@ -271,14 +271,14 @@ public class CustomProjectileTemplate extends ProjectileTemplate {
             }
             unitFilter.c = iniFile.getFloat(str, str4 + "directDamageMultiplier", Float.valueOf(1.0f)).floatValue();
             unitFilter.d = iniFile.getFloat(str, str4 + "areaDamageMultiplier", Float.valueOf(1.0f)).floatValue();
-            UnitPrice unitPriceA = UnitPrice.a(customUnitConfig, iniFile, str, str4 + "addResourcesDirectHit", true);
+            UnitPrice unitPriceA = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, str, str4 + "addResourcesDirectHit", true);
             if (unitPriceA != null && unitPriceA.hasAnyConfig()) {
                 unitFilter.e = unitPriceA;
                 if (customProjectileTemplate.s) {
                     throw new RuntimeException("[" + str + "]" + str4 + "addResourcesDirectHit doesn't work with targetGround, as it will never get direct hits (use addResourcesAreaHit)");
                 }
             }
-            UnitPrice unitPriceA2 = UnitPrice.a(customUnitConfig, iniFile, str, str4 + "addResourcesAreaHit", true);
+            UnitPrice unitPriceA2 = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, str, str4 + "addResourcesAreaHit", true);
             if (unitPriceA2 != null && unitPriceA2.hasAnyConfig()) {
                 unitFilter.f = unitPriceA2;
                 if (logicBooleanUnit3 == null) {

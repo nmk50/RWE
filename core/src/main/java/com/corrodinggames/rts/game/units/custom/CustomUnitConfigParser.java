@@ -1490,15 +1490,15 @@ public class CustomUnitConfigParser {
                 customUnitConfig.availableInDemo = iniFile.getBoolean("core", "availableInDemo", (Boolean) true).booleanValue();
                 customUnitConfig.isLocked = iniFile.getBoolean("core", "isLocked", (Boolean) false).booleanValue();
                 customUnitConfig.isLockedIfGameModeNoNuke = iniFile.getBoolean("core", "isLockedIfGameModeNoNuke", (Boolean) false).booleanValue();
-                customUnitConfig.price = UnitPrice.a(customUnitConfig, iniFile, "core", "price", false);
-                customUnitConfig.reclaimPrice = UnitPrice.a(customUnitConfig, iniFile, "core", "reclaimPrice", (UnitPrice) null);
-                customUnitConfig.streamingCost = UnitPrice.b(customUnitConfig, iniFile, "core", "streamingCost", null);
+                customUnitConfig.price = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, "core", "price", false);
+                customUnitConfig.reclaimPrice = UnitPrice.parsePriceFromIniOrDefault(customUnitConfig, iniFile, "core", "reclaimPrice", (UnitPrice) null);
+                customUnitConfig.streamingCost = UnitPrice.parseStreamingPriceOrDefault(customUnitConfig, iniFile, "core", "streamingCost", null);
                 boolean zBooleanValue = iniFile.getBoolean("core", "switchPriceWithStreamingCost", (Boolean) false).booleanValue();
                 if (zBooleanValue) {
                     if (customUnitConfig.streamingCost != null) {
                         throw new RuntimeException("[core]streamingCost and switchPriceWithStreamingCost=true cannot be used at the same time");
                     }
-                    customUnitConfig.streamingCost = UnitPrice.b(customUnitConfig, iniFile, "core", "price", null);
+                    customUnitConfig.streamingCost = UnitPrice.parseStreamingPriceOrDefault(customUnitConfig, iniFile, "core", "price", null);
                     customUnitConfig.price = UnitPrice.a;
                 }
                 customUnitConfig.buildSpeed = iniFile.getInvertedTime("core", "buildSpeed", Float.valueOf(1.0f)).floatValue();
@@ -1510,9 +1510,9 @@ public class CustomUnitConfigParser {
                     throw new RuntimeException("techLevel cannot be less than 1, it is:" + customUnitConfig.techLevel);
                 }
                 customUnitConfig.experimental = iniFile.getBoolean("core", "experimental", (Boolean) false).booleanValue();
-                customUnitConfig.borrowResourcesWhileAlive = UnitPrice.a(customUnitConfig, iniFile, "core", "borrowResourcesWhileAlive", true);
-                customUnitConfig.borrowResourcesWhileBuilt = UnitPrice.a(customUnitConfig, iniFile, "core", "borrowResourcesWhileBuilt", true);
-                customUnitConfig.generationTemplate = UnitPrice.a(customUnitConfig, iniFile, "core", "generation_resources", true);
+                customUnitConfig.borrowResourcesWhileAlive = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, "core", "borrowResourcesWhileAlive", true);
+                customUnitConfig.borrowResourcesWhileBuilt = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, "core", "borrowResourcesWhileBuilt", true);
+                customUnitConfig.generationTemplate = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, "core", "generation_resources", true);
                 int iIntValue = iniFile.getInt("core", "generation_credits", (Integer) 0).intValue();
                 if (iIntValue != 0) {
                     customUnitConfig.generationTemplate = UnitPrice.add(customUnitConfig.generationTemplate, UnitPrice.ofCredits(iIntValue));
@@ -2567,7 +2567,7 @@ public class CustomUnitConfigParser {
             customActionDef.techLevel = iniFile.getInt(str, str2 + "tech", (Integer) 1).intValue();
             customActionDef.forceNano = iniFile.getBoolean(str, str2 + "forceNano", (Boolean) false).booleanValue();
             customActionDef.buildType = iniFile.getString(str, str2 + "type", (String) null);
-            customActionDef.price = UnitPrice.a(customUnitConfig, iniFile, str, str2 + "price", (UnitPrice) null);
+            customActionDef.price = UnitPrice.parsePriceFromIniOrDefault(customUnitConfig, iniFile, str, str2 + "price", (UnitPrice) null);
             customActionDef.isGuiBlinking = iniFile.getLogicBoolean(customUnitConfig, str, str2 + "isGuiBlinking", (LogicBoolean) null);
             customActionDef.isVisible = iniFile.getLogicBoolean(customUnitConfig, str, str2 + "isVisible", (LogicBoolean) null);
             customActionDef.isLocked = iniFile.getLogicBoolean(customUnitConfig, str, str2 + "isLocked", (LogicBoolean) null);
@@ -2594,7 +2594,7 @@ public class CustomUnitConfigParser {
             if (customActionDef.isLockedAlt2 == LogicBoolean.falseBoolean) {
                 customActionDef.isLockedAlt2 = null;
             }
-            UnitPrice unitPriceA = UnitPrice.a(customUnitConfig, iniFile, str, str2 + "addResources", true);
+            UnitPrice unitPriceA = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, str, str2 + "addResources", true);
             if (unitPriceA != null && unitPriceA.hasAnyConfig()) {
                 customActionDef.addResources = unitPriceA;
             }
@@ -2613,9 +2613,9 @@ public class CustomUnitConfigParser {
         String string2 = iniFile.getString(str, str2 + "whenBuilding_temporarilyConvertTo", (String) null);
         CustomUnitDataField[] customUnitDataFieldArrA = UnitStats.a(iniFile, str, str2 + "whenBuilding_temporarilyConvertTo_keepFields", (CustomUnitDataField[]) null);
         Float f = iniFile.getFloat(str, str2 + "addEnergy", (Float) null);
-        UnitPrice unitPriceA = UnitPrice.a(customUnitConfig, iniFile, str, str2 + "addResources", true);
+        UnitPrice unitPriceA = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, str, str2 + "addResources", true);
         customUnitConfig.a(unitPriceA);
-        UnitPrice unitPriceA2 = UnitPrice.a(customUnitConfig, iniFile, str, str2 + "addResourcesScaledByAIHandicaps", true);
+        UnitPrice unitPriceA2 = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, str, str2 + "addResourcesScaledByAIHandicaps", true);
         customUnitConfig.a(unitPriceA2);
         String string3 = iniFile.getString(str, str2 + "fireTurretXAtGround", (String) null);
         LogicBoolean logicBoolean = iniFile.getInt(customUnitConfig, str, str2 + "alsoTriggerOrQueueActionWithTarget", null);
@@ -2711,13 +2711,13 @@ public class CustomUnitConfigParser {
             customActionDef.extraLagHidingInUI = iniFile.getBoolean(str, str2 + "extraLagHidingInUI", (Boolean) false).booleanValue();
             customActionDef.tags = AnimationTag.a(iniFile.getString(str, str2 + "tags", (String) null));
             customActionDef.pos = iniFile.getFloat(str, str2 + "pos", Float.valueOf(999.0f)).floatValue();
-            customActionDef.price = UnitPrice.a(customUnitConfig, iniFile, str, str2 + "price", true);
-            customActionDef.streamingCost = UnitPrice.b(customUnitConfig, iniFile, str, str2 + "streamingCost", null);
+            customActionDef.price = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, str, str2 + "price", true);
+            customActionDef.streamingCost = UnitPrice.parseStreamingPriceOrDefault(customUnitConfig, iniFile, str, str2 + "streamingCost", null);
             if (iniFile.getBoolean(str, str2 + "switchPriceWithStreamingCost", (Boolean) false).booleanValue()) {
                 if (customActionDef.streamingCost != null) {
                     throw new RuntimeException("[" + str + "]streamingCost and switchPriceWithStreamingCost=true cannot be used at the same time");
                 }
-                customActionDef.streamingCost = UnitPrice.b(customUnitConfig, iniFile, str, str2 + "price", null);
+                customActionDef.streamingCost = UnitPrice.parseStreamingPriceOrDefault(customUnitConfig, iniFile, str, str2 + "price", null);
                 customActionDef.price = UnitPrice.a;
             }
             customUnitConfig.a(customActionDef.price);

@@ -901,8 +901,8 @@ public abstract class BaseUnit extends SizedObject {
         VariableScope.writeOutUnitOrPlaceholder(gameOutputStream, this.unitTarget2);
         VariableScope.writeOutUnitOrPlaceholder(gameOutputStream, this.unitTarget3);
         VariableScope.writeOut(gameOutputStream, this.unitVariables);
-        UnitPrice.a(gameOutputStream, this.price);
-        UnitPrice.a(gameOutputStream, this.additionalCost);
+        UnitPrice.writeNullablePrice(gameOutputStream, this.price);
+        UnitPrice.writeNullablePrice(gameOutputStream, this.additionalCost);
         gameOutputStream.writeFloat(this.paidBuildProgress);
         super.a(gameOutputStream);
     }
