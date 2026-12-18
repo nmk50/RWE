@@ -37,7 +37,7 @@ public class CustomUnitLegController extends CustomUnitRenderHook {
             for (int i = 0; i < customUnitConfig.legConfig.length; i++) {
                 legInstanceArr[i].m = true;
             }
-            customUnit.dv();
+            customUnit.resetLegController();
         }
         float maxHealth = customUnit.getRenderScale();
         Paint renderPaint = null;

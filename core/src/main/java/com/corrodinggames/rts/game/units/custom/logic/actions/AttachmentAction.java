@@ -161,7 +161,7 @@ public class AttachmentAction extends LogicAction {
                                 break;
                             }
                             AttachmentSlotDefinition attachmentSlotDefinition = (AttachmentSlotDefinition) it3.next();
-                            if (customUnit.a(attachmentSlotDefinition) == null && customUnit.a(orderableUnit2, attachmentSlotDefinition)) {
+                            if (customUnit.getAttachedUnit(attachmentSlotDefinition) == null && customUnit.a(orderableUnit2, attachmentSlotDefinition)) {
                                 orderableUnit2.attachmentStartTimeMillis = -9999;
                                 z3 = true;
                                 break;
@@ -174,7 +174,7 @@ public class AttachmentAction extends LogicAction {
                                 break;
                             }
                             AttachmentSlotDefinition attachmentSlotDefinition2 = (AttachmentSlotDefinition) it4.next();
-                            if (customUnit.a(attachmentSlotDefinition2) == null && customUnit.a(orderableUnit2, attachmentSlotDefinition2)) {
+                            if (customUnit.getAttachedUnit(attachmentSlotDefinition2) == null && customUnit.a(orderableUnit2, attachmentSlotDefinition2)) {
                                 orderableUnit2.attachmentStartTimeMillis = -9999;
                                 z3 = true;
                                 break;

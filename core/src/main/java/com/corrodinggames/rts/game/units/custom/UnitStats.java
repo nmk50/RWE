@@ -364,7 +364,7 @@ public class UnitStats implements Cloneable {
             double currentValue = dataField.getValue(unit, unit.y);
             double targetValue = dataField.getValue(unit, targetStats);
             if (currentValue != targetValue) {
-                unit.dJ();
+                unit.ensureOwnUnitStats();
                 dataField.setValue(unit, targetValue);
             }
         }
@@ -384,7 +384,7 @@ public class UnitStats implements Cloneable {
             double oldValue = dataField.getValue(unit, unitConfig.unitStats);
             double newValue = dataField.getValue(unit, newStats);
             if (oldValue != newValue) {
-                unit.dJ();
+                unit.ensureOwnUnitStats();
                 dataField.setValue(unit, newValue);
             }
         }
@@ -446,7 +446,7 @@ public class UnitStats implements Cloneable {
             if (dataField == null) {
                 throw new IOException("Field " + ((int) fieldId) + " doesn't exist");
             }
-            unit.dJ();
+            unit.ensureOwnUnitStats();
             dataField.setValue(unit, value);
         }
     }

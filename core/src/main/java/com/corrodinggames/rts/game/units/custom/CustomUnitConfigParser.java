@@ -464,7 +464,7 @@ public class CustomUnitConfigParser {
                 CustomUnit customUnit = (CustomUnit) baseUnit;
                 if (customUnit.unitConfig == unitType) {
                     PlayerTeam.showUnit((BaseUnit) customUnit);
-                    customUnit.a(customUnitConfig, false, z);
+                    customUnit.changeUnitConfig(customUnitConfig, false, z);
                     customUnit.refreshTextures();
                     if (customUnit.getTrackingManager() != null) {
                         customUnit.getTrackingManager().a(customUnitConfig);

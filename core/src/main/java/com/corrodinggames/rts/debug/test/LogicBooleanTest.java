@@ -130,7 +130,7 @@ public class LogicBooleanTest extends Test {
         customUnitA3.loadTransportedUnit(customUnitA5);
         CustomUnit customUnitA6 = CustomUnitConfig.a(false, customUnitConfig);
         customUnitA6.setUnitTeam(PlayerTeam.TEAM_ALL);
-        customUnitA6.a(AnimationTag.a("globalTag1, globalTag2"), false);
+        customUnitA6.setActionTags(AnimationTag.a("globalTag1, globalTag2"), false);
         customUnitA6.posX = 2.0f;
         GameEngine.log("=== logic boolean tests == (runs:50)");
         Long lValueOf = Long.valueOf(PerformanceProfiler.a());

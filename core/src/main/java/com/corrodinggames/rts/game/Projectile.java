@@ -1259,7 +1259,7 @@ public class Projectile extends PositionedObject {
                                 orderableUnit.clearAllWaypoints();
                                 orderableUnit.setTurretBaseAngle(unloadedUnit.rotationSpeed);
                                 if (unloadedUnit instanceof CustomUnit) {
-                                    ((CustomUnit) unloadedUnit).dF();
+                                    ((CustomUnit) unloadedUnit).refreshDrawLayer();
                                 }
                             }
                             carrier.unloadTransportedUnit(unloadedUnit);

@@ -218,10 +218,10 @@ public class UnitStatsAction extends LogicAction {
             SpecialActionBlockEffect.c(customUnit, AbstractUnitAction.NONE_ACTION_ID);
         }
         if (this.removeAllQueuedItemsWithoutRefund) {
-            customUnit.i(false);
+            customUnit.cancelQueuedBuilds(false);
         }
         if (this.refundAllQueuedItems) {
-            customUnit.i(true);
+            customUnit.cancelQueuedBuilds(true);
         }
         if (this.addAllActionCooldownsTime > 0.0f) {
             SpecialActionBlockEffect.a(customUnit, AbstractUnitAction.NONE_ACTION_ID, (int) this.addAllActionCooldownsTime);

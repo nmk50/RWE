@@ -55,7 +55,7 @@ public class CustomUnitActionHandler {
         }
         Iterator it = this.actions.iterator();
         while (it.hasNext()) {
-            customUnit.a((AbstractUnitAction) it.next(), pointF, baseUnit, i, i2);
+            customUnit.executeActionAtPoint((AbstractUnitAction) it.next(), pointF, baseUnit, i, i2);
         }
     }
 

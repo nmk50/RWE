@@ -46,7 +46,7 @@ public class SpawnUnitAction extends LogicAction {
             this.produceUnits.a(fastArrayList, customUnit.team, (BaseUnit) customUnit, false);
             for (BaseUnit baseUnit2 : fastArrayList) {
                 customUnit.ejectUnit(baseUnit2);
-                customUnit.F(baseUnit2);
+                customUnit.placeUnitAtExit(baseUnit2);
             }
         }
         if (this.spawnUnits != null) {

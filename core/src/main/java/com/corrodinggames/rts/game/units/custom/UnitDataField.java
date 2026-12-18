@@ -18,7 +18,7 @@ public abstract class UnitDataField extends CustomUnitDataField {
 
     @Override // com.corrodinggames.rts.game.units.custom.CustomUnitDataField
     public void setValue(CustomUnit customUnit, double d) {
-        customUnit.dJ();
+        customUnit.ensureOwnUnitStats();
         setRawValue(customUnit, d);
     }
 

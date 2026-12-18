@@ -171,7 +171,7 @@ public class UnitSpawnList {
                             fCopyStream += (fFastCos * f7) - (fFastSin * f6);
                             fCopyStream2 += (fFastSin * f7) + (fFastCos * f6);
                         }
-                        Projectile projectileA = CustomUnit.a(baseUnit, -1, customProjectileTemplateF, fCopyStream, fCopyStream2, f5, fCopyStream3);
+                        Projectile projectileA = CustomUnit.spawnProjectile(baseUnit, -1, customProjectileTemplateF, fCopyStream, fCopyStream2, f5, fCopyStream3);
                         projectileA.depth = i;
                         if (projectile != null && baseUnit != null) {
                             customProjectileTemplateF.a(baseUnit, projectileA, projectile.targetUnit, projectile.targetX, projectile.targetY, -1.0f);

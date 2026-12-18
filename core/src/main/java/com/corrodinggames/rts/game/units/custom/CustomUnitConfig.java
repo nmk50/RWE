@@ -1872,7 +1872,7 @@ public final class CustomUnitConfig implements UnitType {
                         customUnitConfigA = instance;
                     }
                     if (customUnitConfigA != null) {
-                        customUnit.a(customUnitConfigA, false, true);
+                        customUnit.changeUnitConfig(customUnitConfigA, false, true);
                     }
                 }
             }

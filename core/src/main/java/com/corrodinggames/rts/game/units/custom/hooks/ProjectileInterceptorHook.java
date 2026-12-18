@@ -40,7 +40,7 @@ public class ProjectileInterceptorHook extends CustomUnitRenderHook {
     }
 
     public static void a(CustomUnit customUnit, TurretConfig turretConfig) {
-        if (!customUnit.a(turretConfig)) {
+        if (!customUnit.canAffordTurretShot(turretConfig)) {
             return;
         }
         float f = turretConfig.interceptProjectilesAndTargetingGroundUnderDistance;
@@ -57,8 +57,8 @@ public class ProjectileInterceptorHook extends CustomUnitRenderHook {
             }
         }
         if (projectile != null) {
-            customUnit.b(turretConfig);
-            Projectile projectileA = customUnit.a((BaseUnit) null, projectile.posX, projectile.posY, turretConfig.turretIndex, (CustomProjectileTemplate) null, 0);
+            customUnit.payTurretShotCost(turretConfig);
+            Projectile projectileA = customUnit.fireTurret((BaseUnit) null, projectile.posX, projectile.posY, turretConfig.turretIndex, (CustomProjectileTemplate) null, 0);
             projectileA.fliesToPosition = true;
             projectileA.parentProjectile = projectile;
         }

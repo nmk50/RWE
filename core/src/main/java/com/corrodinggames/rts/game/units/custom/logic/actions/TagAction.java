@@ -55,13 +55,13 @@ public class TagAction extends LogicAction {
     /* JADX INFO: renamed from: a */
     public boolean doAction(CustomUnit customUnit, AbstractUnitAction abstractUnitAction, PointF pointF, BaseUnit baseUnit, int i) {
         if (this.resetToDefaultTags) {
-            customUnit.j(false);
+            customUnit.resetActionTags(false);
         }
         if (this.temporarilyRemoveTags != null) {
-            customUnit.b(this.temporarilyRemoveTags);
+            customUnit.removeActionTags(this.temporarilyRemoveTags);
         }
         if (this.temporarilyAddTags != null) {
-            customUnit.a(this.temporarilyAddTags);
+            customUnit.addActionTags(this.temporarilyAddTags);
         }
         if (this.addGlobalTeamTags != null) {
             customUnit.team.addTeamAnimationSet(this.addGlobalTeamTags);

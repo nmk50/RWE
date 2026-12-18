@@ -28,7 +28,7 @@ public abstract class CustomUnitDataField {
     }
 
     public final void applyOperator(CustomUnit customUnit, LogicBoolean logicBoolean, VariableScope.CachedWriter.Operator operator) {
-        customUnit.dJ();
+        customUnit.ensureOwnUnitStats();
         double number = logicBoolean.readNumber(customUnit);
         if (operator == VariableScope.CachedWriter.Operator.set) {
             setValue(customUnit, number);

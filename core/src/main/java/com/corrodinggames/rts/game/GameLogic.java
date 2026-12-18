@@ -887,7 +887,7 @@ public class GameLogic extends GameEngine {
                                         if (customUnitConfigC.startFallingWhenStartingUnit) {
                                             baseUnitA5.startFalling();
                                             if (baseUnitA5 instanceof CustomUnit) {
-                                                ((CustomUnit) baseUnitA5).dB();
+                                                ((CustomUnit) baseUnitA5).resetLegInstances();
                                             }
                                         }
                                         PlayerTeam.hideUnit(baseUnitA5);
@@ -1047,7 +1047,7 @@ public class GameLogic extends GameEngine {
         }
         BaseUnit.getGlobalUnitList().clear();
         GameObject.dK().clear();
-        CustomUnit.dD();
+        CustomUnit.clearQueuedEvents();
         this.renderList.clear();
     }
 
@@ -1578,8 +1578,8 @@ public class GameLogic extends GameEngine {
         this.unitSpatialIndex.a();
         this.performanceProfiler.b(ProfilerSection.update_geo_indexes);
         OrderableUnit.updateAllUnitCollisions(delta);
-        CustomUnit.s(delta);
-        CustomUnit.a(delta, 0);
+        CustomUnit.noop(delta);
+        CustomUnit.processAllQueuedEvents(delta, 0);
         UnitEventRuntime.drain();
 
         // 6) 每 1000 帧清理一批死亡单位，避免同一次更新删除过多导致卡顿。
@@ -1785,7 +1785,7 @@ public class GameLogic extends GameEngine {
             if (includeUi && !isGamePaused()) {
                 this.effectManager.drawEffect(f, 4);
             }
-            CustomUnit.dE();
+            CustomUnit.noop();
         } finally {
             if (f2 != 1.0f) {
                 this.renderGraphicsEngine.j();
