@@ -135,7 +135,7 @@ public abstract class BaseBuilding extends OrderableUnit {
     /* JADX INFO: renamed from: L */
     public boolean playLargeExplosion() {
         // 建筑默认播放大型爆炸；返回 false 表示不再执行额外死亡处理。
-        a(UnitSize.large);
+        playDestructionEffect(UnitSize.large);
         return false;
     }
 
@@ -144,7 +144,7 @@ public abstract class BaseBuilding extends OrderableUnit {
         GameEngine.getInstance().pathfindingEngine.updateDynamicCosts(this);
         // 未完工建筑只留小爆炸，不触发正式死亡流程。
         if (this.buildProgress < 1.0f) {
-            a(UnitSize.verysmall);
+            playDestructionEffect(UnitSize.verysmall);
             return false;
         }
         this.currentAnimationFrame = 0;
@@ -382,7 +382,7 @@ public abstract class BaseBuilding extends OrderableUnit {
         if (this.isUnitStunned) {
             antiAlias = UnitTypeEnum.ag;
         }
-        return a(paintColor, blendFilter, antiAlias);
+        return getTintPaint(paintColor, blendFilter, antiAlias);
     }
 
     @Override

@@ -96,7 +96,7 @@ public class LaserTankUnit extends LandUnit {
         this.baseTexture = a;
         S(0);
         this.isAlive = false;
-        a(UnitSize.small);
+        playDestructionEffect(UnitSize.small);
         return true;
     }
 

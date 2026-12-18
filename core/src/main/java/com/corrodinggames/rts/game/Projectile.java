@@ -1998,7 +1998,7 @@ public class Projectile extends PositionedObject {
                 // 阶段 2：敌对且可命中，满足科技层与标签过滤。
                 boolean canHit = true;
                 if (orderer != null) {
-                    canHit = orderer.b(candidate, true);
+                    canHit = orderer.isValidPassiveTarget(candidate, true);
                 }
                 if (canHit && this.techLevel >= 0 && orderer != null && this.techLevel < orderer.getTechLevel() && !orderer.a((int) this.techLevel, candidate, true, false)) {
                     canHit = false;

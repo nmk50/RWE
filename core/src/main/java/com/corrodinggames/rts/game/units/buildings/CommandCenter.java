@@ -148,7 +148,7 @@ public class CommandCenter extends FactoryWithQueue {
         this.overlayTexture = null;
         S(0);
         this.isAlive = false;
-        a(UnitSize.large);
+        playDestructionEffect(UnitSize.large);
         float f = this.posX;
         float f2 = this.posY;
         gameEngine.effectManager.setOverrideEffectQuality(EffectQuality.critical);

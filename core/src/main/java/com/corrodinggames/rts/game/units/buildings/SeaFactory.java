@@ -94,7 +94,7 @@ public class SeaFactory extends FactoryWithQueue {
         this.baseTexture = deadFactoryTexture;
         S(0);
         this.isAlive = false;
-        a(UnitSize.large);
+        playDestructionEffect(UnitSize.large);
         return true;
     }
 

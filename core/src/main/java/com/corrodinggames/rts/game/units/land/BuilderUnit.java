@@ -197,7 +197,7 @@ public class BuilderUnit extends LandUnit implements UnitPathPoints {
         this.baseTexture = builderTexture_dead;
         S(0);
         this.isAlive = false;
-        a(UnitSize.small);
+        playDestructionEffect(UnitSize.small);
         return true;
     }
 

@@ -179,7 +179,7 @@ public class ExperimentalLandFactory extends FactoryWithQueue {
         super.baseTexture = deadTexture;
         S(0);
         this.isAlive = false;
-        a(UnitSize.verylargeBuilding);
+        playDestructionEffect(UnitSize.verylargeBuilding);
         return true;
     }
 

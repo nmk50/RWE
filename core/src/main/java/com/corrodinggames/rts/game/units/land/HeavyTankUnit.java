@@ -105,7 +105,7 @@ public class HeavyTankUnit extends LandUnit {
         this.baseTexture = a;
         S(0);
         this.isAlive = false;
-        a(UnitSize.normal);
+        playDestructionEffect(UnitSize.normal);
         return true;
     }
 

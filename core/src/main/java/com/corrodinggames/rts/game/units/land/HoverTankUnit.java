@@ -75,7 +75,7 @@ public class HoverTankUnit extends HoverLandUnit {
         this.baseTexture = b;
         S(0);
         this.isAlive = false;
-        a(UnitSize.small);
+        playDestructionEffect(UnitSize.small);
         return true;
     }
 

@@ -245,7 +245,7 @@ public class NukeLauncher extends FactoryWithQueue {
         this.baseTexture = deadTexture;
         S(0);
         this.isAlive = false;
-        a(UnitSize.verylargeBuilding);
+        playDestructionEffect(UnitSize.verylargeBuilding);
         float f = this.posX;
         float f2 = this.posY;
         gameEngine.effectManager.setOverrideEffectQuality(EffectQuality.critical);

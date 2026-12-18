@@ -128,7 +128,7 @@ public class RepairBay extends BaseBuilding implements UnitPathPoints {
         super.baseTexture = deadTexture;
         S(0);
         this.isAlive = false;
-        a(UnitSize.normal);
+        playDestructionEffect(UnitSize.normal);
         return true;
     }
 

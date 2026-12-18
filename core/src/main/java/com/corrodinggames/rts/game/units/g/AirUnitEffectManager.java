@@ -33,7 +33,7 @@ public final class AirUnitEffectManager {
             orderableUnit.activeStatusEffects = new FastArrayList();
         }
         if (orderableUnit.activeStatusEffects.size() > 1000) {
-            orderableUnit.a("status effect limit reached");
+            orderableUnit.logUnit("status effect limit reached");
         } else {
             orderableUnit.activeStatusEffects.add(airUnitEffect);
         }

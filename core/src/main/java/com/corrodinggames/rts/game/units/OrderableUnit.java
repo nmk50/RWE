@@ -407,8 +407,8 @@ public abstract class OrderableUnit extends UnitBase {
         selectedTeamPaint.o();
         aG = new PointF();
         paralyzedOverlayPaint = new Paint();
-        baseTeamTint = a(false);
-        selectedTeamTint = a(true);
+        baseTeamTint = createTintPaint(false);
+        selectedTeamTint = createTintPaint(true);
         aH = new UnitSpatialCallback() { // from class: com.corrodinggames.rts.game.units.y.1
             @Override // com.corrodinggames.rts.game.units.spatial.UnitSpatialCallback
             public void callback(OrderableUnit orderableUnit, float f, BaseUnit baseUnit) {
@@ -616,7 +616,7 @@ public abstract class OrderableUnit extends UnitBase {
      * 瘫痪单位使用固定的覆盖色；普通单位按“选中/未选中”各自缓存一支画笔，
      * 只有颜色或滤镜变化时才重新设置。
      */
-    public Paint a(int color, ColorFilter colorFilter, boolean selected) {
+    public Paint getTintPaint(int color, ColorFilter colorFilter, boolean selected) {
         Paint paint;
         int previousColor;
         if (color == -1 && colorFilter == null) {
@@ -642,14 +642,14 @@ public abstract class OrderableUnit extends UnitBase {
             }
         } else if (selected) {
             if (this.cachedSelectedPaint == null) {
-                this.cachedSelectedPaint = a(true);
+                this.cachedSelectedPaint = createTintPaint(true);
             }
             paint = this.cachedSelectedPaint;
             previousColor = this.cachedSelectedPaintColor;
             this.cachedSelectedPaintColor = color;
         } else {
             if (this.cachedBasePaint == null) {
-                this.cachedBasePaint = a(false);
+                this.cachedBasePaint = createTintPaint(false);
             }
             paint = this.cachedBasePaint;
             previousColor = this.cachedBasePaintColor;
@@ -665,7 +665,7 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
     /** 创建带/不带抗锯齿的染色画笔。 */
-    public static GamePaint a(boolean antiAlias) {
+    public static GamePaint createTintPaint(boolean antiAlias) {
         GamePaint paint = new GamePaint();
         paint.a(antiAlias);
         paint.d(antiAlias);
@@ -881,7 +881,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
     }
 
-    public void a(String str) {
+    public void logUnit(String str) {
         String unitTypeDescriptionShort;
         if (getUnitType() != null) {
             unitTypeDescriptionShort = getUnitType().getUnitTypeDescriptionShort();
@@ -935,13 +935,13 @@ public abstract class OrderableUnit extends UnitBase {
                     movement.velocityY = 20.0f;
                     movement.velocityX = 0.0f;
                 } else {
-                    a(delta, restAngle, level);
+                    rotateTurretTowards(delta, restAngle, level);
                 }
             }
         }
 
         // 4) 命令/AI 移动逻辑（被运输等情况下跳过）
-        if (!bk()) {
+        if (!shouldSkipMovementLogic()) {
             updateMovementLogic(delta);
         }
 
@@ -1110,7 +1110,7 @@ public abstract class OrderableUnit extends UnitBase {
         }
     }
 
-    public void b(float f, float f2) {
+    public void setPositionAndUpdateFog(float f, float f2) {
         TileMap tileMap = GameEngine.getInstance().tileMap;
         float f3 = tileMap.tileScaleX;
         float f4 = tileMap.tileScaleY;
@@ -1347,7 +1347,7 @@ public abstract class OrderableUnit extends UnitBase {
         float targetAngle = Utility.getAngleBetweenPoints(
                 turretPosition.x, turretPosition.y, targetWorldX, targetWorldY);
         this.movementLevels[turretIndex].a(70);
-        return a(turnDelta, targetAngle, turretIndex);
+        return rotateTurretTowards(turnDelta, targetAngle, turretIndex);
     }
 
     /** 让车体朝向指定角度；必要时允许倒车转向。 */
@@ -1481,7 +1481,7 @@ public abstract class OrderableUnit extends UnitBase {
      * @param level       移动层（通常对应炮塔索引）
      * @return 尚未转完的角度
      */
-    public float a(float turnDelta, float targetAngle, int level) {
+    public float rotateTurretTowards(float turnDelta, float targetAngle, int level) {
         UnitMovementData movement = this.movementLevels[level];
         float remainingAngle = Utility.rotateTowardsAngle(movement.targetX, targetAngle, 360.0f);
         if (remainingAngle == 0.0f) {
@@ -1550,7 +1550,7 @@ public abstract class OrderableUnit extends UnitBase {
                 AbstractUnitAction abstractUnitActionA = validateActionId(unitCommand.actionId);
                 logDebugInfo();
                 if (abstractUnitActionA == null) {
-                    a("Failed to find action:" + unitCommand.actionId.getId());
+                    logUnit("Failed to find action:" + unitCommand.actionId.getId());
                 } else {
                     a(abstractUnitActionA, false, new PointF(unitCommand.targetX, unitCommand.targetY), unitCommand.targetUnit);
                 }
@@ -1623,7 +1623,7 @@ public abstract class OrderableUnit extends UnitBase {
             }
             unitStateTracker.isReset = false;
             // 阶段 3：有可交战目标时优先追击；远距离追击时改用 longRangePathing 标记。
-            if (this.attackTarget != null && !this.attackTarget.isDead && b(this.attackTarget, false)) {
+            if (this.attackTarget != null && !this.attackTarget.isDead && isValidPassiveTarget(this.attackTarget, false)) {
                 float distanceSqToAttackTarget = Utility.distanceSq(this.posX, this.posY, this.attackTarget.posX, this.attackTarget.posY);
                 float engagementRange = getEngagementRange(this.attackTarget);
                 boolean targetInEngagementRange = false;
@@ -1666,12 +1666,12 @@ public abstract class OrderableUnit extends UnitBase {
             // 阶段 4：守卫模式下主动反击锚点附近的敌人。
             if (isGuard && !hasCombatAction) {
                 BaseUnit nearbyThreat = anchoredUnit.q(2.0f);
-                if (nearbyThreat != null && !b(nearbyThreat, true)) {
+                if (nearbyThreat != null && !isValidPassiveTarget(nearbyThreat, true)) {
                     nearbyThreat = null;
                 }
                 if (nearbyThreat == null && this.longRangePathing != 1) {
                     nearbyThreat = q(2.0f);
-                    if (nearbyThreat != null && !b(nearbyThreat, true)) {
+                    if (nearbyThreat != null && !isValidPassiveTarget(nearbyThreat, true)) {
                         nearbyThreat = null;
                     }
                 }
@@ -1881,7 +1881,7 @@ public abstract class OrderableUnit extends UnitBase {
                         // 单点巡逻保持命令，由上面的停留计时器继续放宽半径。
                     }
                 } else if (unitCommand.commandType == UnitCommandType.attackMove) {
-                    boolean engagingOnArrival = this.attackTarget != null && !this.attackTarget.isDead && a(this.attackTarget, false);
+                    boolean engagingOnArrival = this.attackTarget != null && !this.attackTarget.isDead && isValidAttackTarget(this.attackTarget, false);
                     if (!engagingOnArrival) {
                         advanceWaypointWithTransportedUnits();
                         unitCommand = null;
@@ -1904,7 +1904,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (unitCommand != null) {
             // 阶段 4：行进途中顺带处理交战目标。
             if (unitCommand.commandType == UnitCommandType.attackMove || unitCommand.commandType == UnitCommandType.patrol) {
-                if (this.attackTarget != null && !this.attackTarget.isDead && a(this.attackTarget, false)) {
+                if (this.attackTarget != null && !this.attackTarget.isDead && isValidAttackTarget(this.attackTarget, false)) {
                     updateAttackTargetState(f, this.attackTarget, unitStateTracker, true);
                 }
                 if (this.transportedBy != null && this.transportedBy.attackTarget != null) {
@@ -1913,7 +1913,7 @@ public abstract class OrderableUnit extends UnitBase {
             }
             // 阶段 5：巡逻时搜索附近敌人，并按固定节拍检查是否需要回维修湾。
             if (unitCommand.commandType == UnitCommandType.patrol) {
-                if (this.attackTarget == null && (nearbyEnemy = q(3.0f)) != null && b(nearbyEnemy, true)) {
+                if (this.attackTarget == null && (nearbyEnemy = q(3.0f)) != null && isValidPassiveTarget(nearbyEnemy, true)) {
                     if (this.repathCooldown > 90.0f) {
                         this.repathCooldown = 90.0f;
                     }
@@ -1946,7 +1946,7 @@ public abstract class OrderableUnit extends UnitBase {
 
         // 1) 命令缺少建造类型：直接丢弃该路径点
         if (buildType == null) {
-            a("activeBuildingType==null, removing waypoint");
+            logUnit("activeBuildingType==null, removing waypoint");
             advanceWaypoint();
             command = null;
         }
@@ -2002,7 +2002,7 @@ public abstract class OrderableUnit extends UnitBase {
             return;
         }
 
-        TriggerDebugAction action = a(
+        TriggerDebugAction action = buildUnitForCommand(
                 command, command.buildUnitType, command.buildQueueSize, command.targetX, command.targetY);
         BaseUnit target = null;
         if (action.sourceUnit != null) {
@@ -2362,7 +2362,7 @@ public abstract class OrderableUnit extends UnitBase {
             if (unitCommand.targetUnit != null) {
                 similarResourcesTag = unitCommand.targetUnit.getSimilarResourcesTag();
             }
-            BaseUnit replacementTarget = a(this, unitCommand.targetUnit.posX, unitCommand.targetUnit.posY, getReclaimSearchRange(), similarResourcesTag);
+            BaseUnit replacementTarget = findNearestUnitInRadius(this, unitCommand.targetUnit.posX, unitCommand.targetUnit.posY, getReclaimSearchRange(), similarResourcesTag);
             if (replacementTarget != null) {
                 unitCommand.targetUnit = replacementTarget;
                 targetX = unitCommand.getTargetX();
@@ -3147,7 +3147,7 @@ public abstract class OrderableUnit extends UnitBase {
             if (this.rotation > 0.4d && distanceSqToSteerPoint > 16900.0f) {
                 allowedFacingError = 180.0f;
             }
-            if (aY() && this.totalPathPositions == this.activePathCount) {
+            if (requiresExactFacingOnAllWaypoints() && this.totalPathPositions == this.activePathCount) {
                 allowedFacingError = 1.0f;
             }
             if (isIgnoreMoveOrders()) {
@@ -3392,7 +3392,7 @@ public abstract class OrderableUnit extends UnitBase {
                 if (attachmentSlot != null && this.parentEntity != null && attachmentSlot.L && this.parentEntity.attackTarget == this.attackTarget) {
                     sharedParentTarget = true;
                 }
-                if (!a(this.attackTarget, false) && !sharedParentTarget) {
+                if (!isValidAttackTarget(this.attackTarget, false) && !sharedParentTarget) {
                     this.attackTarget = null;
                 }
             }
@@ -3428,7 +3428,7 @@ public abstract class OrderableUnit extends UnitBase {
                         BaseUnit turretTarget = movement.targetUnit;
                         if (turretTarget != null) {
                             boolean isPrimaryTarget = turretTarget == this.attackTarget;
-                            if (!isPrimaryTarget && !b(turretTarget, true)) {
+                            if (!isPrimaryTarget && !isValidPassiveTarget(turretTarget, true)) {
                                 movement.targetUnit = null;
                             } else if (!a(level, turretTarget, false, !isPrimaryTarget)) {
                                 movement.targetUnit = null;
@@ -3445,7 +3445,7 @@ public abstract class OrderableUnit extends UnitBase {
                                         movement.targetY = movement.targetX;
                                         float turretFacingDelta = 179.0f;
                                         if (!movement.b()) {
-                                            turretFacingDelta = a(f, bearingToTarget, level);
+                                            turretFacingDelta = rotateTurretTowards(f, bearingToTarget, level);
                                         }
                                         if (Utility.abs(turretFacingDelta) < getTurretMaxAttackAngle(level)) {
                                             movement.isActive = true;
@@ -3724,7 +3724,7 @@ public abstract class OrderableUnit extends UnitBase {
         return false;
     }
 
-    public final boolean a(BaseUnit baseUnit, boolean z) {
+    public final boolean isValidAttackTarget(BaseUnit baseUnit, boolean z) {
         if (isTransferUnavailable() || baseUnit.isTransferUnavailable()) return false;
         if (this.team == baseUnit.team || baseUnit.isDead || !this.team.isEnemyTeam(baseUnit.team) || this.attackMode == AttackMode.holdFire || this.attackMode == AttackMode.returnFire || baseUnit.transportContainer != null || !canAttackUnitType(baseUnit) || !baseUnit.d((BaseUnit) this)) {
             return false;
@@ -3740,11 +3740,11 @@ public abstract class OrderableUnit extends UnitBase {
         return true;
     }
 
-    public final boolean b(BaseUnit baseUnit, boolean z) {
+    public final boolean isValidPassiveTarget(BaseUnit baseUnit, boolean z) {
         if (baseUnit.isNotPassivelyTargetedByOtherUnits()) {
             return false;
         }
-        return a(baseUnit, z);
+        return isValidAttackTarget(baseUnit, z);
     }
 
     /* JADX INFO: renamed from: am */
@@ -4672,7 +4672,7 @@ public abstract class OrderableUnit extends UnitBase {
                 iA = ArgbColor.a(150, 100, 100, 100);
             }
         }
-        return a(iA, blendColorFilter, isRenderAntiAliasEnabled());
+        return getTintPaint(iA, blendColorFilter, isRenderAntiAliasEnabled());
     }
 
     /* JADX INFO: renamed from: aO */
@@ -4978,7 +4978,7 @@ public abstract class OrderableUnit extends UnitBase {
         return false;
     }
 
-    public boolean aY() {
+    public boolean requiresExactFacingOnAllWaypoints() {
         return false;
     }
 
@@ -5044,7 +5044,7 @@ public abstract class OrderableUnit extends UnitBase {
         return true;
     }
 
-    public boolean bk() {
+    public boolean shouldSkipMovementLogic() {
         return false;
     }
 
@@ -5192,11 +5192,11 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
 
-    public void a(UnitSize unitSize) {
-        a(unitSize, true);
+    public void playDestructionEffect(UnitSize unitSize) {
+        playDestructionEffect(unitSize, true);
     }
 
-    public void a(UnitSize unitSize, boolean z) {
+    public void playDestructionEffect(UnitSize unitSize, boolean z) {
         Effect smokePuff;
         GameEngine gameEngine = GameEngine.getInstance();
         // 阶段 1：按单位尺寸播放对应的爆炸音效与基础特效。
@@ -5622,7 +5622,7 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
 
-    public TriggerDebugAction a(UnitCommand unitCommand, UnitType unitType, int buildQueueSize, float targetX, float targetY) {
+    public TriggerDebugAction buildUnitForCommand(UnitCommand unitCommand, UnitType unitType, int buildQueueSize, float targetX, float targetY) {
         GameEngine gameEngine = GameEngine.getInstance();
         // 阶段 1：校验建造动作存在、已解锁且当前可用（强制移动跳过可用性检查）。
         AbstractUnitAction buildAction = findActionForUnitTypeWithQueueSize(unitType, buildQueueSize, false);
@@ -5765,7 +5765,7 @@ public abstract class OrderableUnit extends UnitBase {
         return null;
     }
 
-    public static BaseUnit a(OrderableUnit searchingUnit, float searchX, float searchY, float searchRadius, AnimationSet animationSet) {
+    public static BaseUnit findNearestUnitInRadius(OrderableUnit searchingUnit, float searchX, float searchY, float searchRadius, AnimationSet animationSet) {
         // 在 searchRadius 内搜索最近的同类资源/单位（复用共享回调对象 bo）。
         if (searchRadius <= 0.0f) {
             return null;

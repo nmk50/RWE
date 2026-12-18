@@ -96,7 +96,7 @@ public class ExperimentalTank extends LandUnit {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public boolean onDeath() {
         GameEngine.getInstance();
-        a(UnitSize.largeUnit);
+        playDestructionEffect(UnitSize.largeUnit);
         this.baseTexture = a;
         S(0);
         this.isAlive = false;

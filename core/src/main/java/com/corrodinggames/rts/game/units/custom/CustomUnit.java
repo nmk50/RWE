@@ -842,7 +842,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 this.unitConfig.effectOnDeath.spawn(this.posX, this.posY, this.posZ, this.rotationSpeed, null);
                 return false;
             }
-            a(UnitSize.verysmall);
+            playDestructionEffect(UnitSize.verysmall);
             return false;
         }
         if (!this.unitConfig.slowDeathFall) {
@@ -899,9 +899,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     ScorchMark.a(this, 1);
                 }
                 if (this.unitConfig.explodeTypeOnDeath != null) {
-                    a(this.unitConfig.explodeTypeOnDeath, true);
+                    playDestructionEffect(this.unitConfig.explodeTypeOnDeath, true);
                 } else if (this.unitConfig.dieOnAttack) {
-                    a(UnitSize.large);
+                    playDestructionEffect(UnitSize.large);
                 }
             }
             if (this.unitConfig.isBug) {
@@ -928,15 +928,15 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             if (!isFlying()) {
                 if (this.unitConfig.explodeOnDeath) {
                     if (this.unitConfig.explodeTypeOnDeath != null) {
-                        a(this.unitConfig.explodeTypeOnDeath, true);
+                        playDestructionEffect(this.unitConfig.explodeTypeOnDeath, true);
                     } else {
-                        a(UnitSize.small);
+                        playDestructionEffect(UnitSize.small);
                     }
                 }
             } else {
                 if (this.unitConfig.explodeOnDeath) {
                     if (this.unitConfig.explodeTypeOnDeath != null) {
-                        a(this.unitConfig.explodeTypeOnDeath, false);
+                        playDestructionEffect(this.unitConfig.explodeTypeOnDeath, false);
                     } else {
                         gameEngine.effectManager.createSmallExplosion(this.posX, this.posY, this.posZ);
                     }
@@ -1763,13 +1763,13 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     }
                     if (isOverLiquid()) {
                         if (customUnitConfig.explodeOnDeathGroundCollision) {
-                            a(UnitSize.verysmall);
+                            playDestructionEffect(UnitSize.verysmall);
                         }
                         if (isOverWater()) {
                             GameEngine.getInstance().effectManager.createDirectedExplosion(this.posX, this.posY, 0.0f, 0, 0.0f, 0.0f, this.rotationSpeed);
                         }
                     } else if (customUnitConfig.explodeOnDeathGroundCollision) {
-                        a(UnitSize.small);
+                        playDestructionEffect(UnitSize.small);
                     }
                 }
                 this.frameAnimationDelay = 0.0f;
@@ -2195,7 +2195,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                             fA = rotateToward(f, fFloatValue, true, customActionDef.whenBuildingRotateToOrBackwards);
                         } else {
                             int i6 = customActionDef.whenBuildingRotateToRotateTurretX.turretIndex;
-                            fA = a(f, fFloatValue, i6);
+                            fA = rotateTurretTowards(f, fFloatValue, i6);
                             UnitMovementData unitMovementData = this.movementLevels[i6];
                             unitMovementData.b(5);
                             unitMovementData.targetY = unitMovementData.targetX;
@@ -3055,7 +3055,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             CustomAction customAction = (CustomAction) abstractUnitAction;
             if (customAction.actionDef.fireTurretAtGroundIndex != null && customAction.actionDef.fireTurretAtGroundOffset == null) {
                 if (customAction.actionDef.fireTurretAtGroundIndex.intValue() >= this.unitConfig.turrets.length) {
-                    a("checkTargetedActionOrder: " + customAction.actionDef.fireTurretAtGroundIndex + " larger than max turret size");
+                    logUnit("checkTargetedActionOrder: " + customAction.actionDef.fireTurretAtGroundIndex + " larger than max turret size");
                     return true;
                 }
                 if (!isPointInTurretRange(this.unitConfig.turrets[customAction.actionDef.fireTurretAtGroundIndex.intValue()], customAction.actionDef.fireTurretAtGroundIndex.intValue(), f, f2, true)) {
@@ -4046,10 +4046,10 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 unitMovementData.idleSweepTimer += f;
                 float f2 = f * turretConfig.idleSweepSpeed;
                 if (unitMovementData.idleSweepAngle > 0.0f) {
-                    if (unitMovementData.idleSweepAngle < Float.POSITIVE_INFINITY && a(f2, fC + unitMovementData.idleSweepAngle, i) == 0.0f) {
+                    if (unitMovementData.idleSweepAngle < Float.POSITIVE_INFINITY && rotateTurretTowards(f2, fC + unitMovementData.idleSweepAngle, i) == 0.0f) {
                         unitMovementData.idleSweepAngle = Float.POSITIVE_INFINITY;
                     }
-                } else if (unitMovementData.idleSweepAngle > Float.NEGATIVE_INFINITY && a(f2, fC + unitMovementData.idleSweepAngle, i) == 0.0f) {
+                } else if (unitMovementData.idleSweepAngle > Float.NEGATIVE_INFINITY && rotateTurretTowards(f2, fC + unitMovementData.idleSweepAngle, i) == 0.0f) {
                     unitMovementData.idleSweepAngle = Float.NEGATIVE_INFINITY;
                 }
                 if (unitMovementData.idleSweepTimer > turretConfig.idleSweepDelay) {

@@ -85,12 +85,12 @@ public abstract class AirUnit extends MovableUnit {
             if (!this.i) {
                 this.i = true;
                 if (this.k.booleanValue()) {
-                    a(UnitSize.verysmall);
+                    playDestructionEffect(UnitSize.verysmall);
                     if (this.l.booleanValue()) {
                         GameEngine.getInstance().effectManager.createDirectedExplosion(this.posX, this.posY, 0.0f, 0, 0.0f, 0.0f, this.rotationSpeed);
                     }
                 } else {
-                    a(UnitSize.small);
+                    playDestructionEffect(UnitSize.small);
                 }
                 this.h = 0.0f;
                 return;

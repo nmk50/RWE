@@ -230,7 +230,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
                         if (attachmentSlotDefinition2.L) {
                             z = true;
                         }
-                        if (orderableUnit.a(customUnit.attackTarget, z)) {
+                        if (orderableUnit.isValidAttackTarget(customUnit.attackTarget, z)) {
                             orderableUnit.attackTarget = customUnit.attackTarget;
                             orderableUnit.turretRotation = 5.0f;
                         }

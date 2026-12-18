@@ -90,7 +90,7 @@ public class Artillery extends LandUnit {
         this.baseTexture = b;
         S(0);
         this.isAlive = false;
-        a(UnitSize.normal);
+        playDestructionEffect(UnitSize.normal);
         return true;
     }
 

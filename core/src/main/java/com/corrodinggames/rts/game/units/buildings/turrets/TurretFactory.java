@@ -635,7 +635,7 @@ public class TurretFactory extends FactoryWithQueue {
         super.baseTexture = deadTexture;
         S(0);
         this.isAlive = false;
-        a(UnitSize.large);
+        playDestructionEffect(UnitSize.large);
         return true;
     }
 
@@ -661,9 +661,9 @@ public class TurretFactory extends FactoryWithQueue {
             }
             if (this.animationTimer < 120.0f) {
                 if (this.animationDirection) {
-                    a(delta * 0.3f, this.animationTargetAngle - 20.0f, 0);
+                    rotateTurretTowards(delta * 0.3f, this.animationTargetAngle - 20.0f, 0);
                 } else {
-                    a(delta * 0.3f, this.animationTargetAngle + 20.0f, 0);
+                    rotateTurretTowards(delta * 0.3f, this.animationTargetAngle + 20.0f, 0);
                 }
             }
             return;

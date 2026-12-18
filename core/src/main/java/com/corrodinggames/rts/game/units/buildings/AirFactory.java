@@ -118,7 +118,7 @@ public class AirFactory extends FactoryWithQueue {
         this.baseTexture = deadTexture;
         S(0);
         this.isAlive = false;
-        a(UnitSize.large);
+        playDestructionEffect(UnitSize.large);
         return true;
     }
 

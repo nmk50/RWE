@@ -253,7 +253,7 @@ public class AntiNukeLauncher extends FactoryWithQueue {
         this.baseTexture = deadTexture;
         S(0);
         this.isAlive = false;
-        a(UnitSize.verylargeBuilding);
+        playDestructionEffect(UnitSize.verylargeBuilding);
         return true;
     }
 

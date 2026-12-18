@@ -80,7 +80,7 @@ public class HeavyHoverTank extends HoverLandUnit {
         this.baseTexture = b;
         S(0);
         this.isAlive = false;
-        a(UnitSize.normal);
+        playDestructionEffect(UnitSize.normal);
         return true;
     }
 

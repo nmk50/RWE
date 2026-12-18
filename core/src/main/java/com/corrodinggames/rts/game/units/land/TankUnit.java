@@ -114,7 +114,7 @@ public class TankUnit extends LandUnit {
         this.baseTexture = tankTexture;
         S(0);
         this.isAlive = false;
-        a(UnitSize.small);
+        playDestructionEffect(UnitSize.small);
         return true;
     }
 

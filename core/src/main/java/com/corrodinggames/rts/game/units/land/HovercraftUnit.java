@@ -208,7 +208,7 @@ public class HovercraftUnit extends HoverLandUnit implements TransportUnitInterf
         S(0);
         this.isAlive = false;
         releaseAllUnits(true);
-        a(UnitSize.small);
+        playDestructionEffect(UnitSize.small);
         return true;
     }
 

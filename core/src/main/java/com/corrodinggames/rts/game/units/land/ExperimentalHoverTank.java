@@ -133,7 +133,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
         this.baseTexture = a;
         S(0);
         this.isAlive = false;
-        a(UnitSize.largeUnit);
+        playDestructionEffect(UnitSize.largeUnit);
         return true;
     }
 
