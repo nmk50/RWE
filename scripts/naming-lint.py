@@ -77,6 +77,7 @@ VERB_PREFIXES = {
     "wake", "advance", "seed", "trace", "reverse",
     "assign", "reveal", "matches",
     "eject", "drop", "change", "execute", "place", "noop", "evaluate", "passes",
+    "rotate", "requires",
 }
 
 # 同义词组：同一概念出现多种叫法时提示人工复核

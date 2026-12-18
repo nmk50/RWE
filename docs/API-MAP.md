@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1436 条映射，覆盖 23 个包。
+共 1449 条映射，覆盖 23 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -265,9 +265,21 @@
 | `T(): Texture` | `getSpecialTurretTexture(): Texture` | T()->getSpecialTurretTexture | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `U(): void` | `logDebugInfo(): void` | U()->logDebugInfo（调试日志） | OrderableUnit 的 U/W 共享短方法族 |
 | `W(): void` | `logUnitUpgraded(): void` | W()->logUnitUpgraded（记录升级到战争日志） | OrderableUnit 的 U/W 共享短方法族 |
+| `a(BaseUnit, boolean): boolean` | `isValidAttackTarget(BaseUnit, boolean): boolean` | a(BaseUnit,boolean)→isValidAttackTarget（是否可作为攻击目标） b(BaseUnit,boolean)→isValidPassiveTarget（被动索敌目标校验） aY()→requiresExactFacingOnAl… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `a(OrderableUnit, float, float, float, AnimationSet): BaseUnit` | `findNearestUnitInRadius(OrderableUnit, float, float, float, AnimationSet): BaseUnit` | a(OrderableUnit,float,float,float,AnimationSet)→findNearestUnitInRadius（在半径内搜索最近的同类资源/单位） 说明：OrderableUnit 其余 26 个短方法中，4 个覆盖 BaseU… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `a(String): void` | `logUnit(String): void` | a(String)→logUnit（带单位类型与 id 的日志） 移动/炮塔：b(float,float)→setPositionAndUpdateFog（设置坐标并在换格时刷新迷雾） a(float,float,int)→rotateTurretToward… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `a(UnitCommand, UnitType, int, float, float): TriggerDebugAction` | `buildUnitForCommand(UnitCommand, UnitType, int, float, float): TriggerDebugAction` | a(UnitCommand,UnitType,int,float,float)→buildUnitForCommand（执行建造命令并返回 TriggerDebugAction） a(OrderableUnit,float,float,float,Animat… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `a(UnitSize): void` | `playDestructionEffect(UnitSize): void` | a(UnitSize)→playDestructionEffect（按单位尺寸播放爆炸音效与特效） a(UnitSize,boolean)→playDestructionEffect（带额外参数的销毁特效重载） 建造/搜索：a(UnitCommand,Unit…；a(UnitSize,boolean)→playDestructionEffect（带额外参数的销毁特效重载） 建造/搜索：a(UnitCommand,UnitType,int,float,float)→buildUnitForCommand（执行建造命令并返… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `a(UnitSize, boolean): void` | `playDestructionEffect(UnitSize, boolean): void` | a(UnitSize)→playDestructionEffect（按单位尺寸播放爆炸音效与特效） a(UnitSize,boolean)→playDestructionEffect（带额外参数的销毁特效重载） 建造/搜索：a(UnitCommand,Unit…；a(UnitSize,boolean)→playDestructionEffect（带额外参数的销毁特效重载） 建造/搜索：a(UnitCommand,UnitType,int,float,float)→buildUnitForCommand（执行建造命令并返… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `a(boolean): GamePaint` | `createTintPaint(boolean): GamePaint` | a(boolean)→createTintPaint（创建带/不带抗锯齿的染色画笔） a(String)→logUnit（带单位类型与 id 的日志） 移动/炮塔：b(float,float)→setPositionAndUpdateFog（设置坐标并在换格时… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `a(float, float, int): float` | `rotateTurretTowards(float, float, int): float` | a(float,float,int)→rotateTurretTowards（按移动层转向速度把炮塔转向目标角） a(BaseUnit,boolean)→isValidAttackTarget（是否可作为攻击目标） b(BaseUnit,boolean)→is… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `a(int, ColorFilter, boolean): Paint` | `getTintPaint(int, ColorFilter, boolean): Paint` | a(int,ColorFilter,boolean)→getTintPaint（取队伍染色缓存画笔） a(boolean)→createTintPaint（创建带/不带抗锯齿的染色画笔） a(String)→logUnit（带单位类型与 id 的日志） 移动/… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `aG(): boolean` | `isPathStuck(): boolean` | aG()->isPathStuck（注释：外部提供者驱动的路径不算卡住，快速单位阈值 150 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `aS(): boolean` | `canAcceptCommands(): boolean` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
+| `aY(): boolean` | `requiresExactFacingOnAllWaypoints(): boolean` | aY()→requiresExactFacingOnAllWaypoints（终点对齐时要求精确朝向） bk()→shouldSkipMovementLogic（是否跳过命令/AI 移动逻辑） 销毁：a(UnitSize)→playDestructionEff… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `b(BaseUnit, boolean): boolean` | `isValidPassiveTarget(BaseUnit, boolean): boolean` | b(BaseUnit,boolean)→isValidPassiveTarget（被动索敌目标校验） aY()→requiresExactFacingOnAllWaypoints（终点对齐时要求精确朝向） bk()→shouldSkipMovementLogi… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `b(BaseUnit, int): void` | `onTurretWarmupStart(BaseUnit, int): void` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
+| `b(float, float): void` | `setPositionAndUpdateFog(float, float): void` | b(float,float)→setPositionAndUpdateFog（设置坐标并在换格时刷新迷雾） a(float,float,int)→rotateTurretTowards（按移动层转向速度把炮塔转向目标角） a(BaseUnit,boolean)… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bb(): boolean` | `canReverse(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
@@ -275,6 +287,7 @@
 | `be(): UnitBehaviorType` | `getBehaviorType(): UnitBehaviorType` | be()->getBehaviorType | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `bf(): boolean` | `isPassiveTargetingEnabled(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `bg(): boolean` | `joinsGroupFormations(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
+| `bk(): boolean` | `shouldSkipMovementLogic(): boolean` | bk()→shouldSkipMovementLogic（是否跳过命令/AI 移动逻辑） 销毁：a(UnitSize)→playDestructionEffect（按单位尺寸播放爆炸音效与特效） a(UnitSize,boolean)→playDestruct… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `bm(): boolean` | `isTurretRotateWithBody(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `bn(): Vector3D` | `getMainTurretAimPoint(): Vector3D` | bn()->getMainTurretAimPoint（主炮塔 3D 朝向点） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `bo(): void` | `spawnBloodParticles(): void` | bo()->spawnBloodParticles（按规模决定血液粒子数量与缩放） | OrderableUnit 的视野/粒子/挂载短方法 |
