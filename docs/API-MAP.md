@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1397 条映射，覆盖 23 个包。
+共 1436 条映射，覆盖 23 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -856,6 +856,7 @@
 | `C(int): float` | `getTurretRestAngle(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `F(BaseUnit): void` | `placeUnitAtExit(BaseUnit): void` | F(BaseUnit)→placeUnitAtExit（把单位摆到出口并视情况装回） 腿：du()→initLegInstances（按腿配置初始化腿实例） dv()→resetLegController（重置腿控制器） dB()→resetLegInstan… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `G(int): PointF` | `getTurretMuzzlePosition(int): PointF` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `H(int): float` | `getTurretRecoilDistance(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
@@ -864,8 +865,29 @@
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `T(): Texture` | `getSpecialTurretTexture(): Texture` | T()->getSpecialTurretTexture | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `U(): void` | `logDebugInfo(): void` | U()->logDebugInfo（调试日志） | OrderableUnit 的 U/W 共享短方法族 |
+| `a(AbstractUnitAction, PointF, BaseUnit, int): boolean` | `executeActionAtPoint(AbstractUnitAction, PointF, BaseUnit, int): boolean` | a(AbstractUnitAction,PointF,BaseUnit,int)→executeActionAtPoint（在目标点执行动作） i(boolean)→cancelQueuedBuilds（清空工厂队列，refund 时退款） F(BaseUn…；a(AbstractUnitAction,PointF,BaseUnit,int,int)→executeActionAtPoint（带递归上下文的动作执行） a(AbstractUnitAction,PointF,BaseUnit,int)→executeA… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(AbstractUnitAction, PointF, BaseUnit, int, int): boolean` | `executeActionAtPoint(AbstractUnitAction, PointF, BaseUnit, int, int): boolean` | a(AbstractUnitAction,PointF,BaseUnit,int)→executeActionAtPoint（在目标点执行动作） i(boolean)→cancelQueuedBuilds（清空工厂队列，refund 时退款） F(BaseUn…；a(AbstractUnitAction,PointF,BaseUnit,int,int)→executeActionAtPoint（带递归上下文的动作执行） a(AbstractUnitAction,PointF,BaseUnit,int)→executeA… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(AnimationSet): void` | `addActionTags(AnimationSet): void` | a(AnimationSet)→addActionTags（合并添加动画标签） b(AnimationSet)→removeActionTags（移除动画标签） 杂项：a(float,int)→processAllQueuedEvents（处理事件队列，递归上… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(AnimationSet, boolean): void` | `setActionTags(AnimationSet, boolean): void` | a(AnimationSet,boolean)→setActionTags（设置当前动作动画集） j(boolean)→resetActionTags（把动画集重置为配置 tags） a(AnimationSet)→addActionTags（合并添加动画标签… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(AttachmentSlotDefinition): OrderableUnit` | `getAttachedUnit(AttachmentSlotDefinition): OrderableUnit` | a(AttachmentSlotDefinition)→getAttachedUnit（取挂载槽上的单位） dH()→isAttachmentDamageImmune（挂载数据是否提供伤害免疫） dJ()→ensureOwnUnitStats（若 UnitSt… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(BaseUnit, float, float, int, CustomProjectileTemplate, int): Projectile` | `fireTurret(BaseUnit, float, float, int, CustomProjectileTemplate, int): Projectile` | a(BaseUnit,float,float,int,CustomProjectileTemplate,int)→fireTurret（炮塔开火发射炮弹） 动作执行：a(AbstractUnitAction,PointF,BaseUnit,int,int)→e… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(BaseUnit, int, CustomProjectileTemplate, float, float, float, float): Projectile` | `spawnProjectile(BaseUnit, int, CustomProjectileTemplate, float, float, float, float): Projectile` | a(BaseUnit,int,CustomProjectileTemplate,float,float,float,float)→spawnProjectile（创建并配置炮弹） a(Projectile,BaseUnit,int,CustomProjecti… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(CustomUnitConfig, boolean, boolean): void` | `changeUnitConfig(CustomUnitConfig, boolean, boolean): void` | a(CustomUnitConfig,boolean,boolean)→changeUnitConfig（切换单位配置） a(CustomUnitConfig,boolean,boolean,CustomUnitDataField[])→changeUnitC…；a(CustomUnitConfig,boolean,boolean,CustomUnitDataField[])→changeUnitConfig（切换配置并应用字段差异） 炮塔：a(TurretConfig,int,float,float,boolean)… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(CustomUnitConfig, boolean, boolean, CustomUnitDataField[]): void` | `changeUnitConfig(CustomUnitConfig, boolean, boolean, CustomUnitDataField[]): void` | a(CustomUnitConfig,boolean,boolean)→changeUnitConfig（切换单位配置） a(CustomUnitConfig,boolean,boolean,CustomUnitDataField[])→changeUnitC…；a(CustomUnitConfig,boolean,boolean,CustomUnitDataField[])→changeUnitConfig（切换配置并应用字段差异） 炮塔：a(TurretConfig,int,float,float,boolean)… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(Projectile, BaseUnit, int, CustomProjectileTemplate, float, float, float, float): void` | `initializeProjectile(Projectile, BaseUnit, int, CustomProjectileTemplate, float, float, float, float): void` | a(Projectile,BaseUnit,int,CustomProjectileTemplate,float,float,float,float)→initializeProjectile（按模板初始化炮弹字段） a(BaseUnit,float,floa… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(TurretConfig): boolean` | `canAffordTurretShot(TurretConfig): boolean` | a(TurretConfig)→canAffordTurretShot（炮塔开火能量/资源是否足够） b(TurretConfig)→payTurretShotCost（扣除炮塔开火成本） a(int,boolean)→computeTurretPositio… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(TurretConfig, int, BaseUnit, boolean, boolean): boolean` | `canTurretAttackUnit(TurretConfig, int, BaseUnit, boolean, boolean): boolean` | a(TurretConfig,int,BaseUnit,boolean,boolean)→canTurretAttackUnit（炮塔能否攻击目标） a(TurretConfig)→canAffordTurretShot（炮塔开火能量/资源是否足够） b(Tu… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(TurretConfig, int, float, float, boolean): boolean` | `isPointInTurretRange(TurretConfig, int, float, float, boolean): boolean` | a(TurretConfig,int,float,float,boolean)→isPointInTurretRange（点是否在炮塔射程内） a(TurretConfig,int,BaseUnit,boolean,boolean)→canTurretAtta… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(float, CustomUnitCondition[]): void` | `evaluateAutoTriggerConditions(float, CustomUnitCondition[]): void` | a(float,CustomUnitCondition[])→evaluateAutoTriggerConditions（评估自动触发条件） b(float,boolean)→updateAutoTriggers（推进自动触发冷却并按频率检查条件） a(Ani… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(float, int): void` | `processAllQueuedEvents(float, int): void` | a(float,int)→processAllQueuedEvents（处理事件队列，递归上限 105） s(float)→noop（空实现占位） dD()→clearQueuedEvents（清空待处理事件队列） dE()→noop（空实现占位） dF()→… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(int, boolean): Vector3D` | `computeTurretPosition(int, boolean): Vector3D` | a(int,boolean)→computeTurretPosition（计算炮塔世界坐标） 弹药：a(BaseUnit,int,CustomProjectileTemplate,float,float,float,float)→spawnProjectile… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `aS(): boolean` | `canAcceptCommands(): boolean` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
+| `b(AnimationSet): void` | `removeActionTags(AnimationSet): void` | b(AnimationSet)→removeActionTags（移除动画标签） 杂项：a(float,int)→processAllQueuedEvents（处理事件队列，递归上限 105） s(float)→noop（空实现占位） dD()→clearQu… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `b(BaseUnit, boolean, boolean): boolean` | `ejectTransportedUnit(BaseUnit, boolean, boolean): boolean` | b(BaseUnit,boolean,boolean)→ejectTransportedUnit（按出口位置弹出单个搭载单位） dI()→getUsedTransportSlots（已占用运输槽数） 配置切换：a(CustomUnitConfig,boolea… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `b(BaseUnit, int): void` | `onTurretWarmupStart(BaseUnit, int): void` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
+| `b(TurretConfig): void` | `payTurretShotCost(TurretConfig): void` | b(TurretConfig)→payTurretShotCost（扣除炮塔开火成本） a(int,boolean)→computeTurretPosition（计算炮塔世界坐标） 弹药：a(BaseUnit,int,CustomProjectileTempl… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `b(UnitEventType): void` | `triggerUnitEvent(UnitEventType): void` | b(UnitEventType)→triggerUnitEvent（入队并触发单位事件绑定） a(float,CustomUnitCondition[])→evaluateAutoTriggerConditions（评估自动触发条件） b(float,bool… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `b(float, boolean): void` | `updateAutoTriggers(float, boolean): void` | b(float,boolean)→updateAutoTriggers（推进自动触发冷却并按频率检查条件） a(AnimationSet,boolean)→setActionTags（设置当前动作动画集） j(boolean)→resetActionTags（… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bI(): boolean` | `isBuildingInstance(): boolean` | bI()->isBuildingInstance（BaseBuilding 返回 true | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
@@ -891,20 +913,36 @@
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `d(BaseUnit, boolean): boolean` | `canLoadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
+| `dB(): void` | `resetLegInstances(): void` | dB()→resetLegInstances（标记全部腿实例待重置并刷新） dC()→getAvailableUpgradeActions（收集可用升级动作） 事件与动画：b(UnitEventType)→triggerUnitEvent（入队并触发单位事件绑… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `dC(): ArrayList` | `getAvailableUpgradeActions(): ArrayList` | dC()→getAvailableUpgradeActions（收集可用升级动作） 事件与动画：b(UnitEventType)→triggerUnitEvent（入队并触发单位事件绑定） a(float,CustomUnitCondition[])→eval… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `dD(): void` | `clearQueuedEvents(): void` | dD()→clearQueuedEvents（清空待处理事件队列） dE()→noop（空实现占位） dF()→refreshDrawLayer（按移动类型刷新绘制层） dG()→passesVisibilityChecks（对本地玩家的可见性检查） a(At… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `dE(): void` | `noop(): void` | dE()→noop（空实现占位） dF()→refreshDrawLayer（按移动类型刷新绘制层） dG()→passesVisibilityChecks（对本地玩家的可见性检查） a(AttachmentSlotDefinition)→getAttache… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `dF(): void` | `refreshDrawLayer(): void` | dF()→refreshDrawLayer（按移动类型刷新绘制层） dG()→passesVisibilityChecks（对本地玩家的可见性检查） a(AttachmentSlotDefinition)→getAttachedUnit（取挂载槽上的单位） d… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `dG(): boolean` | `passesVisibilityChecks(): boolean` | dG()→passesVisibilityChecks（对本地玩家的可见性检查） a(AttachmentSlotDefinition)→getAttachedUnit（取挂载槽上的单位） dH()→isAttachmentDamageImmune（挂载数据是… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `dH(): boolean` | `isAttachmentDamageImmune(): boolean` | dH()→isAttachmentDamageImmune（挂载数据是否提供伤害免疫） dJ()→ensureOwnUnitStats（若 UnitStats 仍共享则拷贝一份） 流程：precheck 0 error → decl 39 处 → 编译多轮修复… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `dI(): int` | `getUsedTransportSlots(): int` | dI()→getUsedTransportSlots（已占用运输槽数） 配置切换：a(CustomUnitConfig,boolean,boolean)→changeUnitConfig（切换单位配置） a(CustomUnitConfig,boolean,b… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `dJ(): void` | `ensureOwnUnitStats(): void` | dJ()→ensureOwnUnitStats（若 UnitStats 仍共享则拷贝一份） 流程：precheck 0 error → decl 39 处 → 编译多轮修复（CustomUnit 内部与外部调用共 93 处）→ verify 通过（残留 0 | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `dk(): boolean` | `isImageSmoothingWhenZoomedIn(): boolean` | dk()->isImageSmoothingWhenZoomedIn（unitConfig.imageSmoothingWhenZoomedIn） | BaseUnit 的中立/能量/渲染开关短方法 |
 | `dl(): boolean` | `isLowHpFireDisabled(): boolean` | dl()->isLowHpFireDisabled | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `dm(): boolean` | `isLowHpSmokeDisabled(): boolean` | dm()->isLowHpSmokeDisabled（据 CustomUnit 覆盖的 disableLowHpFire/disableLowHpSmoke 确认） | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `dp(): boolean` | `isShowSelectionIndicator(): boolean` | dp()->isShowSelectionIndicator（unitConfig.showSelectionIndicator） | BaseUnit 的中立/能量/渲染开关短方法 |
+| `ds(): void` | `dropTransportedUnitsOnDeath(): void` | ds()→dropTransportedUnitsOnDeath（死亡时按配置释放搭载单位） h(boolean)→ejectAllTransportedUnits（弹出全部搭载单位，可按配置处死） b(BaseUnit,boolean,boolean)→ej… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `du(): void` | `initLegInstances(): void` | du()→initLegInstances（按腿配置初始化腿实例） dv()→resetLegController（重置腿控制器） dB()→resetLegInstances（标记全部腿实例待重置并刷新） dC()→getAvailableUpgradeAc… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `dv(): void` | `resetLegController(): void` | dv()→resetLegController（重置腿控制器） dB()→resetLegInstances（标记全部腿实例待重置并刷新） dC()→getAvailableUpgradeActions（收集可用升级动作） 事件与动画：b(UnitEventT… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(BaseUnit): void` | `unloadUnit(BaseUnit): void` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
 | `e(BaseUnit, boolean): boolean` | `loadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `f(PlayerTeam): void` | `applyUnitTeam(PlayerTeam): void` | — | o(float) 改名 setCurrentHealth, d(PlayerTeam) 改名 isVisibleToTeam, f(PlayerTeam) 改名 applyUnitTeam |
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
+| `g(boolean): boolean` | `ejectLastTransportedUnit(boolean): boolean` | g(boolean)→ejectLastTransportedUnit（弹出最后一个搭载单位） ds()→dropTransportedUnitsOnDeath（死亡时按配置释放搭载单位） h(boolean)→ejectAllTransportedUnits… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
+| `h(boolean): void` | `ejectAllTransportedUnits(boolean): void` | h(boolean)→ejectAllTransportedUnits（弹出全部搭载单位，可按配置处死） b(BaseUnit,boolean,boolean)→ejectTransportedUnit（按出口位置弹出单个搭载单位） dI()→getUsedT… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `h(int): float` | `getTurretOffsetX(int): float` | h(int)->getTurretOffsetX | OrderableUnit 的炮塔访问器与纹理刷新 |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
+| `i(boolean): void` | `cancelQueuedBuilds(boolean): void` | i(boolean)→cancelQueuedBuilds（清空工厂队列，refund 时退款） F(BaseUnit)→placeUnitAtExit（把单位摆到出口并视情况装回） 腿：du()→initLegInstances（按腿配置初始化腿实例） dv… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `i(int): float` | `getTurretOffsetY(int): float` | i(int)->getTurretOffsetY（炮塔横/纵偏移，注释明确） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `j(boolean): void` | `resetActionTags(boolean): void` | j(boolean)→resetActionTags（把动画集重置为配置 tags） a(AnimationSet)→addActionTags（合并添加动画标签） b(AnimationSet)→removeActionTags（移除动画标签） 杂项：a(f… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
 | `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
 | `m(BaseUnit): void` | `onUnitConstructed(BaseUnit): void` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
@@ -916,6 +954,7 @@
 | `r(): CustomUnitConfig` | `getUnitType(): CustomUnitConfig` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `r(int): boolean` | `canTurretShoot(int): boolean` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `s(): int` | `getVisionRadiusTiles(): int` | s()->getVisionRadiusTiles（单位提供视野半径，格） | OrderableUnit 的视野/粒子/挂载短方法 |
+| `s(float): void` | `noop(float): void` | s(float)→noop（空实现占位） dD()→clearQueuedEvents（清空待处理事件队列） dE()→noop（空实现占位） dF()→refreshDrawLayer（按移动类型刷新绘制层） dG()→passesVisibilityChe… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `s(int): boolean` | `isTurretWarmupNoReset(int): boolean` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `t(): boolean` | `isUnselectable(): boolean` | t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记），所有调用点都是排除可选中/可控单位 | BaseUnit 的 u/t/q/P 四个判定方法 |
 | `t(int): float` | `getTurretWarmupShootDelayTransfer(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
