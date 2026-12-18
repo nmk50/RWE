@@ -117,13 +117,13 @@ public final class MapTile {
             if (property2 != null || property3 != null) {
                 String property4 = embeddedPngBase64.getProperty("team");
                 if ("none".equalsIgnoreCase(property4)) {
-                    playerTeamK = PlayerTeam.k(-1);
+                    playerTeamK = PlayerTeam.getTeamById(-1);
                 } else {
                     if (property4 == null) {
                         GameEngine.log("map", "warning: unit has no team property:" + property2 + " at: " + ((int) s) + "," + ((int) s2));
                         return null;
                     }
-                    playerTeamK = PlayerTeam.k(Integer.valueOf(property4).intValue());
+                    playerTeamK = PlayerTeam.getTeamById(Integer.valueOf(property4).intValue());
                     if (playerTeamK == null) {
                         GameEngine.log("map", "skipping unit without player:" + property2 + " at: " + ((int) s) + "," + ((int) s2) + " team:" + property4);
                         return null;
@@ -184,7 +184,7 @@ public final class MapTile {
                     missileShip.isTargetable = "commandCenter".equalsIgnoreCase(property2) || "commandCenter".equalsIgnoreCase(property3);
                     missileShip.isActive = true;
                     missileShip.onAddedToGame();
-                    PlayerTeam.c(missileShip);
+                    PlayerTeam.hideUnit(missileShip);
                     GameObject.dL();
                     return null;
                 }

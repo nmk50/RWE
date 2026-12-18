@@ -82,7 +82,7 @@ public abstract class FactoryWithQueue extends BaseBuilding implements FactoryQu
             if (baseUnitA.posY - baseUnitA.radius < this.posY + dv()) {
                 baseUnitA.posY = this.posY + dv() + baseUnitA.radius;
             }
-            PlayerTeam.c(baseUnitA);
+            PlayerTeam.hideUnit(baseUnitA);
         }
     }
 
@@ -191,7 +191,7 @@ public abstract class FactoryWithQueue extends BaseBuilding implements FactoryQu
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit
     public void runDeathFlow() {
-        PlayerTeam.a((BaseUnit) this);
+        PlayerTeam.revealUnit((BaseUnit) this);
         this.queueManager.a(true);
         super.runDeathFlow();
     }
@@ -200,7 +200,7 @@ public abstract class FactoryWithQueue extends BaseBuilding implements FactoryQu
     // com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.SizedObject, com.corrodinggames.rts.gameFramework.GameObject
     /* JADX INFO: renamed from: a */
     public void remove() {
-        PlayerTeam.a((BaseUnit) this);
+        PlayerTeam.revealUnit((BaseUnit) this);
         this.queueManager.a(true);
         super.remove();
     }

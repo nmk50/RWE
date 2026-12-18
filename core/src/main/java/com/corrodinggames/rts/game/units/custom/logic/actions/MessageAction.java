@@ -74,7 +74,7 @@ public class MessageAction extends LogicAction {
         if (this.showMessageToAllPlayers != null) {
             NetworkEngine.showMessageToAll((String) null, formatMessage(customUnit, this.showMessageToAllPlayers.formatForUnit(customUnit)));
         }
-        if (this.showMessageToAllEnemyPlayers != null && gameEngine.playerTeam != null && customUnit.team.c(gameEngine.playerTeam)) {
+        if (this.showMessageToAllEnemyPlayers != null && gameEngine.playerTeam != null && customUnit.team.isEnemyTeam(gameEngine.playerTeam)) {
             NetworkEngine.showMessageToAll((String) null, formatMessage(customUnit, this.showMessageToAllEnemyPlayers.formatForUnit(customUnit)));
         }
         if (this.showQuickWarLogToPlayer != null && customUnit.team == gameEngine.playerTeam) {

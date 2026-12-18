@@ -503,7 +503,7 @@ public class CustomUnitDecalRenderer extends CustomUnitRenderHook {
 
                         PlayerTeam var16 = var39.playerTeam;
                         PlayerTeam var17 = jx.team;
-                        if (var16 != null && (var14.c && var17 != var16 || var14.d && !var17.c(var39.playerTeam) || var14.e && (!var17.d(var39.playerTeam) || var17 == var16))) {
+                        if (var16 != null && (var14.c && var17 != var16 || var14.d && !var17.isEnemyTeam(var39.playerTeam) || var14.e && (!var17.isSameTeam(var39.playerTeam) || var17 == var16))) {
                             continue;
                         }
                     }
@@ -511,7 +511,7 @@ public class CustomUnitDecalRenderer extends CustomUnitRenderHook {
                     if ((var14.F == null || var14.F.read(jx))
                             && (var14.o < 0 || jx.animationFrameIndex == var14.o)
                             && (!var14.i || var39.gameUI.canControlUnit(jx))
-                            && (var14.h == TeamRelation.any || var14.h == null || var39.playerTeam == null || var39.playerTeam.a(var14.h, jx.team))
+                            && (var14.h == TeamRelation.any || var14.h == null || var39.playerTeam == null || var39.playerTeam.matchesTeamRelation(var14.h, jx.team))
                             && (!var14.m || jx.isUnitParalyzed)
                             && (!var14.n || !jx.isUnitParalyzed)) {
                         float var18;

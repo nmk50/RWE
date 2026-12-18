@@ -505,7 +505,7 @@ public class ResourceExtractor extends FactoryWithQueue {
             // 减去整个间隔而不是清零，避免低帧率下产出变慢
             this.resourceGenerationTimer -= PlayerTeam.resourceIncomeUpdateInterval;
             // 把"每秒收入"折算成"每个刷新间隔的收入"
-            this.team.b(getCreditIncomeRate()
+            this.team.addIncome(getCreditIncomeRate()
                     * (PlayerTeam.resourceIncomeUpdateInterval / PlayerTeam.resourceIncomeRatePeriod));
         }
     }
@@ -620,7 +620,7 @@ public class ResourceExtractor extends FactoryWithQueue {
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
     public void a(int level) {
-        PlayerTeam.b((BaseUnit) this);
+        PlayerTeam.showUnit((BaseUnit) this);
 
         if (this.extractorLevel > level) {
             // 降级：回到 T1 的基础血量
@@ -640,7 +640,7 @@ public class ResourceExtractor extends FactoryWithQueue {
         }
 
         this.extractorLevel = level;
-        PlayerTeam.c(this);
+        PlayerTeam.hideUnit(this);
         refreshTextures();
     }
 

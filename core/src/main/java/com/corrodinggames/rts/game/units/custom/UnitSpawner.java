@@ -412,7 +412,7 @@ public class UnitSpawner {
                                         }
                                     }
 
-                                    PlayerTeam.c(var35);
+                                    PlayerTeam.hideUnit(var35);
                                     if (var35.isBuildingInstance() && var35 instanceof OrderableUnit) {
                                         var11.pathfindingEngine.updateDynamicCosts((OrderableUnit) var35);
                                     }

@@ -526,7 +526,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
      */
     public void refund(BaseUnit baseUnit) {
         if (this.b > 0) {
-            baseUnit.team.b(this.b);
+            baseUnit.team.addIncome(this.b);
         } else {
             baseUnit.team.credits += (double) this.b;
         }

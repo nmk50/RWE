@@ -67,7 +67,7 @@ public class TriggerFactory {
 
             Integer teamId = trigger.getInteger("team");
             if (teamId != null) {
-                trigger.team = PlayerTeam.k(teamId.intValue());
+                trigger.team = PlayerTeam.getTeamById(teamId.intValue());
                 if (trigger.team == null) {
                     trigger.reportError("Cannot find team:" + teamId);
                     return null;

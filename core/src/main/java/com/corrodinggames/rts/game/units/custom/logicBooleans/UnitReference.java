@@ -645,7 +645,7 @@ public abstract class UnitReference extends LogicBoolean implements Cloneable {
 
             @Override // com.corrodinggames.rts.game.units.spatial.UnitSpatialCallback
             public void callback(OrderableUnit orderableUnit, float f, BaseUnit baseUnit) {
-                if ((this.relation != TeamRelation.any && !orderableUnit.team.a(this.relation, baseUnit.team)) || orderableUnit == baseUnit) {
+                if ((this.relation != TeamRelation.any && !orderableUnit.team.matchesTeamRelation(this.relation, baseUnit.team)) || orderableUnit == baseUnit) {
                     return;
                 }
                 AnimationSet unitCombatAnimation = baseUnit.getTags();
@@ -711,7 +711,7 @@ public abstract class UnitReference extends LogicBoolean implements Cloneable {
             int size = BaseUnit.bE.size();
             for (int i = 0; i < size; i++) {
                 BaseUnit baseUnit = baseUnitArrA[i];
-                if ((this.relation == TeamRelation.any || orderableUnit.team.a(this.relation, baseUnit.team)) && orderableUnit != baseUnit) {
+                if ((this.relation == TeamRelation.any || orderableUnit.team.matchesTeamRelation(this.relation, baseUnit.team)) && orderableUnit != baseUnit) {
                     AnimationSet unitCombatAnimation = baseUnit.getTags();
                     if ((this._withTag == null || (unitCombatAnimation != null && AnimationTag.a(this._withTag, unitCombatAnimation))) && (baseUnit.buildProgress >= 1.0f || this.incompleteBuildings)) {
                         return baseUnit;

@@ -310,7 +310,7 @@ public class Resource {
 
     public double a(BaseUnit baseUnit) {
         if (this.t) {
-            return baseUnit.team.c(this);
+            return baseUnit.team.getCustomResourceAmount(this);
         }
         return baseUnit.a(this);
     }

@@ -207,7 +207,7 @@ public class UnitSpawner extends LandUnit implements UnitPathPoints {
             baseUnitA.posY = Utility.getDeterministicRandomInt((GameObject) this, 200, ((int) gameEngine.tileMap.getWorldHeight()) - 200, 3 + this.updateCount + this.spawnedCount + (this.spawnedCount * 9));
             try {
                 baseUnitA.setTeam(Utility.getDeterministicRandomInt((GameObject) this, 0, 3, 4 + this.updateCount + this.spawnedCount + (this.spawnedCount * 9)));
-                PlayerTeam.c(baseUnitA);
+                PlayerTeam.hideUnit(baseUnitA);
                 if (baseUnitA.isHelperObject()) {
                     baseUnitA.remove();
                 }

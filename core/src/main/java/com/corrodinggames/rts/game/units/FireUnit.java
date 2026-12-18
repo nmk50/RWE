@@ -216,7 +216,7 @@ public class FireUnit extends NaturalUnit {
             fireUnit.posY = f2;
             fireUnit.setUnitTeam(this.team);
             gameEngine.unitSpatialIndex.a(fireUnit);
-            PlayerTeam.c(fireUnit);
+            PlayerTeam.hideUnit(fireUnit);
             this.isSpreading = false;
         }
     }

@@ -428,7 +428,7 @@ public final class PathEngine {
     /** 根据当前视野内单位重算动态代价图（按队伍）。 */
     public void updateDynamicCosts(OrderableUnit referenceUnit) {
         if (referenceUnit != null) {
-            PlayerTeam.b(referenceUnit);
+            PlayerTeam.broadcastUnitBuilt(referenceUnit);
         }
         for (PathCostMap costMap : this.v) {
             costMap.c(referenceUnit);

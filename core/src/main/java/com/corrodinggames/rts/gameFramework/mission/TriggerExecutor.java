@@ -154,7 +154,7 @@ public class TriggerExecutor {
         }
         Integer addAmount = trigger.getInteger("add");
         if (addAmount != null) {
-            team.d((float) addAmount);
+            team.addCredits((float) addAmount);
         }
     }
 
@@ -167,11 +167,11 @@ public class TriggerExecutor {
         }
         String addTags = trigger.getPropertyOrDefault("addTeamTags", (String) null);
         if (addTags != null) {
-            team.b(AnimationTag.a(addTags));
+            team.addTeamAnimationSet(AnimationTag.a(addTags));
         }
         String removeTags = trigger.getPropertyOrDefault("removeTeamTags", (String) null);
         if (removeTags != null) {
-            team.c(AnimationTag.a(removeTags));
+            team.removeTeamAnimationSet(AnimationTag.a(removeTags));
         }
     }
 

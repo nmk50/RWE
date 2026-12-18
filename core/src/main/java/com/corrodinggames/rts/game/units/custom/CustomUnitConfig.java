@@ -1304,7 +1304,7 @@ public final class CustomUnitConfig implements UnitType {
                         if (spawnPointType == SpawnPointType.emptyResourcePools_asNeutral && (baseUnitA instanceof OrderableUnit) && ((OrderableUnit) baseUnitA).hasBlockingUnitNearby((BaseUnit) null, (PlayerTeam) null)) {
                             baseUnitA.removeFromGame();
                         } else {
-                            PlayerTeam.c(baseUnitA);
+                            PlayerTeam.hideUnit(baseUnitA);
                         }
                     }
                 } else if (spawnPointType == SpawnPointType.mapCenter_asNeutral || spawnPointType == SpawnPointType.mapCenter_eachActiveTeam) {
@@ -1316,7 +1316,7 @@ public final class CustomUnitConfig implements UnitType {
                         baseUnitA2.posY = gameEngine.tileMap.cursorTileY;
                         baseUnitA2.posX += baseUnitA2.getTileOffsetX();
                         baseUnitA2.posY += baseUnitA2.getTileOffsetY();
-                        PlayerTeam.c(baseUnitA2);
+                        PlayerTeam.hideUnit(baseUnitA2);
                     }
                     if (spawnPointType == SpawnPointType.mapCenter_eachActiveTeam) {
                         for (PlayerTeam playerTeam : PlayerTeam.getTeams()) {
@@ -1328,7 +1328,7 @@ public final class CustomUnitConfig implements UnitType {
                                 baseUnitA3.posY = gameEngine.tileMap.cursorTileY;
                                 baseUnitA3.posX += baseUnitA3.getTileOffsetX();
                                 baseUnitA3.posY += baseUnitA3.getTileOffsetY();
-                                PlayerTeam.c(baseUnitA3);
+                                PlayerTeam.hideUnit(baseUnitA3);
                             }
                         }
                     }
@@ -1344,7 +1344,7 @@ public final class CustomUnitConfig implements UnitType {
                             baseUnitA4.posY = gameEngine.tileMap.cursorTileY;
                             baseUnitA4.posX += baseUnitA4.getTileOffsetX();
                             baseUnitA4.posY += baseUnitA4.getTileOffsetY();
-                            PlayerTeam.c(baseUnitA4);
+                            PlayerTeam.hideUnit(baseUnitA4);
                         }
                     }
                 } else {

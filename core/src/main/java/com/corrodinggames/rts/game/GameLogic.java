@@ -682,7 +682,7 @@ public class GameLogic extends GameEngine {
             if (this.playerTeam == null) {
                 throw new RuntimeException("cannot find player's team");
             }
-            if (this.playerTeam != PlayerTeam.k(this.playerTeam.teamId)) {
+            if (this.playerTeam != PlayerTeam.getTeamById(this.playerTeam.teamId)) {
                 GameEngine.logWarningAndStack("Stale playerTeam");
             }
         }
@@ -710,7 +710,7 @@ public class GameLogic extends GameEngine {
             PlayerTeam.refreshTeamInstances();
             loadLevel("Preparing teams");
             for (int i2 = 0; i2 < PlayerTeam.TEAM_NEUTRAL; i2++) {
-                PlayerTeam playerTeamK = PlayerTeam.k(i2);
+                PlayerTeam playerTeamK = PlayerTeam.getTeamById(i2);
                 if (playerTeamK != null) {
                     playerTeamK.refreshTeamColorPaints();
                 }
@@ -746,7 +746,7 @@ public class GameLogic extends GameEngine {
                     b = 10;
                 }
                 for (int i3 = 0; i3 < PlayerTeam.TEAM_NEUTRAL; i3++) {
-                    PlayerTeam playerTeamK2 = PlayerTeam.k(i3);
+                    PlayerTeam playerTeamK2 = PlayerTeam.getTeamById(i3);
                     if (playerTeamK2 != null) {
                         if (playerTeamK2.fogOfWarData == null) {
                             GameEngine.log("Fog null for team: " + playerTeamK2.teamId);
@@ -761,7 +761,7 @@ public class GameLogic extends GameEngine {
                 }
                 int iK = this.networkEngine.getStartingCreditsAmount();
                 for (int i6 = 0; i6 < PlayerTeam.TEAM_NEUTRAL; i6++) {
-                    PlayerTeam playerTeamK3 = PlayerTeam.k(i6);
+                    PlayerTeam playerTeamK3 = PlayerTeam.getTeamById(i6);
                     if (playerTeamK3 != null) {
                         playerTeamK3.credits = iK;
                         if (playerTeamK3.isTeamSpectator) {
@@ -772,7 +772,7 @@ public class GameLogic extends GameEngine {
                                     playerTeamK3.teamPingTime = this.networkEngine.roomSettings.aiDifficulty;
                                 }
                             } else {
-                                playerTeamK3.c("aiDifficulty is locked");
+                                playerTeamK3.logTeam("aiDifficulty is locked");
                             }
                         }
                         playerTeamK3.isTeamConnectionActive = this.networkEngine.roomSettings.sharedControl;
@@ -835,7 +835,7 @@ public class GameLogic extends GameEngine {
                                             baseUnitA.setUnitTeam(playerTeamK3);
                                             baseUnitA.posX = (fFloatValue - 50.0f) + (i7 * 50);
                                             baseUnitA.posY = fFloatValue2;
-                                            PlayerTeam.c(baseUnitA);
+                                            PlayerTeam.hideUnit(baseUnitA);
                                         }
                                     }
                                     for (int i8 = 0; i8 <= 2; i8++) {
@@ -843,7 +843,7 @@ public class GameLogic extends GameEngine {
                                         baseUnitA2.setUnitTeam(playerTeamK3);
                                         baseUnitA2.posX = (fFloatValue - 50.0f) + (i8 * 50);
                                         baseUnitA2.posY = fFloatValue2 + 50.0f;
-                                        PlayerTeam.c(baseUnitA2);
+                                        PlayerTeam.hideUnit(baseUnitA2);
                                     }
                                 } else if (iIntValue == 3 || iIntValue == 4) {
                                     for (int i9 = 0; i9 <= 2; i9++) {
@@ -855,7 +855,7 @@ public class GameLogic extends GameEngine {
                                             baseUnitA3.setUnitTeam(playerTeamK3);
                                             baseUnitA3.posX = (fFloatValue - 50.0f) + (i9 * 50);
                                             baseUnitA3.posY = fFloatValue2 + 50.0f;
-                                            PlayerTeam.c(baseUnitA3);
+                                            PlayerTeam.hideUnit(baseUnitA3);
                                         }
                                     }
                                 } else if (iIntValue == 5) {
@@ -870,7 +870,7 @@ public class GameLogic extends GameEngine {
                                         baseUnitA4.rotationSpeed = 90.0f;
                                         baseUnitA4.posZ = 2.0f;
                                         baseUnitA4.startFalling();
-                                        PlayerTeam.c(baseUnitA4);
+                                        PlayerTeam.hideUnit(baseUnitA4);
                                     }
                                 } else if (iIntValue != 9 && iIntValue > 10) {
                                     CustomUnitConfig customUnitConfigC = CustomUnitConfig.c(iIntValue);
@@ -890,7 +890,7 @@ public class GameLogic extends GameEngine {
                                                 ((CustomUnit) baseUnitA5).dB();
                                             }
                                         }
-                                        PlayerTeam.c(baseUnitA5);
+                                        PlayerTeam.hideUnit(baseUnitA5);
                                     }
                                 }
                             }
@@ -2020,7 +2020,7 @@ public class GameLogic extends GameEngine {
                     var29.p(float2);
                 }
 
-                PlayerTeam.h(float2);
+                PlayerTeam.renderAiDebugOverlays(float2);
             }
 
             this.shouldDrawSmallUnitShadows = true;
@@ -2068,7 +2068,7 @@ public class GameLogic extends GameEngine {
         if (this.showAITeamInfoOverlay) {
             int i = 20;
             for (int i2 = 0; i2 < PlayerTeam.TEAM_NEUTRAL; i2++) {
-                PlayerTeam playerTeamK = PlayerTeam.k(i2);
+                PlayerTeam playerTeamK = PlayerTeam.getTeamById(i2);
                 if (playerTeamK != null && (playerTeamK instanceof AIController)) {
                     AIController aIController = (AIController) playerTeamK;
                     this.renderGraphicsEngine.a(aIController.teamId + "| c:" + aIController.credits, 20.0f, i, this.teamInfoPaint);

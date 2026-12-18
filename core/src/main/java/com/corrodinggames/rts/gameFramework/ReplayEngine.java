@@ -357,7 +357,7 @@ public class ReplayEngine {
 
     private void l() {
         for (int i = 0; i < PlayerTeam.TEAM_NEUTRAL; i++) {
-            PlayerTeam playerTeamK = PlayerTeam.k(i);
+            PlayerTeam playerTeamK = PlayerTeam.getTeamById(i);
             if (playerTeamK != null && (playerTeamK instanceof AIController)) {
                 ((AIController) playerTeamK).canBuild = true;
             }
@@ -447,7 +447,7 @@ public class ReplayEngine {
             a("Starting frame:" + gameEngine.currentTick);
             if (!this.h) {
                 for (int i3 = 0; i3 < PlayerTeam.TEAM_NEUTRAL; i3++) {
-                    PlayerTeam playerTeamK = PlayerTeam.k(i3);
+                    PlayerTeam playerTeamK = PlayerTeam.getTeamById(i3);
                     if (playerTeamK != null && playerTeamK.teamName != null) {
                         gameEngine.gameUI.messageManager.addMessage(VariableScope.nullOrMissingString, "Player '" + playerTeamK.teamName + "' playing as " + playerTeamK.getTeamColorDisplayName().toLowerCase() + " (team:" + playerTeamK.getTeamSlotLabel() + ")");
                     }

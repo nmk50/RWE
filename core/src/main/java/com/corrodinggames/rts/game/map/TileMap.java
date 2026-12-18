@@ -1084,7 +1084,7 @@ public final class TileMap {
             if (this.fogEnabled) {
                 GameEngine.log("Setting up team fog..");
                 for (int i3 = 0; i3 < PlayerTeam.TEAM_NEUTRAL; i3++) {
-                    PlayerTeam playerTeamK = PlayerTeam.k(i3);
+                    PlayerTeam playerTeamK = PlayerTeam.getTeamById(i3);
                     if (playerTeamK != null) {
                         playerTeamK.fogOfWarWidth = this.tileCountX;
                         playerTeamK.fogOfWarHeight = this.tileCountY;
@@ -1097,7 +1097,7 @@ public final class TileMap {
             } else {
                 GameEngine.log("No team fog on this map..");
                 for (int i6 = 0; i6 < PlayerTeam.TEAM_NEUTRAL; i6++) {
-                    PlayerTeam playerTeamK2 = PlayerTeam.k(i6);
+                    PlayerTeam playerTeamK2 = PlayerTeam.getTeamById(i6);
                     if (playerTeamK2 != null) {
                         playerTeamK2.fogOfWarData = (byte[][]) null;
                     }
@@ -1428,8 +1428,8 @@ public final class TileMap {
                 updateFogVisibilityForTeamCircle(f, f2, i, playerTeam, z);
             } else {
                 for (int i2 = 0; i2 < PlayerTeam.TEAM_NEUTRAL; i2++) {
-                    PlayerTeam playerTeamK = PlayerTeam.k(i2);
-                    if (playerTeamK != null && (playerTeamK == playerTeam || (!playerTeamK.isTeamSpectator && (playerTeamK.d(playerTeam) || z3)))) {
+                    PlayerTeam playerTeamK = PlayerTeam.getTeamById(i2);
+                    if (playerTeamK != null && (playerTeamK == playerTeam || (!playerTeamK.isTeamSpectator && (playerTeamK.isSameTeam(playerTeam) || z3)))) {
                         updateFogVisibilityForTeamCircle(f, f2, i, playerTeamK, z);
                     }
                 }
@@ -1647,7 +1647,7 @@ public final class TileMap {
                 int size = GameObject.fastGameObjectList.size();
                 boolean z = false;
                 for (int i = 0; i < PlayerTeam.TEAM_NEUTRAL; i++) {
-                    PlayerTeam playerTeamK = PlayerTeam.k(i);
+                    PlayerTeam playerTeamK = PlayerTeam.getTeamById(i);
                     if (playerTeamK != null && !playerTeamK.isTeamWipedOut) {
                         z = true;
                         for (int i2 = 0; i2 < size; i2++) {

@@ -199,7 +199,7 @@ public class UnitStatsAction extends LogicAction {
         if (this.switchToAggressiveTeam) {
             customUnit.changeTeam(PlayerTeam.TEAM_UNKNOWN);
         }
-        if (this.switchToTeam != null && (playerTeamK = PlayerTeam.k((int) this.switchToTeam.readNumber(customUnit))) != null) {
+        if (this.switchToTeam != null && (playerTeamK = PlayerTeam.getTeamById((int) this.switchToTeam.readNumber(customUnit))) != null) {
             customUnit.changeTeam(playerTeamK);
         }
         if (this.setBodyRotation != null) {

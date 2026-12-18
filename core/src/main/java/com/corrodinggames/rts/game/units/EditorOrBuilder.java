@@ -1785,7 +1785,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
             int i = 0;
             while (true) {
                 if (i < PlayerTeam.TEAM_NEUTRAL) {
-                    PlayerTeam playerTeamK = PlayerTeam.k(i);
+                    PlayerTeam playerTeamK = PlayerTeam.getTeamById(i);
                     if (playerTeamK == null || playerTeamK.isSpectatorTeamColor()) {
                         i++;
                     } else {
@@ -1923,7 +1923,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                 int i = this.team.teamId + 1;
                 while (true) {
                     if (i < PlayerTeam.TEAM_NEUTRAL) {
-                        PlayerTeam playerTeamK2 = PlayerTeam.k(i);
+                        PlayerTeam playerTeamK2 = PlayerTeam.getTeamById(i);
                         if (playerTeamK2 == null || playerTeamK2.isSpectatorTeamColor()) {
                             i++;
                         } else {
@@ -1935,7 +1935,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                     }
                 }
                 if (playerTeamK == null && this.team.teamId < 4) {
-                    playerTeamK = PlayerTeam.k(this.team.teamId + 1);
+                    playerTeamK = PlayerTeam.getTeamById(this.team.teamId + 1);
                     if (playerTeamK == null) {
                         GameEngine.log("Sandbox adding new team:" + this.team.teamId);
                         AIController aIController = new AIController(this.team.teamId + 1);
@@ -1954,7 +1954,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                     int i2 = 0;
                     while (true) {
                         if (i2 < PlayerTeam.TEAM_NEUTRAL) {
-                            PlayerTeam playerTeamK3 = PlayerTeam.k(i2);
+                            PlayerTeam playerTeamK3 = PlayerTeam.getTeamById(i2);
                             if (playerTeamK3 == null || playerTeamK3.isSpectatorTeamColor()) {
                                 i2++;
                             } else {
@@ -1977,7 +1977,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                 int i3 = this.team.teamId - 1;
                 while (true) {
                     if (i3 >= 0) {
-                        PlayerTeam playerTeamK4 = PlayerTeam.k(i3);
+                        PlayerTeam playerTeamK4 = PlayerTeam.getTeamById(i3);
                         if (playerTeamK4 == null || playerTeamK4.isSpectatorTeamColor()) {
                             i3--;
                         } else {
@@ -1992,7 +1992,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                     int i4 = PlayerTeam.TEAM_NEUTRAL - 1;
                     while (true) {
                         if (i4 >= 0) {
-                            PlayerTeam playerTeamK5 = PlayerTeam.k(i4);
+                            PlayerTeam playerTeamK5 = PlayerTeam.getTeamById(i4);
                             if (playerTeamK5 == null || playerTeamK5.isSpectatorTeamColor()) {
                                 i4--;
                             } else {
@@ -2081,7 +2081,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
             this.F = this.F.a(!z7);
         }
         if (abstractUnitAction instanceof AddCreditsAction) {
-            this.team.d(10000.0f);
+            this.team.addCredits(10000.0f);
         }
         if (abstractUnitAction instanceof ChangeEditorTabAction) {
             ((ChangeEditorTabAction) abstractUnitAction).n();
@@ -2882,7 +2882,7 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                                 baseUnitA.posX = baseUnit2.posX + (i4 * 0.5f) + 1.0f;
                                 baseUnitA.posY = baseUnit2.posY + (i4 * 0.5f) + 1.0f;
                                 baseUnitA.setUnitTeam(baseUnit2.team);
-                                PlayerTeam.c(baseUnitA);
+                                PlayerTeam.hideUnit(baseUnitA);
                                 baseUnitA.rotationSpeed = Utility.getDeterministicRandomInt((GameObject) baseUnit2, -180, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_STB_INPUT, 25 + i4);
                                 if (baseUnitA instanceof OrderableUnit) {
                                     ((OrderableUnit) baseUnitA).movementActiveThisFrame = true;

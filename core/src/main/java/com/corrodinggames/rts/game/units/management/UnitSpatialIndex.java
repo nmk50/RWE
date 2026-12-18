@@ -141,7 +141,7 @@ public final class UnitSpatialIndex {
         PlayerTeam playerTeamK = null;
         int iExcludeTeam = filteredUnitCallback.excludeTeam(orderableUnit);
         if (iExcludeTeam != -2 && iExcludeTeam != -3) {
-            playerTeamK = PlayerTeam.k(iExcludeTeam);
+            playerTeamK = PlayerTeam.getTeamById(iExcludeTeam);
         }
         PlayerTeam playerTeamOnlyEnemiesOfTeam = filteredUnitCallback.onlyEnemiesOfTeam(orderableUnit);
         PlayerTeam playerTeamOnlyTeam = filteredUnitCallback.onlyTeam(orderableUnit);
@@ -236,8 +236,8 @@ public final class UnitSpatialIndex {
         }
         int i22 = this.m;
         for (int i23 = 0; i23 <= i22; i23++) {
-            PlayerTeam playerTeamK2 = PlayerTeam.k(i23);
-            if (playerTeamK2 != null && playerTeamOnlyEnemiesOfTeam != playerTeamK2 && playerTeamOnlyEnemiesOfTeam.c(playerTeamK2)) {
+            PlayerTeam playerTeamK2 = PlayerTeam.getTeamById(i23);
+            if (playerTeamK2 != null && playerTeamOnlyEnemiesOfTeam != playerTeamK2 && playerTeamOnlyEnemiesOfTeam.isEnemyTeam(playerTeamK2)) {
                 for (int i24 = iA; i24 <= iA2; i24++) {
                     for (int i25 = iB; i25 <= iB2; i25++) {
                         com.corrodinggames.rts.game.units.management.UnitList unitList6 = unitStatisticsManagerArr[i24][i25].b[i23];

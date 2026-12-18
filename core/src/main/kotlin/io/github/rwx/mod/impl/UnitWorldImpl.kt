@@ -137,7 +137,7 @@ private class EngineUnitWorldBackend : UnitWorldBackend {
 
     override fun spawn(request: UnitSpawnRequest): UnitRuntimeRef? {
         val nativeType = nativeUnits[request.unitId] ?: return null
-        val team = PlayerTeam.k(request.teamId) ?: return null
+        val team = PlayerTeam.getTeamById(request.teamId) ?: return null
         val unit = nativeType.createUnitInstance()
         unit.posX = request.position.x
         unit.posY = request.position.y
@@ -152,7 +152,7 @@ private class EngineUnitWorldBackend : UnitWorldBackend {
             unit.clearDebrisAroundFootprint()
             if (unit.isBuildingInstance()) GameEngine.getInstance().pathfindingEngine.updateDynamicCosts(unit)
         }
-        PlayerTeam.c(unit)
+        PlayerTeam.hideUnit(unit)
         return UnitRuntimeRef(
             instanceId = unit.objectId,
             definitionId = request.unitId,

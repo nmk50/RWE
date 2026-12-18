@@ -1649,9 +1649,9 @@ public class LogicBooleanGameFunctions {
             int iC;
             PlayerTeam playerTeam = orderableUnit.team;
             if (!this.ally) {
-                iC = 0 + playerTeam.b(this._withTag, this.incompleteBuildings, this.factoryQueue);
+                iC = 0 + playerTeam.countEnemyUnits(this._withTag, this.incompleteBuildings, this.factoryQueue);
             } else {
-                iC = 0 + playerTeam.c(this._withTag, this.incompleteBuildings, this.factoryQueue);
+                iC = 0 + playerTeam.countAlliedUnits(this._withTag, this.incompleteBuildings, this.factoryQueue);
             }
             if (this.withinRange < 0.0f || iC == 0) {
                 return iC;
@@ -1740,7 +1740,7 @@ public class LogicBooleanGameFunctions {
 
             @Override // com.corrodinggames.rts.game.units.spatial.UnitSpatialCallback
             public void callback(OrderableUnit orderableUnit, float f, BaseUnit baseUnit) {
-                if (this.ally == baseUnit.team || !this.ally.d(baseUnit.team)) {
+                if (this.ally == baseUnit.team || !this.ally.isSameTeam(baseUnit.team)) {
                     return;
                 }
                 AnimationSet unitCombatAnimation = baseUnit.getTags();

@@ -2234,7 +2234,7 @@ public enum UnitTypeEnum implements UnitType {
                     try {
                         gameEngine.renderGraphicsEngine = graphicsEngineB;
                         try {
-                            drawUnitWithBoolean(unitType, textureB.r, textureB.s, 0.0f, 0.0f, PlayerTeam.k(0), 20.0f, 100, false, false, 1, true, null);
+                            drawUnitWithBoolean(unitType, textureB.r, textureB.s, 0.0f, 0.0f, PlayerTeam.getTeamById(0), 20.0f, 100, false, false, 1, true, null);
                         } finally {
                             gameEngine.renderGraphicsEngine = graphicsEngine;
                         }

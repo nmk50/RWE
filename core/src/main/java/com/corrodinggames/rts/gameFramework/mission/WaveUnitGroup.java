@@ -60,7 +60,7 @@ class WaveUnitGroup {
     public void a(float centerX, float centerY) {
         GameEngine gameEngine = GameEngine.getInstance();
         int randomIndex = 0;
-        PlayerTeam waveTeam = PlayerTeam.k(1);
+        PlayerTeam waveTeam = PlayerTeam.getTeamById(1);
         if (waveTeam == null) {
             GameEngine.log("Warning: Creating missing wave team AI");
             waveTeam = new AIController(1);

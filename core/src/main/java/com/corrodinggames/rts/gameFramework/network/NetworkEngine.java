@@ -508,7 +508,7 @@ public final class NetworkEngine {
             GameEngine.logWarningAndStack("updateAIDifficulty with gameHasBeenStarted=true");
         } else {
             for (int i = 0; i < PlayerTeam.TEAM_NEUTRAL; i++) {
-                PlayerTeam playerTeamK = PlayerTeam.k(i);
+                PlayerTeam playerTeamK = PlayerTeam.getTeamById(i);
                 if (playerTeamK != null) {
                     applyTeamAiDifficulty(playerTeamK);
                 }
@@ -519,7 +519,7 @@ public final class NetworkEngine {
 
     public void applyTeamAiDifficulty(PlayerTeam playerTeam) {
         if (playerTeam.isTeamSpectator) {
-            playerTeam.c("aiDifficultyOverride=" + playerTeam.teamAIDifficultyOverride);
+            playerTeam.logTeam("aiDifficultyOverride=" + playerTeam.teamAIDifficultyOverride);
             if (playerTeam.teamAIDifficultyOverride != null) {
                 playerTeam.teamPingTime = playerTeam.teamAIDifficultyOverride.intValue();
             } else {
@@ -1646,7 +1646,7 @@ public final class NetworkEngine {
                     this.stepRateSampleCount++;
                     boolean z2 = false;
                     for (int i4 = 0; i4 < PlayerTeam.TEAM_NEUTRAL; i4++) {
-                        PlayerTeam playerTeamK = PlayerTeam.k(i4);
+                        PlayerTeam playerTeamK = PlayerTeam.getTeamById(i4);
                         if (playerTeamK != null && playerTeamK.teamColorIndex != 0 && !playerTeamK.isTeamDisconnected() && playerTeamK.teamColorIndex < 40) {
                             z2 = true;
                         }
@@ -2339,7 +2339,7 @@ public final class NetworkEngine {
     public void refreshTeamSortAndAiGroups() {
         if (this.isServer) {
             for (int i = 0; i < PlayerTeam.TEAM_ENEMIES; i++) {
-                PlayerTeam playerTeamK = PlayerTeam.k(i);
+                PlayerTeam playerTeamK = PlayerTeam.getTeamById(i);
                 if (playerTeamK != null) {
                     if (this.chatOnlyMode) {
                         playerTeamK.teamSortIndex = 0;
@@ -2362,7 +2362,7 @@ public final class NetworkEngine {
                 }
             }
             for (int i2 = 0; i2 < PlayerTeam.TEAM_ENEMIES; i2++) {
-                PlayerTeam playerTeamK2 = PlayerTeam.k(i2);
+                PlayerTeam playerTeamK2 = PlayerTeam.getTeamById(i2);
                 if (playerTeamK2 != null && playerTeamK2.assignedTeamColorIndex == -1 && !playerTeamK2.isSpectatorTeamColor()) {
                     playerTeamK2.assignedTeamColorIndex = findUnusedTeamColorIndex();
                 }
@@ -2381,7 +2381,7 @@ public final class NetworkEngine {
 
     public boolean isTeamColorIndexInUse(int i) {
         for (int i2 = 0; i2 < PlayerTeam.TEAM_ENEMIES; i2++) {
-            PlayerTeam playerTeamK = PlayerTeam.k(i2);
+            PlayerTeam playerTeamK = PlayerTeam.getTeamById(i2);
             if (playerTeamK != null && playerTeamK.assignedTeamColorIndex == i && !playerTeamK.isSpectatorTeamColor()) {
                 return true;
             }
@@ -2391,7 +2391,7 @@ public final class NetworkEngine {
 
     public boolean isPlayerColorInUse(int i, PlayerTeam playerTeam) {
         for (int i2 = 0; i2 < PlayerTeam.TEAM_ENEMIES; i2++) {
-            PlayerTeam playerTeamK = PlayerTeam.k(i2);
+            PlayerTeam playerTeamK = PlayerTeam.getTeamById(i2);
             if (playerTeamK != null && playerTeamK != playerTeam && playerTeamK.playerColorOverride != null && playerTeamK.playerColorOverride.intValue() == i && !playerTeamK.isSpectatorTeamColor()) {
                 return true;
             }
@@ -2409,7 +2409,7 @@ public final class NetworkEngine {
             }
             refreshTeamSortAndAiGroups();
             for (int i2 = 0; i2 < PlayerTeam.TEAM_NEUTRAL; i2++) {
-                PlayerTeam playerTeamK = PlayerTeam.k(i2);
+                PlayerTeam playerTeamK = PlayerTeam.getTeamById(i2);
                 if (playerTeamK != null) {
                     playerTeamK.setHostTeam(this.localPlayerTeam == playerTeamK);
                     if (!this.gameHasBeenStarted) {
@@ -2511,7 +2511,7 @@ public final class NetworkEngine {
                         }
                     }
                     for (int i2 = 0; i2 < i; i2++) {
-                        PlayerTeam playerTeamK = PlayerTeam.k(i2);
+                        PlayerTeam playerTeamK = PlayerTeam.getTeamById(i2);
                         gameOutputStream.writeBoolean(playerTeamK != null);
                         if (playerTeamK != null) {
                             int i3 = 0;
@@ -3034,7 +3034,7 @@ public final class NetworkEngine {
                     reportDesync("Warning old team system used in started game, stream version:" + gameInputStream8.getStreamVersion());
                 }
                 for (int i9 = 0; i9 < i8; i9++) {
-                    PlayerTeam playerTeamK = PlayerTeam.k(i9);
+                    PlayerTeam playerTeamK = PlayerTeam.getTeamById(i9);
                     if (!gameInputStream8.readBoolean()) {
                         if (playerTeamK != null) {
                             if (this.gameHasBeenStarted) {
@@ -3446,7 +3446,7 @@ public final class NetworkEngine {
                     return;
                 }
                 if (a(networkConnection16, i22, utf13, nullableString8) != null && nullableString7 != null) {
-                    GameTeam gameTeamB = PlayerTeam.b(utf13);
+                    GameTeam gameTeamB = PlayerTeam.findGameTeamByAiHint(utf13);
                     if (gameTeamB == null) {
                         logNetwork("PACKET_FORWARD_CLIENT_ADD: Failed to find existing player with id:" + utf13);
                         for (PlayerTeam playerTeam2 : PlayerTeam.getTeams()) {
@@ -4143,12 +4143,12 @@ public final class NetworkEngine {
             PacketData packetDataBuildPacketData = gameOutputStream.buildPacketData(141);
             if (z) {
                 for (NetworkConnection networkConnection3 : this.sendQueue) {
-                    if (networkConnection3.allowLargeIncomingPackets && !networkConnection3.isDisconnecting && (gameTeam = networkConnection3.player) != null && gameTeam.d(playerTeam)) {
+                    if (networkConnection3.allowLargeIncomingPackets && !networkConnection3.isDisconnecting && (gameTeam = networkConnection3.player) != null && gameTeam.isSameTeam(playerTeam)) {
                         networkConnection3.enqueuePacket(packetDataBuildPacketData);
                     }
                 }
                 PlayerTeam playerTeam2 = this.localPlayerTeam;
-                if (playerTeam2 != null && playerTeam2.d(playerTeam)) {
+                if (playerTeam2 != null && playerTeam2.isSameTeam(playerTeam)) {
                     appendChatMessage(networkConnection, i, str, str2);
                 }
             } else if (z2) {
@@ -4646,7 +4646,7 @@ public final class NetworkEngine {
     public int getHumanPlayerCount() {
         int i = 0;
         for (int i2 = 0; i2 < PlayerTeam.TEAM_NEUTRAL; i2++) {
-            PlayerTeam playerTeamK = PlayerTeam.k(i2);
+            PlayerTeam playerTeamK = PlayerTeam.getTeamById(i2);
             if (playerTeamK != null && !playerTeamK.isTeamSpectator) {
                 i++;
             }
@@ -4657,7 +4657,7 @@ public final class NetworkEngine {
     public int getPlayerAndAiCount() {
         int i = 0;
         for (int i2 = 0; i2 < PlayerTeam.TEAM_NEUTRAL; i2++) {
-            if (PlayerTeam.k(i2) != null) {
+            if (PlayerTeam.getTeamById(i2) != null) {
                 i++;
             }
         }
@@ -4728,7 +4728,7 @@ public final class NetworkEngine {
         }
         boolean z = false;
         for (int i = 0; i < PlayerTeam.TEAM_NEUTRAL; i++) {
-            PlayerTeam playerTeamK = PlayerTeam.k(i);
+            PlayerTeam playerTeamK = PlayerTeam.getTeamById(i);
             if (playerTeamK != null && updateAiTeamName(playerTeamK)) {
                 z = true;
             }
@@ -4757,7 +4757,7 @@ public final class NetworkEngine {
                     return;
                 }
             }
-            PlayerTeam playerTeamK = PlayerTeam.k(i);
+            PlayerTeam playerTeamK = PlayerTeam.getTeamById(i);
             playerTeam.setTeamId(i);
             playerTeam.teamColorId = i3;
             if (z) {
@@ -4793,7 +4793,7 @@ public final class NetworkEngine {
         if (teamLayoutType == TeamLayoutType.layout_2sides) {
             ArrayList arrayList = new ArrayList();
             for (int i = 0; i < PlayerTeam.TEAM_NEUTRAL; i++) {
-                PlayerTeam playerTeamK = PlayerTeam.k(i);
+                PlayerTeam playerTeamK = PlayerTeam.getTeamById(i);
                 if (playerTeamK != null) {
                     arrayList.add(playerTeamK);
                 }
@@ -4821,7 +4821,7 @@ public final class NetworkEngine {
         } else if (teamLayoutType == TeamLayoutType.layout_3sides) {
             ArrayList arrayList2 = new ArrayList();
             for (int i6 = 0; i6 < PlayerTeam.TEAM_NEUTRAL; i6++) {
-                PlayerTeam playerTeamK2 = PlayerTeam.k(i6);
+                PlayerTeam playerTeamK2 = PlayerTeam.getTeamById(i6);
                 if (playerTeamK2 != null) {
                     arrayList2.add(playerTeamK2);
                 }
@@ -4873,7 +4873,7 @@ public final class NetworkEngine {
                 PlayerTeam playerTeam4 = (PlayerTeam) arrayList2.get(i13);
                 if (playerTeam4 != null) {
                     for (int i14 = 0; i14 < PlayerTeam.TEAM_NEUTRAL; i14++) {
-                        if (PlayerTeam.k(i14) == null) {
+                        if (PlayerTeam.getTeamById(i14) == null) {
                             playerTeam4.setTeamId(i14);
                             playerTeam4.teamColorId = 2;
                             arrayList2.set(i13, null);
@@ -4884,7 +4884,7 @@ public final class NetworkEngine {
         } else if (teamLayoutType == TeamLayoutType.layout_ffa) {
             ArrayList arrayList3 = new ArrayList();
             for (int i15 = 0; i15 < PlayerTeam.TEAM_NEUTRAL; i15++) {
-                PlayerTeam playerTeamK3 = PlayerTeam.k(i15);
+                PlayerTeam playerTeamK3 = PlayerTeam.getTeamById(i15);
                 if (playerTeamK3 != null) {
                     arrayList3.add(playerTeamK3);
                 }
@@ -4899,7 +4899,7 @@ public final class NetworkEngine {
         } else if (teamLayoutType == TeamLayoutType.layout_spectators) {
             ArrayList arrayList4 = new ArrayList();
             for (int i18 = 0; i18 < PlayerTeam.TEAM_NEUTRAL; i18++) {
-                PlayerTeam playerTeamK4 = PlayerTeam.k(i18);
+                PlayerTeam playerTeamK4 = PlayerTeam.getTeamById(i18);
                 if (playerTeamK4 != null) {
                     arrayList4.add(playerTeamK4);
                 }
@@ -5402,7 +5402,7 @@ public final class NetworkEngine {
                             return true;
                         }
                         synchronized (this.connectionLock) {
-                            if (this.localPlayerTeam != playerTeam && (playerTeamK = PlayerTeam.k(iIntValue - 1)) != null && !playerTeamK.isTeamSpectator && !playerTeamK.isSpectatorTeamColor()) {
+                            if (this.localPlayerTeam != playerTeam && (playerTeamK = PlayerTeam.getTeamById(iIntValue - 1)) != null && !playerTeamK.isTeamSpectator && !playerTeamK.isSpectatorTeamColor()) {
                                 sendCommandError("[Cannot move '" + playerTeam.teamName + "' to slot: " + iIntValue + " - Player: " + playerTeamK.teamName + " is in that slot.]", networkConnection);
                                 return true;
                             }

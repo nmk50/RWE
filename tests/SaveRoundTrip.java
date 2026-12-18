@@ -373,7 +373,12 @@ public final class SaveRoundTrip {
     private static void disableAi() throws Exception {
         Class<?> teamClass = Class.forName("com.corrodinggames.rts.game.PlayerTeam");
         Class<?> aiClass = Class.forName("com.corrodinggames.rts.game.ai.AIController");
-        Method getTeam = teamClass.getMethod("k", int.class);
+        Method getTeam;
+        try {
+            getTeam = teamClass.getMethod("getTeamById", int.class);
+        } catch (NoSuchMethodException e) {
+            getTeam = teamClass.getMethod("k", int.class);
+        }
         Field canBuild = aiClass.getField("canBuild");
         Field enableScouting = aiClass.getField("enableScouting");
         for (int i = 0; i < 8; i++) {

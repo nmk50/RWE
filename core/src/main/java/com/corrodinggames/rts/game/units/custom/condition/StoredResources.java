@@ -356,7 +356,7 @@ public final class StoredResources {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.b > 0.0d) {
                 if (entry.a.t) {
-                    available = baseUnit.team.c(entry.a);
+                    available = baseUnit.team.getCustomResourceAmount(entry.a);
                 } else {
                     available = baseUnit.a(entry.a);
                 }
@@ -374,7 +374,7 @@ public final class StoredResources {
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
-                available = baseUnit.team.c(entry.a);
+                available = baseUnit.team.getCustomResourceAmount(entry.a);
             } else {
                 available = baseUnit.a(entry.a);
             }
@@ -393,7 +393,7 @@ public final class StoredResources {
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
-                available = baseUnit.team.c(entry.a);
+                available = baseUnit.team.getCustomResourceAmount(entry.a);
             } else {
                 available = baseUnit.a(entry.a);
             }
@@ -676,7 +676,7 @@ public final class StoredResources {
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
-                available = baseUnit.team.c(entry.a);
+                available = baseUnit.team.getCustomResourceAmount(entry.a);
             } else {
                 available = baseUnit.a(entry.a);
             }
@@ -704,7 +704,7 @@ public final class StoredResources {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (!hideHidden || !entry.a.a()) {
                 if (entry.a.t) {
-                    available = baseUnit.team.c(entry.a);
+                    available = baseUnit.team.getCustomResourceAmount(entry.a);
                 } else {
                     available = baseUnit.a(entry.a);
                 }

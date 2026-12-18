@@ -36,12 +36,12 @@ public class TeamObjectComparator extends GameObjectComparator {
 
     @Override // com.corrodinggames.rts.gameFramework.stats.GameObjectComparator
     public int c() {
-        return PlayerTeam.i(this.teamColorId);
+        return PlayerTeam.getTeamColorArgbByIndex(this.teamColorId);
     }
 
     @Override // com.corrodinggames.rts.gameFramework.stats.GameObjectComparator
     public int d() {
-        return PlayerTeam.i(this.teamColorId);
+        return PlayerTeam.getTeamColorArgbByIndex(this.teamColorId);
     }
 
     @Override // com.corrodinggames.rts.gameFramework.stats.GameObjectComparator

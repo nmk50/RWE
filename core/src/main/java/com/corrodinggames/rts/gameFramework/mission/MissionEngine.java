@@ -524,7 +524,7 @@ public class MissionEngine extends Serializable {
             }
         }
         if (!instance.isInNetworkOrReplay() && !this.isSkirmish) {
-            this.team3 = PlayerTeam.k(3);
+            this.team3 = PlayerTeam.getTeamById(3);
             if (this.team3 != null) {
                 this.team3.teamColorId = 0;
             }
@@ -537,7 +537,7 @@ public class MissionEngine extends Serializable {
                 if (int1 == -2) {
                     throw new RuntimeException("cannot find team for:" + mapObject.name);
                 }
-                final PlayerTeam k = PlayerTeam.k(int1);
+                final PlayerTeam k = PlayerTeam.getTeamById(int1);
                 if (k == null) {
                     GameEngine.logColored("No team loaded for:" + int1 + " skipping");
                     continue;
@@ -625,7 +625,7 @@ public class MissionEngine extends Serializable {
                 BaseUnit baseUnit2 = null;
                 float float1 = 4900.0f;
                 for (final BaseUnit baseUnit3 : BaseUnit.bE) {
-                    if (baseUnit3.canTransportUnits() && baseUnit != baseUnit3 && (baseUnit.team == PlayerTeam.TEAM_ALL || baseUnit3.team.d(baseUnit.team))) {
+                    if (baseUnit3.canTransportUnits() && baseUnit != baseUnit3 && (baseUnit.team == PlayerTeam.TEAM_ALL || baseUnit3.team.isSameTeam(baseUnit.team))) {
                         final float distanceSq = Utility.distanceSq(baseUnit3.posX, baseUnit3.posY, baseUnit.posX, baseUnit.posY);
                         if (distanceSq >= float1 || !baseUnit3.canLoadUnit(baseUnit, true)) {
                             continue;
@@ -1416,7 +1416,7 @@ public class MissionEngine extends Serializable {
                             break;
                         }
                         BaseUnit baseUnit = (BaseUnit) it2.next();
-                        if (gameEngine.playerTeam.c(baseUnit.team) && a(this.waveSpawnMode, baseUnit)) {
+                        if (gameEngine.playerTeam.isEnemyTeam(baseUnit.team) && a(this.waveSpawnMode, baseUnit)) {
                             z2 = false;
                             break;
                         }
@@ -1431,7 +1431,7 @@ public class MissionEngine extends Serializable {
                             break;
                         }
                         BaseUnit baseUnit2 = (BaseUnit) it3.next();
-                        if (gameEngine.playerTeam.d(baseUnit2.team) && a(this.defaultWaveSpawnMode, baseUnit2)) {
+                        if (gameEngine.playerTeam.isSameTeam(baseUnit2.team) && a(this.defaultWaveSpawnMode, baseUnit2)) {
                             z3 = false;
                             break;
                         }

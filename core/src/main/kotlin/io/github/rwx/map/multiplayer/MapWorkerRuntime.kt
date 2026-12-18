@@ -214,7 +214,7 @@ class MapWorkerRuntime(
         network.mapWorkerAdmission = object : NetworkEngine.MapWorkerAdmission {
             override fun admitView(token: String?): GameTeam? {
                 val player = tokens.consume(token) ?: return null
-                return PlayerTeam.k(player.teamId) as? GameTeam
+                return PlayerTeam.getTeamById(player.teamId) as? GameTeam
             }
 
             override fun isSimulationThread() = Thread.currentThread() === simulation
@@ -355,7 +355,7 @@ class MapWorkerRuntime(
 
     private fun scheduleWorldOperation(operation: LinkedWorldOperation) {
         val command = engine.commandController.createCommand()
-        command.team = PlayerTeam.k(config.players.first().teamId)
+        command.team = PlayerTeam.getTeamById(config.players.first().teamId)
         command.isSystemAction = true
         command.linkedWorldOperation = operation
         engine.networkEngine.scheduleNetworkCommand(command)

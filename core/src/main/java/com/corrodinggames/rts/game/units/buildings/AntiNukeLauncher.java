@@ -268,7 +268,7 @@ public class AntiNukeLauncher extends FactoryWithQueue {
             if (this.scanTimer == 0.0f) {
                 this.scanTimer = 15.0f;
                 for (Projectile projectile2 : Projectile.a) {
-                    if (projectile2.isNuke && projectile2.posZ > 50.0f && Utility.distanceSq(this.posX, this.posY, projectile2.posX, projectile2.posY) < 2200.0f * 2200.0f && Utility.distanceSq(this.posX, this.posY, projectile2.targetX, projectile2.targetY) < 1000000.0f && (projectile2.sourceUnit == null || (!projectile2.sourceUnit.team.d(this.team) && projectile2.sourceUnit.team != this.team))) {
+                    if (projectile2.isNuke && projectile2.posZ > 50.0f && Utility.distanceSq(this.posX, this.posY, projectile2.posX, projectile2.posY) < 2200.0f * 2200.0f && Utility.distanceSq(this.posX, this.posY, projectile2.targetX, projectile2.targetY) < 1000000.0f && (projectile2.sourceUnit == null || (!projectile2.sourceUnit.team.isSameTeam(this.team) && projectile2.sourceUnit.team != this.team))) {
                         if (!isProjectileAlreadyTargeted(projectile2)) {
                             projectile = projectile2;
                         }

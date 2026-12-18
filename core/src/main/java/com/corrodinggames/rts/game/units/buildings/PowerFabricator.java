@@ -318,7 +318,7 @@ public class PowerFabricator extends FactoryWithQueue {
         this.powerGenerationTimer += f;
         if (this.powerGenerationTimer > PlayerTeam.resourceIncomeUpdateInterval - 0.1f) {
             this.powerGenerationTimer -= PlayerTeam.resourceIncomeUpdateInterval;
-            this.team.b(getCreditIncomeRate() * (PlayerTeam.resourceIncomeUpdateInterval / PlayerTeam.resourceIncomeRatePeriod));
+            this.team.addIncome(getCreditIncomeRate() * (PlayerTeam.resourceIncomeUpdateInterval / PlayerTeam.resourceIncomeRatePeriod));
         }
     }
 
@@ -366,7 +366,7 @@ public class PowerFabricator extends FactoryWithQueue {
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
     public void a(int i) {
-        PlayerTeam.b((BaseUnit) this);
+        PlayerTeam.showUnit((BaseUnit) this);
         if (this.buildingAnimationState > i) {
             this.buildingAnimationState = 1;
             this.maxHealth = 800.0f;
@@ -383,7 +383,7 @@ public class PowerFabricator extends FactoryWithQueue {
             this.currentHealth += 1300.0f;
         }
         this.buildingAnimationState = i;
-        PlayerTeam.c(this);
+        PlayerTeam.hideUnit(this);
         refreshTextures();
     }
 

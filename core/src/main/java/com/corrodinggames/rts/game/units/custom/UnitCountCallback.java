@@ -47,7 +47,7 @@ public class UnitCountCallback extends FilteredUnitCallback {
             if (this.c.j && !baseUnit.isBuildingInstance()) {
                 return;
             }
-            if (this.c.d != null && !orderableUnit.team.a(this.c.d, baseUnit.team)) {
+            if (this.c.d != null && !orderableUnit.team.matchesTeamRelation(this.c.d, baseUnit.team)) {
                 return;
             }
             this.d++;

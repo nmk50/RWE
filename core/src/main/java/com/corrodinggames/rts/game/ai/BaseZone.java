@@ -651,7 +651,7 @@ public class BaseZone extends AIStrategyNode {
                     && baseUnit.posY + extent > this.posY && baseUnit.posY - extent < this.posY
                     && baseUnit.team != this.aiController
                     && isUnitInRange(baseUnit, 120.0f)
-                    && baseUnit.team.c(this.aiController)
+                    && baseUnit.team.isEnemyTeam(this.aiController)
                     && this.aiController.isUnitAllowedForSelection(baseUnit)) {
                 return baseUnit;
             }
@@ -681,7 +681,7 @@ public class BaseZone extends AIStrategyNode {
                     && baseUnit.posY + extent > this.posY && baseUnit.posY - extent < this.posY
                     && baseUnit.team != this.aiController
                     && isUnitInRange(baseUnit, range)
-                    && baseUnit.team.c(this.aiController)
+                    && baseUnit.team.isEnemyTeam(this.aiController)
                     && baseUnit.canAttack()
                     && this.aiController.isUnitAllowedForSelection(baseUnit)) {
                 count++;
@@ -767,7 +767,7 @@ public class BaseZone extends AIStrategyNode {
         int count = 0;
         for (Object zoneUnit : getUnitsInZoneIterator()) {
             BaseUnit baseUnit = (BaseUnit) zoneUnit;
-            if (this.aiController != baseUnit.team && baseUnit.team.c(this.aiController)
+            if (this.aiController != baseUnit.team && baseUnit.team.isEnemyTeam(this.aiController)
                     && (baseUnit instanceof OrderableUnit) && isUnitInside(baseUnit)) {
                 count++;
             }

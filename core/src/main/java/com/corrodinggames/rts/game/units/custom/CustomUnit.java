@@ -589,7 +589,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         for (int i = this.unitConfig.onCreateListeners.size - 1; i >= 0; i--) {
             ((CustomUnitRenderHook) objArrA[i]).c(this);
         }
-        PlayerTeam.a((BaseUnit) this);
+        PlayerTeam.revealUnit((BaseUnit) this);
         this.factoryQueueManager.a(true);
         super.remove();
     }
@@ -885,7 +885,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             fireUnit.posX = this.posX;
             fireUnit.posY = this.posY;
             fireUnit.setUnitTeam(PlayerTeam.TEAM_UNKNOWN);
-            PlayerTeam.c(fireUnit);
+            PlayerTeam.hideUnit(fireUnit);
         }
         if (this.unitConfig.soundOnDeath != null) {
             this.unitConfig.soundOnDeath.play(this.posX, this.posY, 1.0f);
@@ -1800,10 +1800,10 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (customUnitConfig.selfBuildRate != 0.0f && this.buildProgress < 1.0f) {
             float f3 = this.buildProgress + (customUnitConfig.selfBuildRate * f);
             if (f3 >= 1.0f) {
-                PlayerTeam.b((BaseUnit) this);
+                PlayerTeam.showUnit((BaseUnit) this);
                 this.buildProgress = 1.0f;
                 this.paidBuildProgress = 1.0f;
-                PlayerTeam.c(this);
+                PlayerTeam.hideUnit(this);
             } else {
                 this.buildProgress = f3;
                 this.paidBuildProgress = f3;
@@ -1900,9 +1900,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 this.o -= customUnitConfig3.generationDelay;
                 boolean z3 = customUnitConfig3.generationActive.read(this);
                 if (this.p != z3) {
-                    PlayerTeam.a((BaseUnit) this);
+                    PlayerTeam.revealUnit((BaseUnit) this);
                     this.p = z3;
-                    PlayerTeam.c(this);
+                    PlayerTeam.hideUnit(this);
                 }
                 if (this.p) {
                     customUnitConfig3.generationTemplate.refund(this);
@@ -2155,19 +2155,19 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                         z6 = true;
                         if (unitTypeC != customUnitConfig3) {
                             if (this.factoryUnitConfig != null) {
-                                PlayerTeam.b((BaseUnit) this);
+                                PlayerTeam.showUnit((BaseUnit) this);
                                 a(this.factoryUnitConfig, false, false, this.attachmentPoints);
                                 this.factoryUnitConfig = null;
                                 this.attachmentPoints = null;
                                 customUnitConfig3 = this.unitConfig;
-                                PlayerTeam.c(this);
+                                PlayerTeam.hideUnit(this);
                             }
-                            PlayerTeam.b((BaseUnit) this);
+                            PlayerTeam.showUnit((BaseUnit) this);
                             this.factoryUnitConfig = customUnitConfig3;
                             this.attachmentPoints = customActionDef.whenBuildingTemporarilyConvertToKeepFields;
                             a((CustomUnitConfig) unitTypeC, false, false, customActionDef.whenBuildingTemporarilyConvertToKeepFields);
                             customUnitConfig3 = this.unitConfig;
-                            PlayerTeam.c(this);
+                            PlayerTeam.hideUnit(this);
                         }
                     }
                     if (customActionDef.whenBuildingRotateTo != null) {
@@ -2223,12 +2223,12 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             }
         }
         if (this.factoryUnitConfig != null && !z6) {
-            PlayerTeam.b((BaseUnit) this);
+            PlayerTeam.showUnit((BaseUnit) this);
             a(this.factoryUnitConfig, false, false, this.attachmentPoints);
             this.factoryUnitConfig = null;
             this.attachmentPoints = null;
             CustomUnitConfig customUnitConfig4 = this.unitConfig;
-            PlayerTeam.c(this);
+            PlayerTeam.hideUnit(this);
         }
         this.animationController.update(f);
         b(f, z);
@@ -3317,14 +3317,14 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     if (this.isSelected) {
                         GameEngine.getInstance().gameUI.addToSelection(baseUnitA);
                     }
-                    PlayerTeam.c(baseUnitA);
+                    PlayerTeam.hideUnit(baseUnitA);
                     removeFromGame();
                 } else {
                     AnimationSet unitCombatAnimation = null;
                     if (customActionDef.convertToKeepCurrentTags) {
                         unitCombatAnimation = getTags();
                     }
-                    PlayerTeam.b((BaseUnit) this);
+                    PlayerTeam.showUnit((BaseUnit) this);
                     this.factoryUnitConfig = null;
                     a((CustomUnitConfig) unitTypeC, false, false, customActionDef.convertToKeepCurrentFields);
                     if (unitCombatAnimation != null) {
@@ -3333,7 +3333,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                     refreshTextures();
                     this.factoryQueueManager.e();
                     this.lastConvertedStamp = GameEngine.getInstance().gameTimeMillis;
-                    PlayerTeam.c(this);
+                    PlayerTeam.hideUnit(this);
                 }
                 z = true;
                 if (!customAction.getPrice().isFree()) {
@@ -3843,9 +3843,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     /* JADX INFO: renamed from: cP */
     public void onUnitSpawned() {
         if (this.unitConfig.selfBuildRate == 0.0f && getResourceRate() > 0.0f) {
-            PlayerTeam.b((BaseUnit) this);
+            PlayerTeam.showUnit((BaseUnit) this);
             this.buildProgress = 1.0f;
-            PlayerTeam.c(this);
+            PlayerTeam.hideUnit(this);
         }
     }
 
@@ -4138,7 +4138,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit
     public void runDeathFlow() {
-        PlayerTeam.a((BaseUnit) this);
+        PlayerTeam.revealUnit((BaseUnit) this);
         this.factoryQueueManager.a(true);
         super.runDeathFlow();
     }
@@ -4350,7 +4350,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         BaseUnit baseUnitA = this.factoryQueueManager.a(projectile, fFloatValue, this.r, fFloatValue2);
         if (baseUnitA != null) {
             F(baseUnitA);
-            PlayerTeam.c(baseUnitA);
+            PlayerTeam.hideUnit(baseUnitA);
             a(UnitEventType.queuedUnitFinished, baseUnitA);
         }
     }
@@ -4430,9 +4430,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             this.currentActionHandler = animationSet;
             return;
         }
-        PlayerTeam.b((BaseUnit) this);
+        PlayerTeam.showUnit((BaseUnit) this);
         this.currentActionHandler = animationSet;
-        PlayerTeam.c(this);
+        PlayerTeam.hideUnit(this);
     }
 
     public void j(boolean z) {
@@ -4605,7 +4605,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         }
         if (!isVisibleToEnemies()) {
             GameEngine gameEngine = GameEngine.getInstance();
-            if (gameEngine.playerTeam.c(this.team) && !gameEngine.playerTeam.isSpectatorTeamColor()) {
+            if (gameEngine.playerTeam.isEnemyTeam(this.team) && !gameEngine.playerTeam.isSpectatorTeamColor()) {
                 return false;
             }
         }
@@ -4830,7 +4830,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     public boolean c_() {
         CustomUnitConfig customUnitConfig = this.unitConfig;
-        if (!customUnitConfig.showOnMinimapToEnemies && GameEngine.getInstance().playerTeam.c(this.team)) {
+        if (!customUnitConfig.showOnMinimapToEnemies && GameEngine.getInstance().playerTeam.isEnemyTeam(this.team)) {
             return false;
         }
         return customUnitConfig.showOnMinimap;

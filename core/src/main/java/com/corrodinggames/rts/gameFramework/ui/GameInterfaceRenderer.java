@@ -2039,7 +2039,7 @@ public class GameInterfaceRenderer extends Serializable {
                 }
             }
             boolean z3 = this.gameEngine.isGameStarted;
-            if (playerTeam != null && this.gameEngine.playerTeam != null && playerTeam.b(this.gameEngine.playerTeam)) {
+            if (playerTeam != null && this.gameEngine.playerTeam != null && playerTeam.canShareControlWith(this.gameEngine.playerTeam)) {
                 z3 = true;
             }
             int iH = (int) getActionIconBaseSize();
@@ -2059,7 +2059,7 @@ public class GameInterfaceRenderer extends Serializable {
             if (!GameUI.showModernTopBar) {
                 if (i < 3 && !z2 && playerTeam != null) {
                     Paint paint = this.gameUI.unitRangeBorderPaint;
-                    if (this.gameEngine.playerTeam.d(playerTeam)) {
+                    if (this.gameEngine.playerTeam.isSameTeam(playerTeam)) {
                         paint = this.gameUI.unitPathPaint;
                     }
                     this.gameUI.drawMultilineText(getActionTooltipText(playerTeam), this.zoomButtonRect, paint, paint);
@@ -2087,9 +2087,9 @@ public class GameInterfaceRenderer extends Serializable {
         boolean z = false;
         if (this.gameEngine.playerTeam.isSpectatorTeamColor()) {
             z = true;
-        } else if (this.gameEngine.playerTeam.d(playerTeam)) {
+        } else if (this.gameEngine.playerTeam.isSameTeam(playerTeam)) {
             str = str + this.allyUnitText;
-        } else if (this.gameEngine.playerTeam.c(playerTeam)) {
+        } else if (this.gameEngine.playerTeam.isEnemyTeam(playerTeam)) {
             str = str + this.enemyUnitText;
         } else {
             z = true;

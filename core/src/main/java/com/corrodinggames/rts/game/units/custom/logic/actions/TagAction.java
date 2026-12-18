@@ -64,10 +64,10 @@ public class TagAction extends LogicAction {
             customUnit.a(this.temporarilyAddTags);
         }
         if (this.addGlobalTeamTags != null) {
-            customUnit.team.b(this.addGlobalTeamTags);
+            customUnit.team.addTeamAnimationSet(this.addGlobalTeamTags);
         }
         if (this.removeGlobalTeamTags != null) {
-            customUnit.team.c(this.removeGlobalTeamTags);
+            customUnit.team.removeTeamAnimationSet(this.removeGlobalTeamTags);
             return true;
         }
         return true;

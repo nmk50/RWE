@@ -102,9 +102,9 @@ public class SeaFactory extends FactoryWithQueue {
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
     public void a(Projectile projectile) {
         if (projectile.j.equals(upgradeActionId)) {
-            PlayerTeam.b((BaseUnit) this);
+            PlayerTeam.showUnit((BaseUnit) this);
             a(2);
-            PlayerTeam.c(this);
+            PlayerTeam.hideUnit(this);
             logUnitUpgraded();
             return;
         }

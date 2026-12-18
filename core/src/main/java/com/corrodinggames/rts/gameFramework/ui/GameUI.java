@@ -1479,7 +1479,7 @@ public final class GameUI extends Serializable {
         }
         final int n2 = 6;
         String string = a4.a(double5, true);
-        final int b2 = n.b(a4);
+        final int b2 = n.getResourceIncomeRate(a4);
         final int resourceDrainRate = n.getResourceDrainRate(a4);
         if (resourceDrainRate != 0) {
             string = string + "(+" + b2 + ")(-" + resourceDrainRate + ")";
@@ -2683,12 +2683,12 @@ public final class GameUI extends Serializable {
     public boolean handleUnitTargetClick(BaseUnit baseUnit, boolean z, float f, float f2, Point point) {
         GameEngine.getInstance();
         PlayerTeam selectedUnitsTeam = getSelectedUnitsTeam();
-        boolean zC = selectedUnitsTeam.c(baseUnit.team);
+        boolean zC = selectedUnitsTeam.isEnemyTeam(baseUnit.team);
         if (zC && hasCombatUnitsSelected() && canSelectedUnitsReachTargetByPathfinding(baseUnit)) {
             issueAttackTargetCommand(baseUnit);
             return true;
         }
-        if (selectedUnitsTeam.d(baseUnit.team) && ((baseUnit.currentHealth < baseUnit.maxHealth || baseUnit.buildProgress < 1.0f) && getSelectedUnitCount() != 0)) {
+        if (selectedUnitsTeam.isSameTeam(baseUnit.team) && ((baseUnit.currentHealth < baseUnit.maxHealth || baseUnit.buildProgress < 1.0f) && getSelectedUnitCount() != 0)) {
             boolean z2 = true;
             boolean z3 = false;
             boolean z4 = false;
@@ -2772,7 +2772,7 @@ public final class GameUI extends Serializable {
             return true;
         }
         boolean z7 = false;
-        if ((!z || baseUnit.isUnselectable()) && !selectedUnitsTeam.c(baseUnit.team)) {
+        if ((!z || baseUnit.isUnselectable()) && !selectedUnitsTeam.isEnemyTeam(baseUnit.team)) {
             if (baseUnit.isBuildingInstance()) {
                 if (baseUnit.getFootprintBounds().a()) {
                     z7 = true;
@@ -3682,7 +3682,7 @@ public final class GameUI extends Serializable {
                     var14 += var8;
                 }
 
-                boolean var15 = var10.c(var12.team);
+                boolean var15 = var10.isEnemyTeam(var12.team);
                 if (var15) {
                     var14 += var9;
                 }
@@ -3744,7 +3744,7 @@ public final class GameUI extends Serializable {
             return false;
         }
         PlayerTeam playerTeam = GameEngine.getInstance().playerTeam;
-        if (playerTeam != null && playerTeam.c(baseUnit.team) && !baseUnit.isVisibleToEnemies()) {
+        if (playerTeam != null && playerTeam.isEnemyTeam(baseUnit.team) && !baseUnit.isVisibleToEnemies()) {
             return false;
         }
         return true;
@@ -3884,7 +3884,7 @@ public final class GameUI extends Serializable {
         if (baseUnit.team == gameEngine.playerTeam) {
             return true;
         }
-        if ((baseUnit.team != null && baseUnit.team.b(gameEngine.playerTeam)) || gameEngine.isGameStarted || gameEngine.replayEngine.j()) {
+        if ((baseUnit.team != null && baseUnit.team.canShareControlWith(gameEngine.playerTeam)) || gameEngine.isGameStarted || gameEngine.replayEngine.j()) {
             return true;
         }
         return false;

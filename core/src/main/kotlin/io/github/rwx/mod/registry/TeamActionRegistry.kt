@@ -91,10 +91,10 @@ private class TeamActionContextImpl(
     }
 
     override fun grantFlag(id: String) {
-        team.b(AnimationTag.a(id))
+        team.addTeamAnimationSet(AnimationTag.a(id))
     }
 
     override fun revokeFlag(id: String) {
-        team.c(AnimationTag.a(id))
+        team.removeTeamAnimationSet(AnimationTag.a(id))
     }
 }

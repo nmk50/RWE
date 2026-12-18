@@ -162,7 +162,7 @@ public class StatsHistoryChart {
         Iterator iterator = teamStatistics.iterator();
         while (iterator.hasNext()) {
             StatisticsData data = (StatisticsData) iterator.next();
-            PlayerTeam team = PlayerTeam.k(data.teamHistory.b());
+            PlayerTeam team = PlayerTeam.getTeamById(data.teamHistory.b());
             this.teamCharts.add(new TeamHistoryChart(
                     data.teamHistory, team.teamName, team.getTeamColorArgb()));
         }
@@ -173,7 +173,7 @@ public class StatsHistoryChart {
             Iterator sameColorIterator = teamStatistics.iterator();
             while (sameColorIterator.hasNext()) {
                 StatisticsData data = (StatisticsData) sameColorIterator.next();
-                if (PlayerTeam.k(data.teamHistory.b()).teamColorId == colorId.intValue()) {
+                if (PlayerTeam.getTeamById(data.teamHistory.b()).teamColorId == colorId.intValue()) {
                     sameColorTeams.add(data);
                 }
             }
@@ -182,7 +182,7 @@ public class StatsHistoryChart {
                 this.combinedTeamCharts.add(new TeamHistoryChart(
                         new TeamStatistics(sameColorTeams).teamHistory,
                         "Team " + PlayerTeam.getTeamSlotLabel(colorId.intValue()),
-                        PlayerTeam.i(colorId.intValue())));
+                        PlayerTeam.getTeamColorArgbByIndex(colorId.intValue())));
             }
         }
 

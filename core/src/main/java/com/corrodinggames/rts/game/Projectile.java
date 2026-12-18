@@ -1180,7 +1180,7 @@ public class Projectile extends PositionedObject {
                 fogRevealer.setUnitTeam(this.sourceUnit.team);
                 fogRevealer.sightRange = 15;
                 fogRevealer.lifeTimer = 360.0f;
-                PlayerTeam.c(fogRevealer);
+                PlayerTeam.hideUnit(fogRevealer);
             }
             if (willHit) {
                 // 阶段 15：记录命中点；即时命中弹体直接对齐目标。
@@ -1649,13 +1649,13 @@ public class Projectile extends PositionedObject {
         if (this.sourceUnit != null) {
             PlayerTeam sourceTeam = this.sourceUnit.team;
             PlayerTeam candidateTeam = candidate.team;
-            if (candidateTeam != sourceTeam && sourceTeam.d(candidateTeam)) {
+            if (candidateTeam != sourceTeam && sourceTeam.isSameTeam(candidateTeam)) {
                 return;
             }
-            if (this.damageEnemiesOnly && !sourceTeam.c(candidateTeam)) {
+            if (this.damageEnemiesOnly && !sourceTeam.isEnemyTeam(candidateTeam)) {
                 return;
             }
-            if (this.noFriendlyFire && sourceTeam.c(candidateTeam)) {
+            if (this.noFriendlyFire && sourceTeam.isEnemyTeam(candidateTeam)) {
                 return;
             }
         }

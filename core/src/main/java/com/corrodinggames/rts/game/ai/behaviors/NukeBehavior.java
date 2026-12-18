@@ -43,15 +43,15 @@ public class NukeBehavior extends UnitAIBehavior {
             if (abstractUnitActionA.isAvailableWithoutQueue(orderableUnit) && abstractUnitActionA.canAfford((BaseUnit) orderableUnit, false)) {
                 PointF pointFD = getNukeTargetPosition(aIController, orderableUnit);
                 if (pointFD != null) {
-                    aIController.c("nuke: launching at:" + pointFD.x + ", " + pointFD.y);
+                    aIController.logTeam("nuke: launching at:" + pointFD.x + ", " + pointFD.y);
                     aIController.pathCheck(orderableUnit, abstractUnitActionA, pointFD, (BaseUnit) null);
                     return;
                 } else {
-                    aIController.c("nuke: no target");
+                    aIController.logTeam("nuke: no target");
                     return;
                 }
             }
-            aIController.c("nuke: not ready");
+            aIController.logTeam("nuke: not ready");
         }
     }
 
@@ -60,7 +60,7 @@ public class NukeBehavior extends UnitAIBehavior {
     public void tryLaunchAmmo(AIController aIController, OrderableUnit orderableUnit) {
         AbstractUnitAction abstractUnitActionA;
         if ((orderableUnit instanceof FactoryQueueInterface) && ((FactoryQueueInterface) orderableUnit).dy() && (abstractUnitActionA = AIUnitActionUtils.findAvailableAction(aIController, orderableUnit, ActionType.launchAmmo)) != null && aIController.isPathPossibleBetweenPoints(abstractUnitActionA.getPrice(), orderableUnit)) {
-            aIController.c("ai nuke building");
+            aIController.logTeam("ai nuke building");
             aIController.issueUnitAction(orderableUnit, abstractUnitActionA);
         }
     }

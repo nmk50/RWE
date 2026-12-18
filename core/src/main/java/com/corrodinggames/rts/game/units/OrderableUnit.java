@@ -1588,7 +1588,7 @@ public abstract class OrderableUnit extends UnitBase {
                 advanceWaypoint();
                 unitCommand = null;
             }
-            if (unitCommand != null && anchoredUnit != null && !anchoredUnit.isVisibleToEnemies() && this.team.c(anchoredUnit.team)) {
+            if (unitCommand != null && anchoredUnit != null && !anchoredUnit.isVisibleToEnemies() && this.team.isEnemyTeam(anchoredUnit.team)) {
                 advanceWaypoint();
                 unitCommand = null;
             }
@@ -2195,7 +2195,7 @@ public abstract class OrderableUnit extends UnitBase {
         // 3) 目标对敌方不可见且无法寻路：放弃该命令
         if (command != null && command.targetUnit != null && !command.targetUnit.isDead
                 && !command.targetUnit.isVisibleToEnemies()
-                && this.team.c(command.targetUnit.team)
+                && this.team.isEnemyTeam(command.targetUnit.team)
                 && !PathfindingUtils.b(this, command.targetUnit)) {
             advanceWaypoint();
             return;
@@ -2402,7 +2402,7 @@ public abstract class OrderableUnit extends UnitBase {
         // 敌方且已无资源产出的残骸不值得回收（单人战役中的盟友目标除外）。
         if (unitCommand != null && unitCommand.commandType == UnitCommandType.reclaim && unitCommand.targetUnit.team != this.team && unitCommand.targetUnit.getResourceRate() == 0.0f) {
             boolean shouldStop = true;
-            if (gameEngine.isSinglePlayerGame() && this.team.d(unitCommand.targetUnit.team)) {
+            if (gameEngine.isSinglePlayerGame() && this.team.isSameTeam(unitCommand.targetUnit.team)) {
                 shouldStop = false;
             }
             if (shouldStop) {
@@ -3726,7 +3726,7 @@ public abstract class OrderableUnit extends UnitBase {
 
     public final boolean a(BaseUnit baseUnit, boolean z) {
         if (isTransferUnavailable() || baseUnit.isTransferUnavailable()) return false;
-        if (this.team == baseUnit.team || baseUnit.isDead || !this.team.c(baseUnit.team) || this.attackMode == AttackMode.holdFire || this.attackMode == AttackMode.returnFire || baseUnit.transportContainer != null || !canAttackUnitType(baseUnit) || !baseUnit.d((BaseUnit) this)) {
+        if (this.team == baseUnit.team || baseUnit.isDead || !this.team.isEnemyTeam(baseUnit.team) || this.attackMode == AttackMode.holdFire || this.attackMode == AttackMode.returnFire || baseUnit.transportContainer != null || !canAttackUnitType(baseUnit) || !baseUnit.d((BaseUnit) this)) {
             return false;
         }
         if (!z) {
@@ -5731,7 +5731,7 @@ public abstract class OrderableUnit extends UnitBase {
                 gameEngine.pathfindingEngine.updateDynamicCosts(placedUnit);
             }
         }
-        PlayerTeam.c(building);
+        PlayerTeam.hideUnit(building);
         TriggerDebugAction successResult = bn.a();
         successResult.sourceUnit = building;
         successResult.action = buildAction;
@@ -5822,9 +5822,9 @@ public abstract class OrderableUnit extends UnitBase {
         if (this.unitCustomData != null && combinedPriceDelta != null && this.unitCustomData.isStructurallyEqual(combinedPriceDelta)) {
             return;
         }
-        PlayerTeam.b((BaseUnit) this);
+        PlayerTeam.showUnit((BaseUnit) this);
         this.unitCustomData = combinedPriceDelta;
-        PlayerTeam.c(this);
+        PlayerTeam.hideUnit(this);
     }
 
     /* JADX INFO: renamed from: bD */

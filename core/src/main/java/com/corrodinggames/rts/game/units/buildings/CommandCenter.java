@@ -218,7 +218,7 @@ public class CommandCenter extends FactoryWithQueue {
         this.resourceGenerationTimer += f;
         if (this.resourceGenerationTimer > PlayerTeam.resourceIncomeUpdateInterval - 0.1f) {
             this.resourceGenerationTimer -= PlayerTeam.resourceIncomeUpdateInterval;
-            this.team.b(getCreditIncomeRate() * (PlayerTeam.resourceIncomeUpdateInterval / PlayerTeam.resourceIncomeRatePeriod));
+            this.team.addIncome(getCreditIncomeRate() * (PlayerTeam.resourceIncomeUpdateInterval / PlayerTeam.resourceIncomeRatePeriod));
         }
     }
 

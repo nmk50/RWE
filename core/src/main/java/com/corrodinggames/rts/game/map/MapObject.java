@@ -160,10 +160,10 @@ public class MapObject {
                     throw new MapLoadException("Unit object team missing for:" + (property != null ? property : property2));
                 }
                 if ("none".equalsIgnoreCase(property3)) {
-                    playerTeamK = PlayerTeam.k(-1);
+                    playerTeamK = PlayerTeam.getTeamById(-1);
                 } else {
                     try {
-                        playerTeamK = PlayerTeam.k(Integer.valueOf(property3).intValue());
+                        playerTeamK = PlayerTeam.getTeamById(Integer.valueOf(property3).intValue());
                         if (playerTeamK == null) {
                             GameEngine.log("map", "Unit object without team:" + property + " (skipping unit)");
                             return;
@@ -217,7 +217,7 @@ public class MapObject {
                     baseUnitA.isTargetable = "commandCenter".equalsIgnoreCase(property) || "commandCenter".equalsIgnoreCase(property2);
                     baseUnitA.isActive = true;
                     baseUnitA.onAddedToGame();
-                    PlayerTeam.c(baseUnitA);
+                    PlayerTeam.hideUnit(baseUnitA);
                     GameObject.dL();
                     return;
                 }

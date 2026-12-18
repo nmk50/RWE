@@ -376,7 +376,7 @@ public class Command {
     /* JADX INFO: renamed from: a */
     public void deserializeCommand(GameInputStream gameInputStream) throws IOException {
         gameInputStream.startBlockNamed("c");
-        this.team = PlayerTeam.k(gameInputStream.readByte());
+        this.team = PlayerTeam.getTeamById(gameInputStream.readByte());
         if (this.team == null) {
             throw new IOException("team==null");
         }
@@ -787,7 +787,7 @@ public class Command {
                             gameEngine.pathfindingEngine.updateDynamicCosts(orderableUnit);
                         }
                     }
-                    PlayerTeam.c(spawnedUnit);
+                    PlayerTeam.hideUnit(spawnedUnit);
                     if (gameEngine.playerTeam == spawnedUnit.team && spawnedUnit.team != PlayerTeam.TEAM_ALL
                             && !spawnedUnit.isHelperObject() && ownPlayerHasNoUnits) {
                         // 玩家自己的第一个单位：镜头转过去并选中
@@ -934,7 +934,7 @@ public class Command {
             PingMapAction pingMapAction = PingMapAction.a(this.actionId);
             if (pingMapAction != null) {
                 if (gameEngine.playerTeam != null && this.team != null) {
-                    if (this.team.d(gameEngine.playerTeam)) {
+                    if (this.team.isSameTeam(gameEngine.playerTeam)) {
                         gameEngine.gameUI.sendMapPing(this.targetPoint.x, this.targetPoint.y, this.team, pingMapAction);
                     }
                 } else {
@@ -965,7 +965,7 @@ public class Command {
      */
     /* JADX INFO: renamed from: a */
     public boolean canIssueOrdersToTeam(PlayerTeam source, PlayerTeam target) {
-        if (source != null && target != null && target.d(source) && (this.allowedTeamMask & (1 << target.teamId)) != 0) {
+        if (source != null && target != null && target.isSameTeam(source) && (this.allowedTeamMask & (1 << target.teamId)) != 0) {
             return true;
         }
         return false;
@@ -985,7 +985,7 @@ public class Command {
         BaseUnit turretTemplate;
         this.allowedTeamMask = (short) 0;
         for (int teamId = 0; teamId < PlayerTeam.TEAM_NEUTRAL; teamId++) {
-            PlayerTeam playerTeam = PlayerTeam.k(teamId);
+            PlayerTeam playerTeam = PlayerTeam.getTeamById(teamId);
             if (playerTeam != null && playerTeam.isSharedControlEnabled()) {
                 this.allowedTeamMask = (short) (this.allowedTeamMask | (1 << teamId));
             }

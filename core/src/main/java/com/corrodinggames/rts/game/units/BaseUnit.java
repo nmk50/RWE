@@ -112,7 +112,7 @@ public abstract class BaseUnit extends SizedObject {
         this.isHighlighted = true;
         bE.add(this);
         a.queueAdd(this);
-        PlayerTeam.c(this);
+        PlayerTeam.hideUnit(this);
         GameEngine.getInstance().unitSpatialIndex.a(this);
     }
 
@@ -1068,7 +1068,7 @@ public abstract class BaseUnit extends SizedObject {
     /* JADX INFO: renamed from: a */
     public void remove() {
         if (this.pendingPortalTransfer != null) return;
-        PlayerTeam.a(this);
+        PlayerTeam.revealUnit(this);
         if (this.isHighlighted) {
             bE.remove(this);
             a.queueRemove(this);
@@ -1283,7 +1283,7 @@ public abstract class BaseUnit extends SizedObject {
                     z4 = attachmentSlotDefinitionDn.q;
                 }
                 if (!z4) {
-                    if (gameEngine.playerTeam.c(this.team)) {
+                    if (gameEngine.playerTeam.isEnemyTeam(this.team)) {
                         iLongToIntArray = Utility.packArgb(200, 183, 44, 44);
                         iLongToIntArray2 = Utility.packArgb(120, 255, 60, 60);
                     } else {
@@ -1488,10 +1488,10 @@ public abstract class BaseUnit extends SizedObject {
                     } else {
                         paint = cY;
                     }
-                } else if (playerTeam.c(this.team)) {
+                } else if (playerTeam.isEnemyTeam(this.team)) {
                     paint = da;
                 } else if (this.team != null && gameEngine.replayEngine.j()) {
-                    cW.b(PlayerTeam.i(this.team.teamColorId));
+                    cW.b(PlayerTeam.getTeamColorArgbByIndex(this.team.teamColorId));
                     paint = cW;
                 } else {
                     paint = dc;
@@ -1822,7 +1822,7 @@ public abstract class BaseUnit extends SizedObject {
         if (this.pendingPortalTransfer != null) return;
         GameEngine gameEngine = GameEngine.getInstance();
         gameEngine.gameUI.deselectUnit(this);
-        PlayerTeam.a(this);
+        PlayerTeam.revealUnit(this);
         bE.remove(this);
         this.isDead = true;
         this.unitCreationTime = gameEngine.gameTimeMillis;
@@ -1891,7 +1891,7 @@ public abstract class BaseUnit extends SizedObject {
 
     /* JADX INFO: renamed from: P */
     public final void setUnitSelected(int i) throws MapLoadException {
-        PlayerTeam playerTeamK = PlayerTeam.k(i);
+        PlayerTeam playerTeamK = PlayerTeam.getTeamById(i);
         if (playerTeamK == null) {
             throw new MapLoadException("Could not find team with id: " + i);
         }
@@ -1908,11 +1908,11 @@ public abstract class BaseUnit extends SizedObject {
             throw new RuntimeException("Could not set team to null");
         }
         if (this.team != null) {
-            PlayerTeam.b(this);
+            PlayerTeam.showUnit(this);
             this.team.onUnitRemoved(this);
         }
         setUnitTeam(playerTeam);
-        PlayerTeam.c(this);
+        PlayerTeam.hideUnit(this);
         if (playerTeam != PlayerTeam.TEAM_ALL) {
             c(false);
         }
@@ -1930,7 +1930,7 @@ public abstract class BaseUnit extends SizedObject {
     /* JADX INFO: renamed from: Q */
     public final void setTeam(int i) throws MapLoadException {
         if (this.pendingPortalTransfer != null) return;
-        this.team = PlayerTeam.k(i);
+        this.team = PlayerTeam.getTeamById(i);
         if (this.team == null) {
             throw new MapLoadException("Could not find team with id: " + i);
         }
@@ -2633,17 +2633,17 @@ public abstract class BaseUnit extends SizedObject {
     public void r(float f) {
         if (f >= 1.0f) {
             if (!(this.buildProgress >= 1.0f)) {
-                PlayerTeam.b(this);
+                PlayerTeam.showUnit(this);
                 this.buildProgress = 1.0f;
-                PlayerTeam.c(this);
+                PlayerTeam.hideUnit(this);
                 return;
             }
             return;
         }
         if (this.buildProgress >= 1.0f) {
-            PlayerTeam.b(this);
+            PlayerTeam.showUnit(this);
             this.buildProgress = f;
-            PlayerTeam.c(this);
+            PlayerTeam.hideUnit(this);
             return;
         }
         this.buildProgress = f;

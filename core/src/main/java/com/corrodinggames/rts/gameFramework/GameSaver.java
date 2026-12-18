@@ -199,7 +199,7 @@ public class GameSaver {
             gameOutputStream.writeInt(i);
             gameOutputStream.writeInt(PlayerTeam.TEAM_NEUTRAL);
             for (int i2 = 0; i2 < PlayerTeam.TEAM_NEUTRAL; i2++) {
-                PlayerTeam playerTeamK = PlayerTeam.k(i2);
+                PlayerTeam playerTeamK = PlayerTeam.getTeamById(i2);
                 gameOutputStream.writeBoolean(playerTeamK instanceof AIController);
                 gameOutputStream.writeBoolean(playerTeamK instanceof AIPlayer);
                 gameOutputStream.writeBoolean(playerTeamK != null);
@@ -250,7 +250,7 @@ public class GameSaver {
             gameEngine.gameUI.a(gameOutputStream);
             gameEngine.gameStatistics.a(gameOutputStream);
             for (int i3 = 0; i3 < PlayerTeam.TEAM_NEUTRAL; i3++) {
-                PlayerTeam playerTeamK2 = PlayerTeam.k(i3);
+                PlayerTeam playerTeamK2 = PlayerTeam.getTeamById(i3);
                 if (playerTeamK2 != null) {
                     playerTeamK2.a(gameOutputStream);
                 }
@@ -532,13 +532,13 @@ public class GameSaver {
                             i3 = gameInputStream.readInt();
                             PlayerTeam.setMaxTeamId(i3, false);
                             for (int i4 = 0; i4 < PlayerTeam.TEAM_NEUTRAL; i4++) {
-                                if (i4 >= i3 && !z && (playerTeamK = PlayerTeam.k(i4)) != null) {
+                                if (i4 >= i3 && !z && (playerTeamK = PlayerTeam.getTeamById(i4)) != null) {
                                     playerTeamK.removeFromTeamRegistry();
                                 }
                             }
                         }
                         for (int i5 = 0; i5 < i3; i5++) {
-                            PlayerTeam playerTeamK2 = PlayerTeam.k(i5);
+                            PlayerTeam playerTeamK2 = PlayerTeam.getTeamById(i5);
                             boolean z12 = gameInputStream.readBoolean();
                             boolean z13 = false;
                             if (i >= 7) {
@@ -569,7 +569,7 @@ public class GameSaver {
                                     if (z) {
                                         GameEngine.logColored("Replacing team:" + i5 + " with Player");
                                         if (playerTeamK2 != null) {
-                                            playerTeamK2.c("Existing");
+                                            playerTeamK2.logTeam("Existing");
                                         }
                                     }
                                     playerTeamK2 = new GameTeam(i5);
@@ -584,12 +584,12 @@ public class GameSaver {
                                     playerTeamK2.resetVictoryAndSurrenderState();
                                     if (z) {
                                         playerTeamK2.teamAIDifficultyOverride = num;
-                                        playerTeamK2.c("networkLoad aiDifficultyOverride=" + num);
+                                        playerTeamK2.logTeam("networkLoad aiDifficultyOverride=" + num);
                                         gameEngine.networkEngine.applyTeamAiDifficulty(playerTeamK2);
                                         gameEngine.networkEngine.updateAiTeamName(playerTeamK2);
                                     }
                                     if (playerTeamK2 != null && playerTeamK2 != playerTeamK2) {
-                                        playerTeamK2.c("Transfering team stats");
+                                        playerTeamK2.logTeam("Transfering team stats");
                                         playerTeamK2.credits = playerTeamK2.credits;
                                         playerTeamK2.getCustomResources().copyFrom(playerTeamK2.getCustomResources());
                                     }
@@ -598,7 +598,7 @@ public class GameSaver {
                                 GameEngine.logColored("GameSaver: Would normally remove team:" + i5 + VariableScope.nullOrMissingString);
                                 playerTeamArr[i5] = PlayerTeam.TEAM_NULL;
                             } else {
-                                PlayerTeam playerTeamK3 = PlayerTeam.k(i5);
+                                PlayerTeam playerTeamK3 = PlayerTeam.getTeamById(i5);
                                 if (playerTeamK3 != null) {
                                     playerTeamK3.removeFromTeamRegistry();
                                 }
@@ -612,7 +612,7 @@ public class GameSaver {
                             if (gameEngine.networkEngine.localPlayerTeam != null) {
                                 int i6 = gameEngine.networkEngine.localPlayerTeam.teamId;
                                 if (i6 != -3) {
-                                    PlayerTeam playerTeamK4 = PlayerTeam.k(i6);
+                                    PlayerTeam playerTeamK4 = PlayerTeam.getTeamById(i6);
                                     if (playerTeamK4 == null) {
                                         throw new RuntimeException("GameSaver: Cannot relink player team: " + i6);
                                     }
@@ -620,11 +620,11 @@ public class GameSaver {
                                 }
                             }
                         } else if (i2 != -1 && i2 != -3) {
-                            gameEngine.playerTeam = PlayerTeam.k(i2);
+                            gameEngine.playerTeam = PlayerTeam.getTeamById(i2);
                         } else {
                             for (int i7 = 0; i7 < PlayerTeam.TEAM_NEUTRAL; i7++) {
-                                if (PlayerTeam.k(i7) instanceof GameTeam) {
-                                    gameEngine.playerTeam = PlayerTeam.k(i7);
+                                if (PlayerTeam.getTeamById(i7) instanceof GameTeam) {
+                                    gameEngine.playerTeam = PlayerTeam.getTeamById(i7);
                                 }
                             }
                         }
@@ -732,7 +732,7 @@ public class GameSaver {
                         }
                         if (i >= 7) {
                             for (int i10 = 0; i10 < i3; i10++) {
-                                PlayerTeam playerTeamK5 = PlayerTeam.k(i10);
+                                PlayerTeam playerTeamK5 = PlayerTeam.getTeamById(i10);
                                 if (playerTeamArr[i10] != null) {
                                     playerTeamK5 = playerTeamArr[i10];
                                     if (playerTeamK5 == PlayerTeam.TEAM_NULL) {
@@ -745,7 +745,7 @@ public class GameSaver {
                                     if (!z3) {
                                         if (z) {
                                             playerTeamK5.teamAIDifficultyOverride = num2;
-                                            playerTeamK5.c("networkLoad2 aiDifficultyOverride=" + num2);
+                                            playerTeamK5.logTeam("networkLoad2 aiDifficultyOverride=" + num2);
                                         }
                                         gameEngine.networkEngine.applyTeamAiDifficulty(playerTeamK5);
                                         gameEngine.networkEngine.updateAiTeamName(playerTeamK5);
@@ -832,19 +832,19 @@ public class GameSaver {
                         GameEngine.log("gameSaver", "Fixing map cost done.");
                         PlayerTeam.markAllTeamsReady();
                         for (int i14 = 0; i14 < PlayerTeam.TEAM_NEUTRAL; i14++) {
-                            PlayerTeam playerTeamK6 = PlayerTeam.k(i14);
+                            PlayerTeam playerTeamK6 = PlayerTeam.getTeamById(i14);
                             if (playerTeamK6 != null) {
-                                playerTeamK6.d(false);
+                                playerTeamK6.refreshTeamStats(false);
                             }
                         }
                         PlayerTeam.refreshTeamInstances();
                         GameEngine.log("gameSaver", "Rebuilt unit caches");
                         PlayerTeam.markAllTeamsReady();
                         PlayerTeam.resetSpecialTeamStates();
-                        PlayerTeam.TEAM_ALL.d(false);
-                        PlayerTeam.TEAM_UNKNOWN.d(false);
+                        PlayerTeam.TEAM_ALL.refreshTeamStats(false);
+                        PlayerTeam.TEAM_UNKNOWN.refreshTeamStats(false);
                         for (int i15 = 0; i15 < PlayerTeam.TEAM_NEUTRAL; i15++) {
-                            PlayerTeam playerTeamK7 = PlayerTeam.k(i15);
+                            PlayerTeam playerTeamK7 = PlayerTeam.getTeamById(i15);
                             if (playerTeamK7 != null && (playerTeamK7 instanceof AIController)) {
                                 ((AIController) playerTeamK7).checkZoneIntegrity();
                             }

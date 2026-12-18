@@ -721,7 +721,7 @@ public class Minimap {
         boolean useTeamColors = gameEngine.playerTeam.isSpectatorTeamColor() || gameEngine.replayEngine.j();
 
         for (int teamIndex = -1; teamIndex < PlayerTeam.TEAM_NEUTRAL; teamIndex++) {
-            PlayerTeam team = PlayerTeam.k(teamIndex);
+            PlayerTeam team = PlayerTeam.getTeamById(teamIndex);
             if (team == null) {
                 continue;
             }
@@ -730,13 +730,13 @@ public class Minimap {
             Paint unitPaint = team.teamColorPaint;
             if (gameEngine.settingsEngine.useMinimapAllyColors) {
                 if (useTeamColors) {
-                    this.dynamicTeamColorPaint.b(PlayerTeam.i(team.teamColorId));
+                    this.dynamicTeamColorPaint.b(PlayerTeam.getTeamColorArgbByIndex(team.teamColorId));
                     unitPaint = this.dynamicTeamColorPaint;
                 } else if (gameEngine.playerTeam == team) {
                     unitPaint = this.ownUnitPaint;
-                } else if (gameEngine.playerTeam.d(team)) {
+                } else if (gameEngine.playerTeam.isSameTeam(team)) {
                     unitPaint = this.allyUnitPaint;
-                } else if (gameEngine.playerTeam.c(team)) {
+                } else if (gameEngine.playerTeam.isEnemyTeam(team)) {
                     unitPaint = this.enemyUnitPaint;
                 }
             }
@@ -775,13 +775,13 @@ public class Minimap {
             Paint previewPaint = team.teamTextPaint;
             if (gameEngine.settingsEngine.useMinimapAllyColors) {
                 if (useTeamColors) {
-                    this.dynamicTeamColorPaint.b(PlayerTeam.i(team.teamColorId));
+                    this.dynamicTeamColorPaint.b(PlayerTeam.getTeamColorArgbByIndex(team.teamColorId));
                     previewPaint = this.dynamicTeamColorPaint;
                 } else if (gameEngine.playerTeam == team) {
                     previewPaint = this.ownBuildPreviewPaint;
-                } else if (gameEngine.playerTeam.d(team)) {
+                } else if (gameEngine.playerTeam.isSameTeam(team)) {
                     previewPaint = this.allyBuildPreviewPaint;
-                } else if (gameEngine.playerTeam.c(team)) {
+                } else if (gameEngine.playerTeam.isEnemyTeam(team)) {
                     previewPaint = this.enemyBuildPreviewPaint;
                 }
             }

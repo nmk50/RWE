@@ -197,10 +197,10 @@ class LinkedWorldState(val world: MapWorldId, val players: List<MapSessionPlayer
                 check(unresolved.isEmpty()) { "Cannot finalize with pending transfers" }
                 outcome = requireNotNull(op.outcome)
                 surrendered.addAll(outcome!!.defeated)
-                outcome!!.defeated.forEach { PlayerTeam.k(it)?.apply { isTeamWipedOut = true; resetFogOfWar() } }
+                outcome!!.defeated.forEach { PlayerTeam.getTeamById(it)?.apply { isTeamWipedOut = true; resetFogOfWar() } }
                 BaseUnit.bE.filter { it.team?.teamId in outcome!!.defeated && !it.isHelperObject() }.forEach { it.markForDeath() }
-                outcome!!.technicalDefeated.forEach { PlayerTeam.k(it)?.apply { isTeamDefeatedTech = true } }
-                outcome!!.winners.forEach { PlayerTeam.k(it)?.apply { isTeamAlliedVictory = true } }
+                outcome!!.technicalDefeated.forEach { PlayerTeam.getTeamById(it)?.apply { isTeamDefeatedTech = true } }
+                outcome!!.winners.forEach { PlayerTeam.getTeamById(it)?.apply { isTeamAlliedVictory = true } }
                 val engine = GameEngine.getInstance()
                 releaseCommands()
                 if (engine.playerTeam?.isSpectatorTeamColor == false) {

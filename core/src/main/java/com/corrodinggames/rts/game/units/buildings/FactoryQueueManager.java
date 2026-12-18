@@ -170,7 +170,7 @@ public class FactoryQueueManager {
         projectile.unitType = popupQueueAction.getUnitType();
         projectile.isHighPriority = popupQueueAction.isHighPriorityQueue();
         if (!z) {
-            PlayerTeam.b((BaseUnit) this.a);
+            PlayerTeam.showUnit((BaseUnit) this.a);
             if (projectile.isHighPriority) {
                 int i = 0;
                 for (int i2 = 0; i2 < this.c.size() && ((Projectile) this.c.get(i2)).isHighPriority; i2++) {
@@ -182,7 +182,7 @@ public class FactoryQueueManager {
             } else {
                 this.c.add(projectile);
             }
-            PlayerTeam.c(this.a);
+            PlayerTeam.hideUnit(this.a);
         } else {
             this.d.add(projectile);
         }
@@ -203,9 +203,9 @@ public class FactoryQueueManager {
         while (listIterator.hasPrevious()) {
             Projectile projectile = (Projectile) listIterator.previous();
             if (projectile.j.equals(popupQueueAction.getActionId())) {
-                PlayerTeam.b((BaseUnit) this.a);
+                PlayerTeam.showUnit((BaseUnit) this.a);
                 listIterator.remove();
-                PlayerTeam.c(this.a);
+                PlayerTeam.hideUnit(this.a);
                 return projectile;
             }
         }
@@ -286,7 +286,7 @@ public class FactoryQueueManager {
                     this.e = 1.0f;
                     return;
                 }
-                PlayerTeam.b((BaseUnit) this.a);
+                PlayerTeam.showUnit((BaseUnit) this.a);
                 this.e = 0.0f;
                 projectile.launchDelay--;
                 if (projectile.launchDelay <= 0) {
@@ -298,7 +298,7 @@ public class FactoryQueueManager {
                         listF.remove(0);
                     }
                 }
-                PlayerTeam.c(this.a);
+                PlayerTeam.hideUnit(this.a);
                 ((FactoryQueueInterface) this.a).a(projectile);
                 return;
             }

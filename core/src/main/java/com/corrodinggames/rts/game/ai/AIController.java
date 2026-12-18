@@ -968,10 +968,10 @@ public final class AIController extends PlayerTeam {
     private boolean isSafePointForOutpost(PointF pointF) {
         for (BaseUnit baseUnit : BaseUnit.bE) {
             if (baseUnit.team != this && (baseUnit instanceof CommandCenter)) {
-                if (baseUnit.team.c(this) && isPathPossibleForUnit(baseUnit, pointF.x, pointF.y, 300.0f)) {
+                if (baseUnit.team.isEnemyTeam(this) && isPathPossibleForUnit(baseUnit, pointF.x, pointF.y, 300.0f)) {
                     return false;
                 }
-                if (baseUnit.team.d(this) && isPathPossibleForUnit(baseUnit, pointF.x, pointF.y, 320.0f)) {
+                if (baseUnit.team.isSameTeam(this) && isPathPossibleForUnit(baseUnit, pointF.x, pointF.y, 320.0f)) {
                     return false;
                 }
             }
@@ -1283,7 +1283,7 @@ public final class AIController extends PlayerTeam {
                 }
                 if (anySelectableUnitForTeam2 != null) {
                     for (int i2 = 0; i2 < PlayerTeam.TEAM_NEUTRAL; i2++) {
-                        PlayerTeam playerTeamK = PlayerTeam.k(i2);
+                        PlayerTeam playerTeamK = PlayerTeam.getTeamById(i2);
                         if (playerTeamK != null && playerTeamK != this && (anySelectableUnitForTeam = getAnySelectableUnitForTeam(playerTeamK)) != null) {
                             if (!isPathPossibleBetweenPoints(anySelectableUnitForTeam2.posX, anySelectableUnitForTeam2.posY, anySelectableUnitForTeam.posX, anySelectableUnitForTeam.posY, UnitMovementType.LAND)) {
                                 this.isReadyForAttack = false;
@@ -2151,7 +2151,7 @@ public final class AIController extends PlayerTeam {
         int size = BaseUnit.bE.size();
         for (int i2 = 0; i2 < size; i2++) {
             BaseUnit baseUnit2 = baseUnitArrA[i2];
-            if (!baseUnit2.isDead && baseUnit2.transportContainer == null && !baseUnit2.isHelperObject() && c(baseUnit2.team) && isUnitAllowedForSelection(baseUnit2)) {
+            if (!baseUnit2.isDead && baseUnit2.transportContainer == null && !baseUnit2.isHelperObject() && isEnemyTeam(baseUnit2.team) && isUnitAllowedForSelection(baseUnit2)) {
                 i++;
             }
         }
@@ -2163,7 +2163,7 @@ public final class AIController extends PlayerTeam {
                 break;
             }
             BaseUnit baseUnit3 = (BaseUnit) it.next();
-            if (!baseUnit3.isDead && baseUnit3.transportContainer == null && !baseUnit3.isHelperObject() && c(baseUnit3.team) && isUnitAllowedForSelection(baseUnit3)) {
+            if (!baseUnit3.isDead && baseUnit3.transportContainer == null && !baseUnit3.isHelperObject() && isEnemyTeam(baseUnit3.team) && isUnitAllowedForSelection(baseUnit3)) {
                 if (i3 == iRandom) {
                     baseUnit = baseUnit3;
                     break;
@@ -2182,7 +2182,7 @@ public final class AIController extends PlayerTeam {
         int size = BaseUnit.bE.size();
         for (int i2 = 0; i2 < size; i2++) {
             BaseUnit baseUnit2 = baseUnitArrA[i2];
-            if (!baseUnit2.isDead && baseUnit2.transportContainer == null && !baseUnit2.isHelperObject() && c(baseUnit2.team) && isUnitAllowedForSelection(baseUnit2)) {
+            if (!baseUnit2.isDead && baseUnit2.transportContainer == null && !baseUnit2.isHelperObject() && isEnemyTeam(baseUnit2.team) && isUnitAllowedForSelection(baseUnit2)) {
                 i++;
             }
         }
@@ -2194,7 +2194,7 @@ public final class AIController extends PlayerTeam {
                 break;
             }
             BaseUnit baseUnit3 = (BaseUnit) it.next();
-            if (!baseUnit3.isDead && baseUnit3.transportContainer == null && !baseUnit3.isHelperObject() && c(baseUnit3.team) && isUnitAllowedForSelection(baseUnit3)) {
+            if (!baseUnit3.isDead && baseUnit3.transportContainer == null && !baseUnit3.isHelperObject() && isEnemyTeam(baseUnit3.team) && isUnitAllowedForSelection(baseUnit3)) {
                 if (i3 == iRandom) {
                     baseUnit = baseUnit3;
                     break;
@@ -2214,7 +2214,7 @@ public final class AIController extends PlayerTeam {
         int size = BaseUnit.bE.size();
         for (int i = 0; i < size; i++) {
             BaseUnit baseUnit = baseUnitArrA[i];
-            if (baseUnit.posX + f3 > f && baseUnit.posX - f3 < f && baseUnit.posY + f3 > f2 && baseUnit.posY - f3 < f2 && baseUnit.team != playerTeam && isPathPossibleForUnit(baseUnit, f, f2, f3) && baseUnit.team.c(playerTeam)) {
+            if (baseUnit.posX + f3 > f && baseUnit.posX - f3 < f && baseUnit.posY + f3 > f2 && baseUnit.posY - f3 < f2 && baseUnit.team != playerTeam && isPathPossibleForUnit(baseUnit, f, f2, f3) && baseUnit.team.isEnemyTeam(playerTeam)) {
                 return baseUnit;
             }
         }
@@ -2228,7 +2228,7 @@ public final class AIController extends PlayerTeam {
         int size = BaseUnit.bE.size();
         for (int i2 = 0; i2 < size; i2++) {
             BaseUnit baseUnit = baseUnitArrA[i2];
-            if (baseUnit.posX + f3 > f && baseUnit.posX - f3 < f && baseUnit.posY + f3 > f2 && baseUnit.posY - f3 < f2 && baseUnit.team != playerTeam && isPathPossibleForUnit(baseUnit, f, f2, f3) && baseUnit.team.d(playerTeam) && (!z || baseUnit.isBuildingInstance())) {
+            if (baseUnit.posX + f3 > f && baseUnit.posX - f3 < f && baseUnit.posY + f3 > f2 && baseUnit.posY - f3 < f2 && baseUnit.team != playerTeam && isPathPossibleForUnit(baseUnit, f, f2, f3) && baseUnit.team.isSameTeam(playerTeam) && (!z || baseUnit.isBuildingInstance())) {
                 i++;
             }
         }
@@ -2242,7 +2242,7 @@ public final class AIController extends PlayerTeam {
         int size = BaseUnit.bE.size();
         for (int i2 = 0; i2 < size; i2++) {
             BaseUnit baseUnit = baseUnitArrA[i2];
-            if (baseUnit.posX + f3 > f && baseUnit.posX - f3 < f && baseUnit.posY + f3 > f2 && baseUnit.posY - f3 < f2 && baseUnit.team != playerTeam && isPathPossibleForUnit(baseUnit, f, f2, f3) && baseUnit.team.c(playerTeam)) {
+            if (baseUnit.posX + f3 > f && baseUnit.posX - f3 < f && baseUnit.posY + f3 > f2 && baseUnit.posY - f3 < f2 && baseUnit.team != playerTeam && isPathPossibleForUnit(baseUnit, f, f2, f3) && baseUnit.team.isEnemyTeam(playerTeam)) {
                 i++;
             }
         }
@@ -2325,7 +2325,7 @@ public final class AIController extends PlayerTeam {
 
     /* JADX INFO: renamed from: j */
     public boolean isUnitAllowedForSelection(BaseUnit baseUnit) {
-        if (!baseUnit.isVisibleToEnemies() && c(baseUnit.team)) {
+        if (!baseUnit.isVisibleToEnemies() && isEnemyTeam(baseUnit.team)) {
             return false;
         }
         return true;
@@ -2346,7 +2346,7 @@ public final class AIController extends PlayerTeam {
         if (!this.aiBehaviors.contains(aIBehavior)) {
             this.aiBehaviors.add(aIBehavior);
         } else {
-            c("Skipping add of component: " + aIBehavior.getBehaviorType().name());
+            logTeam("Skipping add of component: " + aIBehavior.getBehaviorType().name());
         }
     }
 }

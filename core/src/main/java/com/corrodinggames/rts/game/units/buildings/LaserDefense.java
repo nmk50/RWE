@@ -271,10 +271,10 @@ public class LaserDefense extends FactoryWithQueue {
             Projectile projectile = (Projectile) objArrA[i2];
             if (!projectile.isInstantHit && !projectile.C && ((projectile.age > 7.0f || (projectile.age > 2.0f && projectile.speed > 8.0f)) && !projectile.removeRequested && ((projectile.posX - f) * (projectile.posX - f)) + ((projectile.posY - f2) * (projectile.posY - f2)) < f6 && projectile.posZ >= -1.0f)) {
                 boolean z = false;
-                if (projectile.targetUnit != null && orderableUnit.team.d(projectile.targetUnit.team)) {
+                if (projectile.targetUnit != null && orderableUnit.team.isSameTeam(projectile.targetUnit.team)) {
                     z = true;
                 }
-                if (!z && projectile.sourceUnit != null && orderableUnit.team.c(projectile.sourceUnit.team)) {
+                if (!z && projectile.sourceUnit != null && orderableUnit.team.isEnemyTeam(projectile.sourceUnit.team)) {
                     z = true;
                 }
                 if (z) {
@@ -399,9 +399,9 @@ public class LaserDefense extends FactoryWithQueue {
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
     public void a(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
         if (projectile.j.equals(upgradeAction.getActionId())) {
-            PlayerTeam.b((BaseUnit) this);
+            PlayerTeam.showUnit((BaseUnit) this);
             a(2);
-            PlayerTeam.c(this);
+            PlayerTeam.hideUnit(this);
             logUnitUpgraded();
         }
     }

@@ -924,12 +924,12 @@ public class AreaControlMode {
             return null;
         }
         for (int i = 0; i < PlayerTeam.TEAM_NEUTRAL; i++) {
-            PlayerTeam team = PlayerTeam.k(i);
+            PlayerTeam team = PlayerTeam.getTeamById(i);
             if (team != null && !team.isSpectatorTeamColor() && team.teamColorId == allyGroup) {
                 return team;
             }
         }
-        return PlayerTeam.k(allyGroup);
+        return PlayerTeam.getTeamById(allyGroup);
     }
 
     private static int argb(int alpha, int red, int green, int blue) {

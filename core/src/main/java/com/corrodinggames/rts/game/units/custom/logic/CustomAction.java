@@ -201,7 +201,7 @@ public boolean isAvailableWithoutQueue(BaseUnit baseUnit) {
         if (!this.actionDef.isAlsoViewableByAllies && !this.actionDef.isAlsoViewableByEnemies) {
             return false;
         }
-        if (baseUnit.team.d(playerTeam)) {
+        if (baseUnit.team.isSameTeam(playerTeam)) {
             return this.actionDef.isAlsoViewableByAllies;
         }
         return this.actionDef.isAlsoViewableByEnemies;

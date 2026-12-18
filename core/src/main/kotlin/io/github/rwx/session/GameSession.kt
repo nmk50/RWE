@@ -1577,7 +1577,7 @@ abstract class GameSession {
             units.forEachIndexed { index, transfer ->
                 val unitType = PortalUnitTypeIds.resolve(transfer.unitTypeId)
                     ?: return@forEachIndexed
-                val team = PlayerTeam.k(transfer.teamId) ?: return@forEachIndexed
+                val team = PlayerTeam.getTeamById(transfer.teamId) ?: return@forEachIndexed
                 val unit = unitType.createUnitInstance()
                 unit.posX = spawnX + ((index % 4) - 1.5f) * 28.0f
                 unit.posY = spawnY + ((index / 4) - 0.5f) * 28.0f
@@ -1587,7 +1587,7 @@ abstract class GameSession {
                     .coerceIn(1.0f, unit.maxHealth)
                 unit.isActive = true
                 unit.onAddedToGame()
-                PlayerTeam.c(unit)
+                PlayerTeam.hideUnit(unit)
                 GameObject.dL()
                 engine.unitSpatialIndex?.a(unit)
                 createdCount += 1
