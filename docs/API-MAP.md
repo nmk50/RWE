@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1314 条映射，覆盖 22 个包。
+共 1329 条映射，覆盖 22 个包。
 
 ## `com.corrodinggames.rts.game.units`
 
@@ -1226,16 +1226,30 @@
 | `a(BaseUnit, boolean): int` | `getMaxAffordableCount(BaseUnit, boolean): int` | a(BaseUnit,boolean)->getMaxAffordableCount（最多能付几次） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `a(BaseUnit, double): void` | `pay(BaseUnit, double): void` | a(BaseUnit)->pay（全额支付一份）；a(BaseUnit,double)->pay（按比例支付） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
 | `a(BaseUnit, double, boolean): void` | `refund(BaseUnit, double, boolean): void` | a(BaseUnit,double,boolean)->refund（按比例退还） | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `a(BaseUnit, int, boolean): String` | `formatMissingResources(BaseUnit, int, boolean): String` | a(BaseUnit,int,boolean)→formatMissingResources（缺料文本） a(GameOutputStream,UnitPrice)→writeNullablePrice（可空价格序列化） b(GameInputStream)→… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
+| `a(CustomUnitConfig, IniFile, String, String, UnitPrice): UnitPrice` | `parsePriceFromIniOrDefault(CustomUnitConfig, IniFile, String, String, UnitPrice): UnitPrice` | a(CustomUnitConfig,IniFile,String,String,UnitPrice)→parsePriceFromIniOrDefault（缺键返回默认价格，允许弹药） b(CustomUnitConfig,IniFile,String,St… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
+| `a(CustomUnitConfig, IniFile, String, String, boolean): UnitPrice` | `parsePriceFromIni(CustomUnitConfig, IniFile, String, String, boolean): UnitPrice` | a(CustomUnitConfig,IniFile,String,String,boolean)→parsePriceFromIni（从 ini 读价格，allowMissing 控制缺键行为） a(CustomUnitConfig,IniFile,Stri… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
+| `a(CustomUnitConfig, String): UnitPrice` | `parseStreamingPrice(CustomUnitConfig, String): UnitPrice` | a(CustomUnitConfig,String)→parseStreamingPrice（流式价格解析，禁止弹药） b(CustomUnitConfig,String)→parsePrice（完整价格字符串解析） a(boolean,boolean,int… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
+| `a(GameOutputStream, UnitPrice): void` | `writeNullablePrice(GameOutputStream, UnitPrice): void` | a(GameOutputStream,UnitPrice)→writeNullablePrice（可空价格序列化） b(GameInputStream)→readPrice（读取非空价格） 保留：a(GameOutputStream)/a(GameInputS… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
+| `a(TextRenderQueue, boolean, boolean, int, boolean): void` | `renderPriceText(TextRenderQueue, boolean, boolean, int, boolean): void` | a(TextRenderQueue,boolean,boolean,int,boolean)→renderPriceText（不带单位上下文的显示入口） b(TextRenderQueue,boolean,boolean,int,boolean,BaseUni… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
+| `a(TextRenderQueue, boolean, boolean, int, boolean, BaseUnit, int): void` | `renderPriceTextWithUnit(TextRenderQueue, boolean, boolean, int, boolean, BaseUnit, int): void` | a(TextRenderQueue,boolean,boolean,int,boolean,BaseUnit,int)→renderPriceTextWithUnit（带单位上下文的显示入口） a(TextRenderQueue,boolean,boolean… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
 | `a(UnitPrice, UnitPrice): UnitPrice` | `add(UnitPrice, UnitPrice): UnitPrice` | a(UnitPrice,UnitPrice)->add | 改名批次 15：值/算术/相等族（11 个方法） |
 | `a(UnitPrice, float): UnitPrice` | `scale(UnitPrice, float): UnitPrice` | a(UnitPrice,float)->scale | 改名批次 15：值/算术/相等族（11 个方法） |
+| `a(boolean, boolean, int, boolean): String` | `formatPriceText(boolean, boolean, int, boolean): String` | a(boolean,boolean,int,boolean)→formatPriceText（价格转文本） a(TextRenderQueue,boolean,boolean,int,boolean,BaseUnit,int)→renderPriceTextW… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
 | `a(int): UnitPrice` | `ofCredits(int): UnitPrice` | a(int)->ofCredits | 改名批次 15：值/算术/相等族（11 个方法） |
+| `a(int, String): int` | `parseFlagMask(int, String): int` | a(int,String)→parseFlagMask（把 "3" 或 "2-5" 解析并叠加进位掩码） a(CustomUnitConfig,String)→parseStreamingPrice（流式价格解析，禁止弹药） b(CustomUnitConfi… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
 | `a(int, int): boolean` | `isFlagSet(int, int): boolean` | a(int,int)->isFlagSet | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `b(): int` | `getTotalCreditValue(): int` | b()->getTotalCreditValue（金钱+自定义资源折算） | 改名批次 15：值/算术/相等族（11 个方法） |
 | `b(BaseUnit): boolean` | `canAfford(BaseUnit): boolean` | b(BaseUnit)->canAfford（能否支付一份）；b(BaseUnit,double)->canAfford（能否支付 scale 份） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
 | `b(BaseUnit, boolean): boolean` | `tryPay(BaseUnit, boolean): boolean` | b(BaseUnit,boolean)->tryPay | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `b(BaseUnit, double): boolean` | `canAfford(BaseUnit, double): boolean` | b(BaseUnit)->canAfford（能否支付一份）；b(BaseUnit,double)->canAfford（能否支付 scale 份） | 改名批次 17：价格条件抽象族（6 个方法，3 个类） |
+| `b(CustomUnitConfig, IniFile, String, String, UnitPrice): UnitPrice` | `parseStreamingPriceOrDefault(CustomUnitConfig, IniFile, String, String, UnitPrice): UnitPrice` | b(CustomUnitConfig,IniFile,String,String,UnitPrice)→parseStreamingPriceOrDefault（流式价格，缺键返回默认价格） b(int)→validateFlagId（标志位 id 必须在 0… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
+| `b(CustomUnitConfig, String): UnitPrice` | `parsePrice(CustomUnitConfig, String): UnitPrice` | b(CustomUnitConfig,String)→parsePrice（完整价格字符串解析） a(boolean,boolean,int,boolean)→formatPriceText（价格转文本） a(TextRenderQueue,boolean,b… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
+| `b(GameInputStream): UnitPrice` | `readPrice(GameInputStream): UnitPrice` | b(GameInputStream)→readPrice（读取非空价格） 保留：a(GameOutputStream)/a(GameInputStream) 为序列化回调覆盖方法，按规范不改名 | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
+| `b(TextRenderQueue, boolean, boolean, int, boolean, BaseUnit, int): void` | `renderPriceTextInternal(TextRenderQueue, boolean, boolean, int, boolean, BaseUnit, int): void` | b(TextRenderQueue,boolean,boolean,int,boolean,BaseUnit,int)→renderPriceTextInternal（价格文本拼装实现） i(BaseUnit)→computeMissingPrice（把付不起… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
 | `b(UnitPrice): boolean` | `isStructurallyEqual(UnitPrice): boolean` | b(UnitPrice)->isStructurallyEqual（结构相等） | 改名批次 15：值/算术/相等族（11 个方法） |
 | `b(UnitPrice, UnitPrice): boolean` | `arePricesEqual(UnitPrice, UnitPrice): boolean` | b(UnitPrice,UnitPrice)->arePricesEqual（null 语义相等） | 改名批次 15：值/算术/相等族（11 个方法） |
+| `b(int): void` | `validateFlagId(int): void` | b(int)→validateFlagId（标志位 id 必须在 0..31） a(int,String)→parseFlagMask（把 "3" 或 "2-5" 解析并叠加进位掩码） a(CustomUnitConfig,String)→parseStrea… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
 | `b(int, int): boolean` | `hasAllFlags(int, int): boolean` | b(int,int)->hasAllFlags | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `c(): boolean` | `isFree(): boolean` | c()->isFree()（2 处）；c()->isFree（无成本） | 改名批次 15：值/算术/相等族（11 个方法） |
 | `c(BaseUnit, boolean): boolean` | `canAffordWithSnapshots(BaseUnit, boolean): boolean` | c(BaseUnit,boolean)->canAffordWithSnapshots | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
@@ -1251,6 +1265,7 @@
 | `f(BaseUnit): boolean` | `areFlagConditionsMet(BaseUnit): boolean` | f(BaseUnit)->areFlagConditionsMet | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `g(BaseUnit): void` | `refund(BaseUnit): void` | g(BaseUnit)->refund | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
 | `h(BaseUnit): void` | `refundUnconditional(BaseUnit): void` | h(BaseUnit)->refundUnconditional | 改名批次 16：支付/退款/标志位族（16 个非 @Override 方法） |
+| `i(BaseUnit): UnitPrice` | `computeMissingPrice(BaseUnit): UnitPrice` | i(BaseUnit)→computeMissingPrice（把付不起的差额做成新价格） a(BaseUnit,int,boolean)→formatMissingResources（缺料文本） a(GameOutputStream,UnitPrice)→w… | 改名批次 29：解析/标志位/显示/缺口/序列化族（15 个方法；两个序列化回调保留名不改） |
 
 ## `com.corrodinggames.rts.game.units.land`
 
