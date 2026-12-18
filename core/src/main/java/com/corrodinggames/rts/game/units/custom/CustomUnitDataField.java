@@ -12,32 +12,32 @@ public abstract class CustomUnitDataField {
     int a;
     String b;
 
-    public abstract double a(CustomUnit customUnit, UnitStats unitStats);
+    public abstract double getValue(CustomUnit customUnit, UnitStats unitStats);
 
-    public abstract void a(CustomUnit customUnit, double d);
+    public abstract void setValue(CustomUnit customUnit, double d);
 
-    public abstract boolean b();
+    public abstract boolean isInstanceField();
 
     public CustomUnitDataField(int i, String str) {
         this.a = i;
         this.b = str.toLowerCase(Locale.ROOT);
     }
 
-    public LogicBoolean.ReturnType a() {
+    public LogicBoolean.ReturnType getReturnType() {
         return LogicBoolean.ReturnType.number;
     }
 
-    public final void a(CustomUnit customUnit, LogicBoolean logicBoolean, VariableScope.CachedWriter.Operator operator) {
+    public final void applyOperator(CustomUnit customUnit, LogicBoolean logicBoolean, VariableScope.CachedWriter.Operator operator) {
         customUnit.dJ();
         double number = logicBoolean.readNumber(customUnit);
         if (operator == VariableScope.CachedWriter.Operator.set) {
-            a(customUnit, number);
+            setValue(customUnit, number);
             return;
         }
         if (operator == VariableScope.CachedWriter.Operator.add) {
-            a(customUnit, a(customUnit, customUnit.y) + number);
+            setValue(customUnit, getValue(customUnit, customUnit.y) + number);
         } else if (operator == VariableScope.CachedWriter.Operator.subtract) {
-            a(customUnit, a(customUnit, customUnit.y) - number);
+            setValue(customUnit, getValue(customUnit, customUnit.y) - number);
         } else {
             GameEngine.reportProblem("setUnitDataFromLogic: unsupported operator");
         }

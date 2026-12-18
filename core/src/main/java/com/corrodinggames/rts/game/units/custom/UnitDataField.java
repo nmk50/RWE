@@ -3,27 +3,27 @@ package com.corrodinggames.rts.game.units.custom;
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.ax */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/ax.class */
 public abstract class UnitDataField extends CustomUnitDataField {
-    public abstract double a(CustomUnit customUnit);
+    public abstract double getValue(CustomUnit customUnit);
 
-    public abstract void b(CustomUnit customUnit, double d);
+    public abstract void setRawValue(CustomUnit customUnit, double d);
 
     public UnitDataField(int i, String str) {
         super(i, str);
     }
 
     @Override // com.corrodinggames.rts.game.units.custom.CustomUnitDataField
-    public double a(CustomUnit customUnit, UnitStats unitStats) {
-        return a(customUnit);
+    public double getValue(CustomUnit customUnit, UnitStats unitStats) {
+        return getValue(customUnit);
     }
 
     @Override // com.corrodinggames.rts.game.units.custom.CustomUnitDataField
-    public void a(CustomUnit customUnit, double d) {
+    public void setValue(CustomUnit customUnit, double d) {
         customUnit.dJ();
-        b(customUnit, d);
+        setRawValue(customUnit, d);
     }
 
     @Override // com.corrodinggames.rts.game.units.custom.CustomUnitDataField
-    public boolean b() {
+    public boolean isInstanceField() {
         return true;
     }
 }

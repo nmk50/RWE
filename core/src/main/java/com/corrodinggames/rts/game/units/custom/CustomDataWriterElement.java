@@ -18,7 +18,7 @@ public class CustomDataWriterElement extends VariableScope.CachedWriter.WriterEl
         if (!(orderableUnit instanceof CustomUnit)) {
             GameEngine.reportProblem("Cannot change data on non custom unit:" + BaseUnit.serialize(orderableUnit));
         } else {
-            this.a.a((CustomUnit) orderableUnit, this.b, this.c);
+            this.a.applyOperator((CustomUnit) orderableUnit, this.b, this.c);
         }
     }
 }

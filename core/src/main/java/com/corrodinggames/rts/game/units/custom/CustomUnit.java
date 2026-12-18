@@ -230,7 +230,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (z) {
             AnimationTag.a(this.currentActionHandler, gameOutputStream);
         }
-        UnitStats.a(this.y, this, gameOutputStream);
+        UnitStats.writeChanges(this.y, this, gameOutputStream);
         gameOutputStream.writeFloat(this.q);
         super.a(gameOutputStream);
     }
@@ -514,7 +514,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 a(AnimationTag.a(gameInputStream), true);
             }
             if (i >= 10) {
-                UnitStats.a(this, gameInputStream, i);
+                UnitStats.readChanges(this, gameInputStream, i);
             }
             if (i >= 11) {
                 this.q = gameInputStream.readFloat();
@@ -985,9 +985,9 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         this.unitType = this.unitConfig;
         this.y = customUnitConfig.unitStats;
         if (z2) {
-            UnitStats.a(this, unitStats, customUnitConfig2);
+            UnitStats.applyNewStats(this, unitStats, customUnitConfig2);
         } else if (customUnitDataFieldArr != null) {
-            UnitStats.a(this, unitStats, customUnitDataFieldArr);
+            UnitStats.applyFieldChanges(this, unitStats, customUnitDataFieldArr);
         }
         resetToLevelOne();
         if (!z2) {
@@ -4949,7 +4949,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
 
     public void dJ() {
         if (this.y.a) {
-            this.y = this.y.b();
+            this.y = this.y.copy();
         }
     }
 }

@@ -82,7 +82,7 @@ public class UnitStatsAction extends LogicAction {
             UnitStatsAction unitStatsAction = new UnitStatsAction();
             unitStatsAction.resetUnitStats = zBooleanValue;
             if (string != null) {
-                unitStatsAction.setUnitStats = UnitStats.a(string, customUnitConfig, str, str2 + "setUnitStats");
+                unitStatsAction.setUnitStats = UnitStats.createDataWriter(string, customUnitConfig, str, str2 + "setUnitStats");
             }
             customActionDef.logicActions.add(unitStatsAction);
         }

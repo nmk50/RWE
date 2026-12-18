@@ -101,7 +101,7 @@ public class UnitStats implements Cloneable {
     }
 
     /** 创建一个可缓存的脚本写入器（用于 {@code setUnitData} 表达式）。 */
-    public static VariableScope.CachedWriter a(String expression, CustomUnitConfig unitConfig, String section, String key) {
+    public static VariableScope.CachedWriter createDataWriter(String expression, CustomUnitConfig unitConfig, String section, String key) {
         try {
             return VariableScope.CachedWriter.create(expression, new CustomDataWriterFactory(unitConfig));
         } catch (ConfigParseException e) {
@@ -122,7 +122,7 @@ public class UnitStats implements Cloneable {
     }
 
     /** 注册一个字段（键为字段名的小写形式）。 */
-    static void a(LinkedHashMap registry, CustomUnitDataField field) {
+    static void registerField(LinkedHashMap registry, CustomUnitDataField field) {
         registry.put(field.b, field);
     }
 
@@ -133,12 +133,12 @@ public class UnitStats implements Cloneable {
     private static UnitStatsDataField field(String key, ToDoubleFunction<UnitStats> getter, ObjDoubleConsumer<UnitStats> setter) {
         return new UnitStatsDataField(s.size(), key) {
             @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField
-            public double a(UnitStats unitStats) {
+            public double getValue(UnitStats unitStats) {
                 return getter.applyAsDouble(unitStats);
             }
 
             @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField
-            public void a(UnitStats unitStats, double value) {
+            public void setValue(UnitStats unitStats, double value) {
                 setter.accept(unitStats, value);
             }
         };
@@ -146,90 +146,90 @@ public class UnitStats implements Cloneable {
 
     static {
         // ---- 普通 stats 字段 ----
-        a(s, field("mass", stats -> stats.mass, (stats, value) -> stats.mass = (float) value));
-        a(s, field("maxenergy", stats -> stats.maxEnergy, (stats, value) -> stats.maxEnergy = (float) value));
+        registerField(s, field("mass", stats -> stats.mass, (stats, value) -> stats.mass = (float) value));
+        registerField(s, field("maxenergy", stats -> stats.maxEnergy, (stats, value) -> stats.maxEnergy = (float) value));
 
         // 实例字段：能量（读写单位当前能量）
-        a(s, new UnitDataField(s.size(), "energy") {
+        registerField(s, new UnitDataField(s.size(), "energy") {
             @Override // com.corrodinggames.rts.game.units.custom.UnitDataField
-            public double a(CustomUnit unit) {
+            public double getValue(CustomUnit unit) {
                 return unit.currentEnergy;
             }
 
             @Override // com.corrodinggames.rts.game.units.custom.UnitDataField
-            public void b(CustomUnit unit, double value) {
+            public void setRawValue(CustomUnit unit, double value) {
                 unit.currentEnergy = (float) value;
             }
 
             @Override // com.corrodinggames.rts.game.units.custom.UnitDataField, com.corrodinggames.rts.game.units.custom.CustomUnitDataField
-            public void a(CustomUnit unit, double value) {
-                super.a(unit, value);
+            public void setValue(CustomUnit unit, double value) {
+                super.setValue(unit, value);
                 unit.currentEnergy = (float) value;
             }
         });
 
         // 最大生命：除了写模板，还要同步单位当前最大血量
-        a(s, new MaxHpField(s.size(), "maxhp"));
+        registerField(s, new MaxHpField(s.size(), "maxhp"));
 
         // 实例字段：生命（写值时走 o()，会连带处理血量夹取与死亡判定）
-        a(s, new UnitDataField(s.size(), "hp") {
+        registerField(s, new UnitDataField(s.size(), "hp") {
             @Override // com.corrodinggames.rts.game.units.custom.UnitDataField
-            public double a(CustomUnit unit) {
+            public double getValue(CustomUnit unit) {
                 return unit.currentHealth;
             }
 
             @Override // com.corrodinggames.rts.game.units.custom.UnitDataField
-            public void b(CustomUnit unit, double value) {
+            public void setRawValue(CustomUnit unit, double value) {
                 unit.currentHealth = (float) value;
             }
 
             @Override // com.corrodinggames.rts.game.units.custom.UnitDataField, com.corrodinggames.rts.game.units.custom.CustomUnitDataField
-            public void a(CustomUnit unit, double value) {
-                super.a(unit, value);
+            public void setValue(CustomUnit unit, double value) {
+                super.setValue(unit, value);
                 unit.setCurrentHealth((float) value);
             }
         });
 
         // 最大护盾：同时写入单位的能量上限字段
-        a(s, new MaxShieldField(s.size(), "maxshield"));
+        registerField(s, new MaxShieldField(s.size(), "maxshield"));
 
         // 实例字段：当前护盾
-        a(s, new UnitDataField(s.size(), "shield") {
+        registerField(s, new UnitDataField(s.size(), "shield") {
             @Override // com.corrodinggames.rts.game.units.custom.UnitDataField
-            public double a(CustomUnit unit) {
+            public double getValue(CustomUnit unit) {
                 return unit.shield;
             }
 
             @Override // com.corrodinggames.rts.game.units.custom.UnitDataField
-            public void b(CustomUnit unit, double value) {
+            public void setRawValue(CustomUnit unit, double value) {
                 unit.shield = (float) value;
             }
 
             @Override // com.corrodinggames.rts.game.units.custom.UnitDataField, com.corrodinggames.rts.game.units.custom.CustomUnitDataField
-            public void a(CustomUnit unit, double value) {
-                super.a(unit, value);
+            public void setValue(CustomUnit unit, double value) {
+                super.setValue(unit, value);
                 unit.shield = (float) value;
             }
         });
 
-        a(s, field("shieldregen", stats -> stats.shieldRegen, (stats, value) -> stats.shieldRegen = (float) value));
-        a(s, field("armour", stats -> stats.armour, (stats, value) -> stats.armour = (float) value));
-        a(s, field("maxattackrange", stats -> stats.maxAttackRange, (stats, value) -> stats.maxAttackRange = (float) value));
+        registerField(s, field("shieldregen", stats -> stats.shieldRegen, (stats, value) -> stats.shieldRegen = (float) value));
+        registerField(s, field("armour", stats -> stats.armour, (stats, value) -> stats.armour = (float) value));
+        registerField(s, field("maxattackrange", stats -> stats.maxAttackRange, (stats, value) -> stats.maxAttackRange = (float) value));
 
         // 射击间隔倍率：改完后要重新夹取各转向层的角度
-        a(s, new ShootDelayMultiplierField(s.size(), "shootdelaymultiplier"));
+        registerField(s, new ShootDelayMultiplierField(s.size(), "shootdelaymultiplier"));
 
-        a(s, field("shootdamagemultiplier", stats -> stats.shootDamageMultiplier, (stats, value) -> stats.shootDamageMultiplier = (float) value));
-        a(s, field("movespeed", stats -> stats.moveSpeed, (stats, value) -> stats.moveSpeed = (float) value));
-        a(s, field("maxturnspeed", stats -> stats.maxTurnSpeed, (stats, value) -> stats.maxTurnSpeed = (float) value));
+        registerField(s, field("shootdamagemultiplier", stats -> stats.shootDamageMultiplier, (stats, value) -> stats.shootDamageMultiplier = (float) value));
+        registerField(s, field("movespeed", stats -> stats.moveSpeed, (stats, value) -> stats.moveSpeed = (float) value));
+        registerField(s, field("maxturnspeed", stats -> stats.maxTurnSpeed, (stats, value) -> stats.maxTurnSpeed = (float) value));
 
         // 视野：变大后需要重算迷雾覆盖
-        a(s, new FogOfWarSightRangeField(s.size(), "fogofwarsightrange"));
+        registerField(s, new FogOfWarSightRangeField(s.size(), "fogofwarsightrange"));
 
-        a(s, field("nanorange", stats -> stats.nanoRange, (stats, value) -> stats.nanoRange = (int) value));
-        a(s, field("selfregenrate", stats -> stats.selfRegenRate, (stats, value) -> stats.selfRegenRate = (float) value));
-        a(s, field("targetHeight", stats -> stats.targetHeight, (stats, value) -> stats.targetHeight = (float) value));
-        a(s, field("nanoFactorySpeed", stats -> stats.nanoFactorySpeed, (stats, value) -> stats.nanoFactorySpeed = (float) value));
+        registerField(s, field("nanorange", stats -> stats.nanoRange, (stats, value) -> stats.nanoRange = (int) value));
+        registerField(s, field("selfregenrate", stats -> stats.selfRegenRate, (stats, value) -> stats.selfRegenRate = (float) value));
+        registerField(s, field("targetHeight", stats -> stats.targetHeight, (stats, value) -> stats.targetHeight = (float) value));
+        registerField(s, field("nanoFactorySpeed", stats -> stats.nanoFactorySpeed, (stats, value) -> stats.nanoFactorySpeed = (float) value));
 
         // ---- 构建 stats 专用子表 ----
         t = new LinkedHashMap();
@@ -238,7 +238,7 @@ public class UnitStats implements Cloneable {
                 throw new RuntimeException(key);
             }
             CustomUnitDataField dataField = (CustomUnitDataField) s.get(key);
-            if (!dataField.b()) {
+            if (!dataField.isInstanceField()) {
                 t.put(key, dataField);
             }
         }
@@ -251,18 +251,18 @@ public class UnitStats implements Cloneable {
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField
-        public double a(UnitStats unitStats) {
+        public double getValue(UnitStats unitStats) {
             return unitStats.maxHp;
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField
-        public void a(UnitStats unitStats, double value) {
+        public void setValue(UnitStats unitStats, double value) {
             unitStats.maxHp = (int) value;
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField, com.corrodinggames.rts.game.units.custom.CustomUnitDataField
-        public void a(CustomUnit unit, double value) {
-            super.a(unit, value);
+        public void setValue(CustomUnit unit, double value) {
+            super.setValue(unit, value);
             unit.maxHealth = (float) value;
         }
     }
@@ -274,18 +274,18 @@ public class UnitStats implements Cloneable {
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField
-        public double a(UnitStats unitStats) {
+        public double getValue(UnitStats unitStats) {
             return unitStats.maxShield;
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField
-        public void a(UnitStats unitStats, double value) {
+        public void setValue(UnitStats unitStats, double value) {
             unitStats.maxShield = (int) value;
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField, com.corrodinggames.rts.game.units.custom.CustomUnitDataField
-        public void a(CustomUnit unit, double value) {
-            super.a(unit, value);
+        public void setValue(CustomUnit unit, double value) {
+            super.setValue(unit, value);
             unit.unitEnergyMax = (float) value;
         }
     }
@@ -297,18 +297,18 @@ public class UnitStats implements Cloneable {
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField
-        public double a(UnitStats unitStats) {
+        public double getValue(UnitStats unitStats) {
             return unitStats.shootDelayMultiplier;
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField
-        public void a(UnitStats unitStats, double value) {
+        public void setValue(UnitStats unitStats, double value) {
             unitStats.shootDelayMultiplier = (float) value;
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField, com.corrodinggames.rts.game.units.custom.CustomUnitDataField
-        public void a(CustomUnit unit, double value) {
-            super.a(unit, value);
+        public void setValue(CustomUnit unit, double value) {
+            super.setValue(unit, value);
             unit.clampMovementLevelRotations();
         }
     }
@@ -320,19 +320,19 @@ public class UnitStats implements Cloneable {
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField
-        public double a(UnitStats unitStats) {
+        public double getValue(UnitStats unitStats) {
             return unitStats.fogOfWarSightRange;
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField
-        public void a(UnitStats unitStats, double value) {
+        public void setValue(UnitStats unitStats, double value) {
             unitStats.fogOfWarSightRange = (int) value;
         }
 
         @Override // com.corrodinggames.rts.game.units.custom.UnitStatsDataField, com.corrodinggames.rts.game.units.custom.CustomUnitDataField
-        public void a(CustomUnit unit, double value) {
+        public void setValue(CustomUnit unit, double value) {
             int previousSightRange = unit.getVisionRadiusTiles();
-            super.a(unit, value);
+            super.setValue(unit, value);
             if (unit.getVisionRadiusTiles() > previousSightRange && !unit.needsRecalculation) {
                 unit.c(false);
             }
@@ -340,14 +340,14 @@ public class UnitStats implements Cloneable {
     }
 
     /** 返回一份独立副本（标记为派生，不污染模板）。 */
-    public UnitStats b() {
+    public UnitStats copy() {
         UnitStats copy = clone();
         copy.a = false;
         return copy;
     }
 
     /** 按数字 id 查字段（网络同步用）。 */
-    public static CustomUnitDataField a(int id) {
+    public static CustomUnitDataField getFieldById(int id) {
         for (CustomUnitDataField dataField : s.values()) {
             if (id == dataField.a) {
                 return dataField;
@@ -359,13 +359,13 @@ public class UnitStats implements Cloneable {
     /**
      * 把一组字段从 source 同步到 target：仅对值有变化的字段写入，并让单位标记为脏。
      */
-    public static void a(CustomUnit unit, UnitStats targetStats, CustomUnitDataField[] dataFields) {
+    public static void applyFieldChanges(CustomUnit unit, UnitStats targetStats, CustomUnitDataField[] dataFields) {
         for (CustomUnitDataField dataField : dataFields) {
-            double currentValue = dataField.a(unit, unit.y);
-            double targetValue = dataField.a(unit, targetStats);
+            double currentValue = dataField.getValue(unit, unit.y);
+            double targetValue = dataField.getValue(unit, targetStats);
             if (currentValue != targetValue) {
                 unit.dJ();
-                dataField.a(unit, targetValue);
+                dataField.setValue(unit, targetValue);
             }
         }
     }
@@ -374,18 +374,18 @@ public class UnitStats implements Cloneable {
      * 单位切换到另一份 stats（例如升级/变身）时，把所有有差异的字段应用到单位。
      * 若目标就是模板本身的 stats，则无需处理。
      */
-    public static void a(CustomUnit unit, UnitStats newStats, CustomUnitConfig unitConfig) {
+    public static void applyNewStats(CustomUnit unit, UnitStats newStats, CustomUnitConfig unitConfig) {
         if (newStats == unitConfig.unitStats) {
             return;
         }
         Iterator keyIterator = t.keySet().iterator();
         while (keyIterator.hasNext()) {
             CustomUnitDataField dataField = (CustomUnitDataField) t.get((String) keyIterator.next());
-            double oldValue = dataField.a(unit, unitConfig.unitStats);
-            double newValue = dataField.a(unit, newStats);
+            double oldValue = dataField.getValue(unit, unitConfig.unitStats);
+            double newValue = dataField.getValue(unit, newStats);
             if (oldValue != newValue) {
                 unit.dJ();
-                dataField.a(unit, newValue);
+                dataField.setValue(unit, newValue);
             }
         }
     }
@@ -394,7 +394,7 @@ public class UnitStats implements Cloneable {
      * 增量序列化：先写"是否等于模板"，不等时写字段数量，再逐项写
      * (字段 id, 新值, 旧值)。旧值留给接收端做一致性校验。
      */
-    public static void a(UnitStats stats, CustomUnit unit, GameOutputStream gameOutputStream) throws IOException {
+    public static void writeChanges(UnitStats stats, CustomUnit unit, GameOutputStream gameOutputStream) throws IOException {
         CustomUnitConfig unitConfig = unit.unitConfig;
         if (stats == unitConfig.unitStats) {
             gameOutputStream.writeBoolean(true);
@@ -407,7 +407,7 @@ public class UnitStats implements Cloneable {
         Iterator keyIterator = t.keySet().iterator();
         while (keyIterator.hasNext()) {
             CustomUnitDataField dataField = (CustomUnitDataField) t.get((String) keyIterator.next());
-            if (dataField.a(unit, unitConfig.unitStats) != dataField.a(unit, stats)) {
+            if (dataField.getValue(unit, unitConfig.unitStats) != dataField.getValue(unit, stats)) {
                 changedFieldCount = (short) (changedFieldCount + 1);
             }
         }
@@ -418,8 +418,8 @@ public class UnitStats implements Cloneable {
         Iterator writeIterator = t.keySet().iterator();
         while (writeIterator.hasNext()) {
             CustomUnitDataField dataField = (CustomUnitDataField) t.get((String) writeIterator.next());
-            double templateValue = dataField.a(unit, unitConfig.unitStats);
-            double currentValue = dataField.a(unit, stats);
+            double templateValue = dataField.getValue(unit, unitConfig.unitStats);
+            double currentValue = dataField.getValue(unit, stats);
             if (templateValue != currentValue) {
                 writtenCount++;
                 if (changedFieldCount < writtenCount) {
@@ -433,7 +433,7 @@ public class UnitStats implements Cloneable {
     }
 
     /** 读取增量字段并应用；第二个 double（模板旧值）只读取不校验。 */
-    public static void a(CustomUnit unit, GameInputStream gameInputStream, int unusedProtocol) throws IOException {
+    public static void readChanges(CustomUnit unit, GameInputStream gameInputStream, int unusedProtocol) throws IOException {
         if (gameInputStream.readBoolean()) {
             return;
         }
@@ -442,26 +442,26 @@ public class UnitStats implements Cloneable {
             short fieldId = gameInputStream.readShortValue();
             double value = gameInputStream.readDouble();
             gameInputStream.readDouble();
-            CustomUnitDataField dataField = a(fieldId);
+            CustomUnitDataField dataField = getFieldById(fieldId);
             if (dataField == null) {
                 throw new IOException("Field " + ((int) fieldId) + " doesn't exist");
             }
             unit.dJ();
-            dataField.a(unit, value);
+            dataField.setValue(unit, value);
         }
     }
 
     /** 从 ini 读取字段名列表（逗号分隔），错误信息带段名/键名。 */
-    public static CustomUnitDataField[] a(IniFile ini, String section, String key, CustomUnitDataField[] defaultValue) {
+    public static CustomUnitDataField[] parseFieldListFromIni(IniFile ini, String section, String key, CustomUnitDataField[] defaultValue) {
         try {
-            return a(ini.getString(section, key, null), defaultValue);
+            return parseFieldList(ini.getString(section, key, null), defaultValue);
         } catch (RuntimeException e) {
             throw new RuntimeException("[" + section + "]" + key + ": " + e.getMessage(), e);
         }
     }
 
     /** 按名字解析字段列表；未知名字会列出全部合法值。 */
-    public static CustomUnitDataField[] a(String fieldNames, CustomUnitDataField[] defaultValue) {
+    public static CustomUnitDataField[] parseFieldList(String fieldNames, CustomUnitDataField[] defaultValue) {
         if (fieldNames == null) {
             return defaultValue;
         }

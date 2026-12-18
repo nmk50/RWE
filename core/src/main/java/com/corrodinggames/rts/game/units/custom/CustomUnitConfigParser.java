@@ -2611,7 +2611,7 @@ public class CustomUnitConfigParser {
         CustomActionDef customActionDef = new CustomActionDef();
         String string = iniFile.getString(str, str2 + "convertTo", (String) null);
         String string2 = iniFile.getString(str, str2 + "whenBuilding_temporarilyConvertTo", (String) null);
-        CustomUnitDataField[] customUnitDataFieldArrA = UnitStats.a(iniFile, str, str2 + "whenBuilding_temporarilyConvertTo_keepFields", (CustomUnitDataField[]) null);
+        CustomUnitDataField[] customUnitDataFieldArrA = UnitStats.parseFieldListFromIni(iniFile, str, str2 + "whenBuilding_temporarilyConvertTo_keepFields", (CustomUnitDataField[]) null);
         Float f = iniFile.getFloat(str, str2 + "addEnergy", (Float) null);
         UnitPrice unitPriceA = UnitPrice.parsePriceFromIni(customUnitConfig, iniFile, str, str2 + "addResources", true);
         customUnitConfig.a(unitPriceA);
@@ -2838,7 +2838,7 @@ public class CustomUnitConfigParser {
             }
             customActionDef.whenBuildingTriggerAction = iniFile.getCustomUnitAction(customUnitConfig, str, str2 + "whenBuilding_triggerAction", (CustomUnitActionHandler) null);
             customActionDef.convertToKeepCurrentTags = iniFile.getBoolean(str, str2 + "convertTo_keepCurrentTags", Boolean.valueOf(customActionDef.convertToKeepCurrentTags)).booleanValue();
-            customActionDef.convertToKeepCurrentFields = UnitStats.a(iniFile, str, str2 + "convertTo_keepCurrentFields", (CustomUnitDataField[]) null);
+            customActionDef.convertToKeepCurrentFields = UnitStats.parseFieldListFromIni(iniFile, str, str2 + "convertTo_keepCurrentFields", (CustomUnitDataField[]) null);
             if (string2 != null && !"NONE".equalsIgnoreCase(string2)) {
                 customActionDef.whenBuildingTemporarilyConvertTo = customUnitConfig.createUnitTypeReference(string2, str2 + "whenBuilding_temporarilyConvertTo", str);
                 customActionDef.whenBuildingTemporarilyConvertToKeepFields = customUnitDataFieldArrA;

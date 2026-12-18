@@ -44,8 +44,8 @@ public class CustomDataWriterFactory extends VariableScope.CachedWriter.WriterFa
             customDataWriterElement.a = customUnitDataField;
             customDataWriterElement.b = booleanBlock;
             customDataWriterElement.c = operator;
-            if (booleanBlock.getReturnType() != customUnitDataField.a()) {
-                throw new ConfigParseException("Field: " + str + " expects " + customUnitDataField.a() + " type getting: " + booleanBlock.getReturnType() + " from: " + str3);
+            if (booleanBlock.getReturnType() != customUnitDataField.getReturnType()) {
+                throw new ConfigParseException("Field: " + str + " expects " + customUnitDataField.getReturnType() + " type getting: " + booleanBlock.getReturnType() + " from: " + str3);
             }
             return customDataWriterElement;
         } catch (RuntimeException e) {
