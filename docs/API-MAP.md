@@ -7,7 +7,52 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1359 条映射，覆盖 22 个包。
+共 1397 条映射，覆盖 23 个包。
+
+## `com.corrodinggames.rts.game`
+
+### PlayerTeam
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(AnimationSet): void` | `setTeamAnimationSet(AnimationSet): void` | a(AnimationSet)→setTeamAnimationSet（设置队伍动画集） b(AnimationSet)→addTeamAnimationSet（合并添加动画集） c(AnimationSet)→removeTeamAnimationSet（移… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `a(BaseUnit): void` | `revealUnit(BaseUnit): void` | a(BaseUnit)→revealUnit（恢复被隐藏单位并还原借用资源） c(BaseUnit)→hideUnit（隐藏单位并应用借用资源） b(OrderableUnit)→broadcastUnitBuilt（向所有队伍广播单位建成） b(Animat… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `a(TeamRelation, PlayerTeam): boolean` | `matchesTeamRelation(TeamRelation, PlayerTeam): boolean` | a(TeamRelation,PlayerTeam)→matchesTeamRelation（判定与另一队伍的关系） c(Resource)→getCustomResourceAmount（自定义资源数量） c(String)→logTeam（带队伍前缀写日志… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `a(Texture, ColorMode): Texture[]` | `createTeamColorTextures(Texture, ColorMode): Texture[]` | a(Texture,ColorMode)→createTeamColorTextures（创建 TeamColorTexture 数组） b(Texture,ColorMode)→buildRecoloredTeamTextures（像素烘焙生成着色纹理） a… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `a(Texture, Texture[], int[]): void` | `applyPureGreenColoring(Texture, Texture[], int[]): void` | a(Texture,Texture[],int[])→applyPureGreenColoring（纯绿着色重绘） a(Texture,Texture[],int[],int[])→applyHueShiftColoring（色相偏移重绘） b(Texture… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `a(Texture, Texture[], int[], int[]): void` | `applyHueShiftColoring(Texture, Texture[], int[], int[]): void` | a(Texture,Texture[],int[],int[])→applyHueShiftColoring（色相偏移重绘） b(Texture,Texture[],int[])→applyHueAddColoring（色相叠加重绘） 动画：a(Animati… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `b(AnimationSet): void` | `addTeamAnimationSet(AnimationSet): void` | b(AnimationSet)→addTeamAnimationSet（合并添加动画集） c(AnimationSet)→removeTeamAnimationSet（移除动画集） 保留：a(GameOutputStream) 为序列化回调覆盖方法，不改名 | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `b(AnimationTag, boolean, boolean): int` | `countEnemyUnits(AnimationTag, boolean, boolean): int` | b(AnimationTag,boolean,boolean)→countEnemyUnits（统计敌方单位数） c(AnimationTag,boolean,boolean)→countAlliedUnits（统计友方单位数） 更新与调试：e(float)→… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `b(BaseUnit): void` | `showUnit(BaseUnit): void` | b(BaseUnit)→showUnit（revealUnit 的别名入口） a(BaseUnit)→revealUnit（恢复被隐藏单位并还原借用资源） c(BaseUnit)→hideUnit（隐藏单位并应用借用资源） b(OrderableUnit)→b… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `b(OrderableUnit): void` | `broadcastUnitBuilt(OrderableUnit): void` | b(OrderableUnit)→broadcastUnitBuilt（向所有队伍广播单位建成） b(AnimationTag,boolean,boolean)→countEnemyUnits（统计敌方单位数） c(AnimationTag,boolean,b… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `b(PlayerTeam): boolean` | `canShareControlWith(PlayerTeam): boolean` | b(PlayerTeam)→canShareControlWith（是否可与此队伍共享控制） 统计：e(boolean)→computeTeamUnitStats（重新统计队伍单位面板） d(boolean)→refreshTeamStats（刷新队伍统计缓存… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `b(Resource): int` | `getResourceIncomeRate(Resource): int` | b(Resource)→getResourceIncomeRate（指定资源的收入速率） d(float)→addCredits（直接增加信用点并夹取上限） b(float)→addIncome（结算本帧收入，观战者乘系数） c(int,boolean)→as… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `b(String): GameTeam` | `findGameTeamByAiHint(String): GameTeam` | b(String)→findGameTeamByAiHint（按 AI hint 查找人类队伍） b(BaseUnit)→showUnit（revealUnit 的别名入口） a(BaseUnit)→revealUnit（恢复被隐藏单位并还原借用资源） c(B… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `b(Texture, ColorMode): Texture[]` | `buildRecoloredTeamTextures(Texture, ColorMode): Texture[]` | b(Texture,ColorMode)→buildRecoloredTeamTextures（像素烘焙生成着色纹理） a(Texture,Texture[],int[])→applyPureGreenColoring（纯绿着色重绘） a(Texture,Te… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `b(Texture, Texture[], int[]): void` | `applyHueAddColoring(Texture, Texture[], int[]): void` | b(Texture,Texture[],int[])→applyHueAddColoring（色相叠加重绘） 动画：a(AnimationSet)→setTeamAnimationSet（设置队伍动画集） b(AnimationSet)→addTeamAnim… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `b(float): void` | `addIncome(float): void` | b(float)→addIncome（结算本帧收入，观战者乘系数） c(int,boolean)→assignTeamId（设置队伍编号并按需登记） 状态显示：z()→formatTeamStatusLabel（队伍状态显示标签） 经济与关系：c(Player… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `c(AnimationSet): void` | `removeTeamAnimationSet(AnimationSet): void` | c(AnimationSet)→removeTeamAnimationSet（移除动画集） 保留：a(GameOutputStream) 为序列化回调覆盖方法，不改名 | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `c(AnimationTag, boolean, boolean): int` | `countAlliedUnits(AnimationTag, boolean, boolean): int` | c(AnimationTag,boolean,boolean)→countAlliedUnits（统计友方单位数） 更新与调试：e(float)→updateDefeatCheck（团灭/科技失败判定） g(float)→tickTeams（刷新队伍实例缓存并… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `c(BaseUnit): void` | `hideUnit(BaseUnit): void` | c(BaseUnit)→hideUnit（隐藏单位并应用借用资源） b(OrderableUnit)→broadcastUnitBuilt（向所有队伍广播单位建成） b(AnimationTag,boolean,boolean)→countEnemyUnits… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `c(PlayerTeam): boolean` | `isEnemyTeam(PlayerTeam): boolean` | c(PlayerTeam)→isEnemyTeam（是否为敌对队伍） d(PlayerTeam)→isSameTeam（是否为同队/盟友，含自身） a(TeamRelation,PlayerTeam)→matchesTeamRelation（判定与另一队伍的关… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `c(Resource): double` | `getCustomResourceAmount(Resource): double` | c(Resource)→getCustomResourceAmount（自定义资源数量） c(String)→logTeam（带队伍前缀写日志） 查询：k(int)→getTeamById（按 id 查队伍，含系统队伍） b(String)→findGameT… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `c(String): void` | `logTeam(String): void` | c(String)→logTeam（带队伍前缀写日志） 查询：k(int)→getTeamById（按 id 查队伍，含系统队伍） b(String)→findGameTeamByAiHint（按 AI hint 查找人类队伍） b(BaseUnit)→sho… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `c(int, boolean): void` | `assignTeamId(int, boolean): void` | c(int,boolean)→assignTeamId（设置队伍编号并按需登记） 状态显示：z()→formatTeamStatusLabel（队伍状态显示标签） 经济与关系：c(PlayerTeam)→isEnemyTeam（是否为敌对队伍） d(Playe… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `d(PlayerTeam): boolean` | `isSameTeam(PlayerTeam): boolean` | d(PlayerTeam)→isSameTeam（是否为同队/盟友，含自身） a(TeamRelation,PlayerTeam)→matchesTeamRelation（判定与另一队伍的关系） c(Resource)→getCustomResourceAmo… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `d(String): void` | `parseTeamColors(String): void` | d(String)→parseTeamColors（解析 10 个十六进制颜色） e(String)→parseTeamColorNames（解析 10 个颜色名） h(int)→getTeamSlotColorArgbForId（按编号取槽位颜色） i(in… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `d(boolean): void` | `refreshTeamStats(boolean): void` | d(boolean)→refreshTeamStats（刷新队伍统计缓存） b(Resource)→getResourceIncomeRate（指定资源的收入速率） d(float)→addCredits（直接增加信用点并夹取上限） b(float)→addI… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `d(float): void` | `addCredits(float): void` | d(float)→addCredits（直接增加信用点并夹取上限） b(float)→addIncome（结算本帧收入，观战者乘系数） c(int,boolean)→assignTeamId（设置队伍编号并按需登记） 状态显示：z()→formatTeamSt… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `d(int): void` | `triggerSurrender(int): void` | d(int)→triggerSurrender（服务端触发队伍投降系统动作） b(PlayerTeam)→canShareControlWith（是否可与此队伍共享控制） 统计：e(boolean)→computeTeamUnitStats（重新统计队伍单位面… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `e(String): void` | `parseTeamColorNames(String): void` | e(String)→parseTeamColorNames（解析 10 个颜色名） h(int)→getTeamSlotColorArgbForId（按编号取槽位颜色） i(int)→getTeamColorArgbByIndex（按颜色索引取 ARGB） j… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `e(boolean): TeamUnitStats` | `computeTeamUnitStats(boolean): TeamUnitStats` | e(boolean)→computeTeamUnitStats（重新统计队伍单位面板） d(boolean)→refreshTeamStats（刷新队伍统计缓存） b(Resource)→getResourceIncomeRate（指定资源的收入速率） d(f… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `e(float): void` | `updateDefeatCheck(float): void` | e(float)→updateDefeatCheck（团灭/科技失败判定） g(float)→tickTeams（刷新队伍实例缓存并推进） h(float)→renderAiDebugOverlays（绘制 AI 调试覆盖层） 颜色：d(String)→par… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `g(float): void` | `tickTeams(float): void` | g(float)→tickTeams（刷新队伍实例缓存并推进） h(float)→renderAiDebugOverlays（绘制 AI 调试覆盖层） 颜色：d(String)→parseTeamColors（解析 10 个十六进制颜色） e(String)→… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `h(float): void` | `renderAiDebugOverlays(float): void` | h(float)→renderAiDebugOverlays（绘制 AI 调试覆盖层） 颜色：d(String)→parseTeamColors（解析 10 个十六进制颜色） e(String)→parseTeamColorNames（解析 10 个颜色名） … | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `h(int): int` | `getTeamSlotColorArgbForId(int): int` | h(int)→getTeamSlotColorArgbForId（按编号取槽位颜色） i(int)→getTeamColorArgbByIndex（按颜色索引取 ARGB） j(int)→getTeamColorNameByIndex（按颜色索引取名字） 纹理… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `i(int): int` | `getTeamColorArgbByIndex(int): int` | i(int)→getTeamColorArgbByIndex（按颜色索引取 ARGB） j(int)→getTeamColorNameByIndex（按颜色索引取名字） 纹理：a(Texture,ColorMode)→createTeamColorTextur… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `j(int): String` | `getTeamColorNameByIndex(int): String` | j(int)→getTeamColorNameByIndex（按颜色索引取名字） 纹理：a(Texture,ColorMode)→createTeamColorTextures（创建 TeamColorTexture 数组） b(Texture,ColorMo… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `k(int): PlayerTeam` | `getTeamById(int): PlayerTeam` | k(int)→getTeamById（按 id 查队伍，含系统队伍） b(String)→findGameTeamByAiHint（按 AI hint 查找人类队伍） b(BaseUnit)→showUnit（revealUnit 的别名入口） a(BaseU… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
+| `z(): String` | `formatTeamStatusLabel(): String` | z()→formatTeamStatusLabel（队伍状态显示标签） 经济与关系：c(PlayerTeam)→isEnemyTeam（是否为敌对队伍） d(PlayerTeam)→isSameTeam（是否为同队/盟友，含自身） a(TeamRelation… | 改名批次 31：投降/统计/经济/颜色/纹理/动画/关系/查询族（38 个方法；Kotlin 与测试反射同步） |
 
 ## `com.corrodinggames.rts.game.units`
 

@@ -75,6 +75,7 @@ VERB_PREFIXES = {
     "lock", "subtract", "sum", "difference", "scaled", "content", "transfer",
     "setup", "solve", "submit", "describe", "poll", "dispatch", "index",
     "wake", "advance", "seed", "trace", "reverse",
+    "assign", "reveal", "matches",
 }
 
 # 同义词组：同一概念出现多种叫法时提示人工复核
