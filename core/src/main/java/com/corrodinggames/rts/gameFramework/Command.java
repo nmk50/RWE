@@ -10,7 +10,7 @@ import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.gameFramework.network.GameInputStream;
 import com.corrodinggames.rts.gameFramework.network.GameOutputStream;
 import com.corrodinggames.rts.gameFramework.network.NetworkEngine;
-import com.corrodinggames.rts.gameFramework.ui.LagHidingManager;
+import com.corrodinggames.rts.gameFramework.network.LagHidingManager;
 import com.corrodinggames.rts.gameFramework.utility.FastArrayList;
 import io.github.rwx.geometry.PointF;
 import io.github.rwx.mod.registry.TeamActionRegistry;

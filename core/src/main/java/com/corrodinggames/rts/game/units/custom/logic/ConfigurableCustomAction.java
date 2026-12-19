@@ -8,7 +8,7 @@ import com.corrodinggames.rts.game.units.custom.LocalizedText;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.game.units.custom.price.UnitPrice;
 import com.corrodinggames.rts.gameFramework.GameEngine;
-import com.corrodinggames.rts.gameFramework.ui.LagHidingManager;
+import com.corrodinggames.rts.gameFramework.network.LagHidingManager;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.custom.a.c */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/custom/a/c.class */

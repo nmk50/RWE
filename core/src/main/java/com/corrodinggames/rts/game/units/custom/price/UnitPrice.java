@@ -10,7 +10,7 @@ import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.gameFramework.Utility;
 import com.corrodinggames.rts.gameFramework.network.GameInputStream;
 import com.corrodinggames.rts.gameFramework.network.GameOutputStream;
-import com.corrodinggames.rts.gameFramework.ui.LagHidingManager;
+import com.corrodinggames.rts.gameFramework.network.LagHidingManager;
 import com.corrodinggames.rts.gameFramework.ui.TextRenderQueue;
 import com.corrodinggames.rts.gameFramework.utility.IniFile;
 import io.github.rwx.render.canvas.ArgbColor;

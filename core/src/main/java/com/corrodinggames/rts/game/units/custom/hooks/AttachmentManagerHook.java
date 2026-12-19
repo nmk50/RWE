@@ -11,7 +11,7 @@ import com.corrodinggames.rts.game.units.custom.UnitSpawner;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.gameFramework.Utility;
-import com.corrodinggames.rts.gameFramework.ui.LagHidingManager;
+import com.corrodinggames.rts.gameFramework.network.LagHidingManager;
 import com.corrodinggames.rts.gameFramework.utility.FastArrayList;
 import com.corrodinggames.rts.gameFramework.utility.GameViewUtils;
 import com.corrodinggames.rts.gameFramework.utility.IniFile;

@@ -28,6 +28,7 @@ import com.corrodinggames.rts.gameFramework.mission.MissionEngine;
 import com.corrodinggames.rts.gameFramework.mod.ModInfo;
 import com.corrodinggames.rts.gameFramework.network.GameInputStream;
 import com.corrodinggames.rts.gameFramework.network.GameOutputStream;
+import com.corrodinggames.rts.gameFramework.network.LagHidingManager;
 import com.corrodinggames.rts.gameFramework.network.NetworkEngine;
 import com.corrodinggames.rts.gameFramework.statistics.a.BasicUIElement;
 import com.corrodinggames.rts.gameFramework.ui.widgets.*;

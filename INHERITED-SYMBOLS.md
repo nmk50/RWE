@@ -52,6 +52,8 @@
 | 换包         | `com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream` | `com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream` | 同一个 `GameOutputStream` 子类，仅换包；S1-A 结构整理，方法体未变                                                                                     |
 | 换包         | `com.corrodinggames.rts.game.units.bug.Ladybug`                    | `com.corrodinggames.rts.game.units.land.Ladybug`             | `JADX INFO: renamed from: ...units.c.a` 对应 `game-lib.jar:.../units/c/a.class`；S1-A 结构整理，方法体未变                                               |
 | 换包         | `com.corrodinggames.rts.gameFramework.path.PathEngine`             | `com.corrodinggames.rts.gameFramework.pathfinding.PathEngine` | 同一个 `gameFramework/k/l`（`JADX INFO: renamed from: ...gameFramework.k.l`）；S1-B 结构整理，方法体未变，`GameEngine.pathfindingEngine` 字段描述符随之类变 |
+| 换包         | `com.corrodinggames.rts.gameFramework.ui.LagHidingManager`         | `com.corrodinggames.rts.gameFramework.network.LagHidingManager` | 同一个 `gameFramework/f/an`（`JADX INFO: renamed from: ...gameFramework.f.an`）；E4.1 结构整理：它只是网络局的单位快照存储，与 UI 无关；方法体未变，strict 侧靠 `bytecode-class-map.txt` 保比对 |
+| 换包         | `com.corrodinggames.rts.gameFramework.ui.UnitSnapshot`             | `com.corrodinggames.rts.gameFramework.network.UnitSnapshot` | 同一个 `gameFramework/f/ao`（`JADX INFO: renamed from: ...gameFramework.f.ao`）；E4.1 结构整理，仅随 `LagHidingManager` 换包，方法体未变 |
 
 ## 二、方法与签名
 

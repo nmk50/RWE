@@ -1,4 +1,4 @@
-package com.corrodinggames.rts.gameFramework.ui;
+package com.corrodinggames.rts.gameFramework.network;
 
 import com.corrodinggames.rts.game.units.custom.condition.StoredResources;
 

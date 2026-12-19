@@ -19,6 +19,9 @@
 #   REMOVALS     已批准删除清单；默认 scripts/api-removals.txt。
 #               清单内的类被删除时只记 INFO；--removals 模式下清单外仍按原规则判 FAIL，
 #               清单内但类仍存在的条目判 FAIL（条目失效，需清理）。
+#   CLASS_MAP    类迁移映射；默认 scripts/bytecode-class-map.txt。
+#               旧 FQCN 在快照里消失、但其新 FQCN 存在时，按“已迁移”记 INFO，
+#               不改 api-baseline 也能区分“删除”与“换包”。
 #
 # 前置条件: 先运行 gradle :core:compileJava 生成最新 class。
 # 对照基线: scripts/api-baseline.txt（由 RWX-main 原始源码编译后生成）。
@@ -30,6 +33,7 @@ classes_dir="$repo_root/core/build/classes/java/main"
 baseline="$repo_root/scripts/api-baseline.txt"
 rewritten_list="$repo_root/scripts/rewritten-files.txt"
 removals="${REMOVALS:-$repo_root/scripts/api-removals.txt}"
+class_map="${CLASS_MAP:-$repo_root/scripts/bytecode-class-map.txt}"
 
 die() { echo "verify-api: $*" >&2; exit 2; }
 
@@ -126,6 +130,13 @@ if [ -f "$removals" ]; then
   removal_count=$(wc -l < "$tmp/allow.txt")
 fi
 
+# 类迁移映射（旧 FQCN <TAB> 新 FQCN），用于把“换包”与“删除”区分开。
+: > "$tmp/moved.txt"
+if [ -f "$class_map" ]; then
+  awk -F'\t' 'NF>=2 && $1 !~ /^[[:space:]]*#/ && $1 !~ /^[[:space:]]*$/ { print $1 "\t" $2 }' \
+    "$class_map" > "$tmp/moved.txt"
+fi
+
 classes_checked=$(grep -c '^CLASS ' "$tmp/base.txt" || true)
 if [ "$all" -eq 0 ] && [ "$classes_checked" -eq 0 ]; then
   die "基线中找不到这些文件对应的类（新文件？请先更新基线）"
@@ -134,7 +145,7 @@ fi
 # ---- 比较 --------------------------------------------------------------
 
 if ! awk -v semantic="${SEMANTIC:-0}" -v vmode="$([ "$removals_only" -eq 1 ] && echo removals || echo normal)" \
-        -v allow_file="$tmp/allow.txt" '
+        -v allow_file="$tmp/allow.txt" -v moved_file="$tmp/moved.txt" '
 BEGIN {
   FS=" "; OFS="\t"
   while ((getline line < allow_file) > 0) {
@@ -142,6 +153,14 @@ BEGIN {
     if (line != "") allow[line]=1
   }
   close(allow_file)
+  while ((getline line < moved_file) > 0) {
+    split(line, parts, "\t")
+    old = parts[1]; new = parts[2]
+    gsub(/^[ \t]+|[ \t]+$/, "", old)
+    gsub(/^[ \t]+|[ \t]+$/, "", new)
+    if (old != "" && new != "") moved[old]=new
+  }
+  close(moved_file)
 }
 FNR==NR {
   # 基线
@@ -189,6 +208,8 @@ END {
     for (c in bcls) {
       if (!(c in cvis)) {
         if (c in allow) emit("INFO", c, "已批准删除（api-removals.txt）")
+        else if ((c in moved) && (moved[c] in cvis))
+          emit("INFO", c, "已迁移到 " moved[c] "（bytecode-class-map.txt）")
         else emit(bvis[c] >= 2 ? "FAIL" : "WARN", c,
                   bvis[c] >= 2 ? "非 private 类被删除" : "private/包私有类被删除")
       } else if (c in allow) {
@@ -201,6 +222,8 @@ END {
   for (c in bcls) {
     if (!(c in cvis)) {
       if (c in allow) emit("INFO", c, "已批准删除（api-removals.txt）")
+      else if ((c in moved) && (moved[c] in cvis))
+        emit("INFO", c, "已迁移到 " moved[c] "（bytecode-class-map.txt）")
       else emit(bvis[c] >= 2 ? "FAIL" : "WARN", c,
                 bvis[c] >= 2 ? "非 private 类被删除" : "private/包私有类被删除")
     } else {

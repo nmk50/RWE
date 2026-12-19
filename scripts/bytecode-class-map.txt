@@ -23,3 +23,8 @@ com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader	com.corrodinggame
 #   （GameEngine.pathfindingEngine 的字段描述符随之变化，AIController / UnitStatsAction
 #     的方法体里出现新的类型引用，也需要这条映射）
 com.corrodinggames.rts.gameFramework.path.PathEngine	com.corrodinggames.rts.gameFramework.pathfinding.PathEngine
+#   E4.1 —— LagHidingManager / UnitSnapshot 从 gameFramework.ui 迁到 network
+#   （strict 的 CustomAction / ConfigurableCustomAction / GameUI 方法体里出现新归属，
+#     原版归一化文本按旧 FQCN 改写后再逐指令比对）
+com.corrodinggames.rts.gameFramework.ui.LagHidingManager	com.corrodinggames.rts.gameFramework.network.LagHidingManager
+com.corrodinggames.rts.gameFramework.ui.UnitSnapshot	com.corrodinggames.rts.gameFramework.network.UnitSnapshot
