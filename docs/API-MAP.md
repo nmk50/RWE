@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1620 条映射，覆盖 23 个包。
+共 1622 条映射，覆盖 23 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -216,6 +216,13 @@
 | `u(): boolean` | `isHelperObject(): boolean` | u()->isHelperObject：true 的覆盖仅 PlaceholderUnit/DamageZone/DummyUnit/EditorOrBuilder/FogRevealer/UnitSpawner，均为编辑器或辅助实体 | BaseUnit 的 u/t/q/P 四个判定方法 |
 | `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `y(): int` | `getBuildRange(): int` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
+
+### EditorTerrainType
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(): String` | `getRidgeTilesetPath(): String` | a() → getRidgeTilesetPath（山脊 tileset 路径，可为 null） 同步 TerrainAutotiler 4 处调用点 | 39：EditorTerrainType 2 个 tileset 路径方法改名 |
+| `b(): String` | `getTerrainTilesetPath(): String` | b() → getTerrainTilesetPath（地形 tileset 路径，如 terrain/Long Grass.tsx） a() → getRidgeTilesetPath（山脊 tileset 路径，可为 null） 同步 TerrainAut… | 39：EditorTerrainType 2 个 tileset 路径方法改名 |
 
 ### FireUnit
 
