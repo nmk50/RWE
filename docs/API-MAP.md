@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1470 条映射，覆盖 23 个包。
+共 1478 条映射，覆盖 23 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -2052,6 +2052,19 @@
 | `b(): PathOpenListNode` | `removeLast(): PathOpenListNode` | — | DirectAccessPathNodeArrayList 并加入语义化重构门禁 |
 | `b(PathOpenListNode): void` | `addFast(PathOpenListNode): void` | — | DirectAccessPathNodeArrayList 并加入语义化重构门禁 |
 | `c(int): int` | `capacityFor(int): int` | — | DirectAccessPathNodeArrayList 并加入语义化重构门禁 |
+
+### PathCostMap
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(OrderableUnit): void` | `rebuildClearance(OrderableUnit): void` | a(OrderableUnit)→rebuildClearance（全图或按单位局部重建 clearance） a(TileMap,short,short,byte[])→spreadClearance（以阻挡格为中心 7×7 扩散切比雪夫距离） b(Orde… | 改名批次 35：全部 13 个短方法（重建/clearance/连通区域/各代价层/延迟刷新） |
+| `a(TileMap): int` | `computeMapChecksum(TileMap): int` | a(TileMap)→computeMapChecksum（静态地图特征校验和） d()→rebuildTerrainLayer（构建静态地形阻挡层） 占据层：c(OrderableUnit)→rebuildOccupancyLayer（构建动态单位占据层） … | 改名批次 35：全部 13 个短方法（重建/clearance/连通区域/各代价层/延迟刷新） |
+| `a(TileMap, short, short): byte` | `computeTileClearance(TileMap, short, short): byte` | a(TileMap,short,short)→computeTileClearance（单格到最近阻挡格的切比雪夫距离） 连通区域：b()→rebuildIsolatedGroups（重建区域编号/大小/最大区域） a(short,short,short)→f… | 改名批次 35：全部 13 个短方法（重建/clearance/连通区域/各代价层/延迟刷新） |
+| `a(TileMap, short, short, byte[]): void` | `spreadClearance(TileMap, short, short, byte[]): void` | a(TileMap,short,short,byte[])→spreadClearance（以阻挡格为中心 7×7 扩散切比雪夫距离） b(OrderableUnit)→refreshClearanceAroundUnit（局部刷新单位周边 clearance… | 改名批次 35：全部 13 个短方法（重建/clearance/连通区域/各代价层/延迟刷新） |
+| `a(boolean): void` | `applyDeferredRefresh(boolean): void` | a(boolean)→applyDeferredRefresh（补做被节流跳过的重建） 流程：precheck 0 error → decl 13 处（含 5 个包私有短方法，find-batch 此前未列出）→ 编译 38 条错误 → fix 38 处一次通… | 改名批次 35：全部 13 个短方法（重建/clearance/连通区域/各代价层/延迟刷新） |
+| `b(): void` | `rebuildIsolatedGroups(): void` | b()→rebuildIsolatedGroups（重建区域编号/大小/最大区域） a(short,short,short)→floodFillGroup（四邻域洪水填充连通区域） 地形层：c()→needsTerrainCost（该移动类型是否需要地形代价）… | 改名批次 35：全部 13 个短方法（重建/clearance/连通区域/各代价层/延迟刷新） |
+| `c(OrderableUnit): void` | `rebuildOccupancyLayer(OrderableUnit): void` | c(OrderableUnit)→rebuildOccupancyLayer（构建动态单位占据层） 避让层：e()→rebuildAvoidanceLayer（构建单位周边避让代价层） 延迟刷新：a(boolean)→applyDeferredRefresh（… | 改名批次 35：全部 13 个短方法（重建/clearance/连通区域/各代价层/延迟刷新） |
+| `e(): void` | `rebuildAvoidanceLayer(): void` | e()→rebuildAvoidanceLayer（构建单位周边避让代价层） 延迟刷新：a(boolean)→applyDeferredRefresh（补做被节流跳过的重建） 流程：precheck 0 error → decl 13 处（含 5 个包私有短方… | 改名批次 35：全部 13 个短方法（重建/clearance/连通区域/各代价层/延迟刷新） |
 
 ### PathSolver
 

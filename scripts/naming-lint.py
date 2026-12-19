@@ -79,6 +79,7 @@ VERB_PREFIXES = {
     "eject", "drop", "change", "execute", "place", "noop", "evaluate", "passes",
     "rotate", "requires",
     "record",
+    "rebuild", "spread", "flood",
 }
 
 # 同义词组：同一概念出现多种叫法时提示人工复核
