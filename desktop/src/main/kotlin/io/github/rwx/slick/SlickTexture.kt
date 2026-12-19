@@ -1,6 +1,7 @@
 package io.github.rwx.slick
 
 import com.corrodinggames.rts.gameFramework.graphics.Texture
+import org.lwjgl.opengl.GL11
 import org.newdawn.slick.Image
 import org.newdawn.slick.ImageBuffer
 import org.newdawn.slick.SlickException
@@ -60,7 +61,9 @@ class SlickTexture(
             return@inContext
         }
         val pixels = argbPixelsCopy ?: return@inContext
-        val replacement = imageFromArgbPixels(p, q, pixels, image?.filter ?: Image.FILTER_LINEAR)
+        // Image.filter is an OpenGL constant; Slick's setFilter expects Image.FILTER_*.
+        val filter = if ((image?.filter ?: GL11.GL_LINEAR) == GL11.GL_LINEAR) Image.FILTER_LINEAR else Image.FILTER_NEAREST
+        val replacement = imageFromArgbPixels(p, q, pixels, filter)
         runCatching { image?.destroy() }
         image = replacement
         uploadedPixelRevision = pixelRevision

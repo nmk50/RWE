@@ -558,6 +558,10 @@ class SlickGraphicsEngine private constructor(
         shaderTexture: Texture? = null,
     ) {
         val g = activeGraphics() ?: return
+        val linearFilter = paint?.isFilterBitmap() == true || shaderTexture?.o == true
+        if ((image.filter == GL11.GL_LINEAR) != linearFilter) {
+            image.setFilter(if (linearFilter) Image.FILTER_LINEAR else Image.FILTER_NEAREST)
+        }
         var left = transform.x(dstLeft)
         var top = transform.y(dstTop)
         var right = transform.x(dstRight)
