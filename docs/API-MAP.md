@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1629 条映射，覆盖 23 个包。
+共 1633 条映射，覆盖 24 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -2388,4 +2388,15 @@
 | `a(int, int): IndexOutOfBoundsException` | `indexOutOfBounds(int, int): IndexOutOfBoundsException` | — | TransactionalArrayList 及其迭代器 |
 | `b(): Object[]` | `backingArray(): Object[]` | — | TransactionalArrayList 及其迭代器 |
 | `b(Object): void` | `queueRemove(Object): void` | — | TransactionalArrayList 及其迭代器 |
+
+## `com.corrodinggames.rts.gameFramework.utility.saf`
+
+### SafFileLoader
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(String, boolean): String` | `registerSafTree(String, boolean): String` | a(String,boolean) → registerSafTree（向平台桥注册 SAF 目录） 同步 SettingsEngine 与 FileLoaderFactory 调用点 | 42：SafFileLoader 4 个 SAF 路径方法改名 |
+| `l(String): boolean` | `isSafLinkPath(String): boolean` | l(String) → isSafLinkPath（判断 .[saflink] 路径） m(String) → extractSafLink（截取 .[saflink] 之前的前缀） n(String) → relativePath（去掉前缀并规范化路径，含 … | 42：SafFileLoader 4 个 SAF 路径方法改名 |
+| `m(String): String` | `extractSafLink(String): String` | m(String) → extractSafLink（截取 .[saflink] 之前的前缀） n(String) → relativePath（去掉前缀并规范化路径，含 .. 回溯） a(String,boolean) → registerSafTree（向… | 42：SafFileLoader 4 个 SAF 路径方法改名 |
+| `n(String): String` | `relativePath(String): String` | n(String) → relativePath（去掉前缀并规范化路径，含 .. 回溯） a(String,boolean) → registerSafTree（向平台桥注册 SAF 目录） 同步 SettingsEngine 与 FileLoaderFact… | 42：SafFileLoader 4 个 SAF 路径方法改名 |
 
