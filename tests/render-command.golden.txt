@@ -56,40 +56,36 @@ command	54	CMD depth=0 a(String,float,float,Paint) ["row one\nrow two\nrow three
 command	55	CMD depth=0 a(String,float,float,Paint,Paint,float) ["outlined", 12.0000, 22.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280], paint[color=80000000 alpha=128 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 1.5000]
 command	56	CMD depth=0 a(String,float,float,Paint,Paint,float) ["out\nlined", 12.0000, 22.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280], paint[color=80000000 alpha=128 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 1.5000]
 command	57	CMD depth=0 a(String,Paint) ["measure", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
-command	58	RET a(String,Paint) 21
-command	59	CMD depth=0 b(String,Paint) ["measure", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
-command	60	RET b(String,Paint) 58
-command	61	CMD depth=0 a(String,Paint) ["aa\nbbbb\nc", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
-command	62	RET a(String,Paint) 21
-command	63	CMD depth=0 b(String,Paint) ["aa\nbbbb\nc", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
-command	64	RET b(String,Paint) 36
-command	65	CMD depth=0 a(String,float,float,Paint) ["", 0.0000, 0.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
-command	66	CMD depth=0 a(Texture,Rect,Rect,Paint) [tex#0, (2.0,3.0,20.0,18.0), (4.0,5.0,12.0,9.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
-command	67	CMD depth=0 a(Texture,Rect,RectF,Paint) [tex#0, (2.0,3.0,20.0,18.0), (1.5000,2.2500,18.7500,16.5000), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
-command	68	CMD depth=0 b(Texture,float,float,Paint) [tex#0, 6.0000, 7.0000, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
-command	69	CMD depth=0 a(Texture,float,float,Paint,float,float) [tex#0, 8.0000, 9.0000, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 45.0000, 1.5000]
-command	70	CMD depth=0 a(Texture,Rect,Paint,int,int,int,int) [tex#0, (2.0,3.0,20.0,18.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 0, 0, 2, 3]
-command	71	CMD depth=0 a(Texture,RectF,Paint,float,float,int,int) [tex#0, (1.5000,2.2500,18.7500,16.5000), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 1.5000, -2.0000, 1, 1]
-command	72	CMD depth=0 b(int) [-2146360781]
-command	73	CMD depth=0 a(int,CanvasBlendMode) [1073807104, Source]
-command	74	CMD depth=0 a(int,CanvasBlendMode) [0, Clear]
-command	75	CMD depth=0 a(DrawTimeOperation) [drawOperation]
-command	76	CMD depth=0 a(Rect,Paint) [(2.0,3.0,20.0,18.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
-command	77	RET a(DrawTimeOperation)
-command	78	CMD depth=0 a(int,int) [40, 30]
-command	79	CMD depth=0 m() []
-command	80	RET m() 32
-command	81	CMD depth=0 n() []
-command	82	RET n() 24
-command	83	CMD depth=0 p() []
-command	84	CMD depth=0 f() []
-command	85	CMD depth=0 a(float,float,float,Paint) [1.0000, 2.0000, -1.0000, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
-command	86	THROW a(float,float,float,Paint) java.lang.IllegalArgumentException
-command	87	THROW circle: java.lang.IllegalArgumentException
-command	88	CMD depth=0 a(float[],int,int,Paint) [[1.0000,2.0000], 1, 2, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
-command	89	THROW a(float[],int,int,Paint) java.lang.IllegalArgumentException
-command	90	THROW points: java.lang.IllegalArgumentException
-command	91	CMD depth=0 a(int,int) [0, 5]
-command	92	THROW a(int,int) java.lang.IllegalArgumentException
-command	93	THROW viewport: java.lang.IllegalArgumentException
-command	94	CMD depth=0 q() []
+command	58	CMD depth=0 b(String,Paint) ["measure", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	59	CMD depth=0 a(String,Paint) ["aa\nbbbb\nc", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	60	CMD depth=0 b(String,Paint) ["aa\nbbbb\nc", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	61	CMD depth=0 a(String,float,float,Paint) ["", 0.0000, 0.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	62	CMD depth=0 a(Texture,Rect,Rect,Paint) [tex#0, (2.0,3.0,20.0,18.0), (4.0,5.0,12.0,9.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	63	CMD depth=0 a(Texture,Rect,RectF,Paint) [tex#0, (2.0,3.0,20.0,18.0), (1.5000,2.2500,18.7500,16.5000), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	64	CMD depth=0 b(Texture,float,float,Paint) [tex#0, 6.0000, 7.0000, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	65	CMD depth=0 a(Texture,float,float,Paint,float,float) [tex#0, 8.0000, 9.0000, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 45.0000, 1.5000]
+command	66	CMD depth=0 a(Texture,Rect,Paint,int,int,int,int) [tex#0, (2.0,3.0,20.0,18.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 0, 0, 2, 3]
+command	67	CMD depth=0 a(Texture,RectF,Paint,float,float,int,int) [tex#0, (1.5000,2.2500,18.7500,16.5000), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 1.5000, -2.0000, 1, 1]
+command	68	CMD depth=0 b(int) [-2146360781]
+command	69	CMD depth=0 a(int,CanvasBlendMode) [1073807104, Source]
+command	70	CMD depth=0 a(int,CanvasBlendMode) [0, Clear]
+command	71	CMD depth=0 a(DrawTimeOperation) [drawOperation]
+command	72	CMD depth=0 a(Rect,Paint) [(2.0,3.0,20.0,18.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	73	RET a(DrawTimeOperation)
+command	74	CMD depth=0 a(int,int) [40, 30]
+command	75	CMD depth=0 m() []
+command	76	RET m() 32
+command	77	CMD depth=0 n() []
+command	78	RET n() 24
+command	79	CMD depth=0 p() []
+command	80	CMD depth=0 f() []
+command	81	CMD depth=0 a(float,float,float,Paint) [1.0000, 2.0000, -1.0000, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	82	THROW a(float,float,float,Paint) java.lang.IllegalArgumentException
+command	83	THROW circle: java.lang.IllegalArgumentException
+command	84	CMD depth=0 a(float[],int,int,Paint) [[1.0000,2.0000], 1, 2, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	85	THROW a(float[],int,int,Paint) java.lang.IllegalArgumentException
+command	86	THROW points: java.lang.IllegalArgumentException
+command	87	CMD depth=0 a(int,int) [0, 5]
+command	88	THROW a(int,int) java.lang.IllegalArgumentException
+command	89	THROW viewport: java.lang.IllegalArgumentException
+command	90	CMD depth=0 q() []

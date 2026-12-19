@@ -451,7 +451,9 @@ public final class RenderDiff {
                         + " " + RenderDiff.invoke(result, "width") + "x"
                         + RenderDiff.invoke(result, "height"), false);
             } else if (result instanceof Number || result instanceof Boolean) {
-                trace.command("RET " + signature(method) + " " + result, false);
+                // Text measurement depends on the host's system fonts, so it is kept
+                // out of the committed golden and only compared between versions.
+                trace.command("RET " + signature(method) + " " + result, isTextMeasure(method));
             } else if (result != null) {
                 trace.command("RET " + signature(method) + " " + result.getClass().getSimpleName(), false);
             }
@@ -460,6 +462,13 @@ public final class RenderDiff {
 
         void plain(String line) {
             trace.command(line, false);
+        }
+
+        private boolean isTextMeasure(Method method) {
+            Class<?>[] parameters = method.getParameterTypes();
+            return parameters.length == 2
+                    && parameters[0] == String.class
+                    && paintType.isAssignableFrom(parameters[1]);
         }
 
         void sensitive(String line) {
