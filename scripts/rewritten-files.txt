@@ -199,3 +199,4 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/network/PasswordHandler.
 core/src/main/java/com/corrodinggames/rts/gameFramework/network/UdpDiscoveryHandler.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/ui/GameStatistic.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/utility/saf/SafFileLoader.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/network/GameModeType.java

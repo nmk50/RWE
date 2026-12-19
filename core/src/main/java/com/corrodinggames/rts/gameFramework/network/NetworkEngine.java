@@ -5098,7 +5098,7 @@ public final class NetworkEngine {
         if (gameEngine.networkEngine.gameSetupReceived || gameEngine.networkEngine.isServer) {
             if (z) {
                 if (gameEngine.networkEngine.roomSettings.gameModeType != null) {
-                    str = str + "Game Mode: " + gameEngine.networkEngine.roomSettings.gameModeType.a();
+                    str = str + "Game Mode: " + gameEngine.networkEngine.roomSettings.gameModeType.getDisplayName();
                 }
                 if (gameEngine.networkEngine.roomSettings.mapPath != null) {
                     str = str + "\nMap: " + MapMetadata.getMapName(gameEngine.networkEngine.roomSettings.mapPath);

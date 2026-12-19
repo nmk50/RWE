@@ -1728,7 +1728,7 @@ abstract class GameSession {
                 options = settings,
             ),
             mapDisplayName = settings.mapPath?.let(MapMetadata::getMapName) ?: "Unknown map",
-            mapTypeLabel = settings.gameModeType?.a() ?: "Multiplayer",
+            mapTypeLabel = settings.gameModeType?.getDisplayName() ?: "Multiplayer",
             players = players,
             isHost = networkEngine.isServer || networkEngine.isProxyController,
             isNetworkMultiplayer = engine.isNetworkGameActive(),
