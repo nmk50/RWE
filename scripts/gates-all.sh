@@ -72,7 +72,7 @@ mkdir -p "$root/cache/tmp"
 if [ "$mode" = "full" ]; then
   step "check.sh 全套" env -i "${base_env[@]}" \
     MATCH=1 SAVE_CORPUS=1 CONFIG=1 HEADLESS=1 \
-    MATCH_GOLDEN=1 CONFIG_FUZZ=1 \
+    MATCH_GOLDEN=1 CONFIG_FUZZ=1 NETWORK_CODEC=1 \
     bash scripts/check.sh
 else
   # quick/push：基础门禁 + 差分冒烟，跳过原版对照、金标、整局、存档语料。

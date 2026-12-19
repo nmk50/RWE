@@ -7,7 +7,9 @@
 #   3. 语义化 API 门禁（SEMANTIC=1）
 #   4. 自动字节码门禁（NONAMES + ALLOW_RENAMES）
 #   5. 原版/重写版差分冒烟
-#   6. 整局差分（MATCH=1 时）
+#   6. 网络层裸回环冒烟（N0.2 可行性/ N0.3 net.rudp）
+#   7. 网络编解码金标（NETWORK_CODEC=1 时）
+#   8. 整局差分（MATCH=1 时）
 #
 # 环境变量:
 #   JAVA_HOME        JDK 路径；未设置时尝试 ~/.gradle/jdks/jdk-25.0.5.1+2
@@ -23,6 +25,7 @@
 #   MATCH_GOLDEN=1   额外运行多地图金标轨迹（只需重写版，CI 使用）
 #   CONFIG_FUZZ=1    额外运行配置解析模糊测试（只需重写版，CI 使用）
 #   SAVE_CORPUS=1    额外运行存档兼容性语料库（只需重写版，CI 使用）
+#   NETWORK_CODEC=1  额外运行网络编解码金标门禁（需要运行时 classpath）
 set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -67,6 +70,15 @@ run_step "自动字节码门禁" bash scripts/verify-bytecode-rewritten.sh
 run_step "门禁回归快照" python3 scripts/gate-regression.py
 run_step "门禁自检" bash scripts/self-test-gates.sh
 run_step "原版/重写版差分冒烟" bash scripts/run-differential-smoke.sh
+run_step "网络层裸回环冒烟" bash scripts/run-network-loopback.sh
+if [ "${NETWORK_CODEC:-0}" = "1" ]; then
+  if [ ! -f desktop/build/match-runtime-classpath.txt ]; then
+    run_step "生成整局运行时 classpath" \
+      "$gradle_bin" --no-daemon --console=plain \
+      -Pkotlin.compiler.execution.strategy=in-process :desktop:writeMatchRuntimeClasspath
+  fi
+  run_step "网络编解码金标" bash scripts/run-network-codec.sh --golden
+fi
 if [ "${HEADLESS:-0}" = "1" ]; then
   run_step "无头运行时差分" bash scripts/run-headless-differential.sh
 fi

@@ -1,0 +1,221 @@
+codec-primitives	0	hex=7f0100f8a432eb3fc00000c0020000000000008000000000000000cfc73039000a68c3a96c6c6f20e29c9300010003616263000100000007000000050001027fff0908000000000000002a
+codec-primitives	1	byte=127
+codec-primitives	2	boolTrue=true
+codec-primitives	3	boolFalse=false
+codec-primitives	4	int=-123456789
+codec-primitives	5	float=1.5
+codec-primitives	6	double=-2.25
+codec-primitives	7	long=-9223372036854775808
+codec-primitives	8	short=-12345
+codec-primitives	9	magic=12345
+codec-primitives	10	utf=héllo ✓
+codec-primitives	11	nullableNull=null
+codec-primitives	12	nullableText=abc
+codec-primitives	13	nullableIntNull=null
+codec-primitives	14	nullableInt=7
+codec-primitives	15	bytes=0001027fff
+codec-primitives	16	raw=9,8
+codec-primitives	17	unitId=42
+codec-primitives	18	packetType=99
+codec-blocks	0	hex=00056f7574657200000013000000010005696e6e65720000000300017801
+codec-blocks	1	block1=outer
+codec-blocks	2	outerInt=1
+codec-blocks	3	block2=inner
+codec-blocks	4	innerText=x
+codec-blocks	5	endInner=null
+codec-blocks	6	outerBool=true
+codec-blocks	7	endOuter=null
+room-settings	0	defaults.hex=0400000002000000000100000001000000013f8000000000000000010000000000
+room-settings	1	defaults.summary=startingCredits: 0
+fogMode: 2
+revealedMap: true
+aiDifficulty: 1
+startingUnits: 1
+incomeMultiplier: 1.0
+noNukes: false
+sharedControl: false
+allowSpectators: true
+lockedRoom: false
+randomSeed: 0
+
+room-settings	2	defaults.roundtrip=startingCredits: 0
+fogMode: 2
+revealedMap: true
+aiDifficulty: 1
+startingUnits: 1
+incomeMultiplier: 1.0
+noNukes: false
+sharedControl: false
+allowSpectators: true
+lockedRoom: false
+randomSeed: 0
+
+room-settings	3	defaults.fields=aiDifficulty=1;allowSpectators=true;fixedAllyTeams=false;fogMode=2;gameModeType=skirmishMap;incomeMultiplier=1.0;j=false;mapPath=[z;p10]Crossing Large (10p).tmx;noNukes=false;randomSeed=0;revealedMap=true;roomLock=false;sharedControl=false;startingCredits=0;startingUnits=1;teamLock=false;useDisplayedCostAsResourceCost=false
+room-settings	4	custom.hex=0400000001000000050000000003000000044020000001010101010001075bcd15
+room-settings	5	custom.roundtrip=startingCredits: 5
+fogMode: 1
+revealedMap: false
+aiDifficulty: 3
+startingUnits: 4
+incomeMultiplier: 2.5
+noNukes: true
+sharedControl: true
+allowSpectators: false
+lockedRoom: true
+randomSeed: 123456789
+
+room-settings	6	custom.fields=aiDifficulty=3;allowSpectators=false;fixedAllyTeams=true;fogMode=1;gameModeType=skirmishMap;incomeMultiplier=2.5;j=true;mapPath=[z;p10]Crossing Large (10p).tmx;noNukes=true;randomSeed=123456789;revealedMap=false;roomLock=true;sharedControl=true;startingCredits=5;startingUnits=4;teamLock=true;useDisplayedCostAsResourceCost=false
+room-settings	7	custom.clone=startingCredits: 5
+fogMode: 1
+revealedMap: false
+aiDifficulty: 3
+startingUnits: 4
+incomeMultiplier: 2.5
+noNukes: true
+sharedControl: true
+allowSpectators: false
+lockedRoom: true
+randomSeed: 123456789
+
+room-settings	8	legacy1.summary=startingCredits: 3
+fogMode: 2
+revealedMap: false
+aiDifficulty: 1
+startingUnits: 2
+incomeMultiplier: 1.25
+noNukes: true
+sharedControl: true
+allowSpectators: true
+lockedRoom: false
+randomSeed: 0
+
+room-settings	9	legacy1.fields=aiDifficulty=1;allowSpectators=true;fixedAllyTeams=false;fogMode=2;gameModeType=skirmishMap;incomeMultiplier=1.25;j=false;mapPath=[z;p10]Crossing Large (10p).tmx;noNukes=true;randomSeed=0;revealedMap=false;roomLock=false;sharedControl=true;startingCredits=3;startingUnits=2;teamLock=true;useDisplayedCostAsResourceCost=false
+room-settings	10	legacy2.summary=startingCredits: 3
+fogMode: 2
+revealedMap: false
+aiDifficulty: 1
+startingUnits: 2
+incomeMultiplier: 1.25
+noNukes: true
+sharedControl: true
+allowSpectators: true
+lockedRoom: false
+randomSeed: 0
+
+room-settings	11	legacy2.fields=aiDifficulty=1;allowSpectators=true;fixedAllyTeams=false;fogMode=2;gameModeType=skirmishMap;incomeMultiplier=1.25;j=false;mapPath=[z;p10]Crossing Large (10p).tmx;noNukes=true;randomSeed=0;revealedMap=false;roomLock=false;sharedControl=true;startingCredits=3;startingUnits=2;teamLock=true;useDisplayedCostAsResourceCost=false
+room-settings	12	legacy3.summary=startingCredits: 3
+fogMode: 2
+revealedMap: false
+aiDifficulty: 1
+startingUnits: 2
+incomeMultiplier: 1.25
+noNukes: true
+sharedControl: true
+allowSpectators: false
+lockedRoom: true
+randomSeed: 0
+
+room-settings	13	legacy3.fields=aiDifficulty=1;allowSpectators=false;fixedAllyTeams=false;fogMode=2;gameModeType=skirmishMap;incomeMultiplier=1.25;j=false;mapPath=[z;p10]Crossing Large (10p).tmx;noNukes=true;randomSeed=0;revealedMap=false;roomLock=true;sharedControl=true;startingCredits=3;startingUnits=2;teamLock=true;useDisplayedCostAsResourceCost=false
+room-settings	14	legacy4.summary=startingCredits: 3
+fogMode: 2
+revealedMap: false
+aiDifficulty: 1
+startingUnits: 2
+incomeMultiplier: 1.25
+noNukes: true
+sharedControl: true
+allowSpectators: false
+lockedRoom: true
+randomSeed: 987654321
+
+room-settings	15	legacy4.fields=aiDifficulty=1;allowSpectators=false;fixedAllyTeams=false;fogMode=2;gameModeType=skirmishMap;incomeMultiplier=1.25;j=false;mapPath=[z;p10]Crossing Large (10p).tmx;noNukes=true;randomSeed=987654321;revealedMap=false;roomLock=true;sharedControl=true;startingCredits=3;startingUnits=2;teamLock=true;useDisplayedCostAsResourceCost=false
+chat-packets	0	p140.type=140
+chat-packets	1	p140.delay=-1
+chat-packets	2	p140.hex=000968656c6c6f20e29c9300
+chat-packets	3	p140.text=hello ✓
+chat-packets	4	p140.flag=0
+chat-packets	5	p141[null,-1]=00066d7367202d31030000000000ffffffff text=msg -1 prefix=3 sender=null connection=0 team=-1
+chat-packets	6	p141[null,2]=00056d7367203203000000000000000002 text=msg 2 prefix=3 sender=null connection=0 team=2
+chat-packets	7	p141[,-1]=00066d7367202d310301000000000000ffffffff text=msg -1 prefix=3 sender= connection=0 team=-1
+chat-packets	8	p141[,2]=00056d73672032030100000000000000000002 text=msg 2 prefix=3 sender= connection=0 team=2
+chat-packets	9	p141[Bob,-1]=00066d7367202d3103010003426f6200000000ffffffff text=msg -1 prefix=3 sender=Bob connection=0 team=-1
+chat-packets	10	p141[Bob,2]=00056d7367203203010003426f620000000000000002 text=msg 2 prefix=3 sender=Bob connection=0 team=2
+split-packets	0	split.type=175
+split-packets	1	split.channel=7
+split-packets	2	split.originalType=140
+split-packets	3	p175.type=175
+split-packets	4	p175.hex=000000070000008c000000050102030405
+split-packets	5	p175.roundtrip=7,140,true
+split-packets	6	p176.type=176
+split-packets	7	p176.hex=00000007
+split-packets	8	p176.roundtrip=7
+network-statics	0	n(null)=null
+network-statics	1	n()=null
+network-statics	2	n(hello)=null
+network-statics	3	n(-t hi)=t
+network-statics	4	n(.Share x)=share
+network-statics	5	n(_qc z)=qc
+network-statics	6	n(  --bad  )=-bad
+network-statics	7	format(null,x)=x
+network-statics	8	format(Bob,hi)=Bob: hi
+network-statics	9	sanitize(null)=null
+network-statics	10	sanitize(5)=plain
+network-statics	11	sanitize(5)=a?b.c
+network-statics	12	sanitize(300)=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+network-statics	13	sanitize(9)=ctrlchar
+network-statics	14	sanitize(15)=multi?line?text
+p2p-signal-envelope	0	case0.valid=true
+p2p-signal-envelope	1	case1.valid=false
+p2p-signal-envelope	2	case2.valid=false
+p2p-signal-envelope	3	case3.valid=true
+p2p-signal-envelope	4	case4.valid=true
+p2p-signal-envelope	5	case5.valid=false
+p2p-signal-envelope	6	case6.valid=false
+p2p-signal-envelope	7	case7.valid=false
+p2p-signal-envelope	8	case8.valid=false
+p2p-signal-envelope	9	case9.valid=false
+p2p-signal-envelope	10	case10.valid=false
+p2p-signal-envelope	11	canonical={"protocolVersion":1,"purpose":"game","signerKey":null,"signedPayload":null,"signature":null,"roomId":"room-1","fromClientId":"peer-a","toClientId":"peer-b","type":"offer","sessionId":"sess-1","sdpType":"offer","sdp":"v=0","candidateSdpMid":null,"candidateSdpMLineIndex":0,"candidateSdp":null,"messageId":"m-1","seq":1,"createdAtMs":10}
+p2p-signal-envelope	12	proxy.game=Signal(magic=rwx-p2p-webrtc, schema=1, roomId=room-1, sessionId=sess-1, fromPeerId=peer-a, toPeerId=peer-b, type=offer, sdpType=offer, sdp=v=0, candidateSdpMid=null, candidateSdpMLineIndex=0, candidateSdp=null, purpose=game)
+p2p-signal-envelope	13	transfer.valid=false
+p2p-signal-envelope	14	proxy.transfer=EX IllegalArgumentException: Transfer signals require identity verification
+p2p-room-advertisement	0	case0.valid=false
+p2p-room-advertisement	1	case0.map=<No Map>
+p2p-room-advertisement	2	case0.expired50=false
+p2p-room-advertisement	3	case0.expired1000=false
+p2p-room-advertisement	4	case0.expired1001=false
+p2p-room-advertisement	5	case0.canonical={"magic":"rwx-p2p-lobby","schema":2,"type":"room_announce","roomId":null,"hostClientId":null,"transfer":null,"createdBy":null,"gameVersionCode":0,"gameVersionString":null,"requiresPassword":false,"mapPath":null,"gameMode":null,"requiredRwxFeatures":[],"gameState":null,"currentPlayers":0,"maxPlayers":8,"hasMods":false,"modsRequired":null,"webrtcSignaling":null,"webrtcIceServers":[],"expiresAtMs":0,"seq":0}
+p2p-room-advertisement	6	case1.valid=false
+p2p-room-advertisement	7	case1.map=Crossing Large.tmx
+p2p-room-advertisement	8	case1.expired50=false
+p2p-room-advertisement	9	case1.expired1000=false
+p2p-room-advertisement	10	case1.expired1001=true
+p2p-room-advertisement	11	case1.canonical={"magic":"rwx-p2p-lobby","schema":2,"type":"room_announce","roomId":"room-1","hostClientId":"host-1","transfer":null,"createdBy":null,"gameVersionCode":0,"gameVersionString":"1.1.4","requiresPassword":true,"mapPath":"maps/Crossing Large.tmx","gameMode":null,"requiredRwxFeatures":["f1"],"gameState":null,"currentPlayers":2,"maxPlayers":8,"hasMods":true,"modsRequired":"a,b","webrtcSignaling":"service","webrtcIceServers":["stun:x:1"],"expiresAtMs":1000,"seq":5}
+p2p-room-advertisement	12	case2.valid=false
+p2p-room-advertisement	13	case2.map=m.tmx
+p2p-room-advertisement	14	case2.expired50=false
+p2p-room-advertisement	15	case2.expired1000=false
+p2p-room-advertisement	16	case2.expired1001=false
+p2p-room-advertisement	17	case2.canonical={"magic":"rwx-p2p-lobby","schema":2,"type":"room_announce","roomId":"room-1","hostClientId":"host-1","transfer":null,"createdBy":null,"gameVersionCode":0,"gameVersionString":null,"requiresPassword":false,"mapPath":"C:\\games\\m.tmx","gameMode":null,"requiredRwxFeatures":[],"gameState":null,"currentPlayers":0,"maxPlayers":8,"hasMods":false,"modsRequired":null,"webrtcSignaling":"service","webrtcIceServers":[],"expiresAtMs":0,"seq":0}
+p2p-framer	0	chunk[hello\nwor]=true frames=[hello]
+p2p-framer	1	chunk[ld\n\n  spaced  \npartial]=true frames=[world, spaced]
+p2p-framer	2	chunk[tail]=true frames=[]
+p2p-framer	3	chunk[\n]=true frames=[partialtail]
+p2p-framer	4	chunk[tail-no-newline]=true frames=[]
+p2p-framer	5	maxFrameBytes=1048576
+p2p-signal-exchange	0	prepare.local=1,room-1,offer,1000,messageId=set,valid=true
+p2p-signal-exchange	1	prepare.foreign=null
+p2p-signal-exchange	2	cursor.initial=0
+p2p-signal-exchange	3	receive.result=null
+p2p-signal-exchange	4	receive.handled=[1:m-1, 2:m-2]
+p2p-signal-exchange	5	receive.errors=[]
+p2p-signal-exchange	6	cursor.after=5
+p2p-signal-exchange	7	cursor.backoff=null
+p2p-signal-exchange	8	cursor.backoffDone=5
+p2p-signal-exchange	9	backoff0=0
+p2p-signal-exchange	10	backoff1=2000
+p2p-signal-exchange	11	backoff2=4000
+p2p-signal-exchange	12	backoff3=8000
+p2p-signal-exchange	13	backoff4=8000
+p2p-signal-exchange	14	active.afterClose=false
+p2p-signal-exchange	15	prepare.afterClose=null
