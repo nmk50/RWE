@@ -276,6 +276,7 @@ com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableDef
 com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableMapping	1b4cd5b617c7c731e0920a3bff3696c6
 com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableName	63482e3fb58bbf6930715d0e863c26d5
 com.corrodinggames.rts.gameFramework.ProfilerTimer	566b1c8b7e26fcf3be08a8ac6906baec
+com.corrodinggames.rts.gameFramework.file.SafFileLoader	21d9f839d74d8d1a0375e58af458c230
 com.corrodinggames.rts.gameFramework.mission.MapTrigger	2940c2026ca511041b0e12b1cdde2fee
 com.corrodinggames.rts.gameFramework.mission.MissionEngine	643910fe2ff0fcff9fa7f49550b331ae
 com.corrodinggames.rts.gameFramework.mission.WaveUnitGroup	973c4444088abc6683ed7b7a0a34382f
@@ -291,4 +292,3 @@ com.corrodinggames.rts.gameFramework.utility.GameObjectArrayList	1cafbab8b7fabfe
 com.corrodinggames.rts.gameFramework.utility.GameObjectArrayListIterator	3a12e3de5879862c5da4cbcd47c2a4a4
 com.corrodinggames.rts.gameFramework.utility.TransactionalArrayList	89233c2115aeca1a3b64bc3a99cae095
 com.corrodinggames.rts.gameFramework.utility.TransactionalListIterator	929c863a98ff1e17a575f41e483c6a84
-com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader	1aac0d553b995c14de45b39654094bf0

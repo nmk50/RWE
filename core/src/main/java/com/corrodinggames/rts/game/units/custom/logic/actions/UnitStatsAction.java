@@ -9,7 +9,7 @@ import com.corrodinggames.rts.game.units.custom.logic.LogicAction;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.game.units.custom.price.UnitPrice;
-import com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect;
+import com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.gameFramework.utility.IniFile;
 import com.corrodinggames.rts.gameFramework.utility.Vector3D;

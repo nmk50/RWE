@@ -47,6 +47,10 @@
 | 换包（兼容） | `com.corrodinggames.rts.appFramework.MultiTouchController`         | `io.github.rwx.input.MultiTouchController`                   | original 侧为 jar 类 `appFramework/l`；仅保留 `pointerIndices` / `isSupported` 兼容占位，指针索引由 `MultiTouchPointerState` 共用                           |
 | 换包（兼容） | `com.corrodinggames.rts.appFramework.MultiTouchPointerState`       | `io.github.rwx.input.MultiTouchPointerState`                 | original 侧为 jar 类 `appFramework/m`；由桌面 `SkiaGameSession` / `SlickGame` 经 `processEvent` / `setStart` 驱动，并通过 `CoreGameView.getSettings()` 暴露 |
 | 类改名       | `com.corrodinggames.rts.gameFramework.ui.MinimapGraphicsOperation` | `com.corrodinggames.rts.gameFramework.ui.MinimapTrackedUnit` | 同为 jar 类 `gameFramework/f/u`，成员与构造器一一对应（`unit` + 外部 `Minimap`），仅类名不同                                                                |
+| 换包         | `com.corrodinggames.rts.game.units.g`（`a`/`c`/`b`/`d`/`e`）       | `com.corrodinggames.rts.game.units.effects`（`AirUnitEffect`/`AirUnitEffectManager`/`AirUnitEffectType`/`MovementSpeedEffect`/`SpecialActionBlockEffect`） | 5 个类的 `JADX INFO: renamed from: ...units.g.{a,c,b,d,e}` 与 `loaded from` 混淆类逐一对应；S1-A 结构整理，方法体未变 |
+| 换包         | `com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader`   | `com.corrodinggames.rts.gameFramework.file.SafFileLoader`    | 同一类（原 `gameFramework` 下的 SAF 兜底加载器），仅换包；S1-A 结构整理，方法体未变                                                                       |
+| 换包         | `com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream` | `com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream` | 同一个 `GameOutputStream` 子类，仅换包；S1-A 结构整理，方法体未变                                                                                     |
+| 换包         | `com.corrodinggames.rts.game.units.bug.Ladybug`                    | `com.corrodinggames.rts.game.units.land.Ladybug`             | `JADX INFO: renamed from: ...units.c.a` 对应 `game-lib.jar:.../units/c/a.class`；S1-A 结构整理，方法体未变                                               |
 
 ## 二、方法与签名
 

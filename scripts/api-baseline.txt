@@ -157,7 +157,7 @@ CLASS com.corrodinggames.rts.game.units.air.AmphibiousJet 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.air.Dropship 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.air.Gunship 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.air.Helicopter 3 class 0 0
-CLASS com.corrodinggames.rts.game.units.bug.Ladybug 3 class 0 0
+CLASS com.corrodinggames.rts.game.units.land.Ladybug 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.buildings.AirFactory 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.buildings.AirFactoryUpgradeT2 1 class 0 0
 CLASS com.corrodinggames.rts.game.units.buildings.AntiNukeLauncher 3 class 0 0
@@ -536,11 +536,11 @@ CLASS com.corrodinggames.rts.game.units.custom.variables.ParsedValue 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.custom.variables.VariableMap 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.custom.variables.VariableNameValidator 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.custom.variables.VariableSubstitutionParser 3 class 0 0
-CLASS com.corrodinggames.rts.game.units.g.AirUnitEffect 3 class 1 0
-CLASS com.corrodinggames.rts.game.units.g.AirUnitEffectManager 3 class 0 1
-CLASS com.corrodinggames.rts.game.units.g.AirUnitEffectType 1 class 1 0
-CLASS com.corrodinggames.rts.game.units.g.MovementSpeedEffect 3 class 0 0
-CLASS com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 class 0 0
+CLASS com.corrodinggames.rts.game.units.effects.AirUnitEffect 3 class 1 0
+CLASS com.corrodinggames.rts.game.units.effects.AirUnitEffectManager 3 class 0 1
+CLASS com.corrodinggames.rts.game.units.effects.AirUnitEffectType 1 class 1 0
+CLASS com.corrodinggames.rts.game.units.effects.MovementSpeedEffect 3 class 0 0
+CLASS com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.land.Artillery 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.land.BuilderUnit 3 class 0 0
 CLASS com.corrodinggames.rts.game.units.land.ExperimentalHoverTank 3 class 0 0
@@ -757,7 +757,7 @@ CLASS com.corrodinggames.rts.gameFramework.network.StreamBlock 3 class 0 0
 CLASS com.corrodinggames.rts.gameFramework.network.TeamLayoutType 3 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 1 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.network.UpdateServerRunnable 1 class 0 0
-CLASS com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream 3 class 0 0
+CLASS com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 class 0 0
 CLASS com.corrodinggames.rts.gameFramework.path.PathEngine 3 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.pathfinding.BucketedNodeQueue 3 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.pathfinding.DirectAccessPathNodeArrayList 3 class 0 1
@@ -900,7 +900,7 @@ CLASS com.corrodinggames.rts.gameFramework.utility.UnitList 3 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.utility.UnitListIterator 1 class 0 0
 CLASS com.corrodinggames.rts.gameFramework.utility.Vector3D 3 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.utility.ZipHelper 3 class 0 0
-CLASS com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 class 0 0
+CLASS com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 class 0 0
 CLASS io.github.rwx.input.MultiTouchController 3 class 0 0
 CLASS io.github.rwx.input.MultiTouchPointerState 3 class 0 0
 CLASS io.github.rwx.map.MapMetadata 3 class 0 1
@@ -3091,14 +3091,14 @@ F com.corrodinggames.rts.game.units.air.Helicopter 1 1 0 0 0 c Lcom/corrodinggam
 F com.corrodinggames.rts.game.units.air.Helicopter 1 1 0 0 0 d Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
 F com.corrodinggames.rts.game.units.air.Helicopter 1 1 0 0 0 e Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
 F com.corrodinggames.rts.game.units.air.Helicopter 1 1 0 0 0 f [Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
-F com.corrodinggames.rts.game.units.bug.Ladybug 1 0 0 0 0 e I
-F com.corrodinggames.rts.game.units.bug.Ladybug 1 0 0 0 0 f F
-F com.corrodinggames.rts.game.units.bug.Ladybug 1 0 0 0 0 g Lio/github/rwx/geometry/Rect;
-F com.corrodinggames.rts.game.units.bug.Ladybug 1 0 0 0 0 h Lio/github/rwx/geometry/Rect;
-F com.corrodinggames.rts.game.units.bug.Ladybug 1 1 0 0 0 a Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
-F com.corrodinggames.rts.game.units.bug.Ladybug 1 1 0 0 0 b Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
-F com.corrodinggames.rts.game.units.bug.Ladybug 1 1 0 0 0 c Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
-F com.corrodinggames.rts.game.units.bug.Ladybug 1 1 0 0 0 d [Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
+F com.corrodinggames.rts.game.units.land.Ladybug 1 0 0 0 0 e I
+F com.corrodinggames.rts.game.units.land.Ladybug 1 0 0 0 0 f F
+F com.corrodinggames.rts.game.units.land.Ladybug 1 0 0 0 0 g Lio/github/rwx/geometry/Rect;
+F com.corrodinggames.rts.game.units.land.Ladybug 1 0 0 0 0 h Lio/github/rwx/geometry/Rect;
+F com.corrodinggames.rts.game.units.land.Ladybug 1 1 0 0 0 a Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
+F com.corrodinggames.rts.game.units.land.Ladybug 1 1 0 0 0 b Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
+F com.corrodinggames.rts.game.units.land.Ladybug 1 1 0 0 0 c Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
+F com.corrodinggames.rts.game.units.land.Ladybug 1 1 0 0 0 d [Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
 F com.corrodinggames.rts.game.units.buildings.AirFactory 1 0 0 0 0 animationTiming F
 F com.corrodinggames.rts.game.units.buildings.AirFactory 1 0 0 0 0 factoryLevel I
 F com.corrodinggames.rts.game.units.buildings.AirFactory 1 1 0 0 0 deadTexture Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
@@ -5129,13 +5129,13 @@ F com.corrodinggames.rts.game.units.custom.variables.VariableMap 1 0 0 0 0 a Lja
 F com.corrodinggames.rts.game.units.custom.variables.VariableSubstitutionParser 1 1 0 0 0 c Lcom/corrodinggames/rts/game/units/custom/variables/ExpressionEvaluator;
 F com.corrodinggames.rts.game.units.custom.variables.VariableSubstitutionParser 1 1 1 0 0 a Ljava/util/regex/Pattern;
 F com.corrodinggames.rts.game.units.custom.variables.VariableSubstitutionParser 1 1 1 0 0 b Ljava/util/regex/Pattern;
-F com.corrodinggames.rts.game.units.g.AirUnitEffect 1 0 0 0 0 effectId I
-F com.corrodinggames.rts.game.units.g.AirUnitEffectType 0 1 1 0 0 $VALUES [Lcom/corrodinggames/rts/game/units/g/AirUnitEffectType;
-F com.corrodinggames.rts.game.units.g.AirUnitEffectType 3 1 1 0 0 movementSpeed Lcom/corrodinggames/rts/game/units/g/AirUnitEffectType;
-F com.corrodinggames.rts.game.units.g.AirUnitEffectType 3 1 1 0 0 specialActionBlock Lcom/corrodinggames/rts/game/units/g/AirUnitEffectType;
-F com.corrodinggames.rts.game.units.g.MovementSpeedEffect 1 0 0 0 0 speedMultiplier F
-F com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 1 0 0 0 0 blockedAction Lcom/corrodinggames/rts/game/units/actions/ActionId;
-F com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 1 0 0 0 0 startTime I
+F com.corrodinggames.rts.game.units.effects.AirUnitEffect 1 0 0 0 0 effectId I
+F com.corrodinggames.rts.game.units.effects.AirUnitEffectType 0 1 1 0 0 $VALUES [Lcom/corrodinggames/rts/game/units/effects/AirUnitEffectType;
+F com.corrodinggames.rts.game.units.effects.AirUnitEffectType 3 1 1 0 0 movementSpeed Lcom/corrodinggames/rts/game/units/effects/AirUnitEffectType;
+F com.corrodinggames.rts.game.units.effects.AirUnitEffectType 3 1 1 0 0 specialActionBlock Lcom/corrodinggames/rts/game/units/effects/AirUnitEffectType;
+F com.corrodinggames.rts.game.units.effects.MovementSpeedEffect 1 0 0 0 0 speedMultiplier F
+F com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 1 0 0 0 0 blockedAction Lcom/corrodinggames/rts/game/units/actions/ActionId;
+F com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 1 0 0 0 0 startTime I
 F com.corrodinggames.rts.game.units.land.Artillery 1 1 0 0 0 a Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
 F com.corrodinggames.rts.game.units.land.Artillery 1 1 0 0 0 b Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
 F com.corrodinggames.rts.game.units.land.Artillery 1 1 0 0 0 c Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
@@ -7159,7 +7159,7 @@ F com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 1 0 0 0 0 dat
 F com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 1 0 0 0 0 isRunning Z
 F com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 1 0 0 0 0 networkEngine Lcom/corrodinggames/rts/gameFramework/network/NetworkEngine;
 F com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 1 0 0 0 0 timer Ljava/util/Timer;
-F com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream 3 0 0 0 0 a Ljava/lang/String;
+F com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 0 a Ljava/lang/String;
 F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 F Lio/github/rwx/render/canvas/Paint;
 F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 H Ljava/util/ArrayList;
 F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 I Ljava/util/LinkedList;
@@ -11482,31 +11482,31 @@ M com.corrodinggames.rts.game.units.air.Helicopter 3 0 0 0 r ()Lcom/corrodinggam
 M com.corrodinggames.rts.game.units.air.Helicopter 3 0 0 0 r ()Lcom/corrodinggames/rts/game/units/UnitTypeEnum;
 M com.corrodinggames.rts.game.units.air.Helicopter 3 0 0 0 update (F)V
 M com.corrodinggames.rts.game.units.air.Helicopter 3 1 0 0 f ()V
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 <init> (Z)V
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 D ()F
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 E ()Z
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/BaseUnit;I)V
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 a_ (Z)Lio/github/rwx/geometry/Rect;
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 b (I)F
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 bO ()Z
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 bP ()Z
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 c (F)Z
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 c (I)F
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 canAttack ()Z
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 canAttackFlyingUnits ()Z
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 d ()Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 d (I)Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 e ()Z
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 g (I)F
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 getMaxTurnSpeed ()F
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 getMoveAccelerationSpeed ()F
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 getMoveSpeed ()F
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 k ()Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 m ()F
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 r ()Lcom/corrodinggames/rts/game/units/UnitType;
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 r ()Lcom/corrodinggames/rts/game/units/UnitTypeEnum;
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 0 0 0 update (F)V
-M com.corrodinggames.rts.game.units.bug.Ladybug 3 1 0 0 f ()V
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 <init> (Z)V
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 D ()F
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 E ()Z
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/BaseUnit;I)V
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 a_ (Z)Lio/github/rwx/geometry/Rect;
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 b (I)F
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 bO ()Z
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 bP ()Z
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 c (F)Z
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 c (I)F
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 canAttack ()Z
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 canAttackFlyingUnits ()Z
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 d ()Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 d (I)Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 e ()Z
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 g (I)F
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 getMaxTurnSpeed ()F
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 getMoveAccelerationSpeed ()F
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 getMoveSpeed ()F
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 k ()Lcom/corrodinggames/rts/gameFramework/graphics/Texture;
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 m ()F
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 r ()Lcom/corrodinggames/rts/game/units/UnitType;
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 r ()Lcom/corrodinggames/rts/game/units/UnitTypeEnum;
+M com.corrodinggames.rts.game.units.land.Ladybug 3 0 0 0 update (F)V
+M com.corrodinggames.rts.game.units.land.Ladybug 3 1 0 0 f ()V
 M com.corrodinggames.rts.game.units.buildings.AirFactory 3 0 0 0 <init> (Z)V
 M com.corrodinggames.rts.game.units.buildings.AirFactory 3 0 0 0 a (I)V
 M com.corrodinggames.rts.game.units.buildings.AirFactory 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/buildings/Projectile;)V
@@ -14226,40 +14226,40 @@ M com.corrodinggames.rts.game.units.custom.variables.VariableNameValidator 3 0 0
 M com.corrodinggames.rts.game.units.custom.variables.VariableNameValidator 3 1 0 0 a (Ljava/lang/String;)V
 M com.corrodinggames.rts.game.units.custom.variables.VariableSubstitutionParser 3 0 0 0 <init> ()V
 M com.corrodinggames.rts.game.units.custom.variables.VariableSubstitutionParser 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/custom/CustomUnitConfig;Lcom/corrodinggames/rts/gameFramework/utility/IniFile;)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffect 3 0 0 0 <init> ()V
-M com.corrodinggames.rts.game.units.g.AirUnitEffect 3 0 0 0 <init> (I)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;F)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameInputStream;)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameOutputStream;)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffect 3 0 0 0 getEffectId ()I
-M com.corrodinggames.rts.game.units.g.AirUnitEffect 3 0 0 0 rebaseTransferClock (I)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffect 3 0 1 0 b ()Lcom/corrodinggames/rts/game/units/g/AirUnitEffectType;
-M com.corrodinggames.rts.game.units.g.AirUnitEffectManager 3 0 0 0 <init> ()V
-M com.corrodinggames.rts.game.units.g.AirUnitEffectManager 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;F)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffectManager 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/game/units/g/AirUnitEffect;)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffectManager 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameInputStream;)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffectManager 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameOutputStream;)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffectType 0 0 0 0 <init> (Ljava/lang/String;I)V
-M com.corrodinggames.rts.game.units.g.AirUnitEffectType 1 0 1 0 a ()Lcom/corrodinggames/rts/game/units/g/AirUnitEffect;
-M com.corrodinggames.rts.game.units.g.AirUnitEffectType 3 1 0 0 valueOf (Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/g/AirUnitEffectType;
-M com.corrodinggames.rts.game.units.g.AirUnitEffectType 3 1 0 0 values ()[Lcom/corrodinggames/rts/game/units/g/AirUnitEffectType;
-M com.corrodinggames.rts.game.units.g.MovementSpeedEffect 3 0 0 0 <init> ()V
-M com.corrodinggames.rts.game.units.g.MovementSpeedEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameInputStream;)V
-M com.corrodinggames.rts.game.units.g.MovementSpeedEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameOutputStream;)V
-M com.corrodinggames.rts.game.units.g.MovementSpeedEffect 3 0 0 0 b ()Lcom/corrodinggames/rts/game/units/g/AirUnitEffectType;
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 0 0 0 <init> ()V
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 0 0 0 <init> (ILcom/corrodinggames/rts/game/units/actions/ActionId;)V
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameInputStream;)V
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameOutputStream;)V
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/actions/ActionId;)Z
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 0 0 0 b ()Lcom/corrodinggames/rts/game/units/g/AirUnitEffectType;
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 0 0 0 c ()F
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 0 0 0 d ()I
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 0 0 0 rebaseTransferClock (I)V
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/BaseUnit;Lcom/corrodinggames/rts/game/units/actions/ActionId;)I
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/game/units/actions/ActionId;I)V
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 1 0 0 b (Lcom/corrodinggames/rts/game/units/BaseUnit;Lcom/corrodinggames/rts/game/units/actions/ActionId;)Lcom/corrodinggames/rts/game/units/g/SpecialActionBlockEffect;
-M com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect 3 1 0 0 c (Lcom/corrodinggames/rts/game/units/BaseUnit;Lcom/corrodinggames/rts/game/units/actions/ActionId;)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffect 3 0 0 0 <init> ()V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffect 3 0 0 0 <init> (I)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;F)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameInputStream;)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameOutputStream;)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffect 3 0 0 0 getEffectId ()I
+M com.corrodinggames.rts.game.units.effects.AirUnitEffect 3 0 0 0 rebaseTransferClock (I)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffect 3 0 1 0 b ()Lcom/corrodinggames/rts/game/units/effects/AirUnitEffectType;
+M com.corrodinggames.rts.game.units.effects.AirUnitEffectManager 3 0 0 0 <init> ()V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffectManager 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;F)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffectManager 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/game/units/effects/AirUnitEffect;)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffectManager 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameInputStream;)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffectManager 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameOutputStream;)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffectType 0 0 0 0 <init> (Ljava/lang/String;I)V
+M com.corrodinggames.rts.game.units.effects.AirUnitEffectType 1 0 1 0 a ()Lcom/corrodinggames/rts/game/units/effects/AirUnitEffect;
+M com.corrodinggames.rts.game.units.effects.AirUnitEffectType 3 1 0 0 valueOf (Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/effects/AirUnitEffectType;
+M com.corrodinggames.rts.game.units.effects.AirUnitEffectType 3 1 0 0 values ()[Lcom/corrodinggames/rts/game/units/effects/AirUnitEffectType;
+M com.corrodinggames.rts.game.units.effects.MovementSpeedEffect 3 0 0 0 <init> ()V
+M com.corrodinggames.rts.game.units.effects.MovementSpeedEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameInputStream;)V
+M com.corrodinggames.rts.game.units.effects.MovementSpeedEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameOutputStream;)V
+M com.corrodinggames.rts.game.units.effects.MovementSpeedEffect 3 0 0 0 b ()Lcom/corrodinggames/rts/game/units/effects/AirUnitEffectType;
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 0 0 0 <init> ()V
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 0 0 0 <init> (ILcom/corrodinggames/rts/game/units/actions/ActionId;)V
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameInputStream;)V
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/gameFramework/network/GameOutputStream;)V
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/actions/ActionId;)Z
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 0 0 0 b ()Lcom/corrodinggames/rts/game/units/effects/AirUnitEffectType;
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 0 0 0 c ()F
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 0 0 0 d ()I
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 0 0 0 rebaseTransferClock (I)V
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/BaseUnit;Lcom/corrodinggames/rts/game/units/actions/ActionId;)I
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 1 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;Lcom/corrodinggames/rts/game/units/actions/ActionId;I)V
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 1 0 0 b (Lcom/corrodinggames/rts/game/units/BaseUnit;Lcom/corrodinggames/rts/game/units/actions/ActionId;)Lcom/corrodinggames/rts/game/units/effects/SpecialActionBlockEffect;
+M com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect 3 1 0 0 c (Lcom/corrodinggames/rts/game/units/BaseUnit;Lcom/corrodinggames/rts/game/units/actions/ActionId;)V
 M com.corrodinggames.rts.game.units.land.Artillery 3 0 0 0 <init> (Z)V
 M com.corrodinggames.rts.game.units.land.Artillery 3 0 0 0 B ()F
 M com.corrodinggames.rts.game.units.land.Artillery 3 0 0 0 D ()F
@@ -16887,14 +16887,14 @@ M com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 3 0 0 0 b ()V
 M com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 3 0 0 0 run ()V
 M com.corrodinggames.rts.gameFramework.network.UpdateServerRunnable 1 0 0 0 <init> ()V
 M com.corrodinggames.rts.gameFramework.network.UpdateServerRunnable 3 0 0 0 run ()V
-M com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream 3 0 0 0 <init> ()V
-M com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream 3 0 0 0 beginBlockInternal (Ljava/lang/String;Z)V
-M com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream 3 0 0 0 endBlock (Ljava/lang/String;)V
-M com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream 3 0 0 0 writeBoolean (Z)V
-M com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream 3 0 0 0 writeFloat (F)V
-M com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream 3 0 0 0 writeInt (I)V
-M com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream 3 0 0 0 writeShort (S)V
-M com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream 3 0 0 0 writeUnitIdOrNullBaseUnit (Lcom/corrodinggames/rts/game/units/BaseUnit;)V
+M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 <init> ()V
+M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 beginBlockInternal (Ljava/lang/String;Z)V
+M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 endBlock (Ljava/lang/String;)V
+M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 writeBoolean (Z)V
+M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 writeFloat (F)V
+M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 writeInt (I)V
+M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 writeShort (S)V
+M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 writeUnitIdOrNullBaseUnit (Lcom/corrodinggames/rts/game/units/BaseUnit;)V
 M com.corrodinggames.rts.gameFramework.path.PathEngine 0 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathSolver;Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;)V
 M com.corrodinggames.rts.gameFramework.path.PathEngine 0 0 0 0 b (Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;)V
 M com.corrodinggames.rts.gameFramework.path.PathEngine 0 0 0 0 d (F)V
@@ -17230,7 +17230,7 @@ M com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer 0 0 0 0 debugSli
 M com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer 0 0 0 0 drawUnitCountBadge (Lcom/corrodinggames/rts/game/units/UnitBase;)Z
 M com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer 0 0 0 0 drawUnselectAllButton (Lcom/corrodinggames/rts/game/units/actions/AbstractUnitAction;Ljava/util/ArrayList;)Z
 M com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer 0 0 0 0 getActionBlockCooldownRatio (Lcom/corrodinggames/rts/game/units/actions/AbstractUnitAction;)F
-M com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer 0 0 0 0 getActionBlockEffect (Lcom/corrodinggames/rts/game/units/actions/AbstractUnitAction;)Lcom/corrodinggames/rts/game/units/g/SpecialActionBlockEffect;
+M com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer 0 0 0 0 getActionBlockEffect (Lcom/corrodinggames/rts/game/units/actions/AbstractUnitAction;)Lcom/corrodinggames/rts/game/units/effects/SpecialActionBlockEffect;
 M com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer 0 0 0 0 getActionProgressForSelection (Lcom/corrodinggames/rts/game/units/actions/AbstractUnitAction;Ljava/util/ArrayList;)F
 M com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer 0 0 0 0 getMaxZoomLevel ()F
 M com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer 0 0 0 0 getMinZoomLevel ()F
@@ -18151,27 +18151,27 @@ M com.corrodinggames.rts.gameFramework.utility.ZipHelper 3 0 0 0 h (Ljava/lang/S
 M com.corrodinggames.rts.gameFramework.utility.ZipHelper 3 0 0 0 i (Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/AssetInputStream;
 M com.corrodinggames.rts.gameFramework.utility.ZipHelper 3 1 0 0 a (Ljava/io/InputStream;Ljava/nio/charset/Charset;)Ljava/util/zip/ZipFile;
 M com.corrodinggames.rts.gameFramework.utility.ZipHelper 3 1 0 0 a (Ljava/lang/String;Ljava/nio/charset/Charset;)Ljava/util/zip/ZipFile;
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 <init> ()V
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 closeAll ()V
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 convertAbstractPathForDebug (Ljava/lang/String;)Ljava/lang/String;
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 createDirectory (Ljava/lang/String;)Z
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 delete (Ljava/lang/String;)Z
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 exists (Ljava/lang/String;)Z
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 getLastModified (Ljava/lang/String;)J
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 getSize (Ljava/lang/String;Z)J
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 isDirectory (Ljava/lang/String;)Z
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 listDir (Ljava/lang/String;)[Ljava/lang/String;
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 openAssetInputStream (Ljava/lang/String;Z)Lcom/corrodinggames/rts/gameFramework/utility/AssetInputStream;
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 openOutputStream (Ljava/lang/String;Z)Ljava/io/OutputStream;
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 0 0 0 rename (Ljava/lang/String;Ljava/lang/String;)Z
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 1 0 0 a (Ljava/lang/String;Z)Ljava/lang/String;
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 1 0 0 h (Ljava/lang/String;)V
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 1 0 0 i (Ljava/lang/String;)V
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 1 0 0 j (Ljava/lang/String;)V
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 1 0 0 k (Ljava/lang/String;)V
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 1 0 0 l (Ljava/lang/String;)Z
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 1 0 0 m (Ljava/lang/String;)Ljava/lang/String;
-M com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader 3 1 0 0 n (Ljava/lang/String;)Ljava/lang/String;
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 <init> ()V
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 closeAll ()V
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 convertAbstractPathForDebug (Ljava/lang/String;)Ljava/lang/String;
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 createDirectory (Ljava/lang/String;)Z
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 delete (Ljava/lang/String;)Z
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 exists (Ljava/lang/String;)Z
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 getLastModified (Ljava/lang/String;)J
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 getSize (Ljava/lang/String;Z)J
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 isDirectory (Ljava/lang/String;)Z
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 listDir (Ljava/lang/String;)[Ljava/lang/String;
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 openAssetInputStream (Ljava/lang/String;Z)Lcom/corrodinggames/rts/gameFramework/utility/AssetInputStream;
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 openOutputStream (Ljava/lang/String;Z)Ljava/io/OutputStream;
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 0 0 0 rename (Ljava/lang/String;Ljava/lang/String;)Z
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 1 0 0 a (Ljava/lang/String;Z)Ljava/lang/String;
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 1 0 0 h (Ljava/lang/String;)V
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 1 0 0 i (Ljava/lang/String;)V
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 1 0 0 j (Ljava/lang/String;)V
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 1 0 0 k (Ljava/lang/String;)V
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 1 0 0 l (Ljava/lang/String;)Z
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 1 0 0 m (Ljava/lang/String;)Ljava/lang/String;
+M com.corrodinggames.rts.gameFramework.file.SafFileLoader 3 1 0 0 n (Ljava/lang/String;)Ljava/lang/String;
 M io.github.rwx.input.MultiTouchController 3 0 0 0 <init> ()V
 M io.github.rwx.input.MultiTouchPointerState 3 0 0 0 <init> ()V
 M io.github.rwx.input.MultiTouchPointerState 3 0 0 0 getLastNumPointers ()I

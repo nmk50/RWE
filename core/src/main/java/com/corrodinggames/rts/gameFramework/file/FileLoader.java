@@ -8,7 +8,7 @@ import com.corrodinggames.rts.gameFramework.utility.AssetInputStream;
 import com.corrodinggames.rts.gameFramework.utility.CoreFileSystem;
 import com.corrodinggames.rts.gameFramework.utility.FileLoaderFactory;
 import com.corrodinggames.rts.gameFramework.utility.IFileLoader;
-import com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader;
+import com.corrodinggames.rts.gameFramework.file.SafFileLoader;
 import io.github.rwx.LegacyAssetBridge;
 
 import java.io.*;

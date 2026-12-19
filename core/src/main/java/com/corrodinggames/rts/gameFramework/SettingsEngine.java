@@ -3,7 +3,7 @@ package com.corrodinggames.rts.gameFramework;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.gameFramework.file.FileHelper;
 import com.corrodinggames.rts.gameFramework.utility.Log;
-import com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader;
+import com.corrodinggames.rts.gameFramework.file.SafFileLoader;
 import io.github.rwx.Preference;
 import io.github.rwx.PreferenceStorage;
 import io.github.rwx.SafPlatformBridge;

@@ -6,7 +6,7 @@ import com.corrodinggames.rts.game.units.actions.AbstractUnitAction;
 import com.corrodinggames.rts.game.units.actions.ActionId;
 import com.corrodinggames.rts.game.units.actions.SelectUnitTypeAction;
 import com.corrodinggames.rts.game.units.air.*;
-import com.corrodinggames.rts.game.units.bug.Ladybug;
+import com.corrodinggames.rts.game.units.land.Ladybug;
 import com.corrodinggames.rts.game.units.buildings.*;
 import com.corrodinggames.rts.game.units.buildings.turrets.AntiAirTurret;
 import com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory;

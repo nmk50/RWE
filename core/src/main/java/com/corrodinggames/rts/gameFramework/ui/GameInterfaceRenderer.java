@@ -11,7 +11,7 @@ import com.corrodinggames.rts.game.units.custom.condition.StoredResourceEntry;
 import com.corrodinggames.rts.game.units.custom.condition.StoredResources;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.game.units.custom.price.UnitPrice;
-import com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect;
+import com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect;
 import com.corrodinggames.rts.gameFramework.*;
 import com.corrodinggames.rts.gameFramework.audio.SoundEngine;
 import com.corrodinggames.rts.gameFramework.graphics.GamePaint;

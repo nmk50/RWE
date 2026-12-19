@@ -1,4 +1,4 @@
-package com.corrodinggames.rts.gameFramework.network.debug;
+package com.corrodinggames.rts.gameFramework.network;
 
 import com.corrodinggames.rts.game.units.BaseUnit;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;

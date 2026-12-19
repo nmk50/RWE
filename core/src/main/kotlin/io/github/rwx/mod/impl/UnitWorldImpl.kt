@@ -7,7 +7,7 @@ import com.corrodinggames.rts.game.units.UnitMovementType
 import com.corrodinggames.rts.game.units.custom.CustomUnit
 import com.corrodinggames.rts.game.units.custom.CustomUnitConfig
 import com.corrodinggames.rts.game.units.custom.logic.CustomAction
-import com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect
+import com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect
 import com.corrodinggames.rts.gameFramework.GameEngine
 import io.github.rwx.mod.api.*
 import io.github.rwx.mod.isJvmModSimulationAllowed

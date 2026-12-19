@@ -6,7 +6,7 @@ import com.corrodinggames.rts.game.units.OrderableUnit;
 import com.corrodinggames.rts.game.units.UnitType;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.gameFramework.GameEngine;
-import com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream;
+import com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream;
 import com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer;
 
 import java.io.IOException;

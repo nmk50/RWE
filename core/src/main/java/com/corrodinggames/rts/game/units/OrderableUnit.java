@@ -16,7 +16,7 @@ import com.corrodinggames.rts.game.units.custom.PlacementRules;
 import com.corrodinggames.rts.game.units.custom.UnitEventType;
 import com.corrodinggames.rts.game.units.custom.hooks.AttachmentSlotDefinition;
 import com.corrodinggames.rts.game.units.custom.price.UnitPrice;
-import com.corrodinggames.rts.game.units.g.AirUnitEffectManager;
+import com.corrodinggames.rts.game.units.effects.AirUnitEffectManager;
 import com.corrodinggames.rts.game.units.spatial.UnitSpatialCallback;
 import com.corrodinggames.rts.gameFramework.*;
 import com.corrodinggames.rts.gameFramework.audio.SoundEngine;
@@ -4307,7 +4307,7 @@ public abstract class OrderableUnit extends UnitBase {
         this.lastTransportPathUpdateTick = rebaseTransferStamp(this.lastTransportPathUpdateTick, timeDelta);
         if (this.activeStatusEffects != null) {
             for (Object effect : this.activeStatusEffects) {
-                ((com.corrodinggames.rts.game.units.g.AirUnitEffect) effect).rebaseTransferClock(timeDelta);
+                ((com.corrodinggames.rts.game.units.effects.AirUnitEffect) effect).rebaseTransferClock(timeDelta);
             }
         }
     }

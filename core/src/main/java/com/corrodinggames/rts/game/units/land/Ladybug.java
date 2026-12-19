@@ -1,4 +1,4 @@
-package com.corrodinggames.rts.game.units.bug;
+package com.corrodinggames.rts.game.units.land;
 
 import com.corrodinggames.rts.R;
 import com.corrodinggames.rts.game.PlayerTeam;

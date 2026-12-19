@@ -1,4 +1,4 @@
-package com.corrodinggames.rts.game.units.g;
+package com.corrodinggames.rts.game.units.effects;
 
 import com.corrodinggames.rts.game.units.OrderableUnit;
 import com.corrodinggames.rts.gameFramework.network.GameInputStream;

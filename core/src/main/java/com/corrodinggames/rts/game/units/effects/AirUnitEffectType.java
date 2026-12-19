@@ -1,4 +1,4 @@
-package com.corrodinggames.rts.game.units.g;
+package com.corrodinggames.rts.game.units.effects;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.g.b */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/g/b.class */
@@ -6,7 +6,7 @@ enum AirUnitEffectType {
     movementSpeed { // from class: com.corrodinggames.rts.game.units.g.b.1
 
         @Override
-            // com.corrodinggames.rts.game.units.g.AirUnitEffectType
+            // com.corrodinggames.rts.game.units.effects.AirUnitEffectType
         AirUnitEffect a() {
             return new MovementSpeedEffect();
         }
@@ -14,7 +14,7 @@ enum AirUnitEffectType {
     specialActionBlock { // from class: com.corrodinggames.rts.game.units.g.b.2
 
         @Override
-            // com.corrodinggames.rts.game.units.g.AirUnitEffectType
+            // com.corrodinggames.rts.game.units.effects.AirUnitEffectType
         AirUnitEffect a() {
             return new SpecialActionBlockEffect();
         }

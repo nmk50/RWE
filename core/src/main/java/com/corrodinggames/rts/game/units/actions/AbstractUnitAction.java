@@ -8,7 +8,7 @@ import com.corrodinggames.rts.game.units.UnitType;
 import com.corrodinggames.rts.game.units.custom.AnimationSet;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.game.units.custom.price.UnitPrice;
-import com.corrodinggames.rts.game.units.g.SpecialActionBlockEffect;
+import com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.gameFramework.KeyBinding;
 import com.corrodinggames.rts.gameFramework.graphics.Texture;

@@ -1,7 +1,7 @@
 package com.corrodinggames.rts.gameFramework.utility;
 
 import com.corrodinggames.rts.gameFramework.GameEngine;
-import com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader;
+import com.corrodinggames.rts.gameFramework.file.SafFileLoader;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.utility.ae */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/utility/ae.class */

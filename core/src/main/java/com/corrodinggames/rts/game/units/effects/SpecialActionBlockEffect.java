@@ -1,4 +1,4 @@
-package com.corrodinggames.rts.game.units.g;
+package com.corrodinggames.rts.game.units.effects;
 
 import com.corrodinggames.rts.game.units.BaseUnit;
 import com.corrodinggames.rts.game.units.OrderableUnit;
@@ -31,7 +31,7 @@ public class SpecialActionBlockEffect extends AirUnitEffect {
         this.startTime = GameEngine.getInstance().gameTimeMillis;
     }
 
-    @Override // com.corrodinggames.rts.game.units.g.AirUnitEffect
+    @Override // com.corrodinggames.rts.game.units.effects.AirUnitEffect
     public AirUnitEffectType b() {
         return AirUnitEffectType.specialActionBlock;
     }
@@ -94,14 +94,14 @@ public class SpecialActionBlockEffect extends AirUnitEffect {
         return specialActionBlockEffect;
     }
 
-    @Override // com.corrodinggames.rts.game.units.g.AirUnitEffect
+    @Override // com.corrodinggames.rts.game.units.effects.AirUnitEffect
     public void a(OrderableUnit orderableUnit, GameOutputStream gameOutputStream) throws IOException {
         ActionId.serialize(gameOutputStream, this.blockedAction);
         gameOutputStream.writeInt(this.startTime);
         super.a(orderableUnit, gameOutputStream);
     }
 
-    @Override // com.corrodinggames.rts.game.units.g.AirUnitEffect
+    @Override // com.corrodinggames.rts.game.units.effects.AirUnitEffect
     public void a(OrderableUnit orderableUnit, GameInputStream gameInputStream) throws IOException {
         this.blockedAction = ActionId.deserialize(gameInputStream);
         if (this.blockedAction == null) {

@@ -1,4 +1,4 @@
-package com.corrodinggames.rts.game.units.g;
+package com.corrodinggames.rts.game.units.effects;
 
 import com.corrodinggames.rts.game.units.OrderableUnit;
 import com.corrodinggames.rts.gameFramework.network.GameInputStream;
@@ -13,18 +13,18 @@ public class MovementSpeedEffect extends AirUnitEffect {
     /* JADX INFO: renamed from: b */
     float speedMultiplier;
 
-    @Override // com.corrodinggames.rts.game.units.g.AirUnitEffect
+    @Override // com.corrodinggames.rts.game.units.effects.AirUnitEffect
     public AirUnitEffectType b() {
         return AirUnitEffectType.movementSpeed;
     }
 
-    @Override // com.corrodinggames.rts.game.units.g.AirUnitEffect
+    @Override // com.corrodinggames.rts.game.units.effects.AirUnitEffect
     public void a(OrderableUnit orderableUnit, GameOutputStream gameOutputStream) throws IOException {
         gameOutputStream.writeFloat(this.speedMultiplier);
         super.a(orderableUnit, gameOutputStream);
     }
 
-    @Override // com.corrodinggames.rts.game.units.g.AirUnitEffect
+    @Override // com.corrodinggames.rts.game.units.effects.AirUnitEffect
     public void a(OrderableUnit orderableUnit, GameInputStream gameInputStream) throws IOException {
         this.speedMultiplier = gameInputStream.readFloat();
         super.a(orderableUnit, gameInputStream);
