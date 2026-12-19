@@ -1,0 +1,64 @@
+map=maps/skirmish/[p2]Big Island (2p).tmx
+ticks=3000
+seed=5eed
+credits=20000
+mode=ai-on
+identityHash=constant
+team=1 class=AIController startUnits=2 startNodes=0
+team=2 class=AIController startUnits=0 startNodes=0
+team=3 class=AIController startUnits=0 startNodes=0
+team=4 class=AIController startUnits=0 startNodes=0
+team=5 class=AIController startUnits=0 startNodes=0
+team=6 class=AIController startUnits=0 startNodes=0
+team=7 class=AIController startUnits=0 startNodes=0
+tick=60 hash=cb27b51e8331b2ae units=2 nodes=23 active=23 prod=0 credits=140027 ready=7 scout=6 commands={build=1, none=1} actions={-=2}
+tick=120 hash=13cf44ee51c6dea1 units=2 nodes=23 active=23 prod=0 credits=139554 ready=7 scout=6 commands={build=1, none=1} actions={-=2}
+tick=180 hash=c44f8ace79c00647 units=2 nodes=24 active=24 prod=0 credits=139581 ready=7 scout=6 commands={build=1, none=1} actions={-=2}
+tick=240 hash=1674819ba5c595e1 units=2 nodes=24 active=24 prod=0 credits=139608 ready=7 scout=6 commands={build=1, none=1} actions={-=2}
+tick=300 hash=47edf043c7afe296 units=2 nodes=24 active=24 prod=0 credits=139635 ready=7 scout=6 commands={build=1, none=1} actions={-=2}
+tick=360 hash=44767522f6dbccc3 units=3 nodes=24 active=24 prod=0 credits=138962 ready=7 scout=6 commands={none=2, repair=1} actions={-=3}
+tick=420 hash=fb270a9c75f58893 units=3 nodes=24 active=24 prod=0 credits=138989 ready=7 scout=6 commands={none=2, repair=1} actions={-=3}
+tick=480 hash=5fe03e0c9d1e1a43 units=3 nodes=24 active=24 prod=0 credits=139016 ready=7 scout=6 commands={none=2, repair=1} actions={-=3}
+tick=540 hash=167adeb6257f8f65 units=3 nodes=24 active=24 prod=0 credits=139043 ready=7 scout=6 commands={none=2, repair=1} actions={-=3}
+tick=600 hash=2acc918fdf0de765 units=3 nodes=24 active=24 prod=0 credits=139070 ready=7 scout=6 commands={none=2, repair=1} actions={-=3}
+tick=660 hash=34ad924ac91d0c79 units=4 nodes=24 active=24 prod=0 credits=139097 ready=7 scout=6 commands={move=1, none=2, repair=1} actions={-=4}
+tick=720 hash=09a3cea5bc06b793 units=4 nodes=24 active=24 prod=0 credits=139124 ready=7 scout=6 commands={none=3, repair=1} actions={-=4}
+tick=780 hash=c226b38aa22b3908 units=4 nodes=24 active=24 prod=0 credits=139151 ready=7 scout=6 commands={none=3, repair=1} actions={-=4}
+tick=840 hash=d40282df3ef0f96b units=4 nodes=24 active=24 prod=0 credits=139178 ready=7 scout=6 commands={none=2, repair=2} actions={-=4}
+tick=900 hash=17a62acf96e7338a units=4 nodes=24 active=24 prod=0 credits=139205 ready=7 scout=6 commands={none=2, repair=2} actions={-=4}
+tick=960 hash=e93e066e57a35e92 units=4 nodes=24 active=24 prod=0 credits=139232 ready=7 scout=6 commands={none=2, repair=2} actions={-=4}
+tick=1020 hash=22c3fd1fd8d8bf83 units=4 nodes=24 active=24 prod=0 credits=139259 ready=7 scout=6 commands={none=2, repair=2} actions={-=4}
+tick=1080 hash=4fac0af978993550 units=4 nodes=24 active=24 prod=0 credits=139286 ready=7 scout=6 commands={none=2, repair=2} actions={-=4}
+tick=1140 hash=934f6a02af1d9b8a units=4 nodes=24 active=24 prod=0 credits=139313 ready=7 scout=6 commands={none=2, repair=2} actions={-=4}
+tick=1200 hash=4fac9b38a7ee6ede units=4 nodes=24 active=24 prod=0 credits=139340 ready=7 scout=6 commands={none=2, repair=2} actions={-=4}
+tick=1260 hash=28df054b7713ad0e units=4 nodes=24 active=24 prod=0 credits=139367 ready=7 scout=6 commands={none=4} actions={-=4}
+tick=1320 hash=68a7bf6ee0f95d79 units=4 nodes=24 active=24 prod=0 credits=139410 ready=7 scout=6 commands={build=1, none=3} actions={-=4}
+tick=1380 hash=5e0e77b7bde51387 units=4 nodes=24 active=24 prod=0 credits=139445 ready=7 scout=6 commands={build=1, none=3} actions={-=4}
+tick=1440 hash=2d53ef792df23908 units=4 nodes=24 active=24 prod=0 credits=139488 ready=7 scout=6 commands={build=1, none=3} actions={-=4}
+tick=1500 hash=79be362050c25c88 units=4 nodes=24 active=24 prod=0 credits=139523 ready=7 scout=6 commands={build=1, none=3} actions={-=4}
+tick=1560 hash=75d86e4701c18e3a units=5 nodes=24 active=24 prod=0 credits=138866 ready=7 scout=6 commands={none=4, repair=1} actions={-=5}
+tick=1620 hash=c9ec9106f0995eca units=5 nodes=23 active=23 prod=0 credits=138201 ready=7 scout=6 commands={build=1, none=3, repair=1} actions={-=5}
+tick=1680 hash=c9417aa388a3f673 units=5 nodes=23 active=23 prod=0 credits=138244 ready=7 scout=6 commands={build=1, none=3, repair=1} actions={-=5}
+tick=1740 hash=f4ee3d967aecde97 units=5 nodes=24 active=24 prod=0 credits=138279 ready=7 scout=6 commands={build=1, none=3, repair=1} actions={-=5}
+tick=1800 hash=0a93d628ae00b1de units=6 nodes=24 active=24 prod=0 credits=137322 ready=7 scout=6 commands={none=4, repair=2} actions={-=6}
+tick=1860 hash=9a6e86d162ceb0a9 units=6 nodes=24 active=24 prod=0 credits=137357 ready=7 scout=6 commands={none=4, repair=2} actions={-=6}
+tick=1920 hash=7e6b1a0bb73f0ee4 units=6 nodes=24 active=24 prod=0 credits=137400 ready=7 scout=6 commands={none=4, repair=2} actions={-=6}
+tick=1980 hash=456b4a2f7018fb33 units=6 nodes=24 active=24 prod=0 credits=137435 ready=7 scout=6 commands={none=4, repair=2} actions={-=6}
+tick=2040 hash=13b7f79f4dfa0831 units=6 nodes=24 active=24 prod=0 credits=137478 ready=7 scout=6 commands={none=4, repair=2} actions={-=6}
+tick=2100 hash=0284ace07671bb20 units=6 nodes=24 active=24 prod=0 credits=137513 ready=7 scout=6 commands={none=4, repair=2} actions={-=6}
+tick=2160 hash=1e507a0045888597 units=6 nodes=24 active=24 prod=0 credits=137556 ready=7 scout=6 commands={none=4, repair=2} actions={-=6}
+tick=2220 hash=ef117838e5497efa units=6 nodes=24 active=24 prod=0 credits=137591 ready=7 scout=6 commands={none=4, repair=2} actions={-=6}
+tick=2280 hash=0e32f883298b79f1 units=7 nodes=24 active=24 prod=1 credits=137634 ready=7 scout=6 commands={move=1, none=4, repair=2} actions={-=7}
+tick=2340 hash=263285a1818561ec units=7 nodes=24 active=24 prod=1 credits=136269 ready=7 scout=6 commands={move=1, none=4, repair=2} actions={-=7}
+tick=2400 hash=94d3475daf028084 units=7 nodes=24 active=24 prod=1 credits=135612 ready=7 scout=6 commands={none=5, repair=2} actions={-=7}
+tick=2460 hash=210a230780e8d02b units=7 nodes=24 active=24 prod=1 credits=135647 ready=7 scout=6 commands={none=5, repair=2} actions={-=7}
+tick=2520 hash=cac8a69aae137bd5 units=7 nodes=24 active=24 prod=1 credits=135690 ready=7 scout=6 commands={none=5, repair=2} actions={-=7}
+tick=2580 hash=5d086b313b23d881 units=7 nodes=24 active=24 prod=0 credits=135725 ready=7 scout=6 commands={none=5, repair=2} actions={-=7}
+tick=2640 hash=2191bf85709194cf units=7 nodes=24 active=24 prod=0 credits=135318 ready=7 scout=6 commands={none=5, repair=2} actions={-=7}
+tick=2700 hash=4fd9101e9ddda497 units=7 nodes=24 active=24 prod=0 credits=135353 ready=7 scout=6 commands={none=5, repair=2} actions={-=7}
+tick=2760 hash=48404464b061d6f3 units=7 nodes=24 active=24 prod=0 credits=135396 ready=7 scout=6 commands={none=5, repair=2} actions={-=7}
+tick=2820 hash=a35c8be7f4bb2cb4 units=7 nodes=24 active=24 prod=0 credits=135431 ready=7 scout=6 commands={none=7} actions={-=7}
+tick=2880 hash=e6fc323c89e5b700 units=7 nodes=24 active=24 prod=0 credits=134874 ready=7 scout=6 commands={none=7} actions={-=7}
+tick=2940 hash=8a81d23d6683233a units=7 nodes=24 active=24 prod=0 credits=134909 ready=7 scout=6 commands={none=7} actions={-=7}
+tick=3000 hash=259f928a6ee21a0c units=7 nodes=24 active=24 prod=0 credits=134952 ready=7 scout=6 commands={none=7} actions={-=7}
+AI_OK ticks=3000 samples=50 aiTeams=7 activeAiTeams=7 strategyNodes=24 decisions=10

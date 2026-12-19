@@ -1,0 +1,4 @@
+# AI 决策差分场景清单：slug<TAB>地图<TAB>tick 数<TAB>种子(默认 24301=0x5EED)<TAB>AI 起始资金(可选)
+# AI 队伍需要地图上自带单位，否则 AIController 会把 enableScouting 置真并停止决策。
+# 起始资金让“造兵/造建筑”等决策在有限 tick 内稳定发生，便于观察 AI 输出。
+skirmish_big_island	maps/skirmish/[p2]Big Island (2p).tmx	3000	24301	20000
