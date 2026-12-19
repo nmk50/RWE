@@ -5,6 +5,7 @@
 #   scripts/verify-api.sh                  # 校验 scripts/rewritten-files.txt 中的全部文件
 #   scripts/verify-api.sh <file.java> ...  # 校验指定文件（可多个）
 #   scripts/verify-api.sh --all            # 校验快照中的全部类
+#   scripts/verify-api.sh --removals       # 只审计基线类的删除（配合 api-removals.txt）
 #
 # 判定规则:
 #   FAIL  原有非 private 成员被删除 / 描述符变更 / 可见性降低 / static|abstract|final 变化
@@ -15,6 +16,9 @@
 #   SEMANTIC=1  语义化重构模式：把“原有非 private 成员被删除/改名”降级为 WARN，
 #               用于允许重命名的重构；默认仍按 FAIL 处理
 #   INFO  新增 private 成员，或 private/包私有类（只记录，不影响退出码）
+#   REMOVALS     已批准删除清单；默认 scripts/api-removals.txt。
+#               清单内的类被删除时只记 INFO；--removals 模式下清单外仍按原规则判 FAIL，
+#               清单内但类仍存在的条目判 FAIL（条目失效，需清理）。
 #
 # 前置条件: 先运行 gradle :core:compileJava 生成最新 class。
 # 对照基线: scripts/api-baseline.txt（由 RWX-main 原始源码编译后生成）。
@@ -25,6 +29,7 @@ repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 classes_dir="$repo_root/core/build/classes/java/main"
 baseline="$repo_root/scripts/api-baseline.txt"
 rewritten_list="$repo_root/scripts/rewritten-files.txt"
+removals="${REMOVALS:-$repo_root/scripts/api-removals.txt}"
 
 die() { echo "verify-api: $*" >&2; exit 2; }
 
@@ -45,19 +50,23 @@ trap 'rm -rf "$tmp"' EXIT
 # ---- 参数处理 ----------------------------------------------------------
 
 all=0
+removals_only=0
 targets=()
 for arg in "$@"; do
   case "$arg" in
     --all) all=1 ;;
-    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
+    --removals) removals_only=1 ;;
+    -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
     *) targets+=("$arg") ;;
   esac
 done
-if [ "$all" -eq 1 ] && [ ${#targets[@]} -gt 0 ]; then
-  die "--all 不能与具体文件同时使用"
+if [ "$all" -eq 1 ] && [ "$removals_only" -eq 1 ]; then
+  die "--all 不能与 --removals 同时使用"
 fi
-
-if [ "$all" -eq 0 ] && [ ${#targets[@]} -eq 0 ]; then
+if [ "$removals_only" -eq 1 ] && [ ${#targets[@]} -gt 0 ]; then
+  die "--removals 不能与具体文件同时使用"
+fi
+if [ "$all" -eq 0 ] && [ "$removals_only" -eq 0 ] && [ ${#targets[@]} -eq 0 ]; then
   [ -f "$rewritten_list" ] || die "缺少已重写文件清单 $rewritten_list"
   while IFS= read -r line; do
     case "$line" in ''|'#'*) continue ;; esac
@@ -101,12 +110,20 @@ filter_snapshot() {
   ' "$1" "$2"
 }
 
-if [ "$all" -eq 1 ]; then
+if [ "$all" -eq 1 ] || [ "$removals_only" -eq 1 ]; then
   cp "$baseline" "$tmp/base.txt"
   cp "$tmp/current.txt" "$tmp/cur.txt"
 else
   filter_snapshot "$tmp/prefixes.txt" "$baseline" > "$tmp/base.txt"
   filter_snapshot "$tmp/prefixes.txt" "$tmp/current.txt" > "$tmp/cur.txt"
+fi
+
+# 已批准删除清单：只取 `CLASS <fqcn>` 行，其余行按注释处理。
+: > "$tmp/allow.txt"
+removal_count=0
+if [ -f "$removals" ]; then
+  awk '$1=="CLASS" && NF>=2 { print $2 }' "$removals" > "$tmp/allow.txt"
+  removal_count=$(wc -l < "$tmp/allow.txt")
 fi
 
 classes_checked=$(grep -c '^CLASS ' "$tmp/base.txt" || true)
@@ -116,8 +133,16 @@ fi
 
 # ---- 比较 --------------------------------------------------------------
 
-if ! awk -v semantic="${SEMANTIC:-0}" '
-BEGIN { FS=" "; OFS="\t" }
+if ! awk -v semantic="${SEMANTIC:-0}" -v vmode="$([ "$removals_only" -eq 1 ] && echo removals || echo normal)" \
+        -v allow_file="$tmp/allow.txt" '
+BEGIN {
+  FS=" "; OFS="\t"
+  while ((getline line < allow_file) > 0) {
+    gsub(/^[ \t]+|[ \t]+$/, "", line)
+    if (line != "") allow[line]=1
+  }
+  close(allow_file)
+}
 FNR==NR {
   # 基线
   if ($1=="CLASS") {
@@ -159,11 +184,25 @@ function visname(v) {
 }
 function emit(sev, cls, msg) { print sev, cls, msg }
 END {
+  # --removals：只审计基线类的删除，忽略成员改名与新增符号的噪声。
+  if (vmode == "removals") {
+    for (c in bcls) {
+      if (!(c in cvis)) {
+        if (c in allow) emit("INFO", c, "已批准删除（api-removals.txt）")
+        else emit(bvis[c] >= 2 ? "FAIL" : "WARN", c,
+                  bvis[c] >= 2 ? "非 private 类被删除" : "private/包私有类被删除")
+      } else if (c in allow) {
+        emit("FAIL", c, "api-removals.txt 条目失效：类仍存在，请清理")
+      }
+    }
+    exit
+  }
   # 类
   for (c in bcls) {
     if (!(c in cvis)) {
-      emit(bvis[c] >= 2 ? "FAIL" : "WARN", c,
-           bvis[c] >= 2 ? "非 private 类被删除" : "private/包私有类被删除")
+      if (c in allow) emit("INFO", c, "已批准删除（api-removals.txt）")
+      else emit(bvis[c] >= 2 ? "FAIL" : "WARN", c,
+                bvis[c] >= 2 ? "非 private 类被删除" : "private/包私有类被删除")
     } else {
       if (cvis[c] < bvis[c])
         emit("FAIL", c, "类可见性降低: " visname(bvis[c]) " -> " visname(cvis[c]))
@@ -225,6 +264,9 @@ if [ "$fails" -gt 0 ] || [ "$warns" -gt 0 ] || [ "$infos" -gt 0 ]; then
 fi
 
 echo "校验范围: ${#targets[@]} 个文件 / $classes_checked 个类"
+if [ -f "$removals" ]; then
+  echo "已批准删除清单: $removal_count 条（${removals#"$repo_root"/}）"
+fi
 if [ "$fails" -gt 0 ]; then
   echo "结果: 失败（FAIL $fails / WARN $warns / INFO $infos）"
   exit 1

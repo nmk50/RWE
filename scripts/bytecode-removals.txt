@@ -1,0 +1,33 @@
+# bytecode-removals.txt —— 已批准删除的源文件清单（可审计的删除 allowlist）
+#
+# 用途：scripts/verify-bytecode-rewritten.sh 在比对前会读取本清单，
+#   1) 清单内的路径即使仍留在 rewritten-files/strict 清单里也会被跳过；
+#   2) 清单内的路径若文件仍然存在，判 FAIL（条目失效，必须清理本文件）。
+# 这样“删掉了哪些类、是否真的删掉了”都由仓库内文件记录，不依赖提交说明。
+#
+# 格式：`<仓库相对路径>`，行尾可写 `# 批次 提交 理由`。
+# 只记录已确认无调用点的删除；strict 清单里的文件不得删除，也不得进入本清单。
+#
+# 批次：死代码清理（D1/D2/D5），详见 INHERITED-SYMBOLS.md「三、删除记录」。
+
+core/src/main/kotlin/com/corrodinggames/rts/gameFramework/graphics/opengl/TextureAtlas.kt  # D1 adeb0b5 暂停功能，无调用点
+core/src/main/kotlin/com/corrodinggames/rts/gameFramework/graphics/opengl/AtlasRegion.kt  # D1 adeb0b5 同上（TextureAtlas 的从属类型）
+core/src/main/java/com/corrodinggames/rts/gameFramework/PlatformResolver.java             # D2b 87f8314 无调用点
+core/src/main/java/com/corrodinggames/rts/gameFramework/utility/BufferedReaderImpl.java    # D2a 1a4baf4 无调用点
+core/src/main/java/com/corrodinggames/rts/gameFramework/utility/RunnableQueue.java         # D2c b6a3889 无调用点
+
+# D5 c325d34：debug/test 移到 core/src/test/java（文件未删除，仅离开 main 源集）。
+core/src/main/java/com/corrodinggames/rts/debug/test/Assert.java
+core/src/main/java/com/corrodinggames/rts/debug/test/FastNodeQueueTest.java
+core/src/main/java/com/corrodinggames/rts/debug/test/GameLogicTest.java
+core/src/main/java/com/corrodinggames/rts/debug/test/LogicBooleanTest.java
+core/src/main/java/com/corrodinggames/rts/debug/test/MathTest.java
+core/src/main/java/com/corrodinggames/rts/debug/test/NetworkSocketsTest.java
+core/src/main/java/com/corrodinggames/rts/debug/test/PerformanceTests.java
+core/src/main/java/com/corrodinggames/rts/debug/test/Test.java
+core/src/main/java/com/corrodinggames/rts/debug/test/TestData.java
+core/src/main/java/com/corrodinggames/rts/debug/test/TestDataContainer.java
+core/src/main/java/com/corrodinggames/rts/debug/test/UnitReferenceTest.java
+core/src/main/java/com/corrodinggames/rts/debug/test/UtilityTests.java
+core/src/main/java/com/corrodinggames/rts/debug/test/VirtualTest.java
+core/src/main/java/com/corrodinggames/rts/debug/test/VirtualTestChild.java

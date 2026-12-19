@@ -88,3 +88,33 @@ fork 用平台无关的 `io.github.rwx.platform.CoreGameView` 取代 original �
 |-----------------------------------|---------------------------------------------------|---------------------------------------------|---------|
 | `GameEngine`（`gameFramework/l`） | `colorizeLogMessage(Activity, GameView, boolean)` | `colorizeLogMessage(CoreGameView, boolean)` | `a`     |
 | `GameLogic`（`game/i`）           | `colorizeLogMessage(Activity, GameView, boolean)` | `colorizeLogMessage(CoreGameView, boolean)` | `a`     |
+
+## 三、删除记录
+
+本批（死代码清理 D0–D6）删除/移出的符号逐条记录在案。判定依据统一为 **L2 字节码零引用**
+（`core`/`desktop`/`ui` 的 `build/classes` 常量池里，目标内部名只出现在自身 class）
+加 **反射字符串扫描**（全仓 `Class.forName` / `loadClass` / `getDeclaredField|Method|Constructor` /
+`getMethod` / `getField` 调用点逐条核对，均不指向被删类）。
+
+可审计的 allowlist（不重写 `api-baseline.txt`，只在此登记放行）：
+
+- `scripts/api-removals.txt`：公开类删除 allowlist，由 `scripts/verify-api.sh` 读取；
+  `--removals` 模式只审计基线类删除，清单外的删除仍判 FAIL，清单内但类仍存在判 FAIL（条目失效）。
+- `scripts/bytecode-removals.txt`：源文件删除 allowlist，由 `scripts/verify-bytecode-rewritten.sh` 读取；
+  清单内文件必须确实不存在，否则判 FAIL。
+
+| 符号 | 批次 | 提交 | 理由 | 批准人 |
+|---|---|---|---|---|
+| `com.corrodinggames.rts.gameFramework.graphics.opengl.TextureAtlas`（`core/src/main/kotlin`） | D1 | `adeb0b5` | 纹理图集是暂停功能，全仓无构造/调用点；保留 `GameEngine.isTextureAtlasDisabled` 字段不动 | 用户（本批确认“按建议全做”） |
+| `gameFramework.graphics.opengl.AtlasRegion`（`core/src/main/kotlin`） | D1 | `adeb0b5` | 仅被 `TextureAtlas` 引用，随其一并删除 | 用户（同上） |
+| `gameFramework.PlatformResolver`（原 `gameFramework.g`） | D2b | `87f8314` | 只识别 `os.name` 返回 `Platform`，无调用点；平台判定已由 `io.github.rwx` 运行时负责 | 用户（同上） |
+| `gameFramework.utility.BufferedReaderImpl`（原 `utility.l`） | D2a | `1a4baf4` | `java.io.Reader` 的 JADX 复制品，无调用点，调用方统一用 `java.io.BufferedReader` | 用户（同上） |
+| `gameFramework.utility.RunnableQueue`（原 `utility.aj`） | D2c | `b6a3889` | `ConcurrentLinkedQueue` 薄包装，无调用点；`GameLogic.gameThreadRunnableQueue` 只是同名字段 | 用户（同上） |
+| `debug.test.*` 共 14 个内置测试类 | D5 | `c325d34` | 属于测试代码而非运行时 API，移到 `core/src/test/java` 同名包，文件内容一字未改（git rename） | 用户（同上） |
+
+补充说明：
+
+- `net.rudp` 未删除、也未改名，只在 `scripts/coverage-report.py` 与 `scripts/naming-lint.py`
+  里加入排除（D3 `0af48a5`）：它是继承自原版的第三方 Reliable UDP，明确不作为改造对象。
+- 本批不删除 `api-baseline.txt` / `bytecode-baseline.txt` 的任何行，也不删除 strict 清单条目；
+  `statistics/a` 未触碰。

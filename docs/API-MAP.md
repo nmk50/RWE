@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1638 条映射，覆盖 24 个包。
+共 1639 条映射，覆盖 25 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -1352,6 +1352,14 @@
 | `e(StoredResources): boolean` | `contentEquals(StoredResources): boolean` | e(StoredResources)->contentEquals | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
 | `f(StoredResources): boolean` | `hasOverlappingResources(StoredResources): boolean` | f(StoredResources)->hasOverlappingResources | 改名批次 20：合并/扣除/静态工厂/比较族（14 个方法） |
 | `g(StoredResources): void` | `replaceWith(StoredResources): void` | g(StoredResources)->replaceWith（与 copyFrom 同义的第二个签名） | 改名批次 19：基础查询与实例写入族（15 个方法） |
+
+## `com.corrodinggames.rts.game.units.custom.hooks`
+
+### CustomUnitDecalRenderer
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `l: RectF` | `j: DecalListProcessor` | — | update workspace |
 
 ## `com.corrodinggames.rts.game.units.custom.logic`
 

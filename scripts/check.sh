@@ -3,8 +3,8 @@
 #
 # 依次执行：
 #   1. 对照源完整性校验
-#   2. :core:compileJava + :desktop:compileKotlin（含 Kotlin 调用点）
-#   3. 语义化 API 门禁（SEMANTIC=1）
+#   2. :core:compileJava + :core:testClasses + :desktop:compileKotlin（含 Kotlin 调用点与测试类）
+#   3. 语义化 API 门禁（SEMANTIC=1）+ 已批准删除 allowlist 审计
 #   4. 自动字节码门禁（NONAMES + ALLOW_RENAMES）
 #   5. 原版/重写版差分冒烟
 #   6. 网络层裸回环冒烟（N0.2 可行性/ N0.3 net.rudp）
@@ -63,12 +63,13 @@ if [ "${SKIP_REFERENCE:-0}" != "1" ]; then
 fi
 
 if [ "${SKIP_COMPILE:-0}" != "1" ]; then
-  run_step "编译 :core:compileJava :desktop:compileKotlin" \
+  run_step "编译 :core:compileJava :core:testClasses :desktop:compileKotlin" \
     "$gradle_bin" --no-daemon --console=plain \
-    -Pkotlin.compiler.execution.strategy=in-process :core:compileJava :desktop:compileKotlin
+    -Pkotlin.compiler.execution.strategy=in-process :core:compileJava :core:testClasses :desktop:compileKotlin
 fi
 
 run_step "语义化 API 门禁" env SEMANTIC=1 bash scripts/verify-api-rewritten.sh
+run_step "API 删除 allowlist 审计" bash scripts/verify-api.sh --removals
 run_step "自动字节码门禁" bash scripts/verify-bytecode-rewritten.sh
 run_step "门禁回归快照" python3 scripts/gate-regression.py
 run_step "门禁自检" bash scripts/self-test-gates.sh

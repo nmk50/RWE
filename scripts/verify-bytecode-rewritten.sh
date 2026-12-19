@@ -22,6 +22,7 @@
 #   REWRITTEN_LIST  覆盖默认的严格清单
 #   ALLOW_FILE      默认 scripts/bytecode-allowlist.txt
 #   CLASS_MAP       默认 scripts/bytecode-class-map.txt（不存在则不做映射）
+#   REMOVALS_FILE   默认 scripts/bytecode-removals.txt（已批准删除的源文件）
 set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -38,6 +39,7 @@ if [ "${1:-}" = "--all" ]; then
 fi
 allow=${ALLOW_FILE:-scripts/bytecode-allowlist.txt}
 class_map=${CLASS_MAP:-scripts/bytecode-class-map.txt}
+removals=${REMOVALS_FILE:-scripts/bytecode-removals.txt}
 
 [ -n "$orig" ] && [ -d "$orig" ] || {
   echo "verify-bytecode-rewritten: 找不到原版 classes，请设置 ORIG_CLASSES" >&2
@@ -53,14 +55,39 @@ class_map=${CLASS_MAP:-scripts/bytecode-class-map.txt}
 }
 
 classes_file=$(mktemp)
-trap 'rm -f "$classes_file"' EXIT
+removed_paths=$(mktemp)
+trap 'rm -f "$classes_file" "$removed_paths"' EXIT
 : > "$classes_file"
+: > "$removed_paths"
+
+# 已批准删除清单：清单里的文件必须确实不存在，否则说明条目已过期。
+removal_count=0
+stale_removals=0
+if [ -f "$removals" ]; then
+  while IFS= read -r line; do
+    line=${line%%#*}
+    line=$(printf '%s' "$line" | tr -d '[:space:]')
+    [ -n "$line" ] || continue
+    removal_count=$((removal_count + 1))
+    printf '%s\n' "$line" >> "$removed_paths"
+    if [ -e "$line" ]; then
+      echo "verify-bytecode-rewritten: 已批准删除的文件仍然存在（请清理 $removals）: $line" >&2
+      stale_removals=1
+    fi
+  done < "$removals"
+  echo "已批准删除清单：$removal_count 个文件（$removals）"
+fi
+[ "$stale_removals" -eq 0 ] || exit 1
 
 file_count=0
 while IFS= read -r file; do
   file=${file%$'\r'}
   [ -n "$file" ] || continue
   case "$file" in \#*) continue ;; esac
+  # 已批准删除的文件不再参与比对。
+  if grep -Fxq "$file" "$removed_paths"; then
+    continue
+  fi
   [ -f "$file" ] || {
     echo "verify-bytecode-rewritten: 清单中的文件不存在，已跳过: $file" >&2
     continue
