@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 # bytecode-diff.sh —— 归一化 javap 字节码差分原型
 #
-# 用法: scripts/bytecode-diff.sh [--allow <清单文件>] <原版classes目录> <新版classes目录> <全限定类名>...
+# 用法: scripts/bytecode-diff.sh [--allow <清单文件>] [--class-map <旧/新FQCN对照>] \
+#         <原版classes目录> <新版classes目录> <全限定类名>...
 #
 # 允许清单格式: 每行 "类名#方法名+描述符"，例如
 #   com.foo.Bar#update(J)V
 # 只对方法级 DIFF 生效；缺失/新增方法、字段差异永远不会被放行。
+#
+# 类映射清单格式: 每行 "旧 FQCN<TAB>新 FQCN"，# 开头为注释。用于类/包迁移后
+# 到原版 classes 里按旧名字找到同一个类。映射只改“去原版哪找”，
+# 归一化、DIFF 判定和退出码都不变；映射后原版仍找不到类照样失败。
 # 归一化内容:
 #   - 去掉行号表、局部变量表、常量池索引、指令偏移、跳转目标偏移
 #   - 归一化 invokedynamic 引导序号、lambda$/access$ 合成方法编号
@@ -26,11 +31,16 @@
 set -uo pipefail
 
 allow_file=${ALLOW_FILE:-}
+class_map_file=""
 positional=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --allow)
       allow_file=${2:?--allow 需要一个清单文件}
+      shift 2
+      ;;
+    --class-map)
+      class_map_file=${2:?--class-map 需要一份旧/新 FQCN 对照清单}
       shift 2
       ;;
     *)
@@ -41,7 +51,7 @@ while [ $# -gt 0 ]; do
 done
 
 [ ${#positional[@]} -ge 3 ] || {
-  echo "用法: $0 [--allow <清单文件>] <原版classes目录> <新版classes目录> <全限定类名>..." >&2
+  echo "用法: $0 [--allow <清单文件>] [--class-map <旧/新FQCN对照>] <原版classes目录> <新版classes目录> <全限定类名>..." >&2
   exit 2
 }
 orig_dir=${positional[0]}
@@ -92,7 +102,30 @@ batch_javap() {
   flush_batch
 }
 
-batch_javap "$orig_dir" "$tmp/orig.raw" "${classes[@]}"
+# --class-map：旧 FQCN <TAB> 新 FQCN。原版侧按旧名反编译，新版侧按新名反编译，
+# 两侧仍然用同一套归一化与判定规则比对，不新增任何放行。
+orig_classes=("${classes[@]}")
+if [ -n "$class_map_file" ]; then
+  [ -f "$class_map_file" ] || { echo "bytecode-diff: 找不到类映射清单 $class_map_file" >&2; exit 2; }
+  orig_classes=()
+  : > "$tmp/pairs.txt"
+  for name in "${classes[@]}"; do
+    old=$(awk -F'\t' -v want="$name" '
+      { sub(/\r$/, "") }
+      /^[[:space:]]*#/ || /^[[:space:]]*$/ { next }
+      NF >= 2 {
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", $1)
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", $2)
+        if ($2 == want) { print $1; found = 1; exit }
+      }
+      END { if (!found) print want }
+    ' "$class_map_file")
+    orig_classes+=("$old")
+    printf '%s\t%s\n' "$old" "$name" >> "$tmp/pairs.txt"
+  done
+fi
+
+batch_javap "$orig_dir" "$tmp/orig.raw" "${orig_classes[@]}"
 batch_javap "$new_dir" "$tmp/new.raw" "${classes[@]}"
 
 # 对原始大文件做一次归一化，输出以 "@@CLASS <fqcn>" 分段的单一文件。
@@ -201,7 +234,12 @@ if [ -n "${DUMP_DIR:-}" ]; then
   cp "$tmp/new.norm" "$DUMP_DIR/new.norm.txt"
 fi
 
-printf '%s\n' "${classes[@]}" > "$tmp/classes.txt"
-python3 "$(cd "$(dirname "$0")" && pwd)/bytecode-diff-core.py" "$tmp/orig.norm" "$tmp/new.norm" \
-  --classes "$tmp/classes.txt" "${allow_args[@]}"
+if [ -n "$class_map_file" ]; then
+  python3 "$(cd "$(dirname "$0")" && pwd)/bytecode-diff-core.py" "$tmp/orig.norm" "$tmp/new.norm" \
+    --pairs "$tmp/pairs.txt" "${allow_args[@]}"
+else
+  printf '%s\n' "${classes[@]}" > "$tmp/classes.txt"
+  python3 "$(cd "$(dirname "$0")" && pwd)/bytecode-diff-core.py" "$tmp/orig.norm" "$tmp/new.norm" \
+    --classes "$tmp/classes.txt" "${allow_args[@]}"
+fi
 exit $?

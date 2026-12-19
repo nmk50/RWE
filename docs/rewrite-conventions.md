@@ -107,6 +107,22 @@ JAVA_HOME=<jdk25> MATCH=1 MATCH_TICKS=2400 \
 
 新文件先进 `rewritten-files.txt`。只有在原版字节码门禁里 0 差异，才加入严格清单。
 
+### 类 / 包迁移的映射清单
+
+`scripts/bytecode-strict-files.txt` 里的文件如果换了包或改了 FQCN，门禁按新路径推导
+出的类名在原版 classes 里找不到，会直接报 `[错误] 原版中找不到该类` 并失败。
+这时在 `scripts/bytecode-class-map.txt` 追加一行：
+
+```
+旧FQCN<TAB>新FQCN
+```
+
+- 门禁据此到原版 classes 里按旧 FQCN 找对应类，再与新版按新 FQCN 取到的类比对。
+- 映射只决定“去原版哪找类”，归一化规则、DIFF 判定、允许清单和退出码都不变；
+  映射后原版仍找不到类，照样失败。
+- 嵌套类（`$1`、`$Inner`）各占一行；未命中的映射条目会被忽略。
+- 不做映射、且原版找不到类时的行为与之前完全一致。
+
 ## 七、CI 基线
 
 CI 没有原版 classes，所以用两份入库基线：
@@ -166,6 +182,7 @@ CI 没有原版 classes，所以用两份入库基线：
 | `scripts/check.sh` | 统一门禁入口 |
 | `scripts/verify-api-rewritten.sh` | 语义 API 门禁 |
 | `scripts/verify-bytecode-rewritten.sh` | 原版字节码门禁 |
+| `scripts/bytecode-class-map.txt` | 严格清单的旧/新 FQCN 映射（包迁移后用） |
 | `scripts/bytecode-baseline.py` | CI 字节码基线 |
 | `scripts/run-differential-smoke.sh` | 差分冒烟；`--golden` 供 CI 使用 |
 | `scripts/coverage-report.py` | 按包统计覆盖率 |

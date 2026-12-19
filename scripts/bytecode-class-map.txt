@@ -1,0 +1,16 @@
+# strict 字节码门禁的类映射清单：旧 FQCN <TAB> 新 FQCN
+#
+# 用途：scripts/bytecode-strict-files.txt 里的类在新版本换了包或改了 FQCN 时，
+# 门禁到原版 classes 里按“旧 FQCN”找到同一个类，再与新版按“新 FQCN”取到的
+# 类做方法体比对。只解决“去原版哪找类”，归一化规则、DIFF 判定和退出码完全不变；
+# 映射后原版仍找不到类，照样报 [错误] 并以非零退出。
+#
+# 维护方式：
+#   - 每次做包迁移/类改名，且被移动的文件在 strict 清单里时，追加一行；
+#   - 两侧都写全限定类名，用 TAB 分隔；# 开头为注释；
+#   - 映射按“新 FQCN”匹配 strict 清单推导出的类名，未命中的条目会被忽略；
+#   - 嵌套类（$1、$Inner）需要各自单独登记。
+#
+# 当前条目：
+#   S1.3 —— SafFileLoader 从 utility.saf 迁到 gameFramework.file
+com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader	com.corrodinggames.rts.gameFramework.file.SafFileLoader

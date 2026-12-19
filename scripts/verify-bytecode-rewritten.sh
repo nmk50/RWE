@@ -9,12 +9,18 @@
 #
 # 只把方法体 DIFF 视为失败；重命名造成的 MISSING/EXTRA 和字段改名只报告。
 #
+# 类/包迁移：清单里的类在新版本换了包或 FQCN 时，把“旧 FQCN<TAB>新 FQCN”
+# 追加到 scripts/bytecode-class-map.txt，门禁会到原版 classes 里按旧名找对应类
+# 再比对方法体。没有映射且原版找不到类时，仍按原逻辑报错并以非零退出。
+# 映射只影响“去原版哪找类”，不会放宽任何比对或退出码规则。
+#
 # 用法:
 #   ORIG_CLASSES=/path/to/orig/classes scripts/verify-bytecode-rewritten.sh [--all]
 #
 # 环境变量:
 #   REWRITTEN_LIST  覆盖默认的严格清单
 #   ALLOW_FILE      默认 scripts/bytecode-allowlist.txt
+#   CLASS_MAP       默认 scripts/bytecode-class-map.txt（不存在则不做映射）
 set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -30,6 +36,7 @@ if [ "${1:-}" = "--all" ]; then
   list=scripts/rewritten-files.txt
 fi
 allow=${ALLOW_FILE:-scripts/bytecode-allowlist.txt}
+class_map=${CLASS_MAP:-scripts/bytecode-class-map.txt}
 
 [ -n "$orig" ] && [ -d "$orig" ] || {
   echo "verify-bytecode-rewritten: 找不到原版 classes，请设置 ORIG_CLASSES" >&2
@@ -83,6 +90,12 @@ if [ "$class_count" -eq 0 ]; then
 fi
 
 echo "字节码门禁：$file_count 个文件 / $class_count 个类（NONAMES，允许重命名）"
-NONAMES=1 ALLOW_RENAMES=1 bash scripts/bytecode-diff.sh --allow "$allow" "$orig" "$new" \
+map_args=()
+if [ -n "$class_map" ] && [ -f "$class_map" ]; then
+  map_args=(--class-map "$class_map")
+  mapped=$(grep -cvE '^[[:space:]]*(#|$)' "$class_map" || true)
+  echo "类映射：$class_map（$mapped 条）"
+fi
+NONAMES=1 ALLOW_RENAMES=1 bash scripts/bytecode-diff.sh --allow "$allow" "${map_args[@]}" "$orig" "$new" \
   $(cat "$classes_file")
 exit $?
