@@ -280,7 +280,7 @@ public class GameLogic extends GameEngine {
     @Override // com.corrodinggames.rts.gameFramework.GameEngine
     /* JADX INFO: renamed from: a */
     public boolean shouldSkipUpdate(boolean z) {
-        if (!z || this.replayEngine.j()) {
+        if (!z || this.replayEngine.isReplaying()) {
             if (this.gameUI.isDraggingSelection || this.isShowingDialog) {
                 return true;
             }
@@ -660,7 +660,7 @@ public class GameLogic extends GameEngine {
             this.targetZoom = 1.0f;
         }
         this.unitSelectionFadeBase = 0.0f;
-        if (!this.replayEngine.j()) {
+        if (!this.replayEngine.isReplaying()) {
             loadLevel("Loading unit data");
             if (!this.networkEngine.networkGameActive) {
                 CustomUnitConfigParser.enableAllCustomUnits(true);
@@ -669,7 +669,7 @@ public class GameLogic extends GameEngine {
             }
         }
         if (!this.networkEngine.networkGameActive) {
-            if (!this.replayEngine.j() && z) {
+            if (!this.replayEngine.isReplaying() && z) {
                 this.playerTeam = new GameTeam(0);
                 this.playerTeam.teamName = "Player";
                 for (int i = 1; i < 8; i++) {
@@ -718,13 +718,13 @@ public class GameLogic extends GameEngine {
             if (!z2) {
                 CustomUnitConfig.spawnOnNewMapAccordingToTeamColors();
             }
-            if (!this.networkEngine.networkGameActive && !this.replayEngine.j()) {
+            if (!this.networkEngine.networkGameActive && !this.replayEngine.isReplaying()) {
                 this.networkEngine.roomSettings.incomeMultiplier = 1.0f;
                 this.networkEngine.roomSettings.randomSeed = Utility.getRandomIntInRange(1, 1000000000);
             }
             this.globalSeed = this.networkEngine.roomSettings.randomSeed;
             log("global Seed: " + this.globalSeed);
-            if (this.networkEngine.networkGameActive || this.replayEngine.j()) {
+            if (this.networkEngine.networkGameActive || this.replayEngine.isReplaying()) {
                 if (!this.networkEngine.singleplayerServer) {
                     this.currentUnitCap = this.networkEngine.currentUnitCap;
                     this.maxUnitCap = this.networkEngine.maxUnitCap;
@@ -986,7 +986,7 @@ public class GameLogic extends GameEngine {
                 if (gameMode == GameMode.normalSave) {
                     GameEngine.log("Not starting replay recording as we are loading a save");
                 } else {
-                    this.replayEngine.a(z2);
+                    this.replayEngine.saveReplayIfEnabled(z2);
                 }
             }
             if (PathEngine.m) {
@@ -1059,7 +1059,7 @@ public class GameLogic extends GameEngine {
             }
             this.isLoading = false;
             if (!z) {
-                this.replayEngine.g();
+                this.replayEngine.stopUnlessLoading();
             }
             this.pathfindingEngine.cancelPendingPaths();
             clearAllObjects();
@@ -1357,7 +1357,7 @@ public class GameLogic extends GameEngine {
                             }
                         }
                     }
-                } else if (this.replayEngine.i()) {
+                } else if (this.replayEngine.isActive()) {
                     float var30 = float1;
                     if (this.replayEngine.v != 1) {
                         var30 = float1 * this.replayEngine.v;
@@ -1501,7 +1501,7 @@ public class GameLogic extends GameEngine {
                     + " frame:" + this.currentTick
                     + " network.currentStepRate:" + this.networkEngine.getCurrentStepRate());
         }
-        if (this.gameSpeed != 1.0f && !this.networkEngine.networkGameActive && !this.replayEngine.i()) {
+        if (this.gameSpeed != 1.0f && !this.networkEngine.networkGameActive && !this.replayEngine.isActive()) {
             deltaSpeed *= this.gameSpeed;
         }
         float delta = deltaSpeed * this.speedMultiplier;

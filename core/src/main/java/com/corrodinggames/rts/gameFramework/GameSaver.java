@@ -337,7 +337,7 @@ public class GameSaver {
      */
     public synchronized boolean readLocalMapSnapshot(GameInputStream gameInputStream) {
         GameEngine engine = GameEngine.getInstance();
-        if (engine.isNetworkGameActive() || engine.replayEngine.j()) {
+        if (engine.isNetworkGameActive() || engine.replayEngine.isReplaying()) {
             return false;
         }
         return readSaveFromStream(gameInputStream, false, false, false, true);
@@ -391,7 +391,7 @@ public class GameSaver {
                     }
                     if (i >= 54) {
                         gameInputStream.startBlockNamed("customUnitsBlock");
-                        if (gameEngine.replayEngine.j() && !z3) {
+                        if (gameEngine.replayEngine.isReplaying() && !z3) {
                             GameEngine.log("Loading mods from replay");
                             try {
                                 CustomUnitConfig.loadAndValidateCustomUnits(gameInputStream);
@@ -406,7 +406,7 @@ public class GameSaver {
                     }
                     Integer numValueOf = null;
                     Integer numValueOf2 = null;
-                    if (gameEngine.replayEngine.j() && z3) {
+                    if (gameEngine.replayEngine.isReplaying() && z3) {
                         numValueOf = Integer.valueOf(gameEngine.currentUnitCap);
                         numValueOf2 = Integer.valueOf(gameEngine.maxUnitCap);
                     }
@@ -419,13 +419,13 @@ public class GameSaver {
                             z6 = gameInputStream.readBoolean();
                             z5 = gameInputStream.readBoolean();
                         }
-                        if ((gameEngine.replayEngine.j() || !gameEngine.networkEngine.networkGameActive) && !z3 && z5) {
+                        if ((gameEngine.replayEngine.isReplaying() || !gameEngine.networkEngine.networkGameActive) && !z3 && z5) {
                             GameEngine.log("Using game rules from save");
                             gameEngine.replayEngine.hasGameSetupRead = true;
                             gameEngine.networkEngine.a(gameInputStream);
                             numValueOf = Integer.valueOf(gameEngine.currentUnitCap);
                             numValueOf2 = Integer.valueOf(gameEngine.maxUnitCap);
-                            if ((z4 || z6) && !gameEngine.networkEngine.singleplayerServer && !gameEngine.networkEngine.networkGameActive && !gameEngine.replayEngine.j()) {
+                            if ((z4 || z6) && !gameEngine.networkEngine.singleplayerServer && !gameEngine.networkEngine.networkGameActive && !gameEngine.replayEngine.isReplaying()) {
                                 GameEngine.log("Enabling use of singlePlayer rules from saved game.");
                                 gameEngine.networkEngine.singleplayerServer = true;
                             }
@@ -440,12 +440,12 @@ public class GameSaver {
                         if (z7) {
                             GameEngine.log("Reading remote map stream");
                             gameEngine.remoteMapStream = gameInputStream.readNestedStream();
-                            if (gameEngine.replayEngine.j() && !z3) {
+                            if (gameEngine.replayEngine.isReplaying() && !z3) {
                                 gameEngine.networkEngine.receivedCustomMapStream = gameEngine.remoteMapStream;
                             }
                         }
                     }
-                    boolean canReuseReceivedMap = gameEngine.replayEngine.j()
+                    boolean canReuseReceivedMap = gameEngine.replayEngine.isReplaying()
                             || (gameEngine.networkEngine.networkGameActive && !gameEngine.networkEngine.isServer);
                     if (canReuseReceivedMap && z3 && gameEngine.networkEngine.receivedCustomMapStream != null && !z7) {
                         gameEngine.currentMapPath = VariableScope.nullOrMissingString;
@@ -594,7 +594,7 @@ public class GameSaver {
                                         playerTeamK2.getCustomResources().copyFrom(playerTeamK2.getCustomResources());
                                     }
                                 }
-                            } else if (z && !gameEngine.replayEngine.j()) {
+                            } else if (z && !gameEngine.replayEngine.isReplaying()) {
                                 GameEngine.logColored("GameSaver: Would normally remove team:" + i5 + VariableScope.nullOrMissingString);
                                 playerTeamArr[i5] = PlayerTeam.TEAM_NULL;
                             } else {
@@ -606,7 +606,7 @@ public class GameSaver {
                         }
                         boolean z14 = false;
                         gameEngine.networkEngine.updateAiTeamNames();
-                        if (gameEngine.replayEngine.j()) {
+                        if (gameEngine.replayEngine.isReplaying()) {
                             gameEngine.playerTeam = PlayerTeam.TEAM_ALL;
                         } else if (gameEngine.networkEngine.networkGameActive) {
                             if (gameEngine.networkEngine.localPlayerTeam != null) {
@@ -648,7 +648,7 @@ public class GameSaver {
                             if (b == 1) {
                                 UnitTypeEnum unitTypeEnum = (UnitTypeEnum) gameInputStream.readEnumOrdinalOrNull(UnitTypeEnum.class);
                                 if (unitTypeEnum == UnitTypeEnum.editorOrBuilder) {
-                                    if (gameEngine.replayEngine.j() || gameEngine.isGameStarted) {
+                                    if (gameEngine.replayEngine.isReplaying() || gameEngine.isGameStarted) {
                                         GameEngine.log("Creating DebugEditorBuilder for replay");
                                         effectEmitter = new EditorOrBuilder(false);
                                         EditorOrBuilder editorOrBuilder = gameEngine.gameUI.getEditorOrBuilder();
@@ -777,7 +777,7 @@ public class GameSaver {
                             for (GameObject gameObject3 : GameObject.dK()) {
                                 if (gameObject3 instanceof BaseUnit) {
                                     BaseUnit baseUnit = (BaseUnit) gameObject3;
-                                    if (!gameEngine.replayEngine.j() && !gameEngine.isGameStarted && baseUnit.getUnitType() == UnitTypeEnum.editorOrBuilder) {
+                                    if (!gameEngine.replayEngine.isReplaying() && !gameEngine.isGameStarted && baseUnit.getUnitType() == UnitTypeEnum.editorOrBuilder) {
                                         baseUnit.removeFromGame();
                                     }
                                 }
@@ -873,7 +873,7 @@ public class GameSaver {
                         GameEngine.log("GameObject.fastGameObjectList:" + GameObject.fastGameObjectList.size());
                         GameEngine.log("Unit.fastLiveUnitList:" + BaseUnit.bE.size());
                         if (!z3) {
-                            gameEngine.replayEngine.a(z3);
+                            gameEngine.replayEngine.saveReplayIfEnabled(z3);
                         }
                         if (this.isProfilingEnabled) {
                             performanceProfiler.b(ProfilerSection.load_total);
@@ -938,7 +938,7 @@ public class GameSaver {
     /* JADX INFO: renamed from: a */
     public boolean canAutosave() {
         GameEngine gameEngine = GameEngine.getInstance();
-        if (!gameEngine.settingsEngine.autosaving || GameEngine.isDedicatedServer() || !gameEngine.hasLoadedLevel || gameEngine.isMenuBackgroundMap || gameEngine.replayEngine.j() || gameEngine.isNetworkGameActive()) {
+        if (!gameEngine.settingsEngine.autosaving || GameEngine.isDedicatedServer() || !gameEngine.hasLoadedLevel || gameEngine.isMenuBackgroundMap || gameEngine.replayEngine.isReplaying() || gameEngine.isNetworkGameActive()) {
             return false;
         }
         return true;

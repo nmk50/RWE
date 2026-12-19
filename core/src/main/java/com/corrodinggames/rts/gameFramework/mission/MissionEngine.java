@@ -1362,7 +1362,7 @@ public class MissionEngine extends Serializable {
                         waveVarD.spawn();
                         this.waveNumber++;
                     }
-                } else if (!gameEngine.hasWonGame && !gameEngine.replayEngine.j()) {
+                } else if (!gameEngine.hasWonGame && !gameEngine.replayEngine.isReplaying()) {
                     gameEngine.gameUI.startGameEndSequence();
                 }
             }
@@ -1397,7 +1397,7 @@ public class MissionEngine extends Serializable {
                     z = true;
                 }
             }
-            if (this.linkedWorldState == null && !gameEngine.hasWonGame && !gameEngine.hasLostGame && !gameEngine.replayEngine.j() && !z && this.areaControlMode == null) {
+            if (this.linkedWorldState == null && !gameEngine.hasWonGame && !gameEngine.hasLostGame && !gameEngine.replayEngine.isReplaying() && !z && this.areaControlMode == null) {
                 boolean z2 = true;
                 boolean z3 = true;
                 if (this.waveSpawnMode == WaveSpawnMode.none) {

@@ -998,7 +998,7 @@ public abstract class GameEngine {
         return this.networkEngine != null
                 && this.networkEngine.networkGameActive
                 && !this.networkEngine.singleplayerServer
-                && !this.replayEngine.j();
+                && !this.replayEngine.isReplaying();
     }
 
     /** 网络层是否处于活动状态（包括单机服务器）。 */
@@ -1013,7 +1013,7 @@ public abstract class GameEngine {
         return this.networkEngine != null
                 && (this.networkEngine.singleplayerServer
                 || this.networkEngine.networkGameActive
-                || this.replayEngine.j());
+                || this.replayEngine.isReplaying());
     }
 
     /** 当前是否为单机游戏（没有联机对局，也不是回放）。 */
@@ -1022,7 +1022,7 @@ public abstract class GameEngine {
         if (this.networkEngine == null || this.networkEngine.singleplayerServer) {
             return true;
         }
-        return !this.networkEngine.networkGameActive && !this.replayEngine.j();
+        return !this.networkEngine.networkGameActive && !this.replayEngine.isReplaying();
     }
 
     /**
@@ -1982,7 +1982,7 @@ public abstract class GameEngine {
 
     /* JADX INFO: renamed from: ay */
     public boolean isInNetworkOrReplay() {
-        return this.networkEngine.networkGameActive || this.replayEngine.j();
+        return this.networkEngine.networkGameActive || this.replayEngine.isReplaying();
     }
 
     /* JADX INFO: renamed from: a */

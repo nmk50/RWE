@@ -232,7 +232,7 @@ public class MapPortalMode {
             return;
         }
         GameEngine gameEngine = GameEngine.getInstance();
-        if (gameEngine == null || gameEngine.replayEngine.j()) {
+        if (gameEngine == null || gameEngine.replayEngine.isReplaying()) {
             return;
         }
         for (Portal portal : this.portals) {

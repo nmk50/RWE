@@ -1797,7 +1797,7 @@ public final class CustomUnitConfig implements UnitType {
     public ArrayList<AbstractUnitAction> getSpecialActions(int i) {
         if (this.specialActionLists == null) {
             GameEngine gameEngine = GameEngine.getInstance();
-            throw new RuntimeException("specialActionLists==null for:" + this.name + " t:" + i + " networked:" + gameEngine.isNetworkConnected() + " replay:" + gameEngine.replayEngine.j() + " sandbox:" + gameEngine.isGameStarted + " active: " + activeConfigs.contains(this));
+            throw new RuntimeException("specialActionLists==null for:" + this.name + " t:" + i + " networked:" + gameEngine.isNetworkConnected() + " replay:" + gameEngine.replayEngine.isReplaying() + " sandbox:" + gameEngine.isGameStarted + " active: " + activeConfigs.contains(this));
         }
         return this.specialActionLists[i - 1].a;
     }

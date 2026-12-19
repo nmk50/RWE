@@ -1246,7 +1246,7 @@ public final class AIController extends PlayerTeam {
         if (this.canBuild || this.enableScouting) {
             return;
         }
-        if (!gameEngine.networkEngine.networkGameActive || (gameEngine.networkEngine.isServer && !gameEngine.replayEngine.j())) {
+        if (!gameEngine.networkEngine.networkGameActive || (gameEngine.networkEngine.isServer && !gameEngine.replayEngine.isReplaying())) {
             if (this.aiUnitManagementTimer > 0.0f) {
                 this.aiUnitManagementTimer -= f;
                 return;

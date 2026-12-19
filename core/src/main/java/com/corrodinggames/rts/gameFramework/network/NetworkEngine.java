@@ -1510,7 +1510,7 @@ public final class NetworkEngine {
 
     public static void showMessageToAll(String str, String str2) {
         GameEngine gameEngine = GameEngine.getInstance();
-        gameEngine.replayEngine.a(-1, str, str2, gameEngine.currentTick);
+        gameEngine.replayEngine.recordChatMessage(-1, str, str2, gameEngine.currentTick);
         if (gameEngine.gameUI != null && gameEngine.gameUI.messageManager != null) {
             gameEngine.gameUI.messageManager.addMessage(str, str2);
         } else {
@@ -1831,9 +1831,9 @@ public final class NetworkEngine {
         this.totalBytesSent = System.currentTimeMillis();
         if (this.networkGameActive && (this.lastSyncedTick + this.checksumIntervalFrames < gameEngine.currentTick || this.lastSyncedTick == -1)) {
             resetSyncChecksumState();
-            gameEngine.replayEngine.a(this.stateChecksum);
+            gameEngine.replayEngine.recordChecksum(this.stateChecksum);
         }
-        if ((this.networkGameActive || gameEngine.replayEngine.j()) && this.quickResyncRequested) {
+        if ((this.networkGameActive || gameEngine.replayEngine.isReplaying()) && this.quickResyncRequested) {
             this.quickResyncRequested = false;
             applyQuickResyncSave();
         }
@@ -1944,7 +1944,7 @@ public final class NetworkEngine {
                 e3.printStackTrace();
             }
             this.gameHasBeenStarted = false;
-            gameEngine.replayEngine.e();
+            gameEngine.replayEngine.stopAndReset();
             gameEngine.stopAndReset();
             updateMultiplayerNotifications();
             this.queuedDisconnectRequested = false;
@@ -2170,7 +2170,7 @@ public final class NetworkEngine {
                         if (this.l) {
                             saveClientDesyncSnapshot(bArrC, networkConnection4);
                         }
-                        gameEngine.replayEngine.a(bArrC, gameEngine.currentTick, i8, i9, f, f2);
+                        gameEngine.replayEngine.recordResync(bArrC, gameEngine.currentTick, i8, i9, f, f2);
                         GameInputStream gameInputStream6 = new GameInputStream(bArrC);
                         gameEngine.loadLevel("Resyncing game from server...", true);
                         gameEngine.gameSaver.readSaveFromStream(gameInputStream6, true, true, true);
@@ -4449,7 +4449,7 @@ public final class NetworkEngine {
         GameEngine.log("----- returnToBattleroom -----");
         this.returnToBattleroomPending = false;
         GameEngine gameEngine = GameEngine.getInstance();
-        gameEngine.replayEngine.e();
+        gameEngine.replayEngine.stopAndReset();
         PlayerTeam playerTeam = this.localPlayerTeam;
         gameEngine.clearAllObjects();
         resetNetworkGameState();
@@ -4595,7 +4595,7 @@ public final class NetworkEngine {
             return;
         }
         GameEngine gameEngine = GameEngine.getInstance();
-        if (this.singleplayerServer || gameEngine.replayEngine.j()) {
+        if (this.singleplayerServer || gameEngine.replayEngine.isReplaying()) {
             return;
         }
         boolean zIsActivityOpen = BattleRoomUiBridge.isActivityOpen();

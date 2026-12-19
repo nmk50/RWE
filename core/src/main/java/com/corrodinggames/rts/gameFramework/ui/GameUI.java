@@ -1128,10 +1128,10 @@ public final class GameUI extends Serializable {
                 GameEngine.log("showing send team chat");
                 this.interfaceRenderer.a(16);
             }
-            if (gameEngine.isSinglePlayerGame() || gameEngine.replayEngine.j()) {
+            if (gameEngine.isSinglePlayerGame() || gameEngine.replayEngine.isReplaying()) {
                 if (inputController.L.a()) {
                     if (gameEngine.gameSpeed != 0.0f) {
-                        if (!gameEngine.replayEngine.j()) {
+                        if (!gameEngine.replayEngine.isReplaying()) {
                             NetworkEngine.showMessageToAll((String) null, "Game paused");
                         }
                         gameEngine.gameSpeed = 0.0f;
@@ -1170,7 +1170,7 @@ public final class GameUI extends Serializable {
                         } else {
                             gameEngine.gameSpeed += 4.0f;
                         }
-                        if (gameEngine.replayEngine.j()) {
+                        if (gameEngine.replayEngine.isReplaying()) {
                             if (gameEngine.gameSpeed > 64.0f) {
                                 gameEngine.gameSpeed = 64.0f;
                             }
@@ -1181,7 +1181,7 @@ public final class GameUI extends Serializable {
                             gameEngine.gameSpeed = 1.0f;
                         }
                     }
-                    if (!gameEngine.replayEngine.j()) {
+                    if (!gameEngine.replayEngine.isReplaying()) {
                         NetworkEngine.showMessageToAll((String) null, "Game speed now: " + gameEngine.gameSpeed);
                     }
                 }
@@ -1205,7 +1205,7 @@ public final class GameUI extends Serializable {
                 MissionEngine.debugTriggersEnabled = !MissionEngine.debugTriggersEnabled;
                 showMediumPriorityMessage("Map debug: " + MissionEngine.debugTriggersEnabled);
             }
-            if (gameEngine.isSinglePlayerGame() || gameEngine.replayEngine.j()) {
+            if (gameEngine.isSinglePlayerGame() || gameEngine.replayEngine.isReplaying()) {
                 if (gameEngine.isGameStarted) {
                     if (inputController.V.a()) {
                         gameEngine.isShowingDialog = !gameEngine.isShowingDialog;
@@ -1243,7 +1243,7 @@ public final class GameUI extends Serializable {
                 }
             }
         }
-        if (gameEngine.isGameStarted && !gameEngine.isSinglePlayerGame() && !gameEngine.replayEngine.j()) {
+        if (gameEngine.isGameStarted && !gameEngine.isSinglePlayerGame() && !gameEngine.replayEngine.isReplaying()) {
             gameEngine.isGameStarted = false;
         }
         if (gameEngine.isGameStarted) {
@@ -1259,14 +1259,14 @@ public final class GameUI extends Serializable {
                 clearSelection();
                 selectUnit(this.editorOrBuilder);
             }
-            if (gameEngine.settingsEngine.liveReloading && gameEngine.currentTick % 100 == 0 && !gameEngine.replayEngine.i()) {
+            if (gameEngine.settingsEngine.liveReloading && gameEngine.currentTick % 100 == 0 && !gameEngine.replayEngine.isActive()) {
                 CustomUnitConfigParser.reloadChangedUnitConfigs();
             }
         } else {
             if (this.editorOrBuilder != null && (this.editorOrBuilder.isDestroyed || this.editorOrBuilder.isDead)) {
                 this.editorOrBuilder = null;
             }
-            if (this.editorOrBuilder != null && !gameEngine.replayEngine.j()) {
+            if (this.editorOrBuilder != null && !gameEngine.replayEngine.isReplaying()) {
                 clearEditorOrBuilder();
             }
         }
@@ -1382,21 +1382,21 @@ public final class GameUI extends Serializable {
         this.sidebarPanelStartY = 0;
         this.sidebarLastPanelWidth = this.sidebarPanelMaxWidth;
         this.sidebarPanelMaxWidth = 0;
-        if (gameEngine.replayEngine.j() || (gameEngine.playerTeam != null && gameEngine.playerTeam.isSpectatorTeamColor())) {
+        if (gameEngine.replayEngine.isReplaying() || (gameEngine.playerTeam != null && gameEngine.playerTeam.isSpectatorTeamColor())) {
             OrderableUnit firstSelectedUnit = getFirstSelectedUnit();
             if (firstSelectedUnit != null) {
                 drawTeamResources(gameEngine, firstSelectedUnit.team, false, true);
             }
         } else {
             OrderableUnit firstControllableSelectedUnit = getFirstControllableSelectedUnit();
-            if (gameEngine.playerTeam != null && gameEngine.playerTeam != PlayerTeam.TEAM_ALL && !gameEngine.playerTeam.isSpectatorTeamColor() && !gameEngine.replayEngine.j()) {
+            if (gameEngine.playerTeam != null && gameEngine.playerTeam != PlayerTeam.TEAM_ALL && !gameEngine.playerTeam.isSpectatorTeamColor() && !gameEngine.replayEngine.isReplaying()) {
                 drawTeamResources(gameEngine, gameEngine.playerTeam, false, true);
             }
             if (firstControllableSelectedUnit != null && gameEngine.playerTeam != firstControllableSelectedUnit.team && canControlUnit(firstControllableSelectedUnit)) {
                 drawTeamResources(gameEngine, firstControllableSelectedUnit.team, true, true);
             }
         }
-        if (gameEngine.isGameStarted && !gameEngine.replayEngine.j()) {
+        if (gameEngine.isGameStarted && !gameEngine.replayEngine.isReplaying()) {
             String str = VariableScope.nullOrMissingString;
             if (gameEngine.isGameStarted) {
                 str = str + "Editor Active\n";
@@ -3367,7 +3367,7 @@ public final class GameUI extends Serializable {
         GameEngine gameEngine = GameEngine.getInstance();
         int iOrdinal = 7 + pingMapAction.pingType.ordinal();
         if (!gameEngine.settingsEngine.showMapPingsOnBattlefield && !gameEngine.settingsEngine.showMapPingsOnMinimap) {
-            if (!this.isFirstUpdate && !gameEngine.replayEngine.j()) {
+            if (!this.isFirstUpdate && !gameEngine.replayEngine.isReplaying()) {
                 this.isFirstUpdate = true;
                 this.messageManager.addMessage((String) null, "[WARNING: A player send a map ping, but you have disabled both battlefield and minimap pings in your settings]");
                 return;
@@ -3884,7 +3884,7 @@ public final class GameUI extends Serializable {
         if (baseUnit.team == gameEngine.playerTeam) {
             return true;
         }
-        if ((baseUnit.team != null && baseUnit.team.canShareControlWith(gameEngine.playerTeam)) || gameEngine.isGameStarted || gameEngine.replayEngine.j()) {
+        if ((baseUnit.team != null && baseUnit.team.canShareControlWith(gameEngine.playerTeam)) || gameEngine.isGameStarted || gameEngine.replayEngine.isReplaying()) {
             return true;
         }
         return false;

@@ -767,7 +767,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
 
     public static void triggerSurrender(int i) {
         GameEngine gameEngine = GameEngine.getInstance();
-        if (!gameEngine.networkEngine.isServer || gameEngine.replayEngine.j()) {
+        if (!gameEngine.networkEngine.isServer || gameEngine.replayEngine.isReplaying()) {
             return;
         }
         for (int i2 = 0; i2 < TEAM_NEUTRAL; i2++) {
@@ -1118,7 +1118,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
             return this.teamPingTime;
         }
         GameEngine gameEngine = GameEngine.getInstance();
-        if ((gameEngine.networkEngine.networkGameActive || gameEngine.replayEngine.i()) && !gameEngine.networkEngine.singleplayerServer) {
+        if ((gameEngine.networkEngine.networkGameActive || gameEngine.replayEngine.isActive()) && !gameEngine.networkEngine.singleplayerServer) {
             if (this.teamAIDifficultyOverride != null && this.teamAIDifficultyOverride.intValue() != this.teamPingTime) {
                 logTeam("aiDifficultyOverride:  " + this.teamAIDifficultyOverride + "!=" + this.teamPingTime);
             }
@@ -1621,7 +1621,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
         } else {
             this.defeatCheckDelayTicks = 10;
         }
-        if (!this.isTeamWipedOut && !gameEngine.replayEngine.j()) {
+        if (!this.isTeamWipedOut && !gameEngine.replayEngine.isReplaying()) {
             boolean z = false;
             boolean z2 = false;
             boolean z3 = false;

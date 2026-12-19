@@ -225,7 +225,7 @@ public class Path {
 
     public LinkedList a() {
         GameEngine gameEngine = GameEngine.getInstance();
-        if (gameEngine.networkEngine.networkGameActive || gameEngine.replayEngine.i()) {
+        if (gameEngine.networkEngine.networkGameActive || gameEngine.replayEngine.isActive()) {
             if (this.isTimedOut) {
                 return this.pathPoints;
             }

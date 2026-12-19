@@ -1490,7 +1490,7 @@ public abstract class BaseUnit extends SizedObject {
                     }
                 } else if (playerTeam.isEnemyTeam(this.team)) {
                     paint = da;
-                } else if (this.team != null && gameEngine.replayEngine.j()) {
+                } else if (this.team != null && gameEngine.replayEngine.isReplaying()) {
                     cW.b(PlayerTeam.getTeamColorArgbByIndex(this.team.teamColorId));
                     paint = cW;
                 } else {

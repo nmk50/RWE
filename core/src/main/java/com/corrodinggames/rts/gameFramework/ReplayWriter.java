@@ -65,12 +65,12 @@ class ReplayWriter implements Runnable {
     public synchronized void stop() {
         this.running = false;
         GameEngine gameEngine = GameEngine.getInstance();
-        ReplayEngine.a("stop requested at:" + gameEngine.currentTick);
+        ReplayEngine.log("stop requested at:" + gameEngine.currentTick);
         if (!this.replayEngine.P) {
-            ReplayEngine.a("Replay stop: warning: active==false");
+            ReplayEngine.log("Replay stop: warning: active==false");
         }
         if (this.replayEngine.isReplaying) {
-            ReplayEngine.a("Replay stop: warning: replaying==true");
+            ReplayEngine.log("Replay stop: warning: replaying==true");
         }
         this.stopFrame = gameEngine.currentTick;
         this.stopGameTime = gameEngine.gameTimeMillis;
@@ -174,11 +174,11 @@ class ReplayWriter implements Runnable {
             this.replayEngine.gameOutputStream.writeStringUTF("{frames:" + this.stopFrame + ",time:" + this.stopGameTime + ",commandCount:" + this.commandCount + ",resyncCount:" + this.resyncCount + "}");
             this.replayEngine.gameOutputStream.endBlock("endReplayMetaData");
             this.replayEngine.gameOutputStream.flushAllBuffers();
-            ReplayEngine.a("Background writer stopping");
-            ReplayEngine.a("Remainding commands: " + this.commandQueue.size());
-            ReplayEngine.a("last command: " + this.lastCommandFrame);
-            ReplayEngine.a("last command write: " + this.lastWrittenFrame);
-            ReplayEngine.a("Commands issued: " + this.commandCount);
+            ReplayEngine.log("Background writer stopping");
+            ReplayEngine.log("Remainding commands: " + this.commandQueue.size());
+            ReplayEngine.log("last command: " + this.lastCommandFrame);
+            ReplayEngine.log("last command write: " + this.lastWrittenFrame);
+            ReplayEngine.log("Commands issued: " + this.commandCount);
             this.stopped = true;
         } catch (IOException e2) {
             throw new RuntimeException(e2);

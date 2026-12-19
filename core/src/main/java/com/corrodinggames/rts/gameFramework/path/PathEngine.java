@@ -561,7 +561,7 @@ public final class PathEngine {
         }
 
         // 离线/回放没有网络抖动，预算可以更宽松
-        if (!gameEngine.networkEngine.networkGameActive && !gameEngine.replayEngine.i()) {
+        if (!gameEngine.networkEngine.networkGameActive && !gameEngine.replayEngine.isActive()) {
             if (deltaX < 1000 && deltaY < 1000) {
                 path.remainingTimeMs = 180.0f;
             } else {

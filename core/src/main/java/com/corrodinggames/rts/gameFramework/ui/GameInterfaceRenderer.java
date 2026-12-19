@@ -1785,7 +1785,7 @@ public class GameInterfaceRenderer extends Serializable {
                     if (unitCommand.onClicked(baseUnit, boolean4)) {
                         n36 = 0;
                     }
-                    if (this.gameEngine.replayEngine.j()) {
+                    if (this.gameEngine.replayEngine.isReplaying()) {
                         n36 = 0;
                     }
                     if (!this.isWaitingForTargetOrUnit(unitCommand)) {
@@ -2422,7 +2422,7 @@ public class GameInterfaceRenderer extends Serializable {
             this.gameUI.isDraggingSelection = !this.gameUI.isDraggingSelection;
         }
         this.gameUI.forceModifiersInsideRect(this.unitRect2);
-        if (this.gameEngine.replayEngine.j()) {
+        if (this.gameEngine.replayEngine.isReplaying()) {
             this.paintHealthBar.c(80);
             if (this.gameEngine.replayEngine.v != 1) {
                 this.paintHealthBar.c(200);

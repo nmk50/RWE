@@ -718,7 +718,7 @@ public class Minimap {
         }
 
         // 观战/回放时用队伍本色，而不是"我方/友军/敌军"三色
-        boolean useTeamColors = gameEngine.playerTeam.isSpectatorTeamColor() || gameEngine.replayEngine.j();
+        boolean useTeamColors = gameEngine.playerTeam.isSpectatorTeamColor() || gameEngine.replayEngine.isReplaying();
 
         for (int teamIndex = -1; teamIndex < PlayerTeam.TEAM_NEUTRAL; teamIndex++) {
             PlayerTeam team = PlayerTeam.getTeamById(teamIndex);

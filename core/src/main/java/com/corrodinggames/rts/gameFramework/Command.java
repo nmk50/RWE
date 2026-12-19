@@ -668,7 +668,7 @@ public class Command {
         UnitCommand lastWaypoint;
         String badUnitIds;
         GameEngine gameEngine = GameEngine.getInstance();
-        if (gameEngine.replayEngine.j() && !this.isReplayCommand) {
+        if (gameEngine.replayEngine.isReplaying() && !this.isReplayCommand) {
             return;
         }
 
