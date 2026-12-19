@@ -13,6 +13,7 @@ core/src/main/java/com/corrodinggames/rts/game/units/DamageZone.java
 core/src/main/java/com/corrodinggames/rts/game/units/DummyNonUnitWithTeam.java
 core/src/main/java/com/corrodinggames/rts/game/units/DummyUnit.java
 core/src/main/java/com/corrodinggames/rts/game/units/EditorOrBuilder.java
+core/src/main/java/com/corrodinggames/rts/game/units/EditorTerrainType.java
 core/src/main/java/com/corrodinggames/rts/game/units/FireUnit.java
 core/src/main/java/com/corrodinggames/rts/game/units/FogRevealer.java
 core/src/main/java/com/corrodinggames/rts/game/units/OrderableUnit.java

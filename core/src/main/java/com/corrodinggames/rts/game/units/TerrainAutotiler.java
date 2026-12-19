@@ -62,7 +62,7 @@ public class TerrainAutotiler {
             }
         }
         try {
-            MapTile orCreateTileFromTilesetIndex = tileMap.getOrCreateTileFromTilesetIndex(editorTerrainType.b(), 0, 0);
+            MapTile orCreateTileFromTilesetIndex = tileMap.getOrCreateTileFromTilesetIndex(editorTerrainType.getTerrainTilesetPath(), 0, 0);
             if (orCreateTileFromTilesetIndex == null) {
                 GameEngine.log("setTerrainType mapTile==null");
                 return;
@@ -101,7 +101,7 @@ public class TerrainAutotiler {
             for (int i4 = -1; i4 <= 1; i4++) {
                 int i5 = i + i3;
                 int i6 = i2 + i4;
-                if (tileMap.isInBounds(i5, i6) && ((i3 != 0 || i4 != 0) && (strA = editorTerrainType.a()) != null && a(editorTerrainType, mapTile, i5, i6, i3, i4, strA))) {
+                if (tileMap.isInBounds(i5, i6) && ((i3 != 0 || i4 != 0) && (strA = editorTerrainType.getRidgeTilesetPath()) != null && a(editorTerrainType, mapTile, i5, i6, i3, i4, strA))) {
                     arrayList.add(new Point(i5, i6));
                 }
             }
@@ -269,10 +269,10 @@ public class TerrainAutotiler {
         TileMap tileMap = GameEngine.getInstance().tileMap;
         for (EditorTerrainType editorTerrainType : EditorTerrainType.values()) {
             String str = mapTile.tileset.tilesetSource;
-            if (str != null && str.equals(editorTerrainType.b())) {
+            if (str != null && str.equals(editorTerrainType.getTerrainTilesetPath())) {
                 return editorTerrainType;
             }
-            if (str != null && str.equals(editorTerrainType.a())) {
+            if (str != null && str.equals(editorTerrainType.getRidgeTilesetPath())) {
                 return editorTerrainType;
             }
         }
