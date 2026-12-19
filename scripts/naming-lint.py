@@ -35,6 +35,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEN_API_MAP = ROOT / "scripts" / "gen-api-map.py"
 REWRITTEN = ROOT / "scripts" / "rewritten-files.txt"
 
+# 继承自原版的第三方实现，明确不列入改造对象（与 coverage-report.py 保持一致）。
+EXCLUDED_PACKAGES = ("com.corrodinggames.rts.gameFramework.net.rudp",)
+
+
+def is_excluded(rel):
+    """rel 为仓库相对路径；用点号形式做包前缀匹配。"""
+    dotted = rel.replace("\\", "/").replace("/", ".")
+    return any(pkg in dotted for pkg in EXCLUDED_PACKAGES)
+
 # env -i 精简环境（门禁自检）下 Windows 的 stdout 默认是 cp936，中文会乱码。
 # 显式切到 UTF-8，保证任何环境下输出一致。
 try:
@@ -225,7 +234,7 @@ def rewritten_files():
     if not REWRITTEN.exists():
         return []
     return [l.strip() for l in REWRITTEN.read_text(encoding="utf-8").splitlines()
-            if l.strip() and not l.startswith("#")]
+            if l.strip() and not l.startswith("#") and not is_excluded(l.strip())]
 
 
 def check_params():
@@ -290,6 +299,7 @@ def synonym_report(maps):
 def render_text(maps, findings, params, locals_, report=False, list_all=False):
     lines = []
     lines.append(f"命名一致性 lint（映射 {len(maps)} 条 / 已重写文件 {len(rewritten_files())} 个）")
+    lines.append("  已排除: net.rudp（第三方 Reliable UDP，继承自原版，不作为改造对象）")
     errors = [f for f in findings if f["level"] == "error"]
     warns = [f for f in findings if f["level"] == "warn"]
 
@@ -336,7 +346,8 @@ def render_text(maps, findings, params, locals_, report=False, list_all=False):
 def main():
     args = set(sys.argv[1:])
     maps = load_mappings()
-    findings = check_mappings(maps) + check_duplicates(maps)
+    findings = [f for f in check_mappings(maps) + check_duplicates(maps)
+                if not is_excluded(f["file"])]
     params = check_params()
     locals_ = check_locals()
 

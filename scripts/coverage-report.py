@@ -21,6 +21,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "core/src/main/java"
 MARKER = "JADX INFO: renamed from"
 
+# 继承自原版的第三方实现，明确不列入改造对象，避免长期污染“仍有标记”指标。
+EXCLUDED_PACKAGES = ("net.rudp",)
+EXCLUDED_NOTE = "net.rudp.*（第三方 Reliable UDP，继承自原版，不作为改造对象）"
+
+
+def is_excluded(package):
+    return any(package == p or package.startswith(p + ".") for p in EXCLUDED_PACKAGES)
+
 METHOD = re.compile(
     r"^[ \t]*(?:public |protected |private |static |final |abstract |synchronized |native |default )*"
     r"[A-Za-z_$][\w$<>\[\]., ?]*[ \t]+([a-zA-Z_$][\w$]*)[ \t]*\([^;]*\)[ \t]*(?:throws [\w., ]+)?\{",
@@ -72,6 +80,8 @@ def main():
     for path in SRC.rglob("*.java"):
         rel = path.relative_to(ROOT).as_posix()
         package = package_of(path)
+        if is_excluded(package):
+            continue
         row = stats.setdefault(package, {"files": 0, "marked": 0, "rewritten": 0, "strict": 0, "short": 0})
         text = path.read_text(encoding="utf-8", errors="replace")
         row["files"] += 1
@@ -106,6 +116,8 @@ def main():
         print("-" * len(header))
         print(f"{'合计':<{width}}  {total['files']:>4}  {total['marked']:>6}  {total['rewritten']:>6}  {total['strict']:>4}  {total['short']:>4}")
 
+    print()
+    print(f"已排除: {EXCLUDED_NOTE}")
     remaining = total["marked"]
     covered = total["files"] - remaining
     ratio = (covered / total["files"] * 100) if total["files"] else 0.0
