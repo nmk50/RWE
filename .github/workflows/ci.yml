@@ -64,6 +64,12 @@ jobs:
           ./gradlew --no-daemon :desktop:writeMatchRuntimeClasspath
           bash scripts/run-match-differential.sh --golden
 
+      - name: AI decision golden trajectories
+        run: bash scripts/run-ai-diff.sh --golden
+
+      - name: UI render golden (HUD and menu widgets)
+        run: bash scripts/run-ui-render-diff.sh --golden
+
       - name: Config parsing fuzz against golden
         run: bash scripts/run-config-fuzz.sh --golden
 
