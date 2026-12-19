@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1622 条映射，覆盖 23 个包。
+共 1626 条映射，覆盖 23 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -1214,6 +1214,15 @@
 |---|---|---|---|
 | `a(): void` | `resolve(): void` | — | custom 包的动作处理与单位类型引用 |
 | `c(): CustomUnitConfig` | `getUnitType(): CustomUnitConfig` | — | custom 包的动作处理与单位类型引用 |
+
+### EffectTemplate
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(CustomUnitConfig, IniFile, String): void` | `loadFromIni(CustomUnitConfig, IniFile, String): void` | a(CustomUnitConfig,IniFile,String) → loadFromIni（解析 ini 模板段） 同步 CustomUnitSpawnList | 40：EffectTemplate 4 个短方法改名 |
+| `a(float): float` | `randomSymmetric(float): float` | a(float) → randomSymmetric（对称随机量，半径 0 返回 0） a(float,float) → randomRange（区间随机量） a(CustomUnitConfig,IniFile,String) → loadFromIni（解… | 40：EffectTemplate 4 个短方法改名 |
+| `a(float, float): float` | `randomRange(float, float): float` | a(float,float) → randomRange（区间随机量） a(CustomUnitConfig,IniFile,String) → loadFromIni（解析 ini 模板段） 同步 CustomUnitSpawnList | 40：EffectTemplate 4 个短方法改名 |
+| `a(float, float, float, float, GameObject, int, short): Effect` | `spawnEffect(float, float, float, float, GameObject, int, short): Effect` | a(7参) → spawnEffect（按模板生成特效，含概率/内置类型/可见性/迷雾） a(float) → randomSymmetric（对称随机量，半径 0 返回 0） a(float,float) → randomRange（区间随机量） a(Cus… | 40：EffectTemplate 4 个短方法改名 |
 
 ### LanguagePart
 
