@@ -276,6 +276,7 @@ public final class NetworkEngine {
     private final NetworkAddressService addressService = new NetworkAddressService(this);
     private final NetworkRoomInfoService roomInfoService = new NetworkRoomInfoService(this);
     private final NetworkUiFacade uiFacade = new NetworkUiFacade(this);
+    private final NetworkChatService chatService = new NetworkChatService(this, this.uiFacade);
     public int T = -1;
     public int U = -1;
     public int V = -1;
@@ -1326,9 +1327,9 @@ public final class NetworkEngine {
     public void reportNetworkProblem(String str) {
         Log.d("RustedWarfare", "reportProblem:" + str);
         if (this.gameHasBeenStarted) {
-            appendChatMessage((NetworkConnection) null, -1, (String) null, str);
+            chatService.appendChatMessage((NetworkConnection) null, -1, (String) null, str);
         } else {
-            appendChatMessage((NetworkConnection) null, -1, (String) null, str);
+            chatService.appendChatMessage((NetworkConnection) null, -1, (String) null, str);
         }
     }
 
@@ -3072,7 +3073,7 @@ public final class NetworkEngine {
                 if (b5 >= 3) {
                     i11 = gameInputStream13.readInt();
                 }
-                appendChatMessage((NetworkConnection) null, i11, nullableString3, utf8);
+                chatService.appendChatMessage((NetworkConnection) null, i11, nullableString3, utf8);
                 return;
             case 150:
                 if (this.isServer) {
@@ -3861,227 +3862,48 @@ public final class NetworkEngine {
 
     /* JADX INFO: renamed from: j */
     public void sendSystemMessage(String str) {
-        if (!this.isServer) {
-            logNetwork("cannot send sendSystemMessage:" + str + ", we are not a server");
-        } else if (!this.networkGameActive || this.singleplayerServer) {
-            logNetwork("cannot send sendSystemMessage:" + str + ", not networked");
-        } else {
-            GameEngine.log("sendSystemMessage:" + str);
-            sendChatMessage((NetworkConnection) null, (PlayerTeam) null, (String) null, str);
-        }
+        chatService.sendSystemMessage(str);
     }
 
     /* JADX INFO: renamed from: k */
     public void sendCommandMessage(String str) {
-        sendChatMessage("-qc " + str);
+        chatService.sendCommandMessage(str);
     }
 
     /* JADX INFO: renamed from: l */
     public void sendChatInput(String str) {
-        boolean z = true;
-        String lowerCase = null;
-        if (str != null) {
-            String strTrim = str.trim();
-            if ((strTrim.startsWith("-") || strTrim.startsWith(".") || strTrim.startsWith("_")) && strTrim.length() >= 2) {
-                String strTrim2 = strTrim.substring(1).trim();
-                int iIndexOf = strTrim2.indexOf(" ");
-                if (iIndexOf == -1) {
-                    iIndexOf = strTrim2.length();
-                }
-                lowerCase = strTrim2.substring(0, iIndexOf).toLowerCase(java.util.Locale.ENGLISH);
-            }
-        }
-        if ("share".equals(lowerCase)) {
-            z = false;
-        }
-        if ("t".equals(lowerCase)) {
-            z = false;
-        }
-        if (z) {
-            str = "-t " + str;
-        }
-        sendChatMessage(str);
+        chatService.sendChatInput(str);
     }
 
     public void sendChatMessage(String str) {
-        if (!this.networkGameActive) {
-            GameEngine.log("sendChatMessage: not networked:" + str);
-            appendChatMessage((NetworkConnection) null, -1, (String) null, str);
-        } else {
-            if (this.isServer) {
-                sendChatMessage((NetworkConnection) null, this.localPlayerTeam, this.playerName, str);
-                b((NetworkConnection) null, this.localPlayerTeam, this.playerName, str);
-                return;
-            }
-            try {
-                GameOutputStream gameOutputStream = new GameOutputStream();
-                gameOutputStream.writeStringUTF(str);
-                gameOutputStream.writeByte(0);
-                sendPacketToServer(gameOutputStream.buildPacketData(140));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
+        chatService.sendChatMessage(str);
     }
 
     /* JADX INFO: renamed from: a */
     public void sendChatMessage(NetworkConnection networkConnection, PlayerTeam playerTeam, String str, String str2) {
-        sendChatMessageInternal(networkConnection, playerTeam, str, str2, null);
+        chatService.sendChatMessage(networkConnection, playerTeam, str, str2);
     }
 
     /* JADX INFO: renamed from: a */
     public void sendChatMessageInternal(NetworkConnection networkConnection, PlayerTeam playerTeam, String str, String str2, NetworkConnection networkConnection2) {
-        GameTeam gameTeam;
-        try {
-            boolean z = false;
-            boolean z2 = false;
-            String strN = n(str2);
-            if ("t".equalsIgnoreCase(strN)) {
-                if (playerTeam != null) {
-                    z = true;
-                    str2 = "[TEAM] " + str2.substring("-t".length());
-                } else {
-                    GameEngine.logColored("toOnlyTeams failed team==null");
-                }
-            }
-            if (playerTeam != null && "surrender".equalsIgnoreCase(strN)) {
-                z = true;
-                str2 = "[TEAM] " + str2;
-            }
-            if (playerTeam != null && "i".equalsIgnoreCase(strN)) {
-                z2 = true;
-                str2 = "[INFO] " + str2.substring("-i".length());
-            }
-            if (playerTeam != null && "qc".equalsIgnoreCase(strN)) {
-                z2 = true;
-                str2 = "[COMMAND] " + str2.substring("-qc".length());
-            }
-            if (!z2 && playerTeam != null && playerTeam != this.spectatorGameTeam && playerTeam != this.adminGameTeam && !this.callbacks.a(networkConnection, playerTeam, str2, z)) {
-                z2 = true;
-            }
-            GameOutputStream gameOutputStream = new GameOutputStream();
-            gameOutputStream.writeStringUTF(str2);
-            gameOutputStream.writeByte(3);
-            gameOutputStream.writeStringNullable(str);
-            gameOutputStream.writeConnectionIdInt(networkConnection);
-            int i = -1;
-            if (playerTeam != null) {
-                i = playerTeam.teamId;
-            }
-            gameOutputStream.writeInt(i);
-            PacketData packetDataBuildPacketData = gameOutputStream.buildPacketData(141);
-            if (z) {
-                for (NetworkConnection networkConnection3 : this.sendQueue) {
-                    if (networkConnection3.allowLargeIncomingPackets && !networkConnection3.isDisconnecting && (gameTeam = networkConnection3.player) != null && gameTeam.isSameTeam(playerTeam)) {
-                        networkConnection3.enqueuePacket(packetDataBuildPacketData);
-                    }
-                }
-                PlayerTeam playerTeam2 = this.localPlayerTeam;
-                if (playerTeam2 != null && playerTeam2.isSameTeam(playerTeam)) {
-                    appendChatMessage(networkConnection, i, str, str2);
-                }
-            } else if (z2) {
-                GameEngine.logColored("info message:" + formatChatMessage(str, str2));
-            } else {
-                if (networkConnection2 != null) {
-                    sendPacketOnConnection(networkConnection2, packetDataBuildPacketData);
-                } else {
-                    sendPacketToClientsIncludingRelay(packetDataBuildPacketData);
-                }
-                appendChatMessage(networkConnection, i, str, str2);
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        chatService.sendChatMessageInternal(networkConnection, playerTeam, str, str2, networkConnection2);
     }
 
     public static String n(String str) {
-        if (str == null) {
-            return null;
-        }
-        String strTrim = str.trim();
-        if ((strTrim.startsWith("-") || strTrim.startsWith(".") || strTrim.startsWith("_")) && strTrim.length() >= 2) {
-            String strTrim2 = strTrim.substring(1).trim();
-            int iIndexOf = strTrim2.indexOf(" ");
-            if (iIndexOf == -1) {
-                iIndexOf = strTrim2.length();
-            }
-            return strTrim2.substring(0, iIndexOf).toLowerCase(java.util.Locale.ENGLISH);
-        }
-        return null;
+        return NetworkChatService.n(str);
     }
 
     public static String formatChatMessage(String str, String str2) {
-        if (str != null) {
-            return str + ": " + str2;
-        }
-        return str2;
+        return NetworkChatService.formatChatMessage(str, str2);
     }
 
     /* JADX INFO: renamed from: o */
     public void addLocalChatMessage(String str) {
-        String strConvertInlineBlocks = Locale.convertInlineBlocks(str);
-        this.chatLog.addMessage(-1, null, strConvertInlineBlocks, null);
-        this.callbacks.a(-1, (String) null, strConvertInlineBlocks, (NetworkConnection) null);
-        boolean z = false;
-        if (this.gameHasBeenStarted) {
-            z = true;
-        }
-        if (!this.networkGameActive) {
-            z = true;
-        }
-        if (z) {
-            showMessageToAll((String) null, strConvertInlineBlocks);
-            return;
-        }
-        String strC = formatChatMessage((String) null, strConvertInlineBlocks);
-        if (!GameEngine.isNonAndroidVersion) {
-            uiFacade.addChatLog(strC);
-        }
+        chatService.addLocalChatMessage(str);
     }
 
     /* JADX INFO: renamed from: b */
-    private void appendChatMessage(NetworkConnection networkConnection, int i, String str, String str2) {
-        if (!this.networkGameActive && str2.startsWith("-i ")) {
-            return;
-        }
-        if (!this.networkGameActive && str2.startsWith("-qc ")) {
-            return;
-        }
-        String strConvertInlineBlocks = Locale.convertInlineBlocks(str2);
-        if (str != null) {
-            if (strConvertInlineBlocks != null) {
-                if (strConvertInlineBlocks.equals("-surrender")) {
-                }
-                if (this.localPlayerTeam == null || i < 0 || this.localPlayerTeam.teamId == i) {
-                }
-            }
-            if (1 != 0) {
-                requestChatNotification("New Message", str + ": " + strConvertInlineBlocks);
-            }
-        }
-        NetworkConnection networkConnection2 = null;
-        if (this.isServer) {
-            networkConnection2 = networkConnection;
-        }
-        this.chatLog.addMessage(i, str, strConvertInlineBlocks, networkConnection2);
-        this.callbacks.a(i, str, strConvertInlineBlocks, networkConnection);
-        boolean z = false;
-        if (this.gameHasBeenStarted) {
-            z = true;
-        }
-        if (!this.networkGameActive) {
-            z = true;
-        }
-        if (z) {
-            showMessageToAll(str, strConvertInlineBlocks);
-            return;
-        }
-        String strC = formatChatMessage(str, strConvertInlineBlocks);
-        if (!GameEngine.isNonAndroidVersion) {
-            uiFacade.addChatLog(strC);
-        }
-    }
+
 
     public void a(NetworkConnection networkConnection, byte[] bArr, boolean z, boolean z2) {
         GameEngine gameEngine = GameEngine.getInstance();
@@ -4944,7 +4766,7 @@ public final class NetworkEngine {
     public void sendCommandError(String str, NetworkConnection networkConnection) {
         GameEngine.log("sendCommandError: " + str);
         if (networkConnection == null) {
-            appendChatMessage((NetworkConnection) null, -1, (String) null, str);
+            chatService.appendChatMessage((NetworkConnection) null, -1, (String) null, str);
         } else {
             sendChatMessageInternal(null, null, null, str, networkConnection);
         }
