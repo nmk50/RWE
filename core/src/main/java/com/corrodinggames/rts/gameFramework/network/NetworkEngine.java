@@ -17,16 +17,10 @@ import com.corrodinggames.rts.gameFramework.file.FileHelper;
 import com.corrodinggames.rts.gameFramework.local.Locale;
 import com.corrodinggames.rts.gameFramework.mod.ModInfo;
 import com.corrodinggames.rts.gameFramework.steam.DisabledSteamEngine;
-import com.corrodinggames.rts.gameFramework.ui.widgets.MenuDialog;
-import com.corrodinggames.rts.gameFramework.ui.widgets.UIEvent;
-import com.corrodinggames.rts.gameFramework.ui.widgets.UIEventHandler;
 import com.corrodinggames.rts.gameFramework.utility.FastArrayList;
 import com.corrodinggames.rts.gameFramework.utility.Log;
 import com.corrodinggames.rts.gameFramework.utility.SlickToAndroidKeycodes;
 import io.github.rwx.map.MapMetadata;
-import io.github.rwx.platform.CoreGameView;
-import io.github.rwx.ui.BattleRoomUiBridge;
-import io.github.rwx.ui.ServerListUiBridge;
 import net.rudp.ReliableSocket;
 
 import java.io.File;
@@ -281,6 +275,7 @@ public final class NetworkEngine {
     private final NetworkBanService banService = new NetworkBanService(this);
     private final NetworkAddressService addressService = new NetworkAddressService(this);
     private final NetworkRoomInfoService roomInfoService = new NetworkRoomInfoService(this);
+    private final NetworkUiFacade uiFacade = new NetworkUiFacade(this);
     public int T = -1;
     public int U = -1;
     public int V = -1;
@@ -500,7 +495,7 @@ public final class NetworkEngine {
             refreshAIDifficultyForTeams();
             markPlayerUpdatePending();
             broadcastServerInfoToLargePacketConnections();
-            BattleRoomUiBridge.updateUI();
+            uiFacade.updateBattleRoom();
             return;
         }
         if (this.isProxyController) {
@@ -628,7 +623,7 @@ public final class NetworkEngine {
         this.publicIpLookupSuccess = Boolean.valueOf(z);
         this.publicIpAddress = str;
         this.publicPortOpen = bool;
-        BattleRoomUiBridge.updateUI();
+        uiFacade.updateBattleRoom();
     }
 
     void a(ServerInfo serverInfo) {
@@ -639,7 +634,7 @@ public final class NetworkEngine {
         }
         serverInfo.firstSeenTimeMs = getCurrentTimeMillis();
         this.discoveredServerList.add(serverInfo);
-        ServerListUiBridge.refreshUI();
+        uiFacade.refreshServerList();
     }
 
     /* JADX INFO: renamed from: p */
@@ -1670,10 +1665,10 @@ public final class NetworkEngine {
             }
             if (this.gameEndedByServer && hasGameStarted()) {
                 gameEngine.gameUI.showMediumPriorityMessage("Game ended by server.");
-                BattleRoomUiBridge.updateUI();
+                uiFacade.updateBattleRoom();
             } else if (!z && hasGameStarted()) {
                 gameEngine.gameUI.showMediumPriorityMessage("Server Disconnected.");
-                BattleRoomUiBridge.updateUI();
+                uiFacade.updateBattleRoom();
             }
             if (z) {
                 if ((this.frameUpdateBlocked || this.totalBytesSent + 1000 < System.currentTimeMillis()) && !this.isServer && (networkConnectionW = getActiveServerConnection()) != null && networkConnectionW.bytesReadTotalCurrentPacket > 20000) {
@@ -2110,7 +2105,7 @@ public final class NetworkEngine {
 
     public void finishBattleRoom(String str, String str2) {
         GameEngine.log("closeBattleroom..");
-        BattleRoomUiBridge.finishActivity(str, str2);
+        uiFacade.finishActivity(str, str2);
         this.callbacks.d();
     }
 
@@ -2456,7 +2451,7 @@ public final class NetworkEngine {
         this.roomSettings.mapPath = gameEngine.getCurrentMapFilename();
         regenerateOwnServerId();
         this.localPlayerTeam = gameEngine.playerTeam;
-        BattleRoomUiBridge.updateUI();
+        uiFacade.updateBattleRoom();
         this.networkPort = gameEngine.settingsEngine.networkPort;
         logNetwork("singleplayer server started");
         return true;
@@ -2574,7 +2569,7 @@ public final class NetworkEngine {
                 if (b2 >= 8) {
                     this.roomSettings.randomSeed = gameInputStream2.readInt();
                 }
-                BattleRoomUiBridge.updateUI();
+                uiFacade.updateBattleRoom();
                 return;
             case 108:
                 NetworkConnection networkConnection3 = packet.connection;
@@ -2617,7 +2612,7 @@ public final class NetworkEngine {
                     this.localPlayerTeam.teamLastPingTime = jCurrentTimeMillis;
                 }
                 if (!this.gameHasBeenStarted) {
-                    BattleRoomUiBridge.updateUI();
+                    uiFacade.updateBattleRoom();
                     return;
                 }
                 return;
@@ -2823,7 +2818,7 @@ public final class NetworkEngine {
                             if (existingGameTeam == null) {
                                 this.callbacks.a(networkConnection5.player);
                             }
-                            BattleRoomUiBridge.updateUI();
+                            uiFacade.updateBattleRoom();
                             sendUpdatePlayer(networkConnection5);
                             sendServerInfo(networkConnection5);
                             this.callbacks.c(networkConnection5, strP, str2);
@@ -2966,7 +2961,7 @@ public final class NetworkEngine {
                 if (b4 >= 5) {
                     this.gamePaused = gameInputStream8.readBoolean();
                 }
-                BattleRoomUiBridge.updateUI();
+                uiFacade.updateBattleRoom();
                 return;
             case 116:
                 if (this.isServer) {
@@ -3015,7 +3010,7 @@ public final class NetworkEngine {
                 }
                 this.selectedMapPath = gameInputStream11.readUTF();
                 aB();
-                if (isMapViewer()) BattleRoomUiBridge.setupGame();
+                if (isMapViewer()) uiFacade.setupGame();
                 return;
             case 122:
                 if (this.isServer) {
@@ -3421,7 +3416,7 @@ public final class NetworkEngine {
         } else {
             GameEngine.log("pingerTask already active");
         }
-        BattleRoomUiBridge.updateUI();
+        uiFacade.updateBattleRoom();
     }
 
     public boolean isUdpMultiplayerEnabled() {
@@ -3446,7 +3441,7 @@ public final class NetworkEngine {
         aA();
         GameEngine gameEngine = GameEngine.getInstance();
         ensureKeepAliveTimerStarted(z);
-        BattleRoomUiBridge.updateUI();
+        uiFacade.updateBattleRoom();
         this.networkPort = gameEngine.settingsEngine.networkPort;
         DisabledSteamEngine.getInstance().createLobby();
         this.connectionAcceptor1 = new ConnectionAcceptor(this);
@@ -3485,38 +3480,7 @@ public final class NetworkEngine {
     }
 
     public void showReconnectDialog() {
-        final GameEngine gameEngine = GameEngine.getInstance();
-        final MenuDialog menuDialogA = MenuDialog.create(Locale.get("menus.ingame.multiplayerReconnect.message", new Object[0]), false);
-        menuDialogA.addButton(Locale.get("menus.ingame.resume", new Object[0]), new UIEventHandler() { // from class: com.corrodinggames.rts.gameFramework.j.ad.3
-            @Override // com.corrodinggames.rts.gameFramework.ui.widgets.UIEventHandler
-            public boolean handleEvent(UIEvent uIEvent) {
-                menuDialogA.removeFromParent();
-                return true;
-            }
-        });
-        menuDialogA.addButton(Locale.get("menus.ingame.reconnect", new Object[0]), new UIEventHandler() { // from class: com.corrodinggames.rts.gameFramework.j.ad.4
-            @Override // com.corrodinggames.rts.gameFramework.ui.widgets.UIEventHandler
-            public boolean handleEvent(UIEvent uIEvent) {
-                menuDialogA.removeFromParent();
-                NetworkEngine.this.reconnectToServer();
-                return true;
-            }
-        });
-        menuDialogA.addButton(Locale.get("menus.ingame.disconnect", new Object[0]), new UIEventHandler() { // from class: com.corrodinggames.rts.gameFramework.j.ad.5
-            @Override // com.corrodinggames.rts.gameFramework.ui.widgets.UIEventHandler
-            public boolean handleEvent(UIEvent uIEvent) {
-                menuDialogA.removeFromParent();
-                gameEngine.queueGameThreadTask(new Runnable() { // from class: com.corrodinggames.rts.gameFramework.j.ad.5.1
-                    @Override // java.lang.Runnable
-                    public void run() {
-                        NetworkEngine.this.disconnectNetworking("already disconnected");
-                        gameEngine.gameUI.interfaceRenderer.restartMission();
-                    }
-                });
-                return true;
-            }
-        });
-        gameEngine.gameUI.centerAndShowDialog(menuDialogA);
+        uiFacade.showReconnectDialog();
         this.reconnectDialogShown = true;
     }
 
@@ -4072,7 +4036,7 @@ public final class NetworkEngine {
         }
         String strC = formatChatMessage((String) null, strConvertInlineBlocks);
         if (!GameEngine.isNonAndroidVersion) {
-            BattleRoomUiBridge.addMessageToChatLog(strC);
+            uiFacade.addChatLog(strC);
         }
     }
 
@@ -4115,7 +4079,7 @@ public final class NetworkEngine {
         }
         String strC = formatChatMessage(str, strConvertInlineBlocks);
         if (!GameEngine.isNonAndroidVersion) {
-            BattleRoomUiBridge.addMessageToChatLog(strC);
+            uiFacade.addChatLog(strC);
         }
     }
 
@@ -4261,7 +4225,7 @@ public final class NetworkEngine {
             MasterServerClient.updateServerAsync();
         }
         if (!GameEngine.isNonAndroidVersion) {
-            BattleRoomUiBridge.startGame();
+            uiFacade.startGame();
         }
         this.callbacks.onStartGameEvent();
     }
@@ -4382,11 +4346,7 @@ public final class NetworkEngine {
         if (this.singleplayerServer || gameEngine.replayEngine.isReplaying()) {
             return;
         }
-        boolean zIsActivityOpen = BattleRoomUiBridge.isActivityOpen();
-        CoreGameView gameView = gameEngine.activeGameView;
-        if (gameView != null && !gameView.isContinuousRendering()) {
-            zIsActivityOpen = true;
-        }
+        boolean zIsActivityOpen = uiFacade.shouldTreatActivityOpen(gameEngine);
         if (zIsActivityOpen) {
             if (this.pendingMultiplayerChatNotification) {
                 i(2);
@@ -4482,7 +4442,7 @@ public final class NetworkEngine {
             playerTeam.removeFromTeamRegistry();
         }
         markPlayerUpdatePending();
-        BattleRoomUiBridge.updateUI();
+        uiFacade.updateBattleRoom();
     }
 
     public void addAIToGame() {
@@ -4502,7 +4462,7 @@ public final class NetworkEngine {
         updateAiTeamNames();
         gameEngine.networkEngine.callbacks.a(aIController);
         gameEngine.networkEngine.sendUpdatePlayer((NetworkConnection) null);
-        BattleRoomUiBridge.updateUI();
+        uiFacade.updateBattleRoom();
     }
 
     public boolean updateAiTeamNames() {
@@ -5215,7 +5175,7 @@ public final class NetworkEngine {
                         sendSystemMessage("Player '" + playerTeam.teamName + "' moved themselves to: " + iIntValue);
                     }
                     markPlayerUpdatePending();
-                    BattleRoomUiBridge.updateUI();
+                    uiFacade.updateBattleRoom();
                     return true;
                 } catch (NumberFormatException e2) {
                     sendCommandError("[Cannot Move '" + playerTeam.teamName + "' - team '" + strArrSplit[0] + "' is not a number]", networkConnection);
@@ -5261,7 +5221,7 @@ public final class NetworkEngine {
                     sendCommandError("Player '" + playerTeam.teamName + "' team changed to: " + iIntValue2, networkConnection);
                 }
                 markPlayerUpdatePending();
-                BattleRoomUiBridge.updateUI();
+                uiFacade.updateBattleRoom();
                 return true;
             } catch (NumberFormatException e3) {
                 sendChatMessage("'" + strTrim + "' is not a number");
@@ -5304,7 +5264,7 @@ public final class NetworkEngine {
                 return;
             }
         }
-        BattleRoomUiBridge.showPasswordDialog(passwordHandler2);
+        NetworkUiFacade.showPasswordDialog(passwordHandler2);
     }
 
     public ArrayList getActivePlayerTeamsSnapshot() {
