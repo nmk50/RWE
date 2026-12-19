@@ -758,7 +758,7 @@ CLASS com.corrodinggames.rts.gameFramework.network.TeamLayoutType 3 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 1 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.network.UpdateServerRunnable 1 class 0 0
 CLASS com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 class 0 0
-CLASS com.corrodinggames.rts.gameFramework.path.PathEngine 3 class 0 1
+CLASS com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.pathfinding.BucketedNodeQueue 3 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.pathfinding.DirectAccessPathNodeArrayList 3 class 0 1
 CLASS com.corrodinggames.rts.gameFramework.pathfinding.DirectAccessPathNodeArrayListIterator 1 class 0 0
@@ -5523,7 +5523,7 @@ F com.corrodinggames.rts.gameFramework.GameEngine 3 0 0 0 0 mouseX F
 F com.corrodinggames.rts.gameFramework.GameEngine 3 0 0 0 0 mouseY F
 F com.corrodinggames.rts.gameFramework.GameEngine 3 0 0 0 0 musicManager Lcom/corrodinggames/rts/gameFramework/MusicManager;
 F com.corrodinggames.rts.gameFramework.GameEngine 3 0 0 0 0 networkEngine Lcom/corrodinggames/rts/gameFramework/network/NetworkEngine;
-F com.corrodinggames.rts.gameFramework.GameEngine 3 0 0 0 0 pathfindingEngine Lcom/corrodinggames/rts/gameFramework/path/PathEngine;
+F com.corrodinggames.rts.gameFramework.GameEngine 3 0 0 0 0 pathfindingEngine Lcom/corrodinggames/rts/gameFramework/pathfinding/PathEngine;
 F com.corrodinggames.rts.gameFramework.GameEngine 3 0 0 0 0 pauseTransition F
 F com.corrodinggames.rts.gameFramework.GameEngine 3 0 0 0 0 pendingGameView Lio/github/rwx/platform/CoreGameView;
 F com.corrodinggames.rts.gameFramework.GameEngine 3 0 0 0 0 performanceProfiler Lcom/corrodinggames/rts/gameFramework/PerformanceProfiler;
@@ -7160,43 +7160,43 @@ F com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 1 0 0 0 0 isR
 F com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 1 0 0 0 0 networkEngine Lcom/corrodinggames/rts/gameFramework/network/NetworkEngine;
 F com.corrodinggames.rts.gameFramework.network.UdpDiscoveryHandler 1 0 0 0 0 timer Ljava/util/Timer;
 F com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 0 a Ljava/lang/String;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 F Lio/github/rwx/render/canvas/Paint;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 H Ljava/util/ArrayList;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 I Ljava/util/LinkedList;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 J Ljava/util/LinkedList;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 K Ljava/lang/Object;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 mapSignature I
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 o Lcom/corrodinggames/rts/gameFramework/pathfinding/PathSolver;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 0 0 0 0 p Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 1 0 0 0 b Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 1 0 0 0 c Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 1 0 0 0 d Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 1 0 0 0 f Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 1 0 0 0 g Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 1 0 0 0 h Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 1 0 0 0 i I
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 1 0 0 0 j Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 1 1 0 0 0 k Ljava/util/ArrayList;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 B Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 C Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 D Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 E Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 G Ljava/lang/Object;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 airCostMap Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 buildingCostMap Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 heightTiles S
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 landCostMap Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 n Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 noneCostMap Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 tileMap Lcom/corrodinggames/rts/game/map/TileMap;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 u Ljava/util/ArrayList;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 v [Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 w Lio/github/rwx/render/canvas/Paint;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 0 widthTiles S
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 1 0 0 0 e Lcom/corrodinggames/rts/gameFramework/pathfinding/DynamicUnitPath;
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 1 0 0 0 l Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 1 1 0 0 a Z
-F com.corrodinggames.rts.gameFramework.path.PathEngine 3 1 1 0 0 m Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 0 0 0 0 F Lio/github/rwx/render/canvas/Paint;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 0 0 0 0 H Ljava/util/ArrayList;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 0 0 0 0 I Ljava/util/LinkedList;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 0 0 0 0 J Ljava/util/LinkedList;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 0 0 0 0 K Ljava/lang/Object;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 0 0 0 0 mapSignature I
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 0 0 0 0 o Lcom/corrodinggames/rts/gameFramework/pathfinding/PathSolver;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 0 0 0 0 p Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 1 0 0 0 b Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 1 0 0 0 c Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 1 0 0 0 d Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 1 0 0 0 f Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 1 0 0 0 g Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 1 0 0 0 h Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 1 0 0 0 i I
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 1 0 0 0 j Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 1 1 0 0 0 k Ljava/util/ArrayList;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 B Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 C Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 D Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 E Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 G Ljava/lang/Object;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 airCostMap Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 buildingCostMap Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 heightTiles S
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 landCostMap Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 n Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 noneCostMap Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 tileMap Lcom/corrodinggames/rts/game/map/TileMap;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 u Ljava/util/ArrayList;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 v [Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 w Lio/github/rwx/render/canvas/Paint;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 0 widthTiles S
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 1 0 0 0 e Lcom/corrodinggames/rts/gameFramework/pathfinding/DynamicUnitPath;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 1 0 0 0 l Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 1 1 0 0 a Z
+F com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 1 1 0 0 m Z
 F com.corrodinggames.rts.gameFramework.pathfinding.BucketedNodeQueue 1 0 0 0 0 currentBucketScore I
 F com.corrodinggames.rts.gameFramework.pathfinding.BucketedNodeQueue 1 0 0 0 0 isCleared Z
 F com.corrodinggames.rts.gameFramework.pathfinding.BucketedNodeQueue 1 0 1 0 0 currentBucket Lcom/corrodinggames/rts/gameFramework/pathfinding/DirectAccessPathNodeArrayList;
@@ -7242,7 +7242,7 @@ F com.corrodinggames.rts.gameFramework.pathfinding.FlowField 1 0 0 0 0 width I
 F com.corrodinggames.rts.gameFramework.pathfinding.FlowFieldPathPositionProvider 1 0 0 0 0 a Lcom/corrodinggames/rts/gameFramework/pathfinding/DynamicUnitPath;
 F com.corrodinggames.rts.gameFramework.pathfinding.FlowFieldPathPositionProvider 1 0 0 0 0 b Lcom/corrodinggames/rts/game/units/PositionData;
 F com.corrodinggames.rts.gameFramework.pathfinding.FlowFieldPathPositionProvider 1 1 0 0 0 c Lio/github/rwx/geometry/Point;
-F com.corrodinggames.rts.gameFramework.pathfinding.Path 0 0 0 0 0 a Lcom/corrodinggames/rts/gameFramework/path/PathEngine;
+F com.corrodinggames.rts.gameFramework.pathfinding.Path 0 0 0 0 0 a Lcom/corrodinggames/rts/gameFramework/pathfinding/PathEngine;
 F com.corrodinggames.rts.gameFramework.pathfinding.Path 2 0 0 0 0 j Ljava/lang/Float;
 F com.corrodinggames.rts.gameFramework.pathfinding.Path 2 0 0 0 0 k Z
 F com.corrodinggames.rts.gameFramework.pathfinding.Path 2 0 0 0 0 n S
@@ -7268,7 +7268,7 @@ F com.corrodinggames.rts.gameFramework.pathfinding.Path 3 0 0 0 0 startTileY S
 F com.corrodinggames.rts.gameFramework.pathfinding.Path 3 0 0 0 0 w Z
 F com.corrodinggames.rts.gameFramework.pathfinding.Path 3 0 0 0 0 y [B
 F com.corrodinggames.rts.gameFramework.pathfinding.Path 3 0 0 0 0 z [B
-F com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 0 0 1 0 0 q Lcom/corrodinggames/rts/gameFramework/path/PathEngine;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 0 0 1 0 0 q Lcom/corrodinggames/rts/gameFramework/pathfinding/PathEngine;
 F com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 1 0 0 0 0 n Lio/github/rwx/geometry/Point;
 F com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 3 0 0 0 0 a Lcom/corrodinggames/rts/game/units/UnitMovementType;
 F com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 3 0 0 0 0 d [B
@@ -7296,7 +7296,7 @@ F com.corrodinggames.rts.gameFramework.pathfinding.PathOpenListPool 3 1 0 0 0 c 
 F com.corrodinggames.rts.gameFramework.pathfinding.PathPoint 3 0 0 0 0 tileX S
 F com.corrodinggames.rts.gameFramework.pathfinding.PathPoint 3 0 0 0 0 tileY S
 F com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 0 0 0 0 0 D Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;
-F com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 0 0 1 0 0 C Lcom/corrodinggames/rts/gameFramework/path/PathEngine;
+F com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 0 0 1 0 0 C Lcom/corrodinggames/rts/gameFramework/pathfinding/PathEngine;
 F com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 1 0 0 0 0 A Ljava/lang/Object;
 F com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 1 0 0 0 0 B Lio/github/rwx/render/canvas/Paint;
 F com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 1 0 0 0 0 a Z
@@ -16895,39 +16895,39 @@ M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 wri
 M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 writeInt (I)V
 M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 writeShort (S)V
 M com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream 3 0 0 0 writeUnitIdOrNullBaseUnit (Lcom/corrodinggames/rts/game/units/BaseUnit;)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 0 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathSolver;Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 0 0 0 0 b (Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 0 0 0 0 d (F)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 0 0 0 0 g ()Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;
-M com.corrodinggames.rts.gameFramework.path.PathEngine 0 0 0 0 h ()V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 0 0 0 0 i ()V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 0 0 0 0 j ()Lcom/corrodinggames/rts/gameFramework/pathfinding/PathSolver;
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 <init> ()V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a ()V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (F)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (II)Z
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/game/map/TileMap;Z)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/UnitMovementType;)Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;Z)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;ZZ)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;II)Z
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;IIZ)Z
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;Z)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 a (Z)Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 b ()V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 b (F)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 b (II)Z
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 b (Lcom/corrodinggames/rts/game/units/UnitMovementType;II)Z
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 c ()V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 c (F)V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 d ()V
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 e ()Z
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 f ()Ljava/lang/String;
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 0 isTileBlockedForMovement (Lcom/corrodinggames/rts/game/units/UnitMovementType;II)Z
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 1 b (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;II)I
-M com.corrodinggames.rts.gameFramework.path.PathEngine 3 0 0 1 c (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;II)I
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 0 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathSolver;Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 0 0 0 0 b (Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 0 0 0 0 d (F)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 0 0 0 0 g ()Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 0 0 0 0 h ()V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 0 0 0 0 i ()V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 0 0 0 0 j ()Lcom/corrodinggames/rts/gameFramework/pathfinding/PathSolver;
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 <init> ()V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a ()V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (F)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (II)Z
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/game/map/TileMap;Z)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/UnitMovementType;)Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;Z)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;ZZ)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;II)Z
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;IIZ)Z
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;Z)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 a (Z)Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 b ()V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 b (F)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 b (II)Z
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 b (Lcom/corrodinggames/rts/game/units/UnitMovementType;II)Z
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 c ()V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 c (F)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 d ()V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 e ()Z
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 f ()Ljava/lang/String;
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 0 isTileBlockedForMovement (Lcom/corrodinggames/rts/game/units/UnitMovementType;II)Z
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 1 b (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;II)I
+M com.corrodinggames.rts.gameFramework.pathfinding.PathEngine 3 0 0 1 c (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathCostMap;II)I
 M com.corrodinggames.rts.gameFramework.pathfinding.BucketedNodeQueue 0 0 0 0 c ()V
 M com.corrodinggames.rts.gameFramework.pathfinding.BucketedNodeQueue 0 0 0 0 d ()V
 M com.corrodinggames.rts.gameFramework.pathfinding.BucketedNodeQueue 3 0 0 0 <init> ()V
@@ -16975,7 +16975,7 @@ M com.corrodinggames.rts.gameFramework.pathfinding.DirectAccessPathNodeArrayList
 M com.corrodinggames.rts.gameFramework.pathfinding.DirectAccessPathNodeArrayListIterator 3 0 0 0 next ()Lcom/corrodinggames/rts/gameFramework/pathfinding/PathOpenListNode;
 M com.corrodinggames.rts.gameFramework.pathfinding.DirectAccessPathNodeArrayListIterator 3 0 0 0 next ()Ljava/lang/Object;
 M com.corrodinggames.rts.gameFramework.pathfinding.DirectAccessPathNodeArrayListIterator 3 0 0 0 remove ()V
-M com.corrodinggames.rts.gameFramework.pathfinding.DynamicUnitPath 3 0 0 0 <init> (Lcom/corrodinggames/rts/gameFramework/path/PathEngine;Z)V
+M com.corrodinggames.rts.gameFramework.pathfinding.DynamicUnitPath 3 0 0 0 <init> (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathEngine;Z)V
 M com.corrodinggames.rts.gameFramework.pathfinding.DynamicUnitPath 3 0 0 0 a ()Ljava/util/LinkedList;
 M com.corrodinggames.rts.gameFramework.pathfinding.DynamicUnitPath 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/BaseUnit;)Lcom/corrodinggames/rts/gameFramework/pathfinding/PathPositionProvider;
 M com.corrodinggames.rts.gameFramework.pathfinding.DynamicUnitPath 3 0 0 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/Path;)Z
@@ -17015,7 +17015,7 @@ M com.corrodinggames.rts.gameFramework.pathfinding.NodeQueue 3 0 1 0 a ()Lcom/co
 M com.corrodinggames.rts.gameFramework.pathfinding.NodeQueue 3 0 1 0 a (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathOpenListNode;)V
 M com.corrodinggames.rts.gameFramework.pathfinding.NodeQueue 3 0 1 0 b ()V
 M com.corrodinggames.rts.gameFramework.pathfinding.Path 2 0 0 0 a (Ljava/util/LinkedList;)V
-M com.corrodinggames.rts.gameFramework.pathfinding.Path 3 0 0 0 <init> (Lcom/corrodinggames/rts/gameFramework/path/PathEngine;Z)V
+M com.corrodinggames.rts.gameFramework.pathfinding.Path 3 0 0 0 <init> (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathEngine;Z)V
 M com.corrodinggames.rts.gameFramework.pathfinding.Path 3 0 0 0 a ()Ljava/util/LinkedList;
 M com.corrodinggames.rts.gameFramework.pathfinding.Path 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/BaseUnit;)Lcom/corrodinggames/rts/gameFramework/pathfinding/PathPositionProvider;
 M com.corrodinggames.rts.gameFramework.pathfinding.Path 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/UnitMovementType;SSLjava/lang/Float;Z)V
@@ -17036,7 +17036,7 @@ M com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 1 0 0 0 c ()Z
 M com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 1 0 0 0 d ()V
 M com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 1 0 0 1 a (Lcom/corrodinggames/rts/game/map/TileMap;SS)B
 M com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 1 0 0 1 a (Lcom/corrodinggames/rts/game/map/TileMap;SS[B)V
-M com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 3 0 0 0 <init> (Lcom/corrodinggames/rts/gameFramework/path/PathEngine;Lcom/corrodinggames/rts/game/units/UnitMovementType;II)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 3 0 0 0 <init> (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathEngine;Lcom/corrodinggames/rts/game/units/UnitMovementType;II)V
 M com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 3 0 0 0 a (Lcom/corrodinggames/rts/game/units/OrderableUnit;)V
 M com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 3 0 0 0 a (Z)V
 M com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap 3 0 0 0 b ()V
@@ -17081,7 +17081,7 @@ M com.corrodinggames.rts.gameFramework.pathfinding.PathPositionProvider 3 0 1 0 
 M com.corrodinggames.rts.gameFramework.pathfinding.PathPositionProvider 3 0 1 0 d (Lcom/corrodinggames/rts/game/units/BaseUnit;)V
 M com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 1 1 0 0 b (II)I
 M com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 1 1 0 0 c (II)I
-M com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 3 0 0 0 <init> (Lcom/corrodinggames/rts/gameFramework/path/PathEngine;)V
+M com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 3 0 0 0 <init> (Lcom/corrodinggames/rts/gameFramework/pathfinding/PathEngine;)V
 M com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 3 0 0 0 a ()V
 M com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 3 0 0 0 a (BSS)Ljava/util/LinkedList;
 M com.corrodinggames.rts.gameFramework.pathfinding.PathSolver 3 0 0 0 a (Lcom/corrodinggames/rts/game/map/TileMap;)V

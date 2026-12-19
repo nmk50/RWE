@@ -18,7 +18,7 @@ import com.corrodinggames.rts.gameFramework.network.GameInputStream;
 import com.corrodinggames.rts.gameFramework.network.GameModeType;
 import com.corrodinggames.rts.gameFramework.network.MasterServerClient;
 import com.corrodinggames.rts.gameFramework.network.NetworkEngine;
-import com.corrodinggames.rts.gameFramework.path.PathEngine;
+import com.corrodinggames.rts.gameFramework.pathfinding.PathEngine;
 import com.corrodinggames.rts.gameFramework.platform.PlatformExtension;
 import com.corrodinggames.rts.gameFramework.stats.StatGroup;
 import com.corrodinggames.rts.gameFramework.stats.StatType;

@@ -51,6 +51,7 @@
 | 换包         | `com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader`   | `com.corrodinggames.rts.gameFramework.file.SafFileLoader`    | 同一类（原 `gameFramework` 下的 SAF 兜底加载器），仅换包；S1-A 结构整理，方法体未变                                                                       |
 | 换包         | `com.corrodinggames.rts.gameFramework.network.debug.DebugGameOutputStream` | `com.corrodinggames.rts.gameFramework.network.DebugGameOutputStream` | 同一个 `GameOutputStream` 子类，仅换包；S1-A 结构整理，方法体未变                                                                                     |
 | 换包         | `com.corrodinggames.rts.game.units.bug.Ladybug`                    | `com.corrodinggames.rts.game.units.land.Ladybug`             | `JADX INFO: renamed from: ...units.c.a` 对应 `game-lib.jar:.../units/c/a.class`；S1-A 结构整理，方法体未变                                               |
+| 换包         | `com.corrodinggames.rts.gameFramework.path.PathEngine`             | `com.corrodinggames.rts.gameFramework.pathfinding.PathEngine` | 同一个 `gameFramework/k/l`（`JADX INFO: renamed from: ...gameFramework.k.l`）；S1-B 结构整理，方法体未变，`GameEngine.pathfindingEngine` 字段描述符随之类变 |
 
 ## 二、方法与签名
 

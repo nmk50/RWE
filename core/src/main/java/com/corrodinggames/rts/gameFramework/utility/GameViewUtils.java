@@ -13,7 +13,7 @@ import com.corrodinggames.rts.gameFramework.Utility;
 import com.corrodinggames.rts.gameFramework.graphics.GamePaint;
 import com.corrodinggames.rts.gameFramework.graphics.GraphicsEngine;
 import com.corrodinggames.rts.gameFramework.graphics.Texture;
-import com.corrodinggames.rts.gameFramework.path.PathEngine;
+import com.corrodinggames.rts.gameFramework.pathfinding.PathEngine;
 import com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap;
 import io.github.rwx.geometry.PointF;
 import io.github.rwx.geometry.Rect;

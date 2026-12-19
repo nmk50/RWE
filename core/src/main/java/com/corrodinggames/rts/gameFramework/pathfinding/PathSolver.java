@@ -4,7 +4,7 @@ import com.corrodinggames.rts.game.map.TileMap;
 import com.corrodinggames.rts.game.units.UnitMovementType;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.gameFramework.Utility;
-import com.corrodinggames.rts.gameFramework.path.PathEngine;
+import com.corrodinggames.rts.gameFramework.pathfinding.PathEngine;
 import com.corrodinggames.rts.gameFramework.utility.Debug;
 import com.corrodinggames.rts.gameFramework.utility.Log;
 import io.github.rwx.render.canvas.Paint;

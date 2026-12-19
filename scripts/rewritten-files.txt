@@ -154,10 +154,10 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/mission/conditions/TeamT
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/conditions/TriggerCondition.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/mission/conditions/UnitCountCondition.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/mod/ModInfo.java
-core/src/main/java/com/corrodinggames/rts/gameFramework/path/PathEngine.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/DirectAccessPathNodeArrayList.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/DirectAccessPathNodeArrayListIterator.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/PathCostMap.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/PathEngine.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/pathfinding/PathSolver.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/statistics/PlaceholderUnit.java
 core/src/main/java/com/corrodinggames/rts/gameFramework/steam/DisabledSteamEngine.java

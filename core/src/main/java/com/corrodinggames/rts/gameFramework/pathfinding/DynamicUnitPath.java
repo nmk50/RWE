@@ -4,7 +4,7 @@ import com.corrodinggames.rts.game.map.MapLayer;
 import com.corrodinggames.rts.game.map.TileMap;
 import com.corrodinggames.rts.game.units.BaseUnit;
 import com.corrodinggames.rts.gameFramework.GameEngine;
-import com.corrodinggames.rts.gameFramework.path.PathEngine;
+import com.corrodinggames.rts.gameFramework.pathfinding.PathEngine;
 import io.github.rwx.geometry.Point;
 import io.github.rwx.geometry.Rect;
 import io.github.rwx.render.canvas.Paint;

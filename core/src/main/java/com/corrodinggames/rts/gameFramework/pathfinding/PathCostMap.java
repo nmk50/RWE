@@ -10,7 +10,7 @@ import com.corrodinggames.rts.game.units.UnitMovementType;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.gameFramework.PerformanceProfiler;
 import com.corrodinggames.rts.gameFramework.Utility;
-import com.corrodinggames.rts.gameFramework.path.PathEngine;
+import com.corrodinggames.rts.gameFramework.pathfinding.PathEngine;
 import com.corrodinggames.rts.gameFramework.utility.CircularDeque;
 import com.corrodinggames.rts.gameFramework.utility.Log;
 import com.corrodinggames.rts.gameFramework.utility.ShortPair;

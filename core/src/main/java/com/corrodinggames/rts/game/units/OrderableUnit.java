@@ -26,7 +26,7 @@ import com.corrodinggames.rts.gameFramework.graphics.GraphicsEngine;
 import com.corrodinggames.rts.gameFramework.graphics.Texture;
 import com.corrodinggames.rts.gameFramework.network.GameInputStream;
 import com.corrodinggames.rts.gameFramework.network.GameOutputStream;
-import com.corrodinggames.rts.gameFramework.path.PathEngine;
+import com.corrodinggames.rts.gameFramework.pathfinding.PathEngine;
 import com.corrodinggames.rts.gameFramework.pathfinding.Path;
 import com.corrodinggames.rts.gameFramework.pathfinding.PathPoint;
 import com.corrodinggames.rts.gameFramework.pathfinding.PathPositionProvider;

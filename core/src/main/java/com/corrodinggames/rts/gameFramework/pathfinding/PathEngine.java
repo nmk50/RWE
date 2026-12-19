@@ -1,4 +1,4 @@
-package com.corrodinggames.rts.gameFramework.path;
+package com.corrodinggames.rts.gameFramework.pathfinding;
 
 import com.corrodinggames.rts.game.PlayerTeam;
 import com.corrodinggames.rts.game.map.MapLayer;
@@ -8,10 +8,6 @@ import com.corrodinggames.rts.game.units.OrderableUnit;
 import com.corrodinggames.rts.game.units.UnitMovementType;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.gameFramework.Utility;
-import com.corrodinggames.rts.gameFramework.pathfinding.DynamicUnitPath;
-import com.corrodinggames.rts.gameFramework.pathfinding.Path;
-import com.corrodinggames.rts.gameFramework.pathfinding.PathCostMap;
-import com.corrodinggames.rts.gameFramework.pathfinding.PathSolver;
 import io.github.rwx.geometry.Rect;
 import io.github.rwx.render.canvas.Paint;
 

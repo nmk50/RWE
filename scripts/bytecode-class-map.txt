@@ -19,3 +19,7 @@
 # 当前条目：
 #   S1.3 —— SafFileLoader 从 utility.saf 迁到 gameFramework.file
 com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader	com.corrodinggames.rts.gameFramework.file.SafFileLoader
+#   S1-B —— PathEngine 从 gameFramework.path 迁到 pathfinding
+#   （GameEngine.pathfindingEngine 的字段描述符随之变化，AIController / UnitStatsAction
+#     的方法体里出现新的类型引用，也需要这条映射）
+com.corrodinggames.rts.gameFramework.path.PathEngine	com.corrodinggames.rts.gameFramework.pathfinding.PathEngine

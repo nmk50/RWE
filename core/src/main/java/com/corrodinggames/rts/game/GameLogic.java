@@ -24,7 +24,7 @@ import com.corrodinggames.rts.gameFramework.graphics.Texture;
 import com.corrodinggames.rts.gameFramework.local.Locale;
 import com.corrodinggames.rts.gameFramework.mod.ModManager;
 import com.corrodinggames.rts.gameFramework.network.NetworkEngine;
-import com.corrodinggames.rts.gameFramework.path.PathEngine;
+import com.corrodinggames.rts.gameFramework.pathfinding.PathEngine;
 import com.corrodinggames.rts.gameFramework.stats.StatGroup;
 import com.corrodinggames.rts.gameFramework.stats.StatType;
 import com.corrodinggames.rts.gameFramework.steam.DisabledSteamEngine;
