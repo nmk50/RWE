@@ -278,6 +278,7 @@ public final class NetworkEngine {
 
     /* JADX INFO: renamed from: M */
     public ArrayList<BanEntry> banList = new ArrayList();
+    private final NetworkBanService banService = new NetworkBanService(this);
     public int T = -1;
     public int U = -1;
     public int V = -1;
@@ -366,72 +367,22 @@ public final class NetworkEngine {
 
     /* JADX INFO: renamed from: a */
     public BanEntry getActiveBanForConnection(NetworkConnection networkConnection) {
-        String ipAddress = networkConnection.getIpAddress();
-        long jCurrentTimeMillis = System.currentTimeMillis();
-        if (ipAddress == null) {
-            networkConnection.logDebug("Is banned: No target");
-            return null;
-        }
-        synchronized (this.banList) {
-            for (BanEntry banEntry : this.banList) {
-                if (ipAddress.equals(banEntry.ipAddress) && banEntry.expiryTimeMs > jCurrentTimeMillis) {
-                    return banEntry;
-                }
-            }
-            return null;
-        }
+        return banService.getActiveBanForConnection(networkConnection);
     }
 
     /* JADX INFO: renamed from: a */
     public boolean banConnection(NetworkConnection networkConnection, String str, int i) {
-        if (networkConnection == null) {
-            GameEngine.logColored("Ban failed: No connection");
-            return false;
-        }
-        String ipAddress = networkConnection.getIpAddress();
-        if (ipAddress == null) {
-            networkConnection.logDebug("Ban failed: No target");
-            return false;
-        }
-        BanEntry banEntry = new BanEntry();
-        banEntry.ipAddress = networkConnection.getIpAddress();
-        banEntry.expiryTimeMs = System.currentTimeMillis() + ((long) (i * 1000));
-        banEntry.reason = str;
-        synchronized (this.banList) {
-            pruneExpiredBans();
-            this.banList.add(banEntry);
-        }
-        networkConnection.logInfo("Banned " + ipAddress + " for " + i + "s");
-        return true;
+        return banService.banConnection(networkConnection, str, i);
     }
 
     /* JADX INFO: renamed from: a */
     public void clearBans() {
-        synchronized (this.banList) {
-            this.banList.clear();
-        }
+        banService.clearBans();
     }
 
     /* JADX INFO: renamed from: b */
     public void pruneExpiredBans() {
-        synchronized (this.banList) {
-            int i = 0;
-            long jCurrentTimeMillis = System.currentTimeMillis();
-            Iterator it = this.banList.iterator();
-            while (it.hasNext()) {
-                i++;
-                boolean z = false;
-                if (((BanEntry) it.next()).expiryTimeMs < jCurrentTimeMillis) {
-                    z = true;
-                }
-                if (i > 1000) {
-                    z = true;
-                }
-                if (z) {
-                    it.remove();
-                }
-            }
-        }
+        banService.pruneExpiredBans();
     }
 
     /* JADX INFO: renamed from: a */
