@@ -26,7 +26,6 @@ import com.corrodinggames.rts.gameFramework.network.GameInputStream;
 import com.corrodinggames.rts.gameFramework.network.GameOutputStream;
 import com.corrodinggames.rts.gameFramework.network.NetworkEngine;
 import com.corrodinggames.rts.gameFramework.network.PasswordHandler;
-import com.corrodinggames.rts.gameFramework.ui.GameUI;
 import com.corrodinggames.rts.gameFramework.ui.widgets.MenuDialog;
 import com.corrodinggames.rts.gameFramework.ui.widgets.UIEvent;
 import com.corrodinggames.rts.gameFramework.ui.widgets.UIEventHandler;
@@ -1034,13 +1033,13 @@ public class EditorOrBuilder extends LandUnit implements UnitPathPoints {
                         }
                         editorOrBuilderL.H = null;
                         editorOrBuilderL.I = true;
-                        GameUI.notifySelectionChanged();
+                        GameEngine.getInstance().unitUiPort.notifySelectionChanged();
                         return;
                     }
                     editorOrBuilderL.G = EditorTab.search;
                     editorOrBuilderL.H = str;
                     editorOrBuilderL.I = true;
-                    GameUI.notifySelectionChanged();
+                    GameEngine.getInstance().unitUiPort.notifySelectionChanged();
                 }
 
                 @Override // com.corrodinggames.rts.gameFramework.network.PasswordHandler

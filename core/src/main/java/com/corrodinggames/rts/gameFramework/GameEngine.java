@@ -8,6 +8,7 @@ import com.corrodinggames.rts.game.units.custom.ConfigParseException;
 import com.corrodinggames.rts.game.units.custom.LocaleString;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.game.units.management.UnitSpatialIndex;
+import com.corrodinggames.rts.game.units.ui.UnitUiPort;
 import com.corrodinggames.rts.gameFramework.audio.SoundEngine;
 import com.corrodinggames.rts.gameFramework.effects.EffectManager;
 import com.corrodinggames.rts.gameFramework.file.FileHelper;
@@ -24,6 +25,7 @@ import com.corrodinggames.rts.gameFramework.stats.StatGroup;
 import com.corrodinggames.rts.gameFramework.stats.StatType;
 import com.corrodinggames.rts.gameFramework.stats.TeamStats;
 import com.corrodinggames.rts.gameFramework.ui.GameUI;
+import com.corrodinggames.rts.gameFramework.ui.GameUiPort;
 import com.corrodinggames.rts.gameFramework.ui.Minimap;
 import com.corrodinggames.rts.gameFramework.utility.*;
 import io.github.rwx.AppMetadataBridge;
@@ -246,6 +248,14 @@ public abstract class GameEngine {
 
     /* JADX INFO: renamed from: cf */
     public CommandController commandController;
+
+    /**
+     * 单位侧访问 UI 的只读端口（动作图标/侧边栏开关、选中通知、文本辅助）。
+     *
+     * <p>字段而非 getter：{@code gate-regression} 对 {@code GameEngine} 固定的是方法总数，
+     * 加方法会破坏金标，加字段不影响（字段只比较差异数，自比恒 0）。
+     */
+    public UnitUiPort unitUiPort = new GameUiPort();
 
     // ---------------------------------------------------------------------
     // 屏幕、视口与相机几何

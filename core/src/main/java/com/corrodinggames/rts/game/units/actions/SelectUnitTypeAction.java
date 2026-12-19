@@ -6,7 +6,6 @@ import com.corrodinggames.rts.game.units.OrderableUnit;
 import com.corrodinggames.rts.game.units.UnitType;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.gameFramework.GameEngine;
-import com.corrodinggames.rts.gameFramework.ui.GameUI;
 
 import java.util.ArrayList;
 
@@ -55,7 +54,7 @@ public class SelectUnitTypeAction extends AbstractUnitAction {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: f */
     public ActionDisplayType getActionDisplayType() {
-        if (GameEngine.isAndroidPlatform() && !GameUI.showModernSidebar) {
+        if (GameEngine.isAndroidPlatform() && !GameEngine.getInstance().unitUiPort.showModernSidebar()) {
             return ActionDisplayType.infoOnlyNoBox;
         }
         return ActionDisplayType.infoOnly;

@@ -32,7 +32,6 @@ import com.corrodinggames.rts.gameFramework.file.FileHelper;
 import com.corrodinggames.rts.gameFramework.graphics.TeamColorTexture;
 import com.corrodinggames.rts.gameFramework.graphics.Texture;
 import com.corrodinggames.rts.gameFramework.mod.ModInfo;
-import com.corrodinggames.rts.gameFramework.ui.GameUI;
 import com.corrodinggames.rts.gameFramework.utility.*;
 import io.github.rwx.geometry.PointF;
 import io.github.rwx.geometry.Rect;
@@ -193,7 +192,7 @@ public class CustomUnitConfigParser {
             rebuildUnitTypeListsAsync();
             lastErrorMessage = null;
             PlayerTeam.markTeamStatsDirtyFromMetadataChange();
-            GameUI.notifySelectionChanged();
+            GameEngine.getInstance().unitUiPort.notifySelectionChanged();
             z3 = true;
             if (!z) {
                 Iterator it2 = fastArrayList2.iterator();
@@ -452,7 +451,7 @@ public class CustomUnitConfigParser {
                 GameEngine.log("Changed unit was not enabled (original not found in customUnitTypes)");
             }
             PlayerTeam.markTeamStatsDirtyFromMetadataChange();
-            GameUI.notifySelectionChanged();
+            GameEngine.getInstance().unitUiPort.notifySelectionChanged();
         }
         return unitReference;
     }

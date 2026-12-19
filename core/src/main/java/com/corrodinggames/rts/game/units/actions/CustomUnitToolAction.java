@@ -6,7 +6,6 @@ import com.corrodinggames.rts.game.units.OrderableUnit;
 import com.corrodinggames.rts.game.units.UnitType;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.gameFramework.GameObject;
-import com.corrodinggames.rts.gameFramework.ui.GameUI;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.a.p */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/a/p.class */
@@ -103,7 +102,7 @@ public String getMultiSelectDisplayName() {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: l */
     public float getBuildSpeed() {
-        if (!GameUI.showModernActionIcons) {
+        if (!GameEngine.getInstance().unitUiPort.showModernActionIcons()) {
             return 1.0f;
         }
         return 1.0f;

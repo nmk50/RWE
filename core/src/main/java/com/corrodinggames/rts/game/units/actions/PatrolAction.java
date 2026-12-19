@@ -1,9 +1,9 @@
 package com.corrodinggames.rts.game.units.actions;
 
+import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.game.units.BaseUnit;
 import com.corrodinggames.rts.game.units.UnitTypeEnum;
 import com.corrodinggames.rts.gameFramework.local.Locale;
-import com.corrodinggames.rts.gameFramework.ui.GameUI;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.a.i */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/a/i.class */
@@ -68,7 +68,7 @@ public class PatrolAction extends AbstractUnitAction {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: l */
     public float getBuildSpeed() {
-        if (!GameUI.showModernActionIcons) {
+        if (!GameEngine.getInstance().unitUiPort.showModernActionIcons()) {
             return 0.6f;
         }
         return 0.5f;
