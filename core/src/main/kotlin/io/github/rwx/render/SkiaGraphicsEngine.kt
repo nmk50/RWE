@@ -40,6 +40,7 @@ class SkiaGraphicsEngine private constructor(
     constructor(storage: PlatformStorage) : this(storage::readAssetBytes)
 
     private val paints = SkiaPaintAdapter()
+    private val text = SkiaTextRenderer(resources.fonts, paints)
     private val frameState = SkiaFrameState { checkOpen() }
     private var borrowedCanvas: Canvas? = null
     private var width = target?.width() ?: 1
@@ -208,75 +209,48 @@ class SkiaGraphicsEngine private constructor(
     override fun a(str: String?, f: Float, f2: Float, paint: Paint?, paint2: Paint?, f3: Float) {
         str ?: return
         if (str.isEmpty() || '\n' !in str) {
-            val shaped = resources.fonts.line(str, paint)
-            val left = alignedX(f, shaped.width, paint)
+            val shaped = text.line(str, paint)
+            val left = text.alignedX(f, shaped.width, paint)
             drawRect(SkiaRect(left - f3, f2 - f3, left + shaped.width + f3, f2 + shaped.height + f3), paint2)
             a(str, f, f2 - shaped.ascent, paint)
             return
         }
-        val rows = resources.fonts.shapedLines(str, paint)
+        val rows = text.lines(str, paint)
         val width = rows.maxOf { it?.width ?: 0f }
-        val spacing = resources.fonts.lineSpacing(str, paint)
+        val spacing = text.lineSpacing(str, paint)
         val ascent = rows.firstOrNull()?.ascent ?: 0f
         val rowCount = str.count { it == '\n' } + 1
-        val left = alignedX(f, width, paint)
+        val left = text.alignedX(f, width, paint)
         drawRect(
             SkiaRect(left - f3, f2 - f3, left + width + f3, f2 + spacing * rowCount + f3),
             paint2,
         )
-        drawTextRows(rows, left, f2 - ascent, spacing, paint)
+        withCanvas { canvas -> text.drawRows(canvas, rows, left, f2 - ascent, spacing, paint) }
     }
 
     override fun a(str: String?, f: Float, f2: Float, paint: Paint?) {
         if (str.isNullOrEmpty()) return
         checkOpen()
         if ('\n' !in str) {
-            val shaped = resources.fonts.line(str, paint)
-            withCanvas { canvas ->
-                shaped.blob?.let {
-                    canvas.drawTextBlob(
-                        it,
-                        alignedX(f, shaped.width, paint),
-                        f2,
-                        paints.configure(paint)
-                    )
-                }
-            }
+            val shaped = text.line(str, paint)
+            withCanvas { canvas -> text.drawLine(canvas, shaped, f, f2, paint) }
             return
         }
-        val rows = resources.fonts.shapedLines(str, paint)
+        val rows = text.lines(str, paint)
         val width = rows.maxOf { it?.width ?: 0f }
-        val left = alignedX(f, width, paint)
-        drawTextRows(rows, left, f2, spacing = resources.fonts.lineSpacing(str, paint), paint)
+        val left = text.alignedX(f, width, paint)
+        val spacing = text.lineSpacing(str, paint)
+        withCanvas { canvas -> text.drawRows(canvas, rows, left, f2, spacing, paint) }
     }
 
     override fun a(str: String?, paint: Paint?): Int {
         checkOpen()
-        val text = str.orEmpty()
-        val firstRow = if ('\n' in text) text.substringBefore('\n') else text
-        return ceil(resources.fonts.line(firstRow, paint).height).toInt()
+        return text.measuredHeight(str.orEmpty(), paint)
     }
 
     override fun b(str: String?, paint: Paint?): Int {
         checkOpen()
-        val text = str.orEmpty()
-        if ('\n' !in text) return ceil(resources.fonts.line(text, paint).width).toInt()
-        return ceil(resources.fonts.shapedLines(text, paint).maxOf { it?.width ?: 0f }).toInt()
-    }
-
-    private fun drawTextRows(
-        rows: Sequence<ShapedText?>,
-        left: Float,
-        firstBaseline: Float,
-        spacing: Float,
-        paint: Paint?,
-    ) {
-        withCanvas { canvas ->
-            val nativePaint = paints.configure(paint)
-            rows.forEachIndexed { index, row ->
-                row?.blob?.let { canvas.drawTextBlob(it, left, firstBaseline + spacing * index, nativePaint) }
-            }
-        }
+        return text.measuredWidth(str.orEmpty(), paint)
     }
 
     // Raster targets already provide immediate drawing; no separate CPU batch is necessary.
@@ -546,12 +520,6 @@ class SkiaGraphicsEngine private constructor(
 
     private fun checkOpen() {
         check(!closed && !resources.isClosed) { "Renderer is closed" }
-    }
-
-    private fun alignedX(x: Float, width: Float, paint: Paint?): Float = when (paint?.textAlign()) {
-        Paint.Align.CENTER -> x - width / 2f
-        Paint.Align.RIGHT -> x - width
-        else -> x
     }
 
     private companion object {
