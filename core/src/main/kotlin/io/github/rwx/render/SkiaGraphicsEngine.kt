@@ -15,15 +15,12 @@ import io.github.rwx.render.canvas.CanvasBlendMode
 import org.jetbrains.skia.Canvas
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
-import org.jetbrains.skia.Matrix33
 import org.jetbrains.skia.SamplingMode
 import org.jetbrains.skia.Rect as SkiaRect
 import java.io.File
 import java.io.InputStream
 import java.util.concurrent.locks.Lock
 import kotlin.math.ceil
-import kotlin.math.cos
-import kotlin.math.sin
 
 /**
  * Skia backend for JVM Compose hosts on Windows, Linux and macOS.
@@ -43,14 +40,10 @@ class SkiaGraphicsEngine private constructor(
     constructor(storage: PlatformStorage) : this(storage::readAssetBytes)
 
     private val paints = SkiaPaintAdapter()
+    private val frameState = SkiaFrameState { checkOpen() }
     private var borrowedCanvas: Canvas? = null
     private var width = target?.width() ?: 1
     private var height = target?.height() ?: 1
-    private var state = INITIAL_STATE
-    private var appliedState: CanvasState? = null
-    private var frameBaseMatrix = Matrix33.IDENTITY
-    private var frameStateRestoreCount = 0
-    private val states = ArrayDeque<CanvasState>()
     private var foreignRevision = foreignTarget?.getPixelRevision()
     private var closed = false
 
@@ -63,24 +56,19 @@ class SkiaGraphicsEngine private constructor(
         require(width > 0 && height > 0) { "Viewport dimensions must be positive" }
         this.width = width
         this.height = height
-        state = INITIAL_STATE
-        appliedState = null
-        states.clear()
+        frameState.reset()
         val restoreCount = canvas.save()
         borrowedCanvas = canvas
         try {
             // Compose drawing nodes do not clip to their bounds by default. Keep clear/fill
             // operations inside this viewport without changing the caller's persistent clip.
             canvas.clipRect(SkiaRect.makeWH(width.toFloat(), height.toFloat()), false)
-            frameBaseMatrix = canvas.localToDeviceAsMatrix33
-            frameStateRestoreCount = canvas.save()
+            frameState.beginFrame(canvas)
             draw(this)
         } finally {
             canvas.restoreToCount(restoreCount)
             borrowedCanvas = null
-            state = INITIAL_STATE
-            appliedState = null
-            states.clear()
+            frameState.reset()
         }
     }
 
@@ -132,12 +120,12 @@ class SkiaGraphicsEngine private constructor(
 
     override fun a(texture: Texture?, f: Float, f2: Float, f3: Float, paint: Paint?) {
         texture ?: return
-        transformed(rotationMatrix(f3 + 90f, f, f2)) { a(texture, f, f2, paint) }
+        frameState.transformed(rotationMatrix(f3 + 90f, f, f2)) { a(texture, f, f2, paint) }
     }
 
     override fun a(texture: Texture?, rect: Rect?, f: Float, f2: Float, f3: Float, paint: Paint?) {
         if (texture == null || rect == null) return
-        transformed(rotationMatrix(f3 + 90f, f, f2)) {
+        frameState.transformed(rotationMatrix(f3 + 90f, f, f2)) {
             a(
                 texture, rect, RectF(
                     f - rect.width() / 2f, f2 - rect.height() / 2f,
@@ -164,7 +152,7 @@ class SkiaGraphicsEngine private constructor(
 
     override fun a(texture: Texture?, f: Float, f2: Float, paint: Paint?, f3: Float, f4: Float) {
         texture ?: return
-        transformed(rotationMatrix(if (f3 == 0f) 0f else f3 + 90f, f, f2)) {
+        frameState.transformed(rotationMatrix(if (f3 == 0f) 0f else f3 + 90f, f, f2)) {
             a(f4, f4, f, f2)
             b(texture, f, f2, paint)
         }
@@ -202,7 +190,7 @@ class SkiaGraphicsEngine private constructor(
 
     override fun b(i: Int) = a(i, CanvasBlendMode.SourceOver)
     override fun a(i: Int, mode: CanvasBlendMode?) {
-        val replaces = state == INITIAL_STATE && (mode == CanvasBlendMode.Clear ||
+        val replaces = frameState.isDefault && (mode == CanvasBlendMode.Clear ||
                 mode == CanvasBlendMode.ClearAlpha || mode == CanvasBlendMode.Source ||
                 (mode == null || mode == CanvasBlendMode.SourceOver) && i ushr 24 == 255)
         withCanvas(replaceContents = replaces) { canvas ->
@@ -297,8 +285,9 @@ class SkiaGraphicsEngine private constructor(
     }
 
     override fun f() = p()
-    override fun a(rect: Rect?) = clip(rect?.toSkia())
-    override fun a(rectF: RectF?) = clip(rectF?.toSkia())
+    override fun a(rect: Rect?) = frameState.clip(rect?.toSkia())
+    override fun a(rectF: RectF?) = frameState.clip(rectF?.toSkia())
+
     override fun a(f: Float, f2: Float, f3: Float, paint: Paint?) {
         require(f3 >= 0f && f3.isFinite()) { "Circle radius must be finite and non-negative" }
         withCanvas { it.drawCircle(f, f2, f3, paints.configure(paint)) }
@@ -319,31 +308,16 @@ class SkiaGraphicsEngine private constructor(
         }
     }
 
-    override fun i() {
-        checkOpen(); states.addLast(state)
-    }
-
-    override fun j() {
-        checkOpen(); if (states.isNotEmpty()) state = states.removeLast()
-    }
+    override fun i() = frameState.push()
+    override fun j() = frameState.pop()
 
     override fun k() = i()
     override fun l() = j()
-    override fun a(f: Float, f2: Float, f3: Float) = concat(rotationMatrix(f, f2, f3))
-    override fun a(f: Float, f2: Float) {
-        checkOpen()
-        if (f != 1f || f2 != 1f) concat(Matrix33.makeScale(f, f2))
-    }
-    override fun a(f: Float, f2: Float, f3: Float, f4: Float) {
-        checkOpen()
-        if (f == 1f && f2 == 1f && f3.isFinite() && f4.isFinite()) return
-        concat(Matrix33(f, 0f, f3 - f * f3, 0f, f2, f4 - f2 * f4, 0f, 0f, 1f))
-    }
+    override fun a(f: Float, f2: Float, f3: Float) = frameState.rotate(f, f2, f3)
+    override fun a(f: Float, f2: Float) = frameState.scale(f, f2)
+    override fun a(f: Float, f2: Float, f3: Float, f4: Float) = frameState.scaleTranslate(f, f2, f3, f4)
+    override fun b(f: Float, f2: Float) = frameState.translate(f, f2)
 
-    override fun b(f: Float, f2: Float) {
-        checkOpen()
-        if (f != 0f || f2 != 0f) concat(Matrix33.makeTranslate(f, f2))
-    }
     override fun a(f: Float, f2: Float, f3: Float, f4: Float, paint: Paint?) {
         withCanvas { it.drawLine(f, f2, f3, f4, paints.configure(paint)) }
     }
@@ -385,7 +359,7 @@ class SkiaGraphicsEngine private constructor(
         check(borrowedCanvas == null) { "Cannot close the renderer during a frame" }
         closed = true
         paints.close()
-        states.clear()
+        frameState.clearStack()
         if (foreignTarget != null) target?.close()
         if (ownsResources) resources.close()
     }
@@ -404,7 +378,7 @@ class SkiaGraphicsEngine private constructor(
         if (srcLeft >= srcRight || srcTop >= srcBottom || left >= right || top >= bottom) return
         val recorded = resolved.recordedPicture()
         if (recorded != null && (paint as? GamePaint)?.shaderProgram() == null && texture.B() == null) {
-            if (paint == null && state === INITIAL_STATE && target != null && target !== resolved &&
+            if (paint == null && frameState.isInitial && target != null && target !== resolved &&
                 srcLeft == 0f && srcTop == 0f && srcRight == resolved.width().toFloat() &&
                 srcBottom == resolved.height().toFloat() && left == 0f && top == 0f &&
                 right == srcRight && bottom == srcBottom && right == target.width().toFloat() &&
@@ -445,7 +419,7 @@ class SkiaGraphicsEngine private constructor(
         val image = resolved.image()
         val sampling = if (paint?.isFilterBitmap() == true || texture.o) SamplingMode.LINEAR else SamplingMode.DEFAULT
         val hasShader = (paint as? GamePaint)?.shaderProgram() != null || texture.B() != null
-        if (!hasShader && sampling == SamplingMode.DEFAULT && state === INITIAL_STATE &&
+        if (!hasShader && sampling == SamplingMode.DEFAULT && frameState.isInitial &&
             target?.recordingEnabled == true && target !== resolved &&
             srcLeft >= 0f && srcTop >= 0f && srcRight <= image.width && srcBottom <= image.height &&
             unambiguousSampling(left, right, srcRight - srcLeft) &&
@@ -519,9 +493,9 @@ class SkiaGraphicsEngine private constructor(
         if (tw <= 0f || th <= 0f || stepX <= 0f || stepY <= 0f) return
         val startX = rect.left - ((offsetX % tw + tw) % tw)
         val startY = rect.top - ((offsetY % th + th) % th)
-        i()
+        frameState.push()
         try {
-            clip(rect)
+            frameState.clip(rect)
             val columns = ceil((rect.right - startX) / stepX).toInt()
             val rows = ceil((rect.bottom - startY) / stepY).toInt()
             for (x in 0 until columns) for (y in 0 until rows) {
@@ -530,29 +504,7 @@ class SkiaGraphicsEngine private constructor(
                 drawImage(texture, null, left, top, left + tw, top + th, paint)
             }
         } finally {
-            j()
-        }
-    }
-
-    private fun clip(rect: SkiaRect?) {
-        checkOpen()
-        state = state.copy(clips = if (rect == null) emptyList() else state.clips + Clip(rect, state.matrix))
-    }
-
-    private fun concat(matrix: Matrix33) {
-        checkOpen()
-        if (matrix.mat === Matrix33.IDENTITY.mat) return
-        state = state.copy(
-            matrix = if (state.matrix.mat === Matrix33.IDENTITY.mat) matrix else state.matrix.makeConcat(matrix)
-        )
-    }
-
-    private inline fun transformed(matrix: Matrix33, draw: () -> Unit) {
-        i()
-        try {
-            concat(matrix); draw()
-        } finally {
-            j()
+            frameState.pop()
         }
     }
 
@@ -574,24 +526,10 @@ class SkiaGraphicsEngine private constructor(
         // logical state changes; reading and rebuilding it for every sprite allocates
         // several matrix arrays and repeats JNI calls for the same clip.
         val restoreCount = if (target == null) {
-            if (appliedState !== state) {
-                if (appliedState?.clips === state.clips) {
-                    // Clips are already in device space. Moving/rotating the next
-                    // sprite only needs a matrix update, including a return to identity.
-                    canvas.setMatrix(frameBaseMatrix.makeConcat(state.matrix))
-                } else {
-                    canvas.restoreToCount(frameStateRestoreCount)
-                    canvas.save()
-                    applyState(canvas, frameBaseMatrix)
-                }
-                appliedState = state
-            }
-            null
-        } else if (state === INITIAL_STATE) {
-            // The common terrain batch has no transforms or clips to install.
+            frameState.sync(canvas)
             null
         } else {
-            canvas.save().also { applyState(canvas, canvas.localToDeviceAsMatrix33) }
+            frameState.saveForTarget(canvas)
         }
         try {
             draw(canvas)
@@ -606,14 +544,6 @@ class SkiaGraphicsEngine private constructor(
         }
     }
 
-    private fun applyState(canvas: Canvas, base: Matrix33) {
-        for ((rect, matrix) in state.clips) {
-            canvas.setMatrix(base.makeConcat(matrix))
-            canvas.clipRect(rect, false)
-        }
-        if (state !== INITIAL_STATE) canvas.setMatrix(base.makeConcat(state.matrix))
-    }
-
     private fun checkOpen() {
         check(!closed && !resources.isClosed) { "Renderer is closed" }
     }
@@ -624,30 +554,11 @@ class SkiaGraphicsEngine private constructor(
         else -> x
     }
 
-    private data class Clip(val rect: SkiaRect, val matrix: Matrix33)
-    private data class CanvasState(val matrix: Matrix33 = Matrix33.IDENTITY, val clips: List<Clip> = emptyList())
-
     private companion object {
-        val INITIAL_STATE = CanvasState()
         val BACKEND_CAPABILITIES = GraphicsBackendCapabilities(
             clearLayerBuffersBeforeCopy = true,
             requiresImageTintColorFilter = false,
             supportsSmoothFogLayerBuffers = false,
         )
     }
-}
-
-private fun Rect.toSkia() = SkiaRect(a.toFloat(), b.toFloat(), c.toFloat(), d.toFloat())
-private fun RectF.toSkia() = SkiaRect(a, b, c, d)
-
-private fun rotationMatrix(degrees: Float, pivotX: Float, pivotY: Float): Matrix33 {
-    if (degrees == 0f && pivotX.isFinite() && pivotY.isFinite()) return Matrix33.IDENTITY
-    val radians = Math.toRadians(degrees.toDouble())
-    val cosine = cos(radians).toFloat()
-    val sine = sin(radians).toFloat()
-    return Matrix33(
-        cosine, -sine, pivotX - pivotX * cosine + pivotY * sine,
-        sine, cosine, pivotY - pivotY * cosine - pivotX * sine,
-        0f, 0f, 1f,
-    )
 }
