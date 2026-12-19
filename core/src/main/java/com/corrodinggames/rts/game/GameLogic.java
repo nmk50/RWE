@@ -3,6 +3,7 @@ package com.corrodinggames.rts.game;
 import com.corrodinggames.rts.R;
 import com.corrodinggames.rts.game.ai.AIController;
 import com.corrodinggames.rts.game.map.MapLoadException;
+import com.corrodinggames.rts.game.map.MapMissionLifecycle;
 import com.corrodinggames.rts.game.map.TileMap;
 import com.corrodinggames.rts.game.units.*;
 import com.corrodinggames.rts.game.units.custom.ConfigParseException;
@@ -22,6 +23,7 @@ import com.corrodinggames.rts.gameFramework.file.FileHelper;
 import com.corrodinggames.rts.gameFramework.graphics.GraphicsEngine;
 import com.corrodinggames.rts.gameFramework.graphics.Texture;
 import com.corrodinggames.rts.gameFramework.local.Locale;
+import com.corrodinggames.rts.gameFramework.mission.MissionEngine;
 import com.corrodinggames.rts.gameFramework.mod.ModManager;
 import com.corrodinggames.rts.gameFramework.network.NetworkEngine;
 import com.corrodinggames.rts.gameFramework.pathfinding.PathEngine;
@@ -688,6 +690,7 @@ public class GameLogic extends GameEngine {
         }
         this.missionEngine = null;
         this.tileMap = new TileMap();
+        this.tileMap.setMissionLifecycle(GameMapMissionLifecycle.INSTANCE);
         try {
             loadLevel("Loading map data");
             if (this.remoteMapStream != null) {
@@ -2447,5 +2450,43 @@ public class GameLogic extends GameEngine {
     /* JADX INFO: renamed from: z */
     public int getAllUnitsChecksum() {
         return this.allUnitsChecksum;
+    }
+
+    /**
+     * 地图加载所需的 {@link MapMissionLifecycle} 实现。
+     *
+     * <p>放在装配层（本类）而不是 {@code TileMap}，使 {@code game.map} 不再依赖
+     * {@code gameFramework.mission}；三个动作的方法体与原调用点逐行等价。
+     */
+    private static final class GameMapMissionLifecycle implements MapMissionLifecycle {
+
+        static final GameMapMissionLifecycle INSTANCE = new GameMapMissionLifecycle();
+
+        private GameMapMissionLifecycle() {
+        }
+
+        @Override
+        public void clearMissionEngine() {
+            GameEngine.getInstance().missionEngine = null;
+        }
+
+        @Override
+        public void loadMissionEngine(boolean mapLoadFlags) throws MapLoadException {
+            MissionEngine missionEngine = new MissionEngine();
+            GameEngine.getInstance().missionEngine = missionEngine;
+            missionEngine.loadMap(mapLoadFlags);
+        }
+
+        @Override
+        public boolean shouldShareFogWithAllies() {
+            MissionEngine missionEngine = GameEngine.getInstance().missionEngine;
+            if (missionEngine == null) {
+                return true;
+            }
+            if (missionEngine.isSkirmishMode()) {
+                return true;
+            }
+            return missionEngine.isShareFogWithAllies();
+        }
     }
 }

@@ -16,7 +16,6 @@ import com.corrodinggames.rts.gameFramework.graphics.GamePaint;
 import com.corrodinggames.rts.gameFramework.graphics.GraphicsEngine;
 import com.corrodinggames.rts.gameFramework.graphics.RenderTargetMode;
 import com.corrodinggames.rts.gameFramework.graphics.Texture;
-import com.corrodinggames.rts.gameFramework.mission.MissionEngine;
 import com.corrodinggames.rts.gameFramework.network.GameInputStream;
 import com.corrodinggames.rts.gameFramework.network.GameOutputStream;
 import com.corrodinggames.rts.gameFramework.utility.Build;
@@ -75,6 +74,14 @@ public final class TileMap {
 
     /* JADX INFO: renamed from: m */
     public static TileAtlasCache fogTileAtlasCacheHalfScale;
+
+    /**
+     * 任务引擎生命周期回调，由 {@code GameLogic} 在 {@link #loadMap} 之前注入。
+     *
+     * <p>地图层只声明“加载地图时需要任务引擎做什么”，不再直接依赖
+     * {@code gameFramework.mission}，从而反转 {@code game.map → mission} 这条边。
+     */
+    private MapMissionLifecycle missionLifecycle;
 
     // ---------------------------------------------------------------------
     // 瓦片尺寸与坐标换算
@@ -1053,8 +1060,24 @@ public final class TileMap {
         return mapTileCreateTile;
     }
 
+    /**
+     * 注入任务引擎生命周期回调；必须在 {@link #loadMap} / {@link #loadMapFromStream} 之前调用。
+     */
+    public void setMissionLifecycle(MapMissionLifecycle missionLifecycle) {
+        this.missionLifecycle = missionLifecycle;
+    }
+
+    private MapMissionLifecycle requireMissionLifecycle() {
+        MapMissionLifecycle lifecycle = this.missionLifecycle;
+        if (lifecycle == null) {
+            throw new IllegalStateException("MapMissionLifecycle not set before loading a map");
+        }
+        return lifecycle;
+    }
+
     /* JADX INFO: renamed from: a */
     public void loadMapFromStream(InputStream inputStream, boolean z) throws MapLoadException {
+        MapMissionLifecycle lifecycle = requireMissionLifecycle();
         NodeList elementsByTagName;
         this.unitObjects.clear();
         fogTileAtlasCacheFullScale.clearAtlas();
@@ -1189,7 +1212,7 @@ public final class TileMap {
             boolean z2 = false;
             boolean z3 = false;
             GameEngine gameEngine = GameEngine.getInstance();
-            gameEngine.missionEngine = null;
+            lifecycle.clearMissionEngine();
             String str = null;
             String description = null;
             if (mapObjectFindObjectByName != null) {
@@ -1209,8 +1232,7 @@ public final class TileMap {
             } else {
                 GameEngine.logColored("Map type: " + str);
             }
-            gameEngine.missionEngine = new MissionEngine();
-            gameEngine.missionEngine.loadMap(z);
+            lifecycle.loadMissionEngine(z);
             if (description != null && !VariableScope.nullOrMissingString.equals(description)) {
                 if (!description.equalsIgnoreCase("none")) {
                     z2 = true;
@@ -1412,7 +1434,6 @@ public final class TileMap {
 
     /* JADX INFO: renamed from: a */
     public void updateFogVisibilityForTeamsAtWorldPoint(float f, float f2, int i, PlayerTeam playerTeam, boolean z) {
-        MissionEngine missionEngine;
         GameEngine gameEngine = GameEngine.getInstance();
         if (this.fogEnabled) {
             long jA = 0;
@@ -1421,7 +1442,7 @@ public final class TileMap {
             }
             boolean z2 = true;
             boolean z3 = playerTeam.isTeamVictory;
-            if (!gameEngine.isInNetworkOrReplay() && (missionEngine = gameEngine.missionEngine) != null && !missionEngine.isSkirmishMode() && !missionEngine.isShareFogWithAllies()) {
+            if (!gameEngine.isInNetworkOrReplay() && !requireMissionLifecycle().shouldShareFogWithAllies()) {
                 z2 = false;
             }
             if (!z2) {
