@@ -9,8 +9,11 @@
 # 只对方法级 DIFF 生效；缺失/新增方法、字段差异永远不会被放行。
 #
 # 类映射清单格式: 每行 "旧 FQCN<TAB>新 FQCN"，# 开头为注释。用于类/包迁移后
-# 到原版 classes 里按旧名字找到同一个类。映射只改“去原版哪找”，
-# 归一化、DIFF 判定和退出码都不变；映射后原版仍找不到类照样失败。
+# 到原版 classes 里按旧名字找到同一个类。映射只改“按什么名字比”，不做任何放宽：
+#   - 原版侧按旧 FQCN 取类段，新版侧按新 FQCN 取类段；
+#   - 原版归一化文本里对旧 FQCN 的类型引用（Lcom/x/old/Foo; 之类）改写成新 FQCN，
+#     避免类换包后，引用它的严格类仅仅因为描述符写法不同就报 DIFF；
+#   - 归一化其余规则、DIFF 判定和退出码都不变；映射后原版仍找不到类照样失败。
 # 归一化内容:
 #   - 去掉行号表、局部变量表、常量池索引、指令偏移、跳转目标偏移
 #   - 归一化 invokedynamic 引导序号、lambda$/access$ 合成方法编号
@@ -203,6 +206,43 @@ normalize_all() {
 
 normalize_all "$tmp/orig.raw" "$tmp/orig.norm"
 normalize_all "$tmp/new.raw" "$tmp/new.norm"
+
+# --class-map 的第二层作用：把原版归一化文本中对“已换包类”的类型引用
+# （javap 里的斜杠形式，如 Lcom/x/old/Foo;）统一改写成新版 FQCN 再比对。
+# 只是把同一个类的两种写法对齐，不丢任何指令、不改 DIFF 判定和退出码；
+# 没有映射时本段不执行，输出与原来完全一致。
+if [ -n "$class_map_file" ]; then
+  python3 - "$class_map_file" "$tmp/orig.norm" <<'PY'
+import re
+import sys
+
+map_path, norm_path = sys.argv[1], sys.argv[2]
+pairs = []
+with open(map_path, encoding="utf-8") as fh:
+    for line in fh:
+        line = line.rstrip("\r\n").strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split("\t")
+        if len(parts) < 2:
+            continue
+        old, new = parts[0].strip(), parts[1].strip()
+        if old and new:
+            pairs.append((old.replace(".", "/"), new.replace(".", "/")))
+if pairs:
+    text = open(norm_path, encoding="utf-8").read()
+    total = 0
+    for old, new in pairs:
+        # 只匹配完整类名：后面必须是 ';'（类型描述符）、'.'（方法/字段所属类）、
+        # 空白或行尾（javap 的 "// class ..." 注释），避免误改同前缀的其它类名。
+        pattern = re.escape(old) + r"(?=[;.\s]|$)"
+        text, count = re.subn(pattern, new, text)
+        total += count
+    if total:
+        open(norm_path, "w", encoding="utf-8").write(text)
+        print(f"类映射引用归一化：{total} 处（旧 FQCN → 新 FQCN）", file=sys.stderr)
+PY
+fi
 
 # 从归一化大文件中提取单个类的段（保持与旧 normalize 输出一致）。
 extract_class() {

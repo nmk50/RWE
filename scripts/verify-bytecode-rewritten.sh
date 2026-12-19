@@ -11,8 +11,9 @@
 #
 # 类/包迁移：清单里的类在新版本换了包或 FQCN 时，把“旧 FQCN<TAB>新 FQCN”
 # 追加到 scripts/bytecode-class-map.txt，门禁会到原版 classes 里按旧名找对应类
-# 再比对方法体。没有映射且原版找不到类时，仍按原逻辑报错并以非零退出。
-# 映射只影响“去原版哪找类”，不会放宽任何比对或退出码规则。
+# 再比对方法体；原版归一化文本里指向旧 FQCN 的类型引用也会改写成新 FQCN，
+# 避免只是类型描述符换包就报 DIFF。没有映射且原版找不到类时，仍按原逻辑报错并以非零退出。
+# 映射只影响“按什么名字比”，不会放宽任何比对或退出码规则。
 #
 # 用法:
 #   ORIG_CLASSES=/path/to/orig/classes scripts/verify-bytecode-rewritten.sh [--all]
