@@ -71,7 +71,7 @@ public class CustomUnitSpawnList {
     public Effect spawn(float f, float f2, float f3, float f4, GameObject gameObject, int i, short s) {
         Effect effect = null;
         for (EffectTemplate effectTemplate : this.spawnItems) {
-            Effect effectA = effectTemplate.a(f, f2, f3, f4, gameObject, i, s);
+            Effect effectA = effectTemplate.spawnEffect(f, f2, f3, f4, gameObject, i, s);
             if (effectA != null && effect == null) {
                 effect = effectA;
             }

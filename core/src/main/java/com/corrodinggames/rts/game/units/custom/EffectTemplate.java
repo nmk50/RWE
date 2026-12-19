@@ -19,7 +19,7 @@ import java.util.ArrayList;
 /**
  * 特效模板：自定义单位配置里描述"生成什么样的一次性特效"。
  * <p>
- * 与 {@link Effect} 的关系：模板是只读配置，{@link #a(float, float, float, float, GameObject, int, short)}
+ * 与 {@link Effect} 的关系：模板是只读配置，{@link #spawnEffect(float, float, float, float, GameObject, int, short)}
  * 按它创建一个（或多个）{@link Effect} 实例，并把所有随机偏移、速度、帧、颜色一次性写进实例。
  * <p>
  * 两条生成路径：
@@ -284,7 +284,7 @@ public class EffectTemplate {
      * @param parentDepth    父特效的递归深度
      * @return 新特效；被概率/可见性剔除时返回 null
      */
-    public Effect a(float worldX, float worldY, float worldZ, float direction, GameObject parentObject, int recursionDepth, short parentDepth) {
+    public Effect spawnEffect(float worldX, float worldY, float worldZ, float direction, GameObject parentObject, int recursionDepth, short parentDepth) {
         GameEngine gameEngine = GameEngine.getInstance();
 
         // 阶段 1：生成概率（未命中时走替代链，深度上限同样是 5）
@@ -337,7 +337,7 @@ public class EffectTemplate {
 
         // 阶段 5：寿命与帧
         effect.lifeTimer = this.life;
-        effect.lifeTimer += a(this.lifeRandom);
+        effect.lifeTimer += randomSymmetric(this.lifeRandom);
         effect.lifeMax = effect.lifeTimer;
         effect.stripIndex = this.stripIndex;
         // 历史实现此处有一个空的 imageStrip 判空分支，无实际作用
@@ -350,20 +350,20 @@ public class EffectTemplate {
         }
 
         // 阶段 6：朝向（pivot 先叠加到基准方向，再叠 dirOffset）
-        float baseDirection = direction + this.pivotOffset + a(this.pivotOffsetRandom);
+        float baseDirection = direction + this.pivotOffset + randomSymmetric(this.pivotOffsetRandom);
         if (this.alwayStartDirAtZero) {
             effect.rotation = 0.0f;
         } else {
             effect.rotation = baseDirection;
         }
         effect.rotation += this.dirOffset;
-        effect.rotation += a(this.dirOffsetRandom);
+        effect.rotation += randomSymmetric(this.dirOffsetRandom);
 
         // 阶段 7：位置偏移（先绝对，再按朝向旋转的相对偏移）
         if (this.xOffsetAbsoluteRandom != 0.0f || this.yOffsetAbsoluteRandom != 0.0f
                 || this.xOffsetAbsolute != 0.0f || this.yOffsetAbsolute != 0.0f) {
-            float offsetX = this.xOffsetAbsolute + a(this.xOffsetAbsoluteRandom);
-            float offsetY = this.yOffsetAbsolute + a(this.yOffsetAbsoluteRandom);
+            float offsetX = this.xOffsetAbsolute + randomSymmetric(this.xOffsetAbsoluteRandom);
+            float offsetY = this.yOffsetAbsolute + randomSymmetric(this.yOffsetAbsoluteRandom);
             effect.posX += offsetX;
             effect.posY += offsetY;
         }
@@ -371,12 +371,12 @@ public class EffectTemplate {
                 || this.xOffsetRelative != 0.0f || this.yOffsetRelative != 0.0f) {
             float cos = Utility.fastCos(baseDirection);
             float sin = Utility.fastSin(baseDirection);
-            float sideOffset = this.xOffsetRelative + a(this.xOffsetRelativeRandom);
-            float forwardOffset = this.yOffsetRelative + a(this.yOffsetRelativeRandom);
+            float sideOffset = this.xOffsetRelative + randomSymmetric(this.xOffsetRelativeRandom);
+            float forwardOffset = this.yOffsetRelative + randomSymmetric(this.yOffsetRelativeRandom);
             effect.posX += (cos * forwardOffset) - (sin * sideOffset);
             effect.posY += (sin * forwardOffset) + (cos * sideOffset);
         }
-        effect.posZ += this.hOffset + a(-this.hOffsetRandom, this.hOffsetRandom);
+        effect.posZ += this.hOffset + randomRange(-this.hOffsetRandom, this.hOffsetRandom);
 
         // 阶段 8：缩放、透明度与混合模式
         effect.isCentered = true;
@@ -433,7 +433,7 @@ public class EffectTemplate {
         // 注意：这里用模板的 fadeOut 覆写前面的 fadeIn（历史行为）
         effect.fadeIn = this.fadeOut;
         effect.delayedStartTimer = this.delayedStartTimer;
-        effect.delayedStartTimer += a(-this.delayedStartTimerRandom, this.delayedStartTimerRandom);
+        effect.delayedStartTimer += randomRange(-this.delayedStartTimerRandom, this.delayedStartTimerRandom);
 
         // 阶段 11：物理与速度（绝对速度 + 按朝向旋转的相对速度）
         effect.useGravity = this.atmospheric;
@@ -441,19 +441,19 @@ public class EffectTemplate {
         effect.physicsGravity = this.physicsGravity;
         effect.priority = this.priority;
 
-        effect.velocityX = this.xSpeedAbsolute + a(this.xSpeedAbsoluteRandom);
-        effect.velocityY = this.ySpeedAbsolute + a(this.ySpeedAbsoluteRandom);
+        effect.velocityX = this.xSpeedAbsolute + randomSymmetric(this.xSpeedAbsoluteRandom);
+        effect.velocityY = this.ySpeedAbsolute + randomSymmetric(this.ySpeedAbsoluteRandom);
         if (this.xSpeedRelative != 0.0f || this.ySpeedRelative != 0.0f
                 || this.xSpeedRelativeRandom != 0.0f || this.ySpeedRelativeRandom != 0.0f) {
             float cos = Utility.fastCos(baseDirection);
             float sin = Utility.fastSin(baseDirection);
-            float sideSpeed = this.xSpeedRelative + a(this.xSpeedRelativeRandom);
-            float forwardSpeed = this.ySpeedRelative + a(this.ySpeedRelativeRandom);
+            float sideSpeed = this.xSpeedRelative + randomSymmetric(this.xSpeedRelativeRandom);
+            float forwardSpeed = this.ySpeedRelative + randomSymmetric(this.ySpeedRelativeRandom);
             effect.velocityX += (cos * forwardSpeed) - (sin * sideSpeed);
             effect.velocityY += (sin * forwardSpeed) + (cos * sideSpeed);
         }
-        effect.velocityZ = this.hSpeed + a(this.hSpeedRandom);
-        effect.rotationSpeed = this.dirSpeed + a(this.dirSpeedRandom);
+        effect.velocityZ = this.hSpeed + randomSymmetric(this.hSpeedRandom);
+        effect.rotationSpeed = this.dirSpeed + randomSymmetric(this.dirSpeedRandom);
 
         // 阶段 12：帧动画
         if (this.animateFrameStart != this.animateFrameEnd) {
@@ -468,7 +468,7 @@ public class EffectTemplate {
         effect.animateFramePingPong = this.animateFramePingPong;
         effect.animateFrameLooping = this.animateFrameLooping;
         effect.animateFrameSpeed = this.animateFrameSpeed;
-        effect.animateFrameSpeed += a(this.animateFrameSpeedRandom);
+        effect.animateFrameSpeed += randomSymmetric(this.animateFrameSpeedRandom);
 
         // 阶段 13：挂接、音效与链式发射
         if (parentObject != null && this.attachedToUnit) {
@@ -547,7 +547,7 @@ public class EffectTemplate {
     }
 
     /** 对称随机量：半径 0 时返回 0（避免无谓的随机数调用）。 */
-    public final float a(float radius) {
+    public final float randomSymmetric(float radius) {
         if (radius == 0.0f) {
             return 0.0f;
         }
@@ -555,7 +555,7 @@ public class EffectTemplate {
     }
 
     /** 区间随机量：上下界相同时直接返回该值。 */
-    public final float a(float min, float max) {
+    public final float randomRange(float min, float max) {
         if (min == max) {
             return min;
         }
@@ -570,7 +570,7 @@ public class EffectTemplate {
      * 读取过程中会做若干交叉校验（液体/陆地不能同时禁用、teamColorRatio 范围、
      * animateFrameEnd 不得超过 total_frames、imageShadow 必需等）。
      */
-    public void a(CustomUnitConfig unitConfig, IniFile ini, String section) throws ConfigParseException {
+    public void loadFromIni(CustomUnitConfig unitConfig, IniFile ini, String section) throws ConfigParseException {
         GameEngine gameEngine = GameEngine.getInstance();
 
         // ---- 生成条件 ----

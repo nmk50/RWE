@@ -304,7 +304,7 @@ object UnitEventRuntime {
     }
 
     private fun spawn(template: EffectTemplate, subject: BaseUnit) {
-        template.a(
+        template.spawnEffect(
             subject.posX,
             subject.posY,
             subject.posZ,

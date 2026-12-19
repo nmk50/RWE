@@ -1587,7 +1587,7 @@ public class CustomUnitConfigParser {
                 customUnitConfig.directionConfig = CustomUnitDirectionConfig.parse(customUnitConfig, iniFile, "graphics", "animation_", false);
                 for (String str10 : iniFile.getSectionsStartingWith("effect_")) {
                     EffectTemplate effectTemplate = new EffectTemplate(str10.substring("effect_".length()));
-                    effectTemplate.a(customUnitConfig, iniFile, str10);
+                    effectTemplate.loadFromIni(customUnitConfig, iniFile, str10);
                     customUnitConfig.customEffects.add(effectTemplate);
                 }
                 for (EffectTemplate effectTemplate2 : customUnitConfig.customEffects) {

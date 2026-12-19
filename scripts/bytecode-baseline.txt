@@ -31,6 +31,7 @@ com.corrodinggames.rts.game.units.custom.CustomUnitProjectileReference	ef6568a5c
 com.corrodinggames.rts.game.units.custom.CustomUnitSpawnList	2a0604b2158b27a09dd9154b3e71d3ef
 com.corrodinggames.rts.game.units.custom.CustomUnitTrigger	25a903c9f8137bda972b2ca8ca44bb7d
 com.corrodinggames.rts.game.units.custom.CustomUnitTypeReference	6f979505f137af61e86ed93565f60b32
+com.corrodinggames.rts.game.units.custom.EffectTemplate	b818a2108439aa8c0b06f056a01a2395
 com.corrodinggames.rts.game.units.custom.LanguagePart	038a84b28e9f4f96a0ce8fa3e63c179f
 com.corrodinggames.rts.game.units.custom.LocaleString	b880cf8ff2c9ec56b091f4b0e5fd1639
 com.corrodinggames.rts.game.units.custom.LocalizedText	d876c0d4a2663157fe59b45e1a7bf619
