@@ -46,7 +46,7 @@ public final class TransactionalArrayList<T> extends AbstractList<T>
     public void queueAdd(Object value) {
         ListOperationEntry entry;
         if (this.completedOperations.size != 0) {
-            entry = (ListOperationEntry) this.completedOperations.b();
+            entry = (ListOperationEntry) this.completedOperations.removeLast();
         } else {
             entry = new ListOperationEntry();
         }
@@ -59,7 +59,7 @@ public final class TransactionalArrayList<T> extends AbstractList<T>
     public void queueRemove(Object value) {
         ListOperationEntry entry;
         if (this.completedOperations.size != 0) {
-            entry = (ListOperationEntry) this.completedOperations.b();
+            entry = (ListOperationEntry) this.completedOperations.removeLast();
         } else {
             entry = new ListOperationEntry();
         }

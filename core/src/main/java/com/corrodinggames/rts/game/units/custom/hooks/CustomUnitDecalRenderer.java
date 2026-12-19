@@ -486,7 +486,7 @@ public class CustomUnitDecalRenderer extends CustomUnitRenderHook {
             GameEngine var39 = GameEngine.getInstance();
             float var10 = var39.zoom;
             boolean var11 = fx == DecalLayer.shadow;
-            Object[] var12 = m.a();
+            Object[] var12 = m.backingArray();
 
             for (int var13 = 0; var13 < var5; var13++) {
                 DecalDefinition var14 = (DecalDefinition) var12[var13];

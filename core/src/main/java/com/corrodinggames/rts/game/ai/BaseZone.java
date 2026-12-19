@@ -347,7 +347,7 @@ public class BaseZone extends AIStrategyNode {
         if ((GameEngine.getInstance().isDemo && !unitType.isAvailableInDemo()) || unitType.isLocked()) {
             return false; // 试玩版不可用 或 该类型在当前模式被锁
         }
-        Object[] knownTypes = this.unitTypesInZone.a();
+        Object[] knownTypes = this.unitTypesInZone.backingArray();
         int typeCount = this.unitTypesInZone.size();
         for (int t = 0; t < typeCount; t++) {
             UnitType knownType = (UnitType) knownTypes[t];

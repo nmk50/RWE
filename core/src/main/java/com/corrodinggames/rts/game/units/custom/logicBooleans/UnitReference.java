@@ -363,7 +363,7 @@ public abstract class UnitReference extends LogicBoolean implements Cloneable {
             if (customUnit.C == null) {
                 return null;
             }
-            Object[] objArrA = customUnit.C.a();
+            Object[] objArrA = customUnit.C.backingArray();
             for (int i = customUnit.C.size - 1; i >= 0; i--) {
                 OrderableUnit orderableUnit2 = (OrderableUnit) objArrA[i];
                 if (orderableUnit2 != null && (this.attachmentId == -1 || i == this.attachmentId)) {

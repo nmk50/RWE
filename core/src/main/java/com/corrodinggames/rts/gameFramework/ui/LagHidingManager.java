@@ -20,7 +20,7 @@ public class LagHidingManager {
 
     /* JADX INFO: renamed from: a */
     public static UnitSnapshot getSnapshotByUnitId(long j) {
-        Object[] objArrA = snapshots.a();
+        Object[] objArrA = snapshots.backingArray();
         for (int i = snapshots.size - 1; i >= 0; i--) {
             UnitSnapshot unitSnapshot = (UnitSnapshot) objArrA[i];
             if (unitSnapshot.unitId == j) {

@@ -125,7 +125,7 @@ public class FormationGroup {
         FastArrayList fastArrayList2 = new FastArrayList(1);
         fastArrayList2.clear();
         int i = 0;
-        Object[] objArrA = fastArrayList.a();
+        Object[] objArrA = fastArrayList.backingArray();
         int size = fastArrayList.size();
         for (int i2 = 0; i2 < size; i2++) {
             ((OrderableUnit) objArrA[i2]).isFormationMember = false;
@@ -213,7 +213,7 @@ public class FormationGroup {
                 orderableUnitA.formationSlotIndex = (short) (i2 + 1);
             }
             FastArrayList fastArrayList = new FastArrayList();
-            Object[] objArrA = this.units.a();
+            Object[] objArrA = this.units.backingArray();
             int size = this.units.size();
             for (int i3 = 0; i3 < size; i3++) {
                 OrderableUnit orderableUnit4 = (OrderableUnit) objArrA[i3];

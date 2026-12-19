@@ -13,12 +13,12 @@ import java.util.RandomAccess;
  * 面向游戏循环的高性能动态数组，等价于一个不做同步检查的 {@link java.util.ArrayList}。
  *
  * <p>反编译版本用 {@code a}/{@code b}/{@code c} 表示“取底层数组 / 取元素 / 移除末尾”，
- * 外部调用点非常多。为了保持源码兼容，本类保留这些短名，并补充语义化别名：
+ * 现已全部迁移到语义化方法并删除旧短名：
  * <ul>
- *   <li>{@link #a()} → {@link #backingArray()}</li>
- *   <li>{@link #a(int)} → {@link #getUnsafe(int)}</li>
- *   <li>{@link #b()} → {@link #removeLast()}</li>
- *   <li>{@link #c()} → {@link #removeLastFast()}</li>
+ *   <li>{@code a()} → {@link #backingArray()}</li>
+ *   <li>{@code a(int)} → {@link #getUnsafe(int)}</li>
+ *   <li>{@code b()} → {@link #removeLast()}</li>
+ *   <li>{@code c()} → {@link #removeLastFast()}</li>
  * </ul>
  *
  * <p>{@link #size} 是公开字段（历史原因），它与 {@link #size()} 返回同一个值。
@@ -67,12 +67,7 @@ public final class FastArrayList<T> extends AbstractList<T>
         this.size = array.length;
     }
 
-    /** 返回底层数组；长度是容量，不是元素数量。 */
-    public Object[] a() {
-        return this.elements;
-    }
-
-    /** {@link #a()} 的语义化别名。 */
+    /** 返回底层数组；长度是容量，不是元素数量（反编译方法名：{@code a()}）。 */
     public Object[] backingArray() {
         return this.elements;
     }
@@ -205,12 +200,7 @@ public final class FastArrayList<T> extends AbstractList<T>
         return (T) this.elements[index];
     }
 
-    /** 不做边界检查地读取元素（反编译方法名：{@code a(int)}）。 */
-    public final Object a(int index) {
-        return this.elements[index];
-    }
-
-    /** {@link #a(int)} 的语义化别名：调用方必须自行保证下标有效。 */
+    /** 不做边界检查地读取元素；调用方必须自行保证下标有效（反编译方法名：{@code a(int)}）。 */
     public Object getUnsafe(int index) {
         return this.elements[index];
     }
@@ -301,8 +291,13 @@ public final class FastArrayList<T> extends AbstractList<T>
         return (T) removed;
     }
 
-    /** 移除并返回最后一个元素，同时递增 {@code modCount}（反编译方法名：{@code b}）。 */
-    public Object b() {
+    /**
+     * 移除并返回最后一个元素，同时递增 {@code modCount}（反编译方法名：{@code b()}）；
+     * 同时覆盖 Java 21 的 {@link List#removeLast()}。
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    public T removeLast() {
         Object[] array = this.elements;
         int currentSize = this.size;
         if (currentSize == 0) {
@@ -313,33 +308,21 @@ public final class FastArrayList<T> extends AbstractList<T>
         array[lastIndex] = null;
         this.size = lastIndex;
         this.modCount++;
-        return removed;
-    }
-
-    /** {@link #b()} 的语义化别名，同时覆盖 Java 21 的 {@link List#removeLast()}。 */
-    @Override
-    @SuppressWarnings("unchecked")
-    public T removeLast() {
-        return (T) b();
+        return (T) removed;
     }
 
     /**
-     * 移除并返回最后一个元素，但不递增 {@code modCount}（反编译方法名：{@code c}）。
+     * 快速移除并返回最后一个元素，但不递增 {@code modCount}（反编译方法名：{@code c()}）。
      *
      * <p>只允许在没有活跃迭代器时调用；空列表会抛出数组越界异常，与反编译版本一致。
      */
-    public Object c() {
+    public Object removeLastFast() {
         Object[] array = this.elements;
         Object removed = array[this.size - 1];
         int lastIndex = this.size - 1;
         array[lastIndex] = null;
         this.size = lastIndex;
         return removed;
-    }
-
-    /** {@link #c()} 的语义化别名：快速移除末尾，不更新修改计数。 */
-    public Object removeLastFast() {
-        return c();
     }
 
     @Override

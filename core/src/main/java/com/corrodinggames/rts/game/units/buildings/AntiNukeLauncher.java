@@ -283,7 +283,7 @@ public class AntiNukeLauncher extends FactoryWithQueue {
 
     /* JADX INFO: renamed from: a */
     public boolean isProjectileAlreadyTargeted(Projectile projectile) {
-        Object[] objArrA = Projectile.a.a();
+        Object[] objArrA = Projectile.a.backingArray();
         int i = Projectile.a.size;
         for (int i2 = 0; i2 < i; i2++) {
             Projectile projectile2 = (Projectile) objArrA[i2];

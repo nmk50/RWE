@@ -72,7 +72,7 @@ public final class StoredResources {
             return true;
         }
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             if (((StoredResourceEntry) entries[index]).b != 0.0d) {
                 return false;
@@ -84,7 +84,7 @@ public final class StoredResources {
     /** 精确查找某资源的数量（同一资源只认第一个条目） */
     public double getAmount(Resource resource) {
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a == resource) {
@@ -103,7 +103,7 @@ public final class StoredResources {
      */
     public double getTotalAmount(Resource resource) {
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         int sum = 0;
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
@@ -131,7 +131,7 @@ public final class StoredResources {
             throw new RuntimeException("StoredResources are locked");
         }
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a == resource) {
@@ -150,7 +150,7 @@ public final class StoredResources {
             throw new RuntimeException("StoredResources are locked");
         }
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             ((StoredResourceEntry) entries[index]).b *= scale;
         }
@@ -166,7 +166,7 @@ public final class StoredResources {
         }
         FastArrayList entriesList = this.b;
         int size = entriesList.size;
-        Object[] entries = entriesList.a();
+        Object[] entries = entriesList.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a == resource) {
@@ -192,7 +192,7 @@ public final class StoredResources {
         }
         FastArrayList entriesList = this.b;
         int size = entriesList.size;
-        Object[] entries = entriesList.a();
+        Object[] entries = entriesList.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a == resource) {
@@ -246,7 +246,7 @@ public final class StoredResources {
             throw new RuntimeException("StoredResources are locked");
         }
         int size = source.b.size;
-        Object[] entries = source.b.a();
+        Object[] entries = source.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             addAmount(entry.a, entry.b);
@@ -259,7 +259,7 @@ public final class StoredResources {
             throw new RuntimeException("StoredResources are locked");
         }
         int size = source.b.size;
-        Object[] entries = source.b.a();
+        Object[] entries = source.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.b >= min && entry.b <= max) {
@@ -274,7 +274,7 @@ public final class StoredResources {
             throw new RuntimeException("StoredResources are locked");
         }
         int size = source.b.size;
-        Object[] entries = source.b.a();
+        Object[] entries = source.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             addAmount(entry.a, entry.b * scale);
@@ -287,7 +287,7 @@ public final class StoredResources {
             throw new RuntimeException("StoredResources are locked");
         }
         int size = source.b.size;
-        Object[] entries = source.b.a();
+        Object[] entries = source.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             subtractAmount(entry.a, entry.b);
@@ -300,7 +300,7 @@ public final class StoredResources {
             throw new RuntimeException("StoredResources are locked");
         }
         int size = source.b.size;
-        Object[] entries = source.b.a();
+        Object[] entries = source.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.b >= min && entry.b <= max) {
@@ -351,7 +351,7 @@ public final class StoredResources {
         double available;
         int maxCount = 9999;
         int size = required.b.size;
-        Object[] entries = required.b.a();
+        Object[] entries = required.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.b > 0.0d) {
@@ -370,7 +370,7 @@ public final class StoredResources {
     public static boolean canAfford(StoredResources required, BaseUnit baseUnit) {
         double available;
         int size = required.b.size;
-        Object[] entries = required.b.a();
+        Object[] entries = required.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
@@ -389,7 +389,7 @@ public final class StoredResources {
     public static boolean canAfford(StoredResources required, BaseUnit baseUnit, double scale) {
         double available;
         int size = required.b.size;
-        Object[] entries = required.b.a();
+        Object[] entries = required.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
@@ -410,7 +410,7 @@ public final class StoredResources {
      */
     public static void deductFromUnit(StoredResources required, BaseUnit baseUnit) {
         int size = required.b.size;
-        Object[] entries = required.b.a();
+        Object[] entries = required.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
@@ -424,7 +424,7 @@ public final class StoredResources {
     /** 扣除，需求按 {@code scale} 放大 */
     public static void deductFromUnit(StoredResources required, BaseUnit baseUnit, double scale) {
         int size = required.b.size;
-        Object[] entries = required.b.a();
+        Object[] entries = required.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
@@ -438,7 +438,7 @@ public final class StoredResources {
     /** 退还/增加（见上方命名说明） */
     public static void addToUnit(StoredResources required, BaseUnit baseUnit) {
         int size = required.b.size;
-        Object[] entries = required.b.a();
+        Object[] entries = required.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
@@ -452,7 +452,7 @@ public final class StoredResources {
     /** 退还/增加，按 {@code scale} 放大 */
     public static void addToUnit(StoredResources required, BaseUnit baseUnit, double scale) {
         int size = required.b.size;
-        Object[] entries = required.b.a();
+        Object[] entries = required.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
@@ -471,7 +471,7 @@ public final class StoredResources {
     public static boolean transfer(StoredResources transfer, BaseUnit from, BaseUnit to) {
         boolean moved = false;
         int size = transfer.b.size;
-        Object[] entries = transfer.b.a();
+        Object[] entries = transfer.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             Resource resource = entry.a;
@@ -530,7 +530,7 @@ public final class StoredResources {
             separator = " | ";
         }
         int shown = 0;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if ((entry.b > 0.0d || showZero) && shown < maxItems) {
@@ -584,7 +584,7 @@ public final class StoredResources {
         gameOutputStream.writeByte(0);
         gameOutputStream.writeShort((short) this.b.size);
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             gameOutputStream.writeStringUTF(entry.a.b);
@@ -619,7 +619,7 @@ public final class StoredResources {
     public int countNonZero() {
         int count = 0;
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             if (((StoredResourceEntry) entries[index]).b != 0.0d) {
                 count++;
@@ -637,7 +637,7 @@ public final class StoredResources {
             return false;
         }
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (!Utility.b(entry.b, other.getAmount(entry.a))) {
@@ -652,7 +652,7 @@ public final class StoredResources {
      */
     public boolean hasOverlappingResources(StoredResources other) {
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.b > 0.0d && other.getTotalAmount(entry.a) > 0.0d) {
@@ -672,7 +672,7 @@ public final class StoredResources {
         double available;
         StoredResources missing = new StoredResources();
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.a.t) {
@@ -699,7 +699,7 @@ public final class StoredResources {
         String result = null;
         int count = 0;
         int size = this.b.size;
-        Object[] entries = this.b.a();
+        Object[] entries = this.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (!hideHidden || !entry.a.a()) {
@@ -735,7 +735,7 @@ public final class StoredResources {
     public void ensureEntry(Resource resource) {
         FastArrayList entriesList = this.b;
         int size = entriesList.size;
-        Object[] entries = entriesList.a();
+        Object[] entries = entriesList.backingArray();
         for (int index = 0; index < size; index++) {
             if (((StoredResourceEntry) entries[index]).a == resource) {
                 return;

@@ -130,7 +130,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
             return;
         }
         if (customUnitConfig.attachmentBool) {
-            Object[] objArrA = fastArrayList.a();
+            Object[] objArrA = fastArrayList.backingArray();
             for (int i = 0; i < fastArrayList.size; i++) {
                 AttachmentSlotDefinition attachmentSlotDefinition = (AttachmentSlotDefinition) objArrA[i];
                 if (attachmentSlotDefinition.D && customUnit.transportedUnits.size > 0 && a(customUnit, attachmentSlotDefinition) == null) {
@@ -151,7 +151,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
         }
         float f3 = customUnit.rotationSpeed - customUnit.D;
         customUnit.D = customUnit.rotationSpeed;
-        Object[] objArrA2 = fastArrayList2.a();
+        Object[] objArrA2 = fastArrayList2.backingArray();
         for (int i2 = fastArrayList2.size - 1; i2 >= 0; i2--) {
             OrderableUnit orderableUnit = (OrderableUnit) objArrA2[i2];
             if (orderableUnit != null) {
@@ -254,7 +254,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
             return;
         }
         FastArrayList fastArrayList2 = customUnit.unitConfig.attachmentSlotDefinitions;
-        Object[] objArrA = fastArrayList.a();
+        Object[] objArrA = fastArrayList.backingArray();
         for (int i = fastArrayList.size - 1; i >= 0; i--) {
             OrderableUnit orderableUnit = (OrderableUnit) objArrA[i];
             if (orderableUnit != null) {
@@ -283,7 +283,7 @@ public final class AttachmentManagerHook extends CustomUnitRenderHook {
     public void a(CustomUnit j) {
         boolean var2 = false;
         FastArrayList var3 = j.unitConfig.attachmentSlotDefinitions;
-        Object[] var4 = var3.a();
+        Object[] var4 = var3.backingArray();
 
         for (int var5 = var3.size - 1; var5 >= 0; var5--) {
             AttachmentSlotDefinition var6 = (AttachmentSlotDefinition) var4[var5];

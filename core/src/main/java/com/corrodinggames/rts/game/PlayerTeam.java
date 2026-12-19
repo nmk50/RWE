@@ -607,7 +607,7 @@ public abstract class PlayerTeam extends Serializable implements Comparable<Play
             teamInstances = new PlayerTeam[fastArrayList.size];
         }
         int i2 = fastArrayList.size;
-        Object[] objArrA = fastArrayList.a();
+        Object[] objArrA = fastArrayList.backingArray();
         for (int i3 = 0; i3 < i2; i3++) {
             teamInstances[i3] = (PlayerTeam) objArrA[i3];
         }

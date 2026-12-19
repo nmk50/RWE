@@ -265,7 +265,7 @@ public class LaserDefense extends FactoryWithQueue {
     public static boolean attackTarget(OrderableUnit orderableUnit, float f, float f2, float f3, float f4, float f5) {
         GameEngine gameEngine = GameEngine.getInstance();
         float f6 = f4 * f4;
-        Object[] objArrA = Projectile.a.a();
+        Object[] objArrA = Projectile.a.backingArray();
         int i = Projectile.a.size;
         for (int i2 = 0; i2 < i; i2++) {
             Projectile projectile = (Projectile) objArrA[i2];

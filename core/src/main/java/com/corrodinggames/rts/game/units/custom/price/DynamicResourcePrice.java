@@ -94,7 +94,7 @@ public class DynamicResourcePrice extends PriceCondition {
         }
         OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
         int i = this.a.size;
-        Object[] objArrA = this.a.a();
+        Object[] objArrA = this.a.backingArray();
         for (int i2 = 0; i2 < i; i2++) {
             ResourceConditionEntry resourceConditionEntry = (ResourceConditionEntry) objArrA[i2];
             if (resourceConditionEntry.c != null) {
@@ -120,7 +120,7 @@ public class DynamicResourcePrice extends PriceCondition {
         }
         OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
         int i = this.a.size;
-        Object[] objArrA = this.a.a();
+        Object[] objArrA = this.a.backingArray();
         for (int i2 = 0; i2 < i; i2++) {
             ResourceConditionEntry resourceConditionEntry = (ResourceConditionEntry) objArrA[i2];
             if (resourceConditionEntry.c != null) {
@@ -148,7 +148,7 @@ public class DynamicResourcePrice extends PriceCondition {
         }
         OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
         int i = this.a.size;
-        Object[] objArrA = this.a.a();
+        Object[] objArrA = this.a.backingArray();
         for (int i2 = 0; i2 < i; i2++) {
             ResourceConditionEntry resourceConditionEntry = (ResourceConditionEntry) objArrA[i2];
             if (resourceConditionEntry.c != null) {
@@ -170,7 +170,7 @@ public class DynamicResourcePrice extends PriceCondition {
         }
         OrderableUnit orderableUnit = (OrderableUnit) baseUnit;
         int i = this.a.size;
-        Object[] objArrA = this.a.a();
+        Object[] objArrA = this.a.backingArray();
         for (int i2 = 0; i2 < i; i2++) {
             ResourceConditionEntry resourceConditionEntry = (ResourceConditionEntry) objArrA[i2];
             if (resourceConditionEntry.c != null) {

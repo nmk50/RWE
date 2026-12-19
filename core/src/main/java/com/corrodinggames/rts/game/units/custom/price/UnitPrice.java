@@ -106,7 +106,7 @@ public class UnitPrice extends PriceCondition implements Comparable<UnitPrice> {
         }
         int total = this.b;
         int size = this.k.b.size;
-        Object[] entries = this.k.b.a();
+        Object[] entries = this.k.b.backingArray();
         for (int index = 0; index < size; index++) {
             StoredResourceEntry entry = (StoredResourceEntry) entries[index];
             if (entry.b > 0.0d) {

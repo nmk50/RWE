@@ -1076,7 +1076,7 @@ public class Minimap {
         boolean hasAlertEffect = false;
         boolean hasNukeInFlight = false;
 
-        Object[] projectiles = Projectile.a.a();
+        Object[] projectiles = Projectile.a.backingArray();
         int projectileCount = Projectile.a.size;
         for (int index = 0; index < projectileCount; index++) {
             if (((Projectile) projectiles[index]).isNuke) {
