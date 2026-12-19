@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1636 条映射，覆盖 24 个包。
+共 1638 条映射，覆盖 24 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -2314,6 +2314,8 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `a(): Object[]` | `backingArray(): Object[]` | a() → backingArray()（取底层数组） a(int) → getUnsafe(int)（不做边界检查取元素） b() → removeLast()（移除末尾并递增 modCount） c() → removeLastFast()（快速移除末尾且… | 44：FastArrayList 旧短名迁到语义别名并删除旧方法 |
+| `a(int): Object` | `getUnsafe(int): Object` | a(int) → getUnsafe(int)（不做边界检查取元素） b() → removeLast()（移除末尾并递增 modCount） c() → removeLastFast()（快速移除末尾且不递增 modCount） 同步迁移 core 90 处… | 44：FastArrayList 旧短名迁到语义别名并删除旧方法 |
 | `b(): Object` | `removeLast(): T` | b() → removeLast()（移除末尾并递增 modCount） c() → removeLastFast()（快速移除末尾且不递增 modCount） 同步迁移 core 90 处与 android 15 处调用点 | 44：FastArrayList 旧短名迁到语义别名并删除旧方法 |
 | `c(): Object` | `removeLastFast(): Object` | c() → removeLastFast()（快速移除末尾且不递增 modCount） 同步迁移 core 90 处与 android 15 处调用点 | 44：FastArrayList 旧短名迁到语义别名并删除旧方法 |
 

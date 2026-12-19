@@ -78,6 +78,8 @@ def parse_git_history():
     cur_file = None
     commit_hash = ""
     pending_old = None       # (行号, 签名)
+    deleted = {}             # commit -> [(file, 旧签名)]
+    visible_decls = {}       # commit -> {file: {方法名: [签名]}}
     for line in log.stdout.splitlines():
         if line.startswith("__COMMIT__"):
             commit_hash = line[len("__COMMIT__"):].strip()
@@ -99,18 +101,45 @@ def parse_git_history():
             continue
         # 只关心方法/字段名本身；跳过构造器/代码块
         sig = format_sig(dm)
+        name = sig.split("(")[0].split(":")[0].strip()
         if line.startswith("-"):
+            deleted.setdefault(commit_hash, []).append((cur_file, sig))
             pending_old = sig
-        elif line.startswith("+") and pending_old:
-            old_name = pending_old.split("(")[0].split(":")[0].strip()
-            new_name = sig.split("(")[0].split(":")[0].strip()
-            # 同类声明才算改名：方法→方法、字段→字段。
-            # diff 里相邻的 `-方法` `+字段` 通常是两块独立改动，不是改名。
-            if old_name != new_name and sig_kind(pending_old) == sig_kind(sig):
-                out.append((cur_file, pending_old, sig, subject, body_text))
-            pending_old = None
+        elif line.startswith("+"):
+            visible_decls.setdefault(commit_hash, {}).setdefault(cur_file, {}).setdefault(name, []).append(sig)
+            if pending_old:
+                old_name = pending_old.split("(")[0].split(":")[0].strip()
+                # 同类声明才算改名：方法→方法、字段→字段。
+                # diff 里相邻的 `-方法` `+字段` 通常是两块独立改动，不是改名。
+                if old_name != name and sig_kind(pending_old) == sig_kind(sig):
+                    out.append((cur_file, pending_old, sig, subject, body_text))
+                pending_old = None
         else:
+            visible_decls.setdefault(commit_hash, {}).setdefault(cur_file, {}).setdefault(name, []).append(sig)
             pending_old = None
+
+    # 旧方法被删除、语义别名在改名前已存在的批次：diff 里没有 `-旧/+新` 成对声明。
+    # 用提交正文里的 `旧名→新名` 配对，再在同一提交的可见声明中按参数签名找新名。
+    for ch, items in deleted.items():
+        if ch not in commits:
+            continue
+        subject, body_text = commits[ch]
+        new_names = {}
+        for old_name, new_name, old_argc in body_pairs(body_text):
+            new_names.setdefault(old_name, []).append((new_name, old_argc))
+        decl_map = visible_decls.get(ch, {})
+        for file, old_sig in items:
+            old_name = old_sig.split("(")[0].split(":")[0].strip()
+            old_args = sig_args(old_sig)
+            old_argc = 0 if not old_args.strip() else old_args.count(",") + 1
+            for new_name, body_argc in new_names.get(old_name, []):
+                if body_argc is not None and body_argc != old_argc:
+                    continue
+                for new_sig in decl_map.get(file, {}).get(new_name, []):
+                    if sig_kind(old_sig) != sig_kind(new_sig) or sig_args(new_sig) != old_args:
+                        continue
+                    out.append((file, old_sig, new_sig, subject, body_text))
+                    break
     # 去重（同一改名可能在多分支/多提交重复）
     seen = set()
     uniq = []
@@ -121,6 +150,27 @@ def parse_git_history():
         seen.add(key)
         uniq.append(item)
     return uniq
+
+
+def body_pairs(body):
+    """提取提交正文里的 `旧名(参数)→新名` 配对，返回 [(旧名, 新名, 旧参数个数)]。"""
+    pairs = []
+    if not body:
+        return pairs
+    for m in re.finditer(r"([\w$]+)(?:\(([^)]*)\))?\s*(?:->|→)\s*([\w$]+)", body):
+        old_name, old_args, new_name = m.group(1), m.group(2), m.group(3)
+        if not is_semantic(new_name, old_name):
+            continue
+        argc = None if old_args is None else (0 if not old_args.strip() else old_args.count(",") + 1)
+        pairs.append((old_name, new_name, argc))
+    return pairs
+
+
+def sig_args(sig):
+    """取签名括号里的参数类型串，用于区分同名重载（如 a() 与 a(int)）。"""
+    start = sig.find("(")
+    end = sig.find(")", start + 1)
+    return sig[start + 1:end] if start >= 0 and end >= 0 else ""
 
 
 def format_sig(dm):
