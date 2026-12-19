@@ -171,7 +171,7 @@ public class MissionWave {
                             "Could not find unit '" + unitName + "' in: " + line);
                 }
                 WaveUnitGroup group = new WaveUnitGroup(this.missionEngine);
-                group.b(unitType, count);
+                group.mergeUnit(unitType, count);
                 this.waveGroups.add(group);
             } catch (NumberFormatException e) {
                 throw new MapLoadException(
@@ -188,7 +188,7 @@ public class MissionWave {
         }
         PointF spawnPoint = this.missionEngine.waveSpawnPoint;
         for (WaveUnitGroup group : this.waveGroups) {
-            group.a(spawnPoint.x, spawnPoint.y);
+            group.spawnAt(spawnPoint.x, spawnPoint.y);
         }
         if (!this.missionEngine.waveSpawnPointReady) {
             this.missionEngine.refreshWaveSpawnPoint();

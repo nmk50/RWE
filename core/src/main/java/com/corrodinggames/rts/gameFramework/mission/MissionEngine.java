@@ -1184,7 +1184,7 @@ public class MissionEngine extends Serializable {
         if (waveUnitCount < 1) {
             waveUnitCount = 1;
         }
-        waveunitsVar.b(waveUnitSpawner.unitType, waveUnitCount);
+        waveunitsVar.mergeUnit(waveUnitSpawner.unitType, waveUnitCount);
     }
 
     public WaveUnitGroup b(boolean z) {
@@ -1201,7 +1201,7 @@ public class MissionEngine extends Serializable {
                 if (i2 < 1) {
                     i2 = 1;
                 }
-                waveunitsVar.b(waveUnitSpawner.unitType, i2);
+                waveunitsVar.mergeUnit(waveUnitSpawner.unitType, i2);
             }
             z2 = true;
         }
@@ -1280,7 +1280,7 @@ public class MissionEngine extends Serializable {
                 }
             }
         }
-        waveunitsVar.a(unitTypeEnum, i);
+        waveunitsVar.addUnit(unitTypeEnum, i);
         return waveunitsVar;
     }
 
@@ -1352,7 +1352,7 @@ public class MissionEngine extends Serializable {
                             this.waveCountdownMillis -= (this.aiDifficulty * 9) * 60;
                         }
                     }
-                    waveunitsVarC.a(pointF.x, pointF.y);
+                    waveunitsVarC.spawnAt(pointF.x, pointF.y);
                     this.waveDescriptionCache = null;
                 }
             } else if (!this.isDefeatWave) {

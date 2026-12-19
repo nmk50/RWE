@@ -34,16 +34,16 @@ class WaveUnitGroup {
     }
 
     /** 添加单位；自定义单位会先解析成实际使用的类型。 */
-    public void a(UnitType unitType, int count) {
+    public void addUnit(UnitType unitType, int count) {
         UnitType resolvedType = CustomUnitConfig.c(unitType);
         if (resolvedType != null) {
             unitType = resolvedType;
         }
-        b(unitType, count);
+        mergeUnit(unitType, count);
     }
 
     /** 按类型合并数量；类型不存在时新建条目。 */
-    public void b(UnitType unitType, int count) {
+    public void mergeUnit(UnitType unitType, int count) {
         for (WaveUnitEntry entry : this.entries) {
             if (entry.unitType == unitType) {
                 entry.count += count;
@@ -57,7 +57,7 @@ class WaveUnitGroup {
     }
 
     /** 在 {@code (centerX, centerY)} 周围生成整组单位。 */
-    public void a(float centerX, float centerY) {
+    public void spawnAt(float centerX, float centerY) {
         GameEngine gameEngine = GameEngine.getInstance();
         int randomIndex = 0;
         PlayerTeam waveTeam = PlayerTeam.getTeamById(1);

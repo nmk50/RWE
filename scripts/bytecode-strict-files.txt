@@ -66,3 +66,4 @@ core/src/main/java/com/corrodinggames/rts/gameFramework/ui/GameUI.java
 core/src/main/java/com/corrodinggames/rts/game/ai/AIController.java
 core/src/main/java/com/corrodinggames/rts/game/units/EditorTerrainType.java
 core/src/main/java/com/corrodinggames/rts/game/units/custom/EffectTemplate.java
+core/src/main/java/com/corrodinggames/rts/gameFramework/mission/WaveUnitGroup.java
