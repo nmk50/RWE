@@ -279,6 +279,7 @@ public final class NetworkEngine {
     /* JADX INFO: renamed from: M */
     public ArrayList<BanEntry> banList = new ArrayList();
     private final NetworkBanService banService = new NetworkBanService(this);
+    private final NetworkAddressService addressService = new NetworkAddressService(this);
     public int T = -1;
     public int U = -1;
     public int V = -1;
@@ -4419,104 +4420,23 @@ public final class NetworkEngine {
     }
 
     public String getPrimaryLocalIpAddress() {
-        ArrayList localIpAddressList = getLocalIpAddressList();
-        if (localIpAddressList == null || localIpAddressList.size() == 0) {
-            return null;
-        }
-        return (String) localIpAddressList.get(0);
+        return addressService.getPrimaryLocalIpAddress();
     }
 
     public String getLocalIpAddressSummary() {
-        ArrayList<String> localIpAddressList = getLocalIpAddressList();
-        if (localIpAddressList == null || localIpAddressList.size() == 0) {
-            return null;
-        }
-        String str = VariableScope.nullOrMissingString;
-        boolean z = true;
-        for (String str2 : localIpAddressList) {
-            if (z) {
-                z = false;
-            } else {
-                str = str + ", ";
-            }
-            str = str + str2;
-        }
-        return str;
+        return addressService.getLocalIpAddressSummary();
     }
 
     public ArrayList getLocalIpAddressList() {
-        ArrayList arrayListD;
-        if (engineInstances != null) {
-            return new ArrayList(engineInstances);
-        }
-        long jA = PerformanceProfiler.a();
-        ArrayList arrayListD2 = getLocalNetworkAddresses(true);
-        if (arrayListD2 != null && arrayListD2.size() > 0) {
-            arrayListD = arrayListD2;
-        } else {
-            arrayListD = getLocalNetworkAddresses(false);
-        }
-        double dA = PerformanceProfiler.a(jA);
-        if (dA > 2.0d) {
-            GameEngine.logColored("getLocalIpAddressList was slow, taking:" + PerformanceProfiler.a(dA));
-        }
-        if (dA > 10.0d && arrayListD != null && arrayListD.size() > 0) {
-            GameEngine.log("getLocalIpAddressList: creating cache");
-            engineInstances = new ArrayList(arrayListD);
-        }
-        return arrayListD;
+        return addressService.getLocalIpAddressList();
     }
 
     public String getHardwareAddressHash() {
-        String str = null;
-        try {
-            Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
-            while (true) {
-                if (!networkInterfaces.hasMoreElements()) {
-                    break;
-                }
-                byte[] hardwareAddress = networkInterfaces.nextElement().getHardwareAddress();
-                if (hardwareAddress != null) {
-                    String strTrim = new String(hardwareAddress).trim();
-                    if (strTrim.length() > 2) {
-                        str = strTrim;
-                        break;
-                    }
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        if (str != null) {
-            return Utility.sha256ShortHash(str);
-        }
-        return "[blank]";
+        return addressService.getHardwareAddressHash();
     }
 
     public ArrayList getLocalNetworkAddresses(boolean z) {
-        ArrayList arrayList = new ArrayList();
-        try {
-            Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
-            while (networkInterfaces.hasMoreElements()) {
-                Enumeration<InetAddress> inetAddresses = networkInterfaces.nextElement().getInetAddresses();
-                while (inetAddresses.hasMoreElements()) {
-                    InetAddress inetAddressNextElement = inetAddresses.nextElement();
-                    if (!inetAddressNextElement.isLoopbackAddress()) {
-                        String string = inetAddressNextElement.getHostAddress().toString();
-                        if (!string.contains("%")) {
-                            if (!z) {
-                                arrayList.add(string);
-                            } else if (string.contains(".")) {
-                                arrayList.add(string);
-                            }
-                        }
-                    }
-                }
-            }
-        } catch (SocketException e) {
-            Log.d("RustedWarfare", e.toString());
-        }
-        return arrayList;
+        return addressService.getLocalNetworkAddresses(z);
     }
 
     InetAddress getUdpBroadcastAddress() {
