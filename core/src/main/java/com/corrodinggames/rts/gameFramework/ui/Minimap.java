@@ -624,7 +624,7 @@ public class Minimap {
                         while (blockEnd < rowTileCount - 1 && fogData[blockEnd][row] == fogValue) {
                             blockEnd++;
                         }
-                        column = blockEnd;
+                        column = blockEnd + 1;
 
                         blockRect.a(
                                 0 + ((int) (blockStart * tilePixelWidth)),
