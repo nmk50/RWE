@@ -306,7 +306,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean ah() {
+    public boolean canAttackTargetsNotTouchingWater() {
         if (!isSubmerged()) {
             return true;
         }

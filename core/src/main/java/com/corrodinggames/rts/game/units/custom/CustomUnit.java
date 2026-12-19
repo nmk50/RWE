@@ -2612,7 +2612,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean ah() {
+    public boolean canAttackTargetsNotTouchingWater() {
         if (this.unitConfig.canAttackNotTouchingWaterUnits == null) {
             return true;
         }
@@ -2650,7 +2650,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
         if (baseUnit.isSubmerged()) {
             return canAttackSubmergedUnits();
         }
-        if (!ah() && !baseUnit.isTouchingWater()) {
+        if (!canAttackTargetsNotTouchingWater() && !baseUnit.isTouchingWater()) {
             return false;
         }
         return canAttackSurfaceUnits();

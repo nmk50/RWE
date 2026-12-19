@@ -3588,7 +3588,7 @@ public abstract class OrderableUnit extends UnitBase {
         return true;
     }
 
-    public boolean ah() {
+    public boolean canAttackTargetsNotTouchingWater() {
         return true;
     }
 
@@ -3634,7 +3634,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (baseUnit.isSubmerged()) {
             return canAttackSubmergedUnits();
         }
-        if (!ah() && !baseUnit.isTouchingWater()) {
+        if (!canAttackTargetsNotTouchingWater() && !baseUnit.isTouchingWater()) {
             return false;
         }
         return canAttackSurfaceUnits();

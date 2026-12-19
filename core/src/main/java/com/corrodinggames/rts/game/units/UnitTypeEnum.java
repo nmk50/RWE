@@ -1405,7 +1405,7 @@ public enum UnitTypeEnum implements UnitType {
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum
         /* JADX INFO: renamed from: b */
         public void abstractMethodB() {
-            AmphibiousJet.L();
+            AmphibiousJet.loadTextures();
         }
 
         @Override // com.corrodinggames.rts.game.units.UnitTypeEnum, com.corrodinggames.rts.game.units.UnitType

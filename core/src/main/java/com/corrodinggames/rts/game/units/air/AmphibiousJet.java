@@ -42,7 +42,7 @@ import java.util.ArrayList;
  * <p>三个"机体"炮塔位（{@code getTechLevel() == 3}）：
  * <pre>
  *   index 0 / 1 —— 机翼两侧的可动吊舱（p1/p2 贴图，可各自转向）
- *   index 2     —— 机身本体（{@code ds()} 返回的索引），不参与炮塔旋转
+ *   index 2     —— 机身本体（{@code getHullTurretIndex()} 返回的索引），不参与炮塔旋转
  * </pre>
  *
  * <p>字段名 {@code t}/{@code u}/{@code x}/{@code a..g}/{@code o}/{@code p}/{@code y}/{@code z}/{@code A}
@@ -189,7 +189,7 @@ public class AmphibiousJet extends AirUnit {
         if (gameInputStream.getProtocolVersion() >= 22) {
             this.u = gameInputStream.readFloat();
         }
-        M(); // 按 isSubmerged 恢复动画帧
+        syncAnimationFrame(); // 按 isSubmerged 恢复动画帧
         super.a(gameInputStream);
     }
 
@@ -205,20 +205,20 @@ public class AmphibiousJet extends AirUnit {
      * 是否"按水面单位处理"：处于下潜形态，或已经沉到水面以下。
      * 名字虽短，实际是 {@link #getMovementType()} 与速度/转向选择的开关。
      */
-    public boolean b() {
+    public boolean isWaterMovementMode() {
         if (!this.hasWaterEffect || this.posZ < 0.0f) {
             return true;
         }
         return false;
     }
 
-    /** 移动类型：被麻痹时强制 AIR（避免被当成船锁在原地），其余看 {@link #b()} */
+    /** 移动类型：被麻痹时强制 AIR（避免被当成船锁在原地），其余看 {@link #isWaterMovementMode()} */
     @Override // com.corrodinggames.rts.game.units.air.AirUnit, com.corrodinggames.rts.game.units.BaseUnit
     public UnitMovementType getMovementType() {
         if (this.isUnitParalyzed) {
             return UnitMovementType.AIR;
         }
-        if (b()) {
+        if (isWaterMovementMode()) {
             return UnitMovementType.WATER;
         }
         return UnitMovementType.AIR;
@@ -233,7 +233,7 @@ public class AmphibiousJet extends AirUnit {
     // ==================== 五、静态资源加载 ====================
 
     /** 载入所有贴图（机身/阴影/死亡/两个吊舱 + 队伍色变体） */
-    public static void L() {
+    public static void loadTextures() {
         GameEngine gameEngine = GameEngine.getInstance();
         b = gameEngine.renderGraphicsEngine.a(R.drawable.amphibious_jet);
         c = gameEngine.renderGraphicsEngine.a(R.drawable.amphibious_jet_shadow);
@@ -249,12 +249,12 @@ public class AmphibiousJet extends AirUnit {
 
     // ==================== 六、渲染 ====================
 
-    /** 阴影：先让基类画普通阴影，再额外画一层水面倒影（{@link #f(boolean)} 传 true） */
+    /** 阴影：先让基类画普通阴影，再额外画一层水面倒影（{@link #drawPods(boolean)} 传 true） */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     /* JADX INFO: renamed from: aQ */
     public boolean drawShadow() {
         if (super.drawShadow()) {
-            f(true);
+            drawPods(true);
             return true;
         }
         return false;
@@ -275,10 +275,10 @@ public class AmphibiousJet extends AirUnit {
         if (this.isDead) {
             return true;
         }
-        f(false); // 画两个吊舱
+        drawPods(false); // 画两个吊舱
         if (!this.isDead) {
             for (int turretIndex = 0; turretIndex < getTechLevel(); turretIndex++) {
-                if (turretIndex != ds()) {
+                if (turretIndex != getHullTurretIndex()) {
                     float turnSpeed = this.movementLevels[turretIndex].speed / getTurretWarmup(turretIndex);
                     if (turnSpeed != 0.0f) {
                         GameEngine gameEngine = GameEngine.getInstance();
@@ -306,7 +306,7 @@ public class AmphibiousJet extends AirUnit {
      * <p>两次循环的旋转偏移都是 {@code +0.0f / -0.0f}（原版留的对称偏移位，实际不生效），
      * 保留以维持绘制顺序与浮点结果完全一致。
      */
-    public void f(boolean waterForm) {
+    public void drawPods(boolean waterForm) {
         Paint paint;
         Texture texture;
         float renderAngle;
@@ -318,7 +318,7 @@ public class AmphibiousJet extends AirUnit {
             paint = this.waterPaint;
         }
         for (int podIndex = 0; podIndex <= 1; podIndex++) {
-            PointF podPoint = a(podIndex, waterForm);
+            PointF podPoint = getPodPosition(podIndex, waterForm);
             float screenX = podPoint.x - gameEngine.viewpointXSnapped;
             float screenY = podPoint.y - gameEngine.viewpointYSnapped;
             float bodyAngle = getRenderRotation(false) - 90.0f;
@@ -356,11 +356,11 @@ public class AmphibiousJet extends AirUnit {
      */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public PointF getTurretMuzzlePosition(int turretIndex) {
-        if (turretIndex == ds()) {
+        if (turretIndex == getHullTurretIndex()) {
             return super.getTurretMuzzlePosition(turretIndex);
         }
         float bodyAngle = getRenderRotation(false) - 90.0f;
-        PointF podPoint = a(turretIndex, false);
+        PointF podPoint = getPodPosition(turretIndex, false);
         float podX = podPoint.x;
         float podY = podPoint.y;
         tempPointF3.a(podX + (Utility.fastCos(bodyAngle) * 5.0f), podY + (Utility.fastSin(bodyAngle) * 5.0f));
@@ -374,11 +374,11 @@ public class AmphibiousJet extends AirUnit {
      * （{@code 7 - 5u} 与 {@code 12 - 5u'}），视觉上就是落水时两个吊舱向机身收拢。
      * 两个吊舱的方位差是固定的 ±90°（{@code KEYCODE_STB_INPUT × i}）。
      *
-     * @throws RuntimeException 传 {@code ds()}（机身位）时抛错 —— 机身没有吊舱坐标
+     * @throws RuntimeException 传 {@code getHullTurretIndex()}（机身位）时抛错 —— 机身没有吊舱坐标
      */
-    public PointF a(int podIndex, boolean waterForm) {
+    public PointF getPodPosition(int podIndex, boolean waterForm) {
         float bodyAngle = getRenderRotation(false) - 90.0f;
-        if (podIndex == ds()) {
+        if (podIndex == getHullTurretIndex()) {
             throw new RuntimeException("index==2 is for base");
         }
         float baseX = this.posX;
@@ -447,11 +447,11 @@ public class AmphibiousJet extends AirUnit {
 
     @Override // com.corrodinggames.rts.game.units.MovableUnit, com.corrodinggames.rts.game.units.BaseUnit
     public boolean isFlying() {
-        return !b();
+        return !isWaterMovementMode();
     }
 
     /** 按 {@link #isSubmerged} 选择动画：水上 1 帧、水下/沉没 5 帧 */
-    public void M() {
+    public void syncAnimationFrame() {
         if (!this.isSubmerged) {
             S(1);
         } else {
@@ -519,13 +519,13 @@ public class AmphibiousJet extends AirUnit {
                 this.hasWaterEffect = true; // 不在水上：强制回到水面形态（防止卡在水下）
             } else {
                 this.isSubmerged = false;
-                M();
+                syncAnimationFrame();
                 formChanged = true;
             }
         }
         if (!this.isSubmerged && !isSubmerged()) {
             this.isSubmerged = true;
-            M();
+            syncAnimationFrame();
             formChanged = true;
         }
         if (formChanged) {
@@ -550,7 +550,7 @@ public class AmphibiousJet extends AirUnit {
     /** 单发伤害：机身位 0，吊舱位 45 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public float getDamage(int turretIndex) {
-        if (turretIndex == ds()) {
+        if (turretIndex == getHullTurretIndex()) {
             return 0.0f;
         }
         return 45.0f;
@@ -562,7 +562,7 @@ public class AmphibiousJet extends AirUnit {
      */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public void fireProjectile(BaseUnit baseUnit, int turretIndex) {
-        if (turretIndex == ds()) {
+        if (turretIndex == getHullTurretIndex()) {
             return;
         }
         PointF muzzle = getTurretAimPoint(turretIndex);
@@ -587,7 +587,7 @@ public class AmphibiousJet extends AirUnit {
     /** 射程：水面形态 100，飞行形态 170 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
     public float getAttackRange() {
-        if (b()) {
+        if (isWaterMovementMode()) {
             return 100.0f;
         }
         return 170.0f;
@@ -706,7 +706,7 @@ public class AmphibiousJet extends AirUnit {
     }
 
     /** 机身（本体）炮塔索引：0/1 是吊舱，2 是机身 */
-    public int ds() {
+    public int getHullTurretIndex() {
         return 2;
     }
 
@@ -714,13 +714,13 @@ public class AmphibiousJet extends AirUnit {
     @Override // com.corrodinggames.rts.game.units.BaseUnit
     /* JADX INFO: renamed from: d */
     public float getRenderRotation(boolean z2) {
-        return this.movementLevels[ds()].targetX + 90.0f;
+        return this.movementLevels[getHullTurretIndex()].targetX + 90.0f;
     }
 
     // ==================== 十、目标类型限制 ====================
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean ah() {
+    public boolean canAttackTargetsNotTouchingWater() {
         if (!isSubmerged()) {
             return true;
         }
