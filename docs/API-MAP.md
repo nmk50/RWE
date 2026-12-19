@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1449 条映射，覆盖 23 个包。
+共 1470 条映射，覆盖 23 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -1778,9 +1778,30 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `a(): void` | `togglePause(): void` | a()->togglePause（gameSpeed 0<->1 切换） | 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `a(Command, int): void` | `recordCommand(Command, int): void` | a(Command,int)→recordCommand（记录游戏命令并周期追加校验） a(GameStateChecksum)→recordChecksum（记录状态校验） a(GameStateChecksum,boolean)→recordChecksu… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `a(GameStateChecksum): void` | `recordChecksum(GameStateChecksum): void` | a(GameStateChecksum)→recordChecksum（记录状态校验） a(GameStateChecksum,boolean)→recordChecksum（带 trace 标志的校验写入） 生命周期：e()→stopAndReset（停止写…；a(GameStateChecksum,boolean)→recordChecksum（带 trace 标志的校验写入） 生命周期：e()→stopAndReset（停止写入线程 | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `a(GameStateChecksum, boolean): void` | `recordChecksum(GameStateChecksum, boolean): void` | a(GameStateChecksum)→recordChecksum（记录状态校验） a(GameStateChecksum,boolean)→recordChecksum（带 trace 标志的校验写入） 生命周期：e()→stopAndReset（停止写…；a(GameStateChecksum,boolean)→recordChecksum（带 trace 标志的校验写入） 生命周期：e()→stopAndReset（停止写入线程 | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `a(String): void` | `log(String): void` | a(String)→log（带 Replay 前缀的普通日志） b(String)→logColored（带 Replay 前缀的彩色日志） a(String,Exception)→logError（带异常栈的日志） 文件：a(String,boolean)→… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `a(String, Exception): void` | `logError(String, Exception): void` | a(String,Exception)→logError（带异常栈的日志） 文件：a(String,boolean)→resolveReplayFile（按 replays/ 目录解析重放文件） 记录：a(int,String,String,int)→reco… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `a(String, File): boolean` | `loadReplayFromFile(String, File): boolean` | a(String,File)→loadReplayFromFile（从文件加载重放头与初始存档） a(boolean)→saveReplayIfEnabled（多人对局自动保存重放） d(String)→startRecording（开始录制重放到指定路径） … | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `a(String, boolean): File` | `resolveReplayFile(String, boolean): File` | a(String,boolean)→resolveReplayFile（按 replays/ 目录解析重放文件） 记录：a(int,String,String,int)→recordChatMessage（记录聊天消息命令） a(byte[],int,int,… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `a(boolean): void` | `saveReplayIfEnabled(boolean): void` | a(boolean)→saveReplayIfEnabled（多人对局自动保存重放） d(String)→startRecording（开始录制重放到指定路径） e(String)→deleteReplay（删除重放文件与同名 .map） 校验与读取：f()→… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `a(byte[], int, int, int, float, float): void` | `recordResync(byte[], int, int, int, float, float): void` | a(byte[],int,int,int,float,float)→recordResync（记录 resync 数据命令） a(Command,int)→recordCommand（记录游戏命令并周期追加校验） a(GameStateChecksum)→re… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `a(int, String, String, int): void` | `recordChatMessage(int, String, String, int): void` | a(int,String,String,int)→recordChatMessage（记录聊天消息命令） a(byte[],int,int,int,float,float)→recordResync（记录 resync 数据命令） a(Command,int)… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
 | `b(): void` | `cycleGameSpeed(): void` | b()->cycleGameSpeed（1->2->4->8 档位循环） | 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `b(String): void` | `logColored(String): void` | b(String)→logColored（带 Replay 前缀的彩色日志） a(String,Exception)→logError（带异常栈的日志） 文件：a(String,boolean)→resolveReplayFile（按 replays/ 目录解… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
 | `c(): void` | `onCommandsExecuted(): void` | c()->onCommandsExecuted（命令执行后触发校验） | 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
 | `d(): void` | `writeGameStateChecksum(): void` | d()->writeGameStateChecksum （computeChecksums + 写入） | 改名批次 10：速度/校验族（TOKEN 模式首次实战） |
+| `d(String): void` | `startRecording(String): void` | d(String)→startRecording（开始录制重放到指定路径） e(String)→deleteReplay（删除重放文件与同名 .map） 校验与读取：f()→computeChecksum（按单位坐标/血量计算帧校验和） h()→readNex… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `e(): void` | `stopAndReset(): void` | e()→stopAndReset（停止写入线程 | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `e(String): void` | `deleteReplay(String): void` | e(String)→deleteReplay（删除重放文件与同名 .map） 校验与读取：f()→computeChecksum（按单位坐标/血量计算帧校验和） h()→readNextReplayBlock（读取下一个重放块） 查询：i()→isActive… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `f(): long` | `computeChecksum(): long` | f()→computeChecksum（按单位坐标/血量计算帧校验和） h()→readNextReplayBlock（读取下一个重放块） 查询：i()→isActive（是否处于录制或回放中） j()→isReplaying（是否正在回放） k()→isRe… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `g(): void` | `stopUnlessLoading(): void` | g()→stopUnlessLoading（加载存档期间不重置） l()→enableAiBuildingForAllTeams（重放/读档时开放 AI 建造） a(String,File)→loadReplayFromFile（从文件加载重放头与初始存档） … | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `h(): boolean` | `readNextReplayBlock(): boolean` | h()→readNextReplayBlock（读取下一个重放块） 查询：i()→isActive（是否处于录制或回放中） j()→isReplaying（是否正在回放） k()→isRecording（是否正在录制） 流程：precheck 0 error … | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `i(): boolean` | `isActive(): boolean` | i()→isActive（是否处于录制或回放中） j()→isReplaying（是否正在回放） k()→isRecording（是否正在录制） 流程：precheck 0 error → decl 21 处 → 编译多轮修复（javac 单次错误上限导致分轮… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `j(): boolean` | `isReplaying(): boolean` | j()→isReplaying（是否正在回放） k()→isRecording（是否正在录制） 流程：precheck 0 error → decl 21 处 → 编译多轮修复（javac 单次错误上限导致分轮 fix 99+47 处） → 同步 Kotlin… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `k(): boolean` | `isRecording(): boolean` | k()→isRecording（是否正在录制） 流程：precheck 0 error → decl 21 处 → 编译多轮修复（javac 单次错误上限导致分轮 fix 99+47 处） → 同步 Kotlin JvmModSimulationPolicy … | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
+| `l(): void` | `enableAiBuildingForAllTeams(): void` | l()→enableAiBuildingForAllTeams（重放/读档时开放 AI 建造） a(String,File)→loadReplayFromFile（从文件加载重放头与初始存档） a(boolean)→saveReplayIfEnabled（多人… | 改名批次 34：全部 21 个短方法（日志/文件/记录/重置/校验/读取/查询） |
 
 ### ReplayWriter
 
