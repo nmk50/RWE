@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1633 条映射，覆盖 24 个包。
+共 1634 条映射，覆盖 24 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -2076,6 +2076,12 @@
 | `b(UnitType, int): void` | `mergeUnit(UnitType, int): void` | b(UnitType,int) → mergeUnit（同类型累加数量，否则新建条目） a(float,float) → spawnAt（在中心点周围生成整组单位） 同步 MissionEngine 与 MissionWave 调用点 | 41：WaveUnitGroup 3 个短方法改名 |
 
 ## `com.corrodinggames.rts.gameFramework.network`
+
+### GameModeType
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(): String` | `getDisplayName(): String` | a() → getDisplayName（Skirmish Map / Custom Map / Saved Game） 同步 NetworkEngine 与 Kotlin GameSession 调用点 | 43：GameModeType 显示名称方法改名 |
 
 ### NetworkEngine
 
