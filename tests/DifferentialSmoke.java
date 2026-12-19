@@ -113,6 +113,7 @@ public final class DifferentialSmoke {
         map.put("DirectAccessPathNodeArrayList", DifferentialSmoke::directAccessPathNodeArrayList);
         map.put("GameObjectArrayList(empty)", DifferentialSmoke::gameObjectArrayListEmpty);
         map.put("FastArrayList(edge)", DifferentialSmoke::fastArrayListEdge);
+        map.put("FastArrayList(migrated)", DifferentialSmoke::fastArrayListMigrated);
         map.put("FastArrayListIterator", DifferentialSmoke::fastArrayListIterator);
         map.put("TransactionalArrayList(iterator)", DifferentialSmoke::transactionalArrayListIterator);
         map.put("GameObjectArrayList", DifferentialSmoke::gameObjectArrayList);
@@ -268,6 +269,51 @@ public final class DifferentialSmoke {
         add(out, "clear", list, "clear", new Class<?>[0]);
         add(out, "sizeAfterClear", list, "size", new Class<?>[0]);
         add(out, "emptyAfterClear", list, "isEmpty", new Class<?>[0]);
+        return out;
+    }
+
+    private static List<String> fastArrayListMigrated(ClassLoader loader, boolean original) throws Exception {
+        List<String> out = new ArrayList<>();
+        String className = "com.corrodinggames.rts.gameFramework.utility.FastArrayList";
+        Object list = construct(loader, className, new Class<?>[0]);
+        add(out, "removeLastEmpty", list, original ? "b" : "removeLast", new Class<?>[0]);
+        add(out, "removeLastFastEmpty", list, original ? "c" : "removeLastFast", new Class<?>[0]);
+        add(out, "addA", list, "add", new Class<?>[]{Object.class}, "a");
+        add(out, "addB", list, "add", new Class<?>[]{Object.class}, "b");
+        add(out, "addC", list, "add", new Class<?>[]{Object.class}, "c");
+        add(out, "backing", list, original ? "a" : "backingArray", new Class<?>[0]);
+        out.add("backingSame=" + (invoke(list, original ? "a" : "backingArray", new Class<?>[0])
+                == invoke(list, original ? "a" : "backingArray", new Class<?>[0])));
+        add(out, "getUnsafe0", list, original ? "a" : "getUnsafe", new Class<?>[]{int.class}, 0);
+        add(out, "getUnsafe2", list, original ? "a" : "getUnsafe", new Class<?>[]{int.class}, 2);
+        add(out, "getUnsafeBeyondSize", list, original ? "a" : "getUnsafe", new Class<?>[]{int.class}, 3);
+        add(out, "getUnsafeOutOfArray", list, original ? "a" : "getUnsafe", new Class<?>[]{int.class}, 99);
+        add(out, "set1", list, "set", new Class<?>[]{int.class, Object.class}, 1, "B");
+        add(out, "getUnsafe1", list, original ? "a" : "getUnsafe", new Class<?>[]{int.class}, 1);
+        add(out, "removeLast", list, original ? "b" : "removeLast", new Class<?>[0]);
+        add(out, "sizeAfterRemoveLast", list, "size", new Class<?>[0]);
+        add(out, "backingAfterRemove", list, original ? "a" : "backingArray", new Class<?>[0]);
+        Object iterator = invoke(list, "iterator", new Class<?>[0]);
+        out.add("nextBeforeRemoveLast=" + render(invoke(iterator, "next", new Class<?>[0])));
+        add(out, "removeLastWhileIterating", list, original ? "b" : "removeLast", new Class<?>[0]);
+        add(out, "nextAfterRemoveLast", iterator, "next", new Class<?>[0]);
+
+        Object fastList = construct(loader, className, new Class<?>[0]);
+        add(out, "fastAddX", fastList, "add", new Class<?>[]{Object.class}, "x");
+        add(out, "fastAddY", fastList, "add", new Class<?>[]{Object.class}, "y");
+        Object fastIterator = invoke(fastList, "iterator", new Class<?>[0]);
+        out.add("fastNextBefore=" + render(invoke(fastIterator, "next", new Class<?>[0])));
+        add(out, "removeLastFastWhileIterating", fastList, original ? "c" : "removeLastFast", new Class<?>[0]);
+        add(out, "fastSizeAfterRemove", fastList, "size", new Class<?>[0]);
+        add(out, "fastBackingAfterRemove", fastList, original ? "a" : "backingArray", new Class<?>[0]);
+        add(out, "fastNextAfterRemove", fastIterator, "next", new Class<?>[0]);
+        add(out, "fastHasNextAfterRemove", fastIterator, "hasNext", new Class<?>[0]);
+        add(out, "fastNextAfterEnd", fastIterator, "next", new Class<?>[0]);
+
+        Object nullList = construct(loader, className, new Class<?>[0]);
+        add(out, "addNull", nullList, "add", new Class<?>[]{Object.class}, (Object) null);
+        add(out, "removeLastNull", nullList, original ? "b" : "removeLast", new Class<?>[0]);
+        add(out, "sizeAfterNull", nullList, "size", new Class<?>[0]);
         return out;
     }
 
