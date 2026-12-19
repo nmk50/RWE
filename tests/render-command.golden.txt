@@ -1,0 +1,95 @@
+command	0	metrics size=16.0 width("Hello, world!")=104.0000
+command	1	metrics size=16.0 width("")=0.0000
+command	2	metrics size=16.0 width("iiiiiiiiii")=48.0000
+command	3	metrics size=16.0 width("WWW")=44.0000
+command	4	metrics size=16.0 lineHeight=-16.0000 descent=4.0000
+command	5	metrics fontMetrics lineHeight=20.0000 a=-20.0000 b=-16.0000 c=4.0000 d=5.0000
+command	6	metrics n() a=-20.0000 b=-16.0000 c=4.0000 d=5.0000
+command	7	metrics size=12.5000 width("The quick brown fox")=135.0000
+command	8	metrics size=12.5000 lineHeight=-12.5000 descent=3.1250
+command	9	metrics size=33.2500 width("The quick brown fox")=360.0000
+command	10	metrics size=33.2500 lineHeight=-33.2500 descent=8.3125
+command	11	metrics break maxWidth=0.0000 count=0 width0=0.0000 widthLast=0.0000
+command	12	metrics break maxWidth=10.0000 count=1 width0=9.6000 widthLast=0.0000
+command	13	metrics break maxWidth=40.0000 count=4 width0=36.8000 widthLast=0.0000
+command	14	metrics break maxWidth=160.0000 count=17 width0=153.6000 widthLast=0.0000
+command	15	metrics break forwards=true count=2 measured=19.2000
+command	16	metrics break forwards=false count=2 measured=19.2000
+command	17	metrics widths count=25 first=9.6000 last=9.6000
+command	18	metrics zero-width first=9.6000 middle=16.0000 last=9.6000
+command	19	metrics bounds=(0.0,0.0,0.0,16.0)
+command	20	metrics align=LEFT get=LEFT
+command	21	metrics align=CENTER get=CENTER
+command	22	metrics align=RIGHT get=RIGHT
+command	23	CMD depth=0 o() []
+command	24	CMD depth=0 a(int) [-15720400]
+command	25	RET a(int) tex#2 2x2
+command	26	CMD depth=0 a(Rect,Paint) [(2.0,3.0,20.0,18.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	27	CMD depth=0 a(RectF,Paint) [(1.5000,2.2500,18.7500,16.5000), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	28	CMD depth=0 c(Rect,Paint) [(2.0,3.0,20.0,18.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	29	CMD depth=0 a(float,float,float,Paint) [1.0000, 2.0000, 4.0000, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	30	CMD depth=0 a(float,float,float,float,Paint) [0.0000, 0.0000, 10.0000, 5.0000, paint[color=ffe0e0e0 alpha=255 width=2.5000 size=16.0000 align=LEFT style=STROKE flags=1280]]
+command	31	CMD depth=0 a(float[],int,int,Paint) [[0.0000,0.0000,4.0000,2.0000,8.0000,8.0000], 0, 6, paint[color=ffe0e0e0 alpha=255 width=2.5000 size=16.0000 align=LEFT style=STROKE flags=1280]]
+command	32	CMD depth=0 a(float[],int,int,Paint) [[0.0000,0.0000,4.0000,2.0000,8.0000,8.0000], 2, 4, paint[color=ffe0e0e0 alpha=255 width=2.5000 size=16.0000 align=LEFT style=STROKE flags=1280]]
+command	33	CMD depth=0 b(Texture,Rect,Rect,Paint) [tex#0, (2.0,3.0,20.0,18.0), (4.0,5.0,12.0,9.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	34	CMD depth=0 i() []
+command	35	CMD depth=1 b(float,float) [4.0000, 5.0000]
+command	36	CMD depth=1 a(float,float,float) [30.0000, 8.0000, 8.0000]
+command	37	CMD depth=1 a(float,float) [2.0000, 0.5000]
+command	38	CMD depth=1 a(Rect,Paint) [(2.0,3.0,20.0,18.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	39	CMD depth=1 a(float,float,float,float) [1.2500, 0.7500, 3.0000, 4.0000]
+command	40	CMD depth=1 a(RectF,Paint) [(1.5000,2.2500,18.7500,16.5000), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	41	CMD depth=1 k() []
+command	42	CMD depth=2 a(float,float,float) [10.0000, 10.0000, 10.0000]
+command	43	CMD depth=2 l() []
+command	44	CMD depth=1 j() []
+command	45	CMD depth=0 j() []
+command	46	CMD depth=0 i() []
+command	47	CMD depth=1 a(Rect) [(2.0,3.0,20.0,18.0)]
+command	48	CMD depth=1 a(RectF) [(1.5000,2.2500,18.7500,16.5000)]
+command	49	CMD depth=1 a(Rect,Paint) [(2.0,3.0,20.0,18.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	50	CMD depth=1 j() []
+command	51	CMD depth=0 a(String,float,float,Paint) ["single line", 10.0000, 12.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	52	CMD depth=0 a(String,float,float,Paint) ["centered", 16.0000, 12.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=CENTER style=FILL flags=1280]]
+command	53	CMD depth=0 a(String,float,float,Paint) ["right", 30.0000, 12.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=RIGHT style=FILL flags=1280]]
+command	54	CMD depth=0 a(String,float,float,Paint) ["row one\nrow two\nrow three", 4.0000, 20.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	55	CMD depth=0 a(String,float,float,Paint,Paint,float) ["outlined", 12.0000, 22.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280], paint[color=80000000 alpha=128 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 1.5000]
+command	56	CMD depth=0 a(String,float,float,Paint,Paint,float) ["out\nlined", 12.0000, 22.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280], paint[color=80000000 alpha=128 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 1.5000]
+command	57	CMD depth=0 a(String,Paint) ["measure", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	58	RET a(String,Paint) 21
+command	59	CMD depth=0 b(String,Paint) ["measure", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	60	RET b(String,Paint) 58
+command	61	CMD depth=0 a(String,Paint) ["aa\nbbbb\nc", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	62	RET a(String,Paint) 21
+command	63	CMD depth=0 b(String,Paint) ["aa\nbbbb\nc", paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	64	RET b(String,Paint) 36
+command	65	CMD depth=0 a(String,float,float,Paint) ["", 0.0000, 0.0000, paint[color=ffffffff alpha=255 width=0.0000 size=14.0000 align=LEFT style=FILL flags=1280]]
+command	66	CMD depth=0 a(Texture,Rect,Rect,Paint) [tex#0, (2.0,3.0,20.0,18.0), (4.0,5.0,12.0,9.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	67	CMD depth=0 a(Texture,Rect,RectF,Paint) [tex#0, (2.0,3.0,20.0,18.0), (1.5000,2.2500,18.7500,16.5000), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	68	CMD depth=0 b(Texture,float,float,Paint) [tex#0, 6.0000, 7.0000, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	69	CMD depth=0 a(Texture,float,float,Paint,float,float) [tex#0, 8.0000, 9.0000, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 45.0000, 1.5000]
+command	70	CMD depth=0 a(Texture,Rect,Paint,int,int,int,int) [tex#0, (2.0,3.0,20.0,18.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 0, 0, 2, 3]
+command	71	CMD depth=0 a(Texture,RectF,Paint,float,float,int,int) [tex#0, (1.5000,2.2500,18.7500,16.5000), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280], 1.5000, -2.0000, 1, 1]
+command	72	CMD depth=0 b(int) [-2146360781]
+command	73	CMD depth=0 a(int,CanvasBlendMode) [1073807104, Source]
+command	74	CMD depth=0 a(int,CanvasBlendMode) [0, Clear]
+command	75	CMD depth=0 a(DrawTimeOperation) [drawOperation]
+command	76	CMD depth=0 a(Rect,Paint) [(2.0,3.0,20.0,18.0), paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	77	RET a(DrawTimeOperation)
+command	78	CMD depth=0 a(int,int) [40, 30]
+command	79	CMD depth=0 m() []
+command	80	RET m() 32
+command	81	CMD depth=0 n() []
+command	82	RET n() 24
+command	83	CMD depth=0 p() []
+command	84	CMD depth=0 f() []
+command	85	CMD depth=0 a(float,float,float,Paint) [1.0000, 2.0000, -1.0000, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	86	THROW a(float,float,float,Paint) java.lang.IllegalArgumentException
+command	87	THROW circle: java.lang.IllegalArgumentException
+command	88	CMD depth=0 a(float[],int,int,Paint) [[1.0000,2.0000], 1, 2, paint[color=ff00ff00 alpha=255 width=0.0000 size=16.0000 align=LEFT style=FILL flags=1280]]
+command	89	THROW a(float[],int,int,Paint) java.lang.IllegalArgumentException
+command	90	THROW points: java.lang.IllegalArgumentException
+command	91	CMD depth=0 a(int,int) [0, 5]
+command	92	THROW a(int,int) java.lang.IllegalArgumentException
+command	93	THROW viewport: java.lang.IllegalArgumentException
+command	94	CMD depth=0 q() []

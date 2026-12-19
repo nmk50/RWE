@@ -1,0 +1,1 @@
+frame	0	frame shapes 96x64 repeats=stable sha256=0aa55235c5a64bec4b1d621b5e04a95ee7930b6ff2e6c529a197b5aceaae258b

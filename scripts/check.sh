@@ -9,7 +9,8 @@
 #   5. 原版/重写版差分冒烟
 #   6. 网络层裸回环冒烟（N0.2 可行性/ N0.3 net.rudp）
 #   7. 网络编解码金标（NETWORK_CODEC=1 时）
-#   8. 整局差分（MATCH=1 时）
+#   8. 渲染 draw call 差分 / 像素金标（RENDER_COMMAND=1 / RENDER_FRAME=1 时）
+#   9. 整局差分（MATCH=1 时）
 #
 # 环境变量:
 #   JAVA_HOME        JDK 路径；未设置时尝试 ~/.gradle/jdks/jdk-25.0.5.1+2
@@ -26,6 +27,8 @@
 #   CONFIG_FUZZ=1    额外运行配置解析模糊测试（只需重写版，CI 使用）
 #   SAVE_CORPUS=1    额外运行存档兼容性语料库（只需重写版，CI 使用）
 #   NETWORK_CODEC=1  额外运行网络编解码金标门禁（需要运行时 classpath）
+#   RENDER_COMMAND=1 额外运行渲染 draw call 差分（需要原版 classes 与运行时 classpath）
+#   RENDER_FRAME=1   额外运行渲染像素金标（只需重写版与运行时 classpath）
 set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -78,6 +81,19 @@ if [ "${NETWORK_CODEC:-0}" = "1" ]; then
       -Pkotlin.compiler.execution.strategy=in-process :desktop:writeMatchRuntimeClasspath
   fi
   run_step "网络编解码金标" bash scripts/run-network-codec.sh --golden
+fi
+if [ "${RENDER_COMMAND:-0}" = "1" ] || [ "${RENDER_FRAME:-0}" = "1" ]; then
+  if [ ! -f desktop/build/match-runtime-classpath.txt ]; then
+    run_step "生成整局运行时 classpath" \
+      "$gradle_bin" --no-daemon --console=plain \
+      -Pkotlin.compiler.execution.strategy=in-process :desktop:writeMatchRuntimeClasspath
+  fi
+fi
+if [ "${RENDER_COMMAND:-0}" = "1" ]; then
+  run_step "渲染 draw call 差分" bash scripts/run-render-diff.sh
+fi
+if [ "${RENDER_FRAME:-0}" = "1" ]; then
+  run_step "渲染像素金标" bash scripts/run-render-diff.sh --golden
 fi
 if [ "${HEADLESS:-0}" = "1" ]; then
   run_step "无头运行时差分" bash scripts/run-headless-differential.sh
