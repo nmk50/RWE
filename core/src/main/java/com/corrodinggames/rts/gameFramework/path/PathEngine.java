@@ -280,7 +280,7 @@ public final class PathEngine {
         if (reuseExistingCosts && this.tileMap != null && this.tileMap == newTileMap
                 && this.widthTiles == newTileMap.groundLayer.widthTiles
                 && this.heightTiles == newTileMap.groundLayer.heightTiles) {
-            if (this.mapSignature == PathCostMap.a(newTileMap)) {
+            if (this.mapSignature == PathCostMap.computeMapChecksum(newTileMap)) {
                 GameEngine.log("PathEngine: Keeping existing map costs");
                 canKeepExisting = true;
             } else {
@@ -292,7 +292,7 @@ public final class PathEngine {
         }
 
         this.tileMap = newTileMap;
-        this.mapSignature = PathCostMap.a(newTileMap);
+        this.mapSignature = PathCostMap.computeMapChecksum(newTileMap);
         this.widthTiles = (short) newTileMap.groundLayer.widthTiles;
         this.heightTiles = (short) newTileMap.groundLayer.heightTiles;
 
@@ -300,33 +300,33 @@ public final class PathEngine {
         this.u.clear();
         this.v = new PathCostMap[0];
 
-        // 每种移动类型一张代价图；带 b()/a(null) 的三张是"动态"图（会被单位逐帧刷新）
+        // 每种移动类型一张代价图；带 rebuildIsolatedGroups()/rebuildClearance(null) 的三张是"动态"图（会被单位逐帧刷新）
         this.noneCostMap = new PathCostMap(this, UnitMovementType.NONE, this.widthTiles, this.heightTiles);
 
         this.landCostMap = new PathCostMap(this, UnitMovementType.LAND, this.widthTiles, this.heightTiles);
-        this.landCostMap.b();
-        this.landCostMap.a((OrderableUnit) null);
+        this.landCostMap.rebuildIsolatedGroups();
+        this.landCostMap.rebuildClearance((OrderableUnit) null);
 
         this.buildingCostMap = new PathCostMap(this, UnitMovementType.BUILDING, this.widthTiles, this.heightTiles);
 
         // 字段名是 air，类型却是 WATER（历史命名错误）
         this.airCostMap = new PathCostMap(this, UnitMovementType.WATER, this.widthTiles, this.heightTiles);
-        this.airCostMap.b();
-        this.airCostMap.a((OrderableUnit) null);
+        this.airCostMap.rebuildIsolatedGroups();
+        this.airCostMap.rebuildClearance((OrderableUnit) null);
 
         this.B = new PathCostMap(this, UnitMovementType.AIR, this.widthTiles, this.heightTiles);
 
         this.C = new PathCostMap(this, UnitMovementType.HOVER, this.widthTiles, this.heightTiles);
-        this.C.b();
-        this.C.a((OrderableUnit) null);
+        this.C.rebuildIsolatedGroups();
+        this.C.rebuildClearance((OrderableUnit) null);
 
         this.D = new PathCostMap(this, UnitMovementType.OVER_CLIFF, this.widthTiles, this.heightTiles);
-        this.D.b();
-        this.D.a((OrderableUnit) null);
+        this.D.rebuildIsolatedGroups();
+        this.D.rebuildClearance((OrderableUnit) null);
 
         this.E = new PathCostMap(this, UnitMovementType.OVER_CLIFF_WATER, this.widthTiles, this.heightTiles);
-        this.E.b();
-        this.E.a((OrderableUnit) null);
+        this.E.rebuildIsolatedGroups();
+        this.E.rebuildClearance((OrderableUnit) null);
 
         Iterator<PathSolver> solverIterator = this.H.iterator();
         while (solverIterator.hasNext()) {
@@ -431,18 +431,18 @@ public final class PathEngine {
             PlayerTeam.broadcastUnitBuilt(referenceUnit);
         }
         for (PathCostMap costMap : this.v) {
-            costMap.c(referenceUnit);
+            costMap.rebuildOccupancyLayer(referenceUnit);
         }
-        this.landCostMap.a(referenceUnit);
-        this.C.a(referenceUnit);
-        this.D.a(referenceUnit);
-        this.E.a(referenceUnit);
+        this.landCostMap.rebuildClearance(referenceUnit);
+        this.C.rebuildClearance(referenceUnit);
+        this.D.rebuildClearance(referenceUnit);
+        this.E.rebuildClearance(referenceUnit);
     }
 
     /** 清空所有代价图的动态部分。 */
     public void clearDynamicCosts() {
         for (PathCostMap costMap : this.v) {
-            costMap.e();
+            costMap.rebuildAvoidanceLayer();
         }
     }
 
@@ -496,16 +496,16 @@ public final class PathEngine {
         if (!force) {
             if (costMap.k + 50 < gameEngine.currentTick) {
                 costMap.k = gameEngine.currentTick - 40;
-                costMap.e();
+                costMap.rebuildAvoidanceLayer();
             }
-            costMap.a(force);
+            costMap.applyDeferredRefresh(force);
             return;
         }
         if (costMap.k + 30 < gameEngine.currentTick) {
             costMap.k = gameEngine.currentTick;
-            costMap.e();
+            costMap.rebuildAvoidanceLayer();
         }
-        costMap.a(force);
+        costMap.applyDeferredRefresh(force);
     }
 
     /** 创建路径对象：需要动态跟随单位的用 {@link DynamicUnitPath}。 */
@@ -598,7 +598,7 @@ public final class PathEngine {
             costMap.p = 0;
             if (costMap.o) {
                 costMap.o = false;
-                costMap.c(null);
+                costMap.rebuildOccupancyLayer(null);
             }
         }
         dispatchQueuedPaths();

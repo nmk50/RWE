@@ -92,14 +92,14 @@ public final class PathCostMap {
         this.d = new byte[width * height];
         this.q.u.add(this);
         this.q.v = (PathCostMap[]) this.q.u.toArray(new PathCostMap[0]);
-        a();
+        rebuildAll();
     }
 
     /** 完整重建：静态层 → 占据层 → 避让层。 */
-    void a() {
-        d();
-        c(null);
-        e();
+    void rebuildAll() {
+        rebuildTerrainLayer();
+        rebuildOccupancyLayer(null);
+        rebuildAvoidanceLayer();
     }
 
     /**
@@ -109,7 +109,7 @@ public final class PathCostMap {
      * 同一帧内被要求刷新超过 50 次时直接跳过，避免大量单位同屏时卡顿。
      */
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void a(OrderableUnit referenceUnit) {
+    public void rebuildClearance(OrderableUnit referenceUnit) {
         if (referenceUnit != null) {
             ++this.l;
             if (this.l > 50) {
@@ -122,7 +122,7 @@ public final class PathCostMap {
         }
 
         if (referenceUnit != null) {
-            this.b(referenceUnit);
+            this.refreshClearanceAroundUnit(referenceUnit);
             return;
         }
 
@@ -150,19 +150,19 @@ public final class PathCostMap {
         for (short tileX = 0; tileX < this.q.widthTiles; ++tileX) {
             for (short tileY = 0; tileY < this.q.heightTiles; ++tileY) {
                 if (this.j[(tileX * this.height) + tileY] == 0) {
-                    this.a(tileMap, tileX, tileY, this.j);
+                    this.spreadClearance(tileMap, tileX, tileY, this.j);
                 }
             }
         }
 
         // 地图外的边界同样视为阻挡，沿四条边补一圈
         for (short tileX = 0; tileX < this.q.widthTiles; ++tileX) {
-            this.a(tileMap, tileX, (short) (-1), this.j);
-            this.a(tileMap, tileX, (short) (this.q.heightTiles + 1), this.j);
+            this.spreadClearance(tileMap, tileX, (short) (-1), this.j);
+            this.spreadClearance(tileMap, tileX, (short) (this.q.heightTiles + 1), this.j);
         }
         for (short tileY = 0; tileY < this.q.heightTiles; ++tileY) {
-            this.a(tileMap, (short) (-1), tileY, this.j);
-            this.a(tileMap, (short) (this.q.widthTiles + 1), tileY, this.j);
+            this.spreadClearance(tileMap, (short) (-1), tileY, this.j);
+            this.spreadClearance(tileMap, (short) (this.q.widthTiles + 1), tileY, this.j);
         }
 
         double elapsedMs = PerformanceProfiler.a(startTime);
@@ -172,7 +172,7 @@ public final class PathCostMap {
     }
 
     /** 以 (tileX, tileY) 为中心 7×7 内用切比雪夫距离刷新 clearance。 */
-    final void a(TileMap tileMap, short tileX, short tileY, byte[] clearanceMap) {
+    final void spreadClearance(TileMap tileMap, short tileX, short tileY, byte[] clearanceMap) {
         int startX = tileX - 3;
         int startY = tileY - 3;
         int endX = tileX + 3;
@@ -207,7 +207,7 @@ public final class PathCostMap {
     /**
      * 局部刷新：拷贝旧的 clearance 层，然后只重算单位周围（单位矩形各外扩 5 格）的那一块。
      */
-    void b(OrderableUnit referenceUnit) {
+    void refreshClearanceAroundUnit(OrderableUnit referenceUnit) {
         long startTime = 0L;
         if (referenceUnit == null) {
             startTime = PerformanceProfiler.a();
@@ -253,7 +253,7 @@ public final class PathCostMap {
 
         for (short tileX = startX; tileX < endX; ++tileX) {
             for (short tileY = startY; tileY < endY; ++tileY) {
-                this.j[(tileX * this.height) + tileY] = this.a(tileMap, tileX, tileY);
+                this.j[(tileX * this.height) + tileY] = this.computeTileClearance(tileMap, tileX, tileY);
             }
         }
 
@@ -267,7 +267,7 @@ public final class PathCostMap {
      * 单格 clearance：阻挡格返回 0，否则取 7×7 邻域内到阻挡格/地图外的最近切比雪夫距离，
      * 上限 4（"足够远"）。
      */
-    final byte a(TileMap tileMap, short tileX, short tileY) {
+    final byte computeTileClearance(TileMap tileMap, short tileX, short tileY) {
         if (this.d[(tileX * this.height) + tileY] == -1) {
             return (byte) 0;
         }
@@ -302,7 +302,7 @@ public final class PathCostMap {
 
     /** 重建连通区域编号表 {@link #g}、区域大小表 {@link #h} 与最大区域大小 {@link #i}。 */
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void b() {
+    public void rebuildIsolatedGroups() {
         int mapWidth = this.width;
         int mapHeight = this.height;
         this.g = new short[mapWidth * mapHeight];
@@ -316,7 +316,7 @@ public final class PathCostMap {
                         Log.d("RustedWarfare", "warning buildIsolatedGroups looped, ending");
                         return;
                     }
-                    int groupSize = this.a(tileX, tileY, nextGroupId);
+                    int groupSize = this.floodFillGroup(tileX, tileY, nextGroupId);
                     if (groupSize > 0) {
                         this.h.put(nextGroupId, groupSize);
                         if (this.i < groupSize) {
@@ -333,7 +333,7 @@ public final class PathCostMap {
      * 洪水填充（四邻域），把与 (startX, startY) 连通的格子标成 groupId，返回格子数。
      * 阻挡格标 -1 并返回 0。
      */
-    int a(short startX, short startY, short groupId) {
+    int floodFillGroup(short startX, short startY, short groupId) {
         int mapHeight = this.height;
         TileMap tileMap = this.q.tileMap;
         short[] groupIds = this.g;
@@ -371,7 +371,7 @@ public final class PathCostMap {
     }
 
     /** 该移动类型是否需要地形代价（空中/无移动类型直接跳过所有计算）。 */
-    boolean c() {
+    boolean needsTerrainCost() {
         return (this.a.equals(UnitMovementType.AIR) || this.a.equals(UnitMovementType.NONE)) ? false : true;
     }
 
@@ -379,7 +379,7 @@ public final class PathCostMap {
      * 地图校验和：按地形特征（水/悬崖/大型物体/岩浆/水桥）与坐标加权求和，
      * 用来判断换关时能否复用旧代价图。
      */
-    public static int a(TileMap tileMap) {
+    public static int computeMapChecksum(TileMap tileMap) {
         MapLayer groundLayer = tileMap.groundLayer;
         int checksum = 0;
         for (int tileX = 0; tileX < groundLayer.widthTiles; tileX++) {
@@ -399,7 +399,7 @@ public final class PathCostMap {
      * 构建静态地形层 {@link #d}：先按移动类型筛掉不可通行地形，再叠加
      * pathing override 层与 ground overlay 层（覆盖层的可通行性优先）。
      */
-    void d() {
+    void rebuildTerrainLayer() {
         TileMap tileMap = this.q.tileMap;
         byte[] terrainMap = this.d;
         short[] tileIds = tileMap.groundLayer.getTileIds();
@@ -408,7 +408,7 @@ public final class PathCostMap {
         int mapWidth = this.width;
         int mapHeight = this.height;
 
-        if (!c()) {
+        if (!needsTerrainCost()) {
             return;
         }
 
@@ -504,7 +504,7 @@ public final class PathCostMap {
      * 构建动态占据层 {@link #e}：把所有存活单位（可阻挡移动的）覆盖到的格子标 -1。
      * 建筑类型用"建造占地矩形"，其他单位用自身碰撞矩形。
      */
-    public void c(OrderableUnit unitContext) {
+    public void rebuildOccupancyLayer(OrderableUnit unitContext) {
         if (unitContext != null) {
             this.p++;
             if (this.p > 50) {
@@ -545,7 +545,7 @@ public final class PathCostMap {
      * 构建避让代价层 {@link #f}：静止的非树木单位在周围 0~2 格内叠加代价，
      * 越靠近中心代价越高（6 与 6/3），让寻路结果绕开单位队伍。
      */
-    public void e() {
+    public void rebuildAvoidanceLayer() {
         int mapHeight = this.height;
         this.f = new byte[this.width * mapHeight];
         if (this.a.equals(UnitMovementType.AIR)) {
@@ -606,16 +606,16 @@ public final class PathCostMap {
      *
      * @param refresh true 表示本轮允许刷新（由调用方的快/慢路径决定）
      */
-    public void a(boolean refresh) {
+    public void applyDeferredRefresh(boolean refresh) {
         if (!refresh) {
             return;
         }
         if (this.m) {
             this.l = 0;
             this.m = false;
-            c(null);
+            rebuildOccupancyLayer(null);
             if (this.j != null) {
-                a((OrderableUnit) null);
+                rebuildClearance((OrderableUnit) null);
             }
         }
         this.l = 0;
