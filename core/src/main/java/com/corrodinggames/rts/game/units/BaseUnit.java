@@ -718,7 +718,7 @@ public abstract class BaseUnit extends SizedObject {
     /* JADX INFO: renamed from: bH */
     public static void loadAllUnits() {
         LandUnit.loadTextures();
-        BaseBuilding.dt();
+        BaseBuilding.loadBuildingIcons();
         HoverLandUnit.K();
         WaterUnit.loadTextures();
         AirUnit.loadAirUnitTextures();

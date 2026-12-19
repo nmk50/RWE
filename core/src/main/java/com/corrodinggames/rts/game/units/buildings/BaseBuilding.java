@@ -111,7 +111,7 @@ public abstract class BaseBuilding extends OrderableUnit {
         return teamColoredIconTextures[this.team.getTeamColorIndex()];
     }
 
-    public static void dt() {
+    public static void loadBuildingIcons() {
         // 加载建筑图标并按队伍配色生成 10 套纹理。
         buildingIconTexture = GameEngine.getInstance().renderGraphicsEngine.a(R.drawable.unit_icon_building);
         teamColoredIconTextures = PlayerTeam.getTeamColorTextures(buildingIconTexture);
@@ -166,7 +166,7 @@ public abstract class BaseBuilding extends OrderableUnit {
      *
      * @param teamId 用于判断蓝图占用的队伍 ID
      */
-    public static boolean a(OrderableUnit builder, UnitType unitType, UnitMovementType movementType, int tileX, int tileY, int teamId) {
+    public static boolean isPlacementAllowedForTeam(OrderableUnit builder, UnitType unitType, UnitMovementType movementType, int tileX, int tileY, int teamId) {
         GameEngine gameEngine = GameEngine.getInstance();
         TileMap tileMap = gameEngine.tileMap;
         if (!tileMap.isInBounds(tileX, tileY)) {
@@ -180,7 +180,7 @@ public abstract class BaseBuilding extends OrderableUnit {
             }
             tileVisible = gameEngine.playerTeam.fogOfWarData[tileX][tileY] >= 5;
         }
-        if (a(builder, unitType, movementType, tileX, tileY, tileVisible)) {
+        if (isPlacementAllowed(builder, unitType, movementType, tileX, tileY, tileVisible)) {
             // 阶段 2：资源建筑要求格子是资源池。
             if (unitType.isPlaceOnlyOnResPool()) {
                 MapTile overrideTile = tileMap.getPathingOverrideTileAt(tileX, tileY);
@@ -198,8 +198,8 @@ public abstract class BaseBuilding extends OrderableUnit {
         return false;
     }
 
-    public static boolean a(OrderableUnit builder, UnitType unitType, UnitMovementType movementType, int tileX, int tileY, boolean tileVisible) {
-        return a(builder, unitType, movementType, tileX, tileY, tileVisible, null) == null;
+    public static boolean isPlacementAllowed(OrderableUnit builder, UnitType unitType, UnitMovementType movementType, int tileX, int tileY, boolean tileVisible) {
+        return getPlacementError(builder, unitType, movementType, tileX, tileY, tileVisible, null) == null;
     }
 
     /**
@@ -207,7 +207,7 @@ public abstract class BaseBuilding extends OrderableUnit {
      *
      * @param tileVisible 该格是否对玩家可见（影响陆地建筑判定）
      */
-    public static String a(OrderableUnit builder, UnitType unitType, UnitMovementType movementType, int tileX, int tileY, boolean tileVisible, PlayerTeam playerTeam) {
+    public static String getPlacementError(OrderableUnit builder, UnitType unitType, UnitMovementType movementType, int tileX, int tileY, boolean tileVisible, PlayerTeam playerTeam) {
         String placementError;
         GameEngine gameEngine = GameEngine.getInstance();
         if (!gameEngine.tileMap.isInBounds(tileX, tileY)) {
@@ -272,7 +272,7 @@ public abstract class BaseBuilding extends OrderableUnit {
     /**
      * 取格心处的地面单位（用于提示“该位置已有单位”）。
      */
-    public static BaseUnit b(int tileX, int tileY) {
+    public static BaseUnit getGroundUnitAtTile(int tileX, int tileY) {
         GameEngine gameEngine = GameEngine.getInstance();
         gameEngine.tileMap.setCursorTileIndexFromTileIndex(tileX, tileY);
         float centerX = gameEngine.tileMap.cursorTileX + gameEngine.tileMap.halfTileWorldSizeX;
@@ -289,7 +289,7 @@ public abstract class BaseBuilding extends OrderableUnit {
     public void a(int i) {
     }
 
-    public static BaseUnit g(UnitType unitType) {
+    public static BaseUnit createUnitInstance(UnitType unitType) {
         if (unitType == null) {
             throw new RuntimeException("type is null");
         }

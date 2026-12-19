@@ -279,7 +279,7 @@ public class BaseZone extends AIStrategyNode {
                 if (overrideTile == null || !overrideTile.isResourcePool) {
                     continue;
                 }
-                BaseUnit occupant = BaseBuilding.b(tileX, tileY);
+                BaseUnit occupant = BaseBuilding.getGroundUnitAtTile(tileX, tileY);
                 boolean usable = false;
                 if (occupant == null) {
                     usable = true;

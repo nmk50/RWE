@@ -5389,7 +5389,7 @@ public abstract class OrderableUnit extends UnitBase {
             UnitMovementType movementType = unitType.getMovementType();
             for (int tileX = originTileX + footprintTiles.a; tileX <= originTileX + footprintTiles.c; tileX++) {
                 for (int tileY = originTileY + footprintTiles.b; tileY <= originTileY + footprintTiles.d; tileY++) {
-                    String tileError = BaseBuilding.a(this, unitType, movementType, tileX, tileY, false, playerTeam);
+                    String tileError = BaseBuilding.getPlacementError(this, unitType, movementType, tileX, tileY, false, playerTeam);
                     if (tileError != null) {
                         return tileError;
                     }
@@ -5657,7 +5657,7 @@ public abstract class OrderableUnit extends UnitBase {
             return bn.a();
         }
         // 阶段 4：按动作价格创建建筑实例，并初始化建造进度。
-        BaseUnit building = BaseBuilding.g(unitType);
+        BaseUnit building = BaseBuilding.createUnitInstance(unitType);
         if (!UnitPrice.arePricesEqual(unitType.getUnitPrice(), buildAction.getPrice()) || !UnitPrice.arePricesEqual(unitType.getStreamingCost(), buildAction.getAdditionalCost())) {
             building.price = buildAction.getPrice();
             building.additionalCost = buildAction.getAdditionalCost();

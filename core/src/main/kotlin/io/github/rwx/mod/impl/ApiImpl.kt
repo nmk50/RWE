@@ -688,7 +688,7 @@ private class MapApi(private val owner: ApiImpl) : ApiMap {
         val map = GameEngine.getInstance()?.tileMap ?: return null
         if (x !in 0 until map.tileCountX || y !in 0 until map.tileCountY) return null
         val tile = map.getTileAt(x, y) ?: return null
-        val occupied = com.corrodinggames.rts.game.units.buildings.BaseBuilding.b(x, y) != null
+        val occupied = com.corrodinggames.rts.game.units.buildings.BaseBuilding.getGroundUnitAtTile(x, y) != null
         return TerrainTile(
             tile.isWater && !tile.isWaterBridge, tile.isLava, tile.isCliff,
             tile.blocksBuildingPlacement || tile.hasLargeObject || occupied

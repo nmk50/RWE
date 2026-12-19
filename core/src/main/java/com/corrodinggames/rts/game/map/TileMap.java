@@ -1271,7 +1271,7 @@ public final class TileMap {
         UnitMovementType unitMovementTypeO = unitType.getMovementType();
         for (int i8 = i; i8 <= i3; i8++) {
             for (int i9 = i2; i9 <= i4; i9++) {
-                boolean zA = BaseBuilding.a(orderableUnit, unitType, unitMovementTypeO, i8, i9, i7);
+                boolean zA = BaseBuilding.isPlacementAllowedForTeam(orderableUnit, unitType, unitMovementTypeO, i8, i9, i7);
                 int i10 = (i8 * tileMap.tileWorldSizeX) - i5;
                 int i11 = (i9 * tileMap.tileWorldSizeY) - i6;
                 this.tempTileRect.a(i10, i11, (i10 + tileMap.tileWorldSizeX) - 1, (i11 + tileMap.tileWorldSizeY) - 1);
