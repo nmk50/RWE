@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1626 条映射，覆盖 23 个包。
+共 1629 条映射，覆盖 23 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -2066,6 +2066,14 @@
 |---|---|---|---|
 | `a(): String` | `configName(): String` | — | 重写任务波次、触发器类型与执行器 |
 | `a(String): TriggerType` | `fromConfigName(String): TriggerType` | — | 重写任务波次、触发器类型与执行器 |
+
+### WaveUnitGroup
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(UnitType, int): void` | `addUnit(UnitType, int): void` | a(UnitType,int) → addUnit（解析自定义单位后合并入清单） b(UnitType,int) → mergeUnit（同类型累加数量，否则新建条目） a(float,float) → spawnAt（在中心点周围生成整组单位） 同步 Mis… | 41：WaveUnitGroup 3 个短方法改名 |
+| `a(float, float): void` | `spawnAt(float, float): void` | a(float,float) → spawnAt（在中心点周围生成整组单位） 同步 MissionEngine 与 MissionWave 调用点 | 41：WaveUnitGroup 3 个短方法改名 |
+| `b(UnitType, int): void` | `mergeUnit(UnitType, int): void` | b(UnitType,int) → mergeUnit（同类型累加数量，否则新建条目） a(float,float) → spawnAt（在中心点周围生成整组单位） 同步 MissionEngine 与 MissionWave 调用点 | 41：WaveUnitGroup 3 个短方法改名 |
 
 ## `com.corrodinggames.rts.gameFramework.network`
 
