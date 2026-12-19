@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1478 条映射，覆盖 23 个包。
+共 1484 条映射，覆盖 23 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -645,10 +645,16 @@
 |---|---|---|---|
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(OrderableUnit, UnitType, UnitMovementType, int, int, boolean): boolean` | `isPlacementAllowed(OrderableUnit, UnitType, UnitMovementType, int, int, boolean): boolean` | a(OrderableUnit,UnitType,UnitMovementType,int,int,boolean)→isPlacementAllowed （快速放置校验：错误键为 null 即允许） a(OrderableUnit,UnitType,Unit… | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
+| `a(OrderableUnit, UnitType, UnitMovementType, int, int, boolean, PlayerTeam): String` | `getPlacementError(OrderableUnit, UnitType, UnitMovementType, int, int, boolean, PlayerTeam): String` | a(OrderableUnit,UnitType,UnitMovementType,int,int,boolean,PlayerTeam)→getPlacementError （逐格放置校验，返回失败原因键或 null） a(OrderableUnit,Uni… | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
+| `a(OrderableUnit, UnitType, UnitMovementType, int, int, int): boolean` | `isPlacementAllowedForTeam(OrderableUnit, UnitType, UnitMovementType, int, int, int): boolean` | a(OrderableUnit,UnitType,UnitMovementType,int,int,int)→isPlacementAllowedForTeam （带队伍 ID 的放置校验，额外检查蓝图占用） 查询/创建：b(int,int)→getGroun… | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
+| `b(int, int): BaseUnit` | `getGroundUnitAtTile(int, int): BaseUnit` | b(int,int)→getGroundUnitAtTile（取格心处的地面单位） g(UnitType)→createUnitInstance（按类型创建单位实例，空类型抛异常） 资源：dt()→loadBuildingIcons（加载建筑图标并生成 10 … | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
 | `bI(): boolean` | `isBuildingInstance(): boolean` | bI()->isBuildingInstance（BaseBuilding 返回 true | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `cc(): Rect` | `getFootprintBounds(): Rect` | cc()->getFootprintBounds | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `cd(): Rect` | `getFootprintSize(): Rect` | cd()->getFootprintSize（footprint Rect） | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
+| `dt(): void` | `loadBuildingIcons(): void` | dt()→loadBuildingIcons（加载建筑图标并生成 10 套队伍配色纹理） 说明：其余 5 个短方法（c(float)/d(float)/a(int)/d(int)/f_()）均为 @Override， 覆盖自 OrderableUnit/Bas… | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
+| `g(UnitType): BaseUnit` | `createUnitInstance(UnitType): BaseUnit` | g(UnitType)→createUnitInstance（按类型创建单位实例，空类型抛异常） 资源：dt()→loadBuildingIcons（加载建筑图标并生成 10 套队伍配色纹理） 说明：其余 5 个短方法（c(float)/d(float)/a(… | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `onDeath(): boolean` | `playLargeExplosion(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `v(): Texture` | `getBodyTexture(): Texture` | v()->getBodyTexture（渲染路径 f(float) 取它作机体纹理，17 处覆写返回队伍色纹理） | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
