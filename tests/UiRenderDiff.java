@@ -468,6 +468,20 @@ public final class UiRenderDiff {
                     .append(signature(method)).append(' ').append(describe(args));
             trace.command(line.toString(), false);
 
+            // 文本度量改为确定性假值：不影响像素（文字栅格仍走真实字体），
+            // 但能让依赖宽高的 UI 布局与后续 draw call 参数跨机器一致。
+            if (isTextMeasure(method)) {
+                String text = (String) args[0];
+                Object sizeValue = args[1] == null ? null : callOrNull(args[1], "k");
+                float size = sizeValue instanceof Number
+                        ? ((Number) sizeValue).floatValue() : 0f;
+                int measured = method.getName().equals("a")
+                        ? (int) Math.ceil(size * 1.25f)
+                        : (int) Math.ceil(fakeWidth(text, size));
+                trace.command("RET " + signature(method) + " " + measured, true);
+                return measured;
+            }
+
             Object result;
             try {
                 result = method.invoke(target, args);
