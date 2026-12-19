@@ -223,19 +223,22 @@ val writeMatchRuntimeClasspath by tasks.registering {
 }
 
 val headlessTestsDir = layout.buildDirectory.dir("headless-tests")
+// debug/test 已移到 :core 的 test 源集，HeadlessBoot 依赖这些测试类。
+val coreTestClasses = rootProject.project(":core").layout.buildDirectory.dir("classes/java/test")
 
 val compileHeadlessTests by tasks.registering(JavaCompile::class) {
+    dependsOn(":core:testClasses")
     source = rootProject.fileTree("tests") {
         include("HeadlessBoot.java", "SaveRoundTrip.java")
     }
-    classpath = sourceSets["main"].runtimeClasspath
+    classpath = sourceSets["main"].runtimeClasspath + files(coreTestClasses)
     destinationDirectory.set(headlessTestsDir)
     options.encoding = "UTF-8"
 }
 
 fun JavaExec.configureHeadless(main: String, vararg runArgs: String) {
     dependsOn(compileHeadlessTests)
-    classpath = files(headlessTestsDir) + sourceSets["main"].runtimeClasspath
+    classpath = files(headlessTestsDir) + sourceSets["main"].runtimeClasspath + files(coreTestClasses)
     mainClass.set(main)
     workingDir = rootProject.projectDir
     jvmArgs("-Djava.awt.headless=true", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")

@@ -19,6 +19,7 @@ if [ -z "$orig" ] && [ -f /tmp/rwx-orig-dir.txt ]; then
 fi
 new=${NEW_CLASSES:-core/build/classes/java/main}
 new_kotlin=${NEW_KOTLIN_CLASSES:-core/build/classes/kotlin/main}
+new_test=${NEW_TEST_CLASSES:-core/build/classes/java/test}
 orig_kotlin=${orig%/java/main}/kotlin/main
 
 [ -n "$orig" ] && [ -d "$orig" ] || {
@@ -31,6 +32,12 @@ orig_kotlin=${orig%/java/main}/kotlin/main
 }
 [ -d "$new_kotlin" ] || {
   echo "run-headless-differential: 找不到重写版 Kotlin classes: $new_kotlin" >&2
+  exit 2
+}
+
+# debug/test 已在 D5 移到 core 的 test 源集，HeadlessBoot 依赖这些测试类。
+[ -d "$new_test" ] || {
+  echo "run-headless-differential: 找不到重写版测试 classes: $new_test（先运行 :core:testClasses）" >&2
   exit 2
 }
 
@@ -57,11 +64,16 @@ mkdir -p "$out"
 
 new=$(abs_dir "$new")
 new_kotlin=$(abs_dir "$new_kotlin")
+new_test=$(abs_dir "$new_test")
 orig=$(abs_dir "$orig")
 orig_kotlin=$(abs_dir "$orig_kotlin")
 
-new_cp="$(win_path "$new");$(win_path "$new_kotlin");$(win_path "$jar")"
-orig_cp="$(win_path "$orig");$(win_path "$orig_kotlin");$(win_path "$new_kotlin");$(win_path "$jar")"
+# 类路径分隔符随平台：Windows 用 ';'，其余用 ':'。
+cp_sep=';'
+[ "$OS_KIND" = windows ] || cp_sep=':'
+
+new_cp="$(win_path "$new")${cp_sep}$(win_path "$new_kotlin")${cp_sep}$(win_path "$new_test")${cp_sep}$(win_path "$jar")"
+orig_cp="$(win_path "$orig")${cp_sep}$(win_path "$orig_kotlin")${cp_sep}$(win_path "$new_kotlin")${cp_sep}$(win_path "$jar")"
 
 probe_class=com.corrodinggames.rts.gameFramework.GameEngine
 assert_classpath_source "$new_cp" "$new" "$probe_class" "$java_bin" "$javac_bin" || {
@@ -81,7 +93,7 @@ run_case() {
   local classpath=$2
   local log=$3
   "$java_bin" -Djava.awt.headless=true -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 \
-    -cp "$classpath;$out" HeadlessBoot > "$log" 2>&1
+    -cp "$classpath$cp_sep$out" HeadlessBoot > "$log" 2>&1
   local code=$?
   if [ "$code" -ne 0 ] || ! grep -q 'HEADLESS_OK' "$log"; then
     echo "[FAIL] $name（退出码 $code，未看到 HEADLESS_OK）" >&2
