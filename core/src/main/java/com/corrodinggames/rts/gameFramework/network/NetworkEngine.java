@@ -280,6 +280,7 @@ public final class NetworkEngine {
     public ArrayList<BanEntry> banList = new ArrayList();
     private final NetworkBanService banService = new NetworkBanService(this);
     private final NetworkAddressService addressService = new NetworkAddressService(this);
+    private final NetworkRoomInfoService roomInfoService = new NetworkRoomInfoService(this);
     public int T = -1;
     public int U = -1;
     public int V = -1;
@@ -545,63 +546,27 @@ public final class NetworkEngine {
 
     /* JADX INFO: renamed from: g */
     public String getFogModeDisplayName() {
-        if (this.roomSettings.fogMode == 0) {
-            return "No fog";
-        }
-        if (this.roomSettings.fogMode == 1) {
-            return "Basic fog";
-        }
-        if (this.roomSettings.fogMode == 2) {
-            return "Line of Sight";
-        }
-        return "Unknown";
+        return roomInfoService.getFogModeDisplayName();
     }
 
     /* JADX INFO: renamed from: a */
     public String getFogModeName(int i) {
-        if (i == 0) {
-            return "off";
-        }
-        if (i == 1) {
-            return "basic";
-        }
-        if (i == 2) {
-            return "los";
-        }
-        return "Unknown";
+        return roomInfoService.getFogModeName(i);
     }
 
     /* JADX INFO: renamed from: b */
     public String getAiDifficultyLabel(int i) {
-        return getAiDifficultyName(i);
+        return roomInfoService.getAiDifficultyLabel(i);
     }
 
     /* JADX INFO: renamed from: c */
     public String getAiDifficultyName(int i) {
-        if (i == -2) {
-            return "Very Easy";
-        }
-        if (i == -1) {
-            return "Easy";
-        }
-        if (i == 0) {
-            return "Medium";
-        }
-        if (i == 1) {
-            return "Hard";
-        }
-        if (i == 2) {
-            return "Very Hard";
-        }
-        if (i == 3) {
-            return "Impossible";
-        }
-        return "Unknown";
+        return roomInfoService.getAiDifficultyName(i);
     }
 
     /* JADX INFO: renamed from: h */
     public String getStartingUnitsDisplayName() {
-        return getStartingUnitsName(this.roomSettings.startingUnits);
+        return roomInfoService.getStartingUnitsDisplayName();
     }
 
     /* JADX INFO: renamed from: i */
@@ -616,79 +581,27 @@ public final class NetworkEngine {
 
     /* JADX INFO: renamed from: d */
     public String getStartingUnitsName(int i) {
-        if (i == 1) {
-            return "Normal (1 builder)";
-        }
-        if (i == 2) {
-            return "Small Army";
-        }
-        if (i == 3) {
-            return "3 Engineers";
-        }
-        if (i == 4) {
-            return "3 Engineers (No Command Center)";
-        }
-        if (i == 5) {
-            return "Experimental Spider";
-        }
-        if (i == 9) {
-            return "Custom";
-        }
-        CustomUnitConfig customUnitConfigC = CustomUnitConfig.c(i);
-        if (customUnitConfigC != null) {
-            return customUnitConfigC.getUnitName();
-        }
-        return "Unknown";
+        return roomInfoService.getStartingUnitsName(i);
     }
 
     /* JADX INFO: renamed from: j */
     public String getStartingCreditsDisplayName() {
-        if (this.roomSettings.startingCredits == 0) {
-            return "Default ($" + getStartingCreditsAmount() + ")";
-        }
-        return "$" + getStartingCreditsAmount();
+        return roomInfoService.getStartingCreditsDisplayName();
     }
 
     /* JADX INFO: renamed from: k */
     public final int getStartingCreditsAmount() {
-        return getStartingCreditsAmount(this.roomSettings.startingCredits);
+        return roomInfoService.getStartingCreditsAmount();
     }
 
     /* JADX INFO: renamed from: e */
     public int getStartingCreditsAmount(int i) {
-        if (i == 0) {
-            return 4000;
-        }
-        if (i == 1) {
-            return 0;
-        }
-        if (i == 2) {
-            return 1000;
-        }
-        if (i == 3) {
-            return 2000;
-        }
-        if (i == 4) {
-            return 5000;
-        }
-        if (i == 5) {
-            return 10000;
-        }
-        if (i == 6) {
-            return 50000;
-        }
-        if (i == 7) {
-            return 100000;
-        }
-        if (i == 8) {
-            return 200000;
-        }
-        return 999;
+        return roomInfoService.getStartingCreditsAmount(i);
     }
 
     /* JADX INFO: renamed from: l */
     public String getSelectedMapPathDisplay() {
-        return FileHelper.fixPath(this.selectedMapPath);
+        return roomInfoService.getSelectedMapPathDisplay();
     }
 
     /* JADX INFO: renamed from: m */
