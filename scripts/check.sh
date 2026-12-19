@@ -29,6 +29,8 @@
 #   NETWORK_CODEC=1  额外运行网络编解码金标门禁（需要运行时 classpath）
 #   RENDER_COMMAND=1 额外运行渲染 draw call 差分（需要原版 classes 与运行时 classpath）
 #   RENDER_FRAME=1   额外运行渲染像素金标（只需重写版与运行时 classpath）
+#   AI_DECISIONS=1   额外运行 AI 决策差分金标（只需重写版与运行时 classpath，CI 使用）
+#   UI_RENDER=1      额外运行 UI（HUD/菜单）渲染金标（只需重写版与运行时 classpath，CI 使用）
 set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -95,6 +97,19 @@ if [ "${RENDER_COMMAND:-0}" = "1" ]; then
 fi
 if [ "${RENDER_FRAME:-0}" = "1" ]; then
   run_step "渲染像素金标" bash scripts/run-render-diff.sh --golden
+fi
+if [ "${AI_DECISIONS:-0}" = "1" ] || [ "${UI_RENDER:-0}" = "1" ]; then
+  if [ ! -f desktop/build/match-runtime-classpath.txt ]; then
+    run_step "生成整局运行时 classpath" \
+      "$gradle_bin" --no-daemon --console=plain \
+      -Pkotlin.compiler.execution.strategy=in-process :desktop:writeMatchRuntimeClasspath
+  fi
+fi
+if [ "${AI_DECISIONS:-0}" = "1" ]; then
+  run_step "AI 决策差分" bash scripts/run-ai-diff.sh --golden
+fi
+if [ "${UI_RENDER:-0}" = "1" ]; then
+  run_step "UI 渲染金标" bash scripts/run-ui-render-diff.sh --golden
 fi
 if [ "${HEADLESS:-0}" = "1" ]; then
   run_step "无头运行时差分" bash scripts/run-headless-differential.sh

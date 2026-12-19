@@ -13,6 +13,8 @@ JAVA_HOME=<jdk25> bash scripts/check.sh
 
 - `MATCH=1`：启用整局差分；`MATCH_TICKS` 指定 tick 数，默认 2400。
 - `CONFIG=1`：启用全量配置解析差分（121 个单位配置）。
+- `AI_DECISIONS=1`：启用 AI 决策差分（真实执行 AIController.updateTeam，默认关闭）。
+- `UI_RENDER=1`：启用 UI 层（HUD/菜单控件）渲染金标（默认关闭）。
 - `SKIP_COMPILE=1`、`SKIP_REFERENCE=1`：跳过编译或原版构建。
 
 ## CI 里跑的门禁（不需要原版 classes）
@@ -23,6 +25,8 @@ CI 拿不到 `/tmp/rwx-orig-*` 里的原版 classes，所以用两份入库的�
 | --- | --- | --- |
 | `bytecode-baseline.py --check` | `scripts/bytecode-baseline.txt` | 归一化字节码哈希；严格清单里的类有任何方法体、成员或签名变化就失败 |
 | `run-differential-smoke.sh --golden` | `tests/differential-smoke.golden.txt` | 只跑重写版，与记录的 14 个场景轨迹逐行比对 |
+| `run-ai-diff.sh --golden` | `tests/ai/*.golden.txt` | 开启 AI 跑固定 tick，比较 AI 队伍状态与单位 waypoint 决策轨迹 |
+| `run-ui-render-diff.sh --golden` | `tests/ui/*.golden.txt` | 走真实 HUD/菜单绘制入口，比较 GraphicsEngine draw call 序列与无文字像素哈希 |
 | `coverage-report.py` | 无（只打印） | 按包统计文件数、剩余标记、已入清单数和短名文件数 |
 | `gate-regression.py` | 无 | 固定类集合与夹具上的门禁统计金标，发现门禁自身漂移 |
 | `rename-plan.py` | 无 | 改名管线：precheck 预检 / plan 影响面 / decl 改声明 / fix 修调用点 / verify 验证 |
