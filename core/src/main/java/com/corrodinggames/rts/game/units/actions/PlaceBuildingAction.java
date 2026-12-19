@@ -7,7 +7,6 @@ import com.corrodinggames.rts.game.units.UnitTypeEnum;
 import com.corrodinggames.rts.game.units.custom.CustomUnitConfig;
 import com.corrodinggames.rts.game.units.custom.price.UnitPrice;
 import com.corrodinggames.rts.gameFramework.GameEngine;
-import com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.a.v */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/a/v.class */
@@ -81,7 +80,7 @@ public class PlaceBuildingAction extends AbstractUnitAction {
         if (this.variant != 1 && (baseUnitCanAttack instanceof OrderableUnit)) {
             ((OrderableUnit) baseUnitCanAttack).applyUpgradeLevel(this.variant);
         }
-        String str = strF + "\n\n" + GameInterfaceRenderer.clearMessageIfSame(baseUnitCanAttack, false, false, true);
+        String str = strF + "\n\n" + GameEngine.getInstance().unitUiPort.clearMessageIfSame(baseUnitCanAttack, false, false, true);
         if (this.variant != 1 && (baseUnitCanAttack instanceof OrderableUnit)) {
             ((OrderableUnit) baseUnitCanAttack).applyUpgradeLevel(1);
         }

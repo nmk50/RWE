@@ -12,7 +12,6 @@ import com.corrodinggames.rts.game.units.effects.SpecialActionBlockEffect;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.gameFramework.KeyBinding;
 import com.corrodinggames.rts.gameFramework.graphics.Texture;
-import com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer;
 import com.corrodinggames.rts.gameFramework.ui.TextRenderQueue;
 import io.github.rwx.geometry.Rect;
 import io.github.rwx.render.canvas.ArgbColor;
@@ -314,7 +313,7 @@ public String getMultiSelectDisplayName() {
     /** 购买/确认后追加说明文本（"单位在屏幕内"提示 + 描述）。 */
     /* JADX INFO: renamed from: a */
     public void onPurchase(BaseUnit baseUnit, TextRenderQueue textRenderQueue) {
-        String onScreenHint = GameInterfaceRenderer.isUnitOnScreen(this, false);
+        String onScreenHint = GameEngine.getInstance().unitUiPort.describeUnitOnScreen(this, false);
         if (onScreenHint != null && !VariableScope.nullOrMissingString.equals(onScreenHint)) {
             textRenderQueue.addText("\n" + onScreenHint.trim());
         }

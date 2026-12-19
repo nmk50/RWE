@@ -1,10 +1,10 @@
 package com.corrodinggames.rts.game.units.actions;
 
+import com.corrodinggames.rts.gameFramework.GameEngine;
 import com.corrodinggames.rts.game.units.BaseUnit;
 import com.corrodinggames.rts.game.units.UnitType;
 import com.corrodinggames.rts.game.units.custom.CustomUnitConfig;
 import com.corrodinggames.rts.game.units.custom.price.UnitPrice;
-import com.corrodinggames.rts.gameFramework.ui.GameInterfaceRenderer;
 
 /* JADX INFO: renamed from: com.corrodinggames.rts.game.units.a.l */
 /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/game/units/a/l.class */
@@ -31,7 +31,7 @@ public class QueueUnitAction extends PopupQueueAction {
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
     /* JADX INFO: renamed from: a */
     public String getDescription() {
-        return this.unitType.getUnitDescription() + "\n\n" + GameInterfaceRenderer.clearMessageIfSame(BaseUnit.getPrototypeForUnitType(this.unitType), false, false, true);
+        return this.unitType.getUnitDescription() + "\n\n" + GameEngine.getInstance().unitUiPort.clearMessageIfSame(BaseUnit.getPrototypeForUnitType(this.unitType), false, false, true);
     }
 
     @Override // com.corrodinggames.rts.game.units.actions.AbstractUnitAction
