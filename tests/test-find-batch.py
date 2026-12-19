@@ -46,6 +46,21 @@ check("参数拆分-泛型逗号", len(fb.split_params("int a, Map<String, Integ
 check("参数类型-final", fb.param_type("final boolean z"), "boolean")
 check("参数类型-普通", fb.param_type("String name"), "String")
 
+# 方法声明解析：包私有（无修饰符）短方法也要被识别，语句不误判为声明
+SAMPLE_DECLS = """
+    void a() {
+    final byte a(TileMap tileMap, short tileX, short tileY) {
+    int a(short startX, short startY, short groupId) {
+    boolean c() {
+    public void b() {
+    synchronized (this) {
+    if (!c()) {
+    new Runnable() {
+"""
+decls = [(m.group("name"), m.group("mods").strip()) for m in fb.METHOD_DECL.finditer(SAMPLE_DECLS)]
+check("声明解析-包私有与修饰符", decls,
+      [("a", ""), ("a", "final"), ("a", ""), ("c", ""), ("b", "public")])
+
 # 证据评分
 m = mk()
 m["evidence"], m["reasons"] = fb.score_method(m)

@@ -47,10 +47,12 @@ except Exception:
 # 不能改的名字（Object/Comparable 覆盖方法）
 RESERVED_NAMES = {"equals", "hashCode", "toString", "compareTo", "finalize"}
 
-# 方法声明：修饰符 + 返回类型 + 名字 + 参数 + {（允许跨行参数）
+# 方法声明：可选修饰符 + 返回类型 + 名字 + 参数 + {（允许跨行参数；包私有方法没有修饰符也要匹配）
+# 行首排除语句关键字，避免把 `return new Foo() {`、`if (x) {` 之类误判成方法声明
 METHOD_DECL = re.compile(
-    r"(?m)^[ \t]*(?P<mods>(?:(?:public|protected|private|static|final|synchronized|abstract|native|strictfp)\s+)+)"
-    r"(?P<ret>[\w$<>\[\],.?\s]+?)\s+(?P<name>[A-Za-z_$][\w$]*)\s*\((?P<args>[^;{}]*?)\)\s*"
+    r"(?m)^[ \t]*(?!(?:return|throw|new|if|for|while|switch|else|do|try|catch|finally|case|default|yield|assert|break|continue|package|import)\b)"
+    r"(?P<mods>(?:(?:public|protected|private|static|final|synchronized|abstract|native|strictfp)\s+)*)"
+    r"(?P<ret>[\w$<>\[\],.?][\w$<>\[\],.? \t]*?)\s+(?P<name>[A-Za-z_$][\w$]*)\s*\((?P<args>[^;{}]*?)\)\s*"
     r"(?:throws\s+[^;{}]+)?\{"
 )
 
