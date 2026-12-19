@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1610 条映射，覆盖 23 个包。
+共 1620 条映射，覆盖 23 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -288,6 +288,7 @@
 | `aG(): boolean` | `isPathStuck(): boolean` | aG()->isPathStuck（注释：外部提供者驱动的路径不算卡住，快速单位阈值 150 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `aS(): boolean` | `canAcceptCommands(): boolean` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
 | `aY(): boolean` | `requiresExactFacingOnAllWaypoints(): boolean` | aY()→requiresExactFacingOnAllWaypoints（终点对齐时要求精确朝向） bk()→shouldSkipMovementLogic（是否跳过命令/AI 移动逻辑） 销毁：a(UnitSize)→playDestructionEff… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `ah(): boolean` | `canAttackTargetsNotTouchingWater(): boolean` | ah() → canAttackTargetsNotTouchingWater（联动 OrderableUnit/CustomUnit/AttackSubmarine） 同步 UnitTypeEnum 的 loadTextures 调用点 | 38：AmphibiousJet 7 个短方法改名 |
 | `b(BaseUnit, boolean): boolean` | `isValidPassiveTarget(BaseUnit, boolean): boolean` | b(BaseUnit,boolean)→isValidPassiveTarget（被动索敌目标校验） aY()→requiresExactFacingOnAllWaypoints（终点对齐时要求精确朝向） bk()→shouldSkipMovementLogi… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `b(BaseUnit, int): void` | `onTurretWarmupStart(BaseUnit, int): void` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
 | `b(float, float): void` | `setPositionAndUpdateFog(float, float): void` | b(float,float)→setPositionAndUpdateFog（设置坐标并在换格时刷新迷雾） a(float,float,int)→rotateTurretTowards（按移动层转向速度把炮塔转向目标角） a(BaseUnit,boolean)… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
@@ -529,14 +530,21 @@
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `G(int): PointF` | `getTurretMuzzlePosition(int): PointF` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
+| `L(): void` | `loadTextures(): void` | L() → loadTextures（载入机体/吊舱/阴影/残骸贴图） f(boolean) → drawPods（绘制左右吊舱，支持水面/阴影形态） a(int,boolean) → getPodPosition（计算吊舱中心坐标） ds() → getHu… | 38：AmphibiousJet 7 个短方法改名 |
+| `M(): void` | `syncAnimationFrame(): void` | M() → syncAnimationFrame（按 isSubmerged 恢复动画帧） ah() → canAttackTargetsNotTouchingWater（联动 OrderableUnit/CustomUnit/AttackSubmarine）… | 38：AmphibiousJet 7 个短方法改名 |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int, boolean): PointF` | `getPodPosition(int, boolean): PointF` | a(int,boolean) → getPodPosition（计算吊舱中心坐标） ds() → getHullTurretIndex（机身炮塔位索引 2） M() → syncAnimationFrame（按 isSubmerged 恢复动画帧） ah() … | 38：AmphibiousJet 7 个短方法改名 |
+| `ah(): boolean` | `canAttackTargetsNotTouchingWater(): boolean` | ah() → canAttackTargetsNotTouchingWater（联动 OrderableUnit/CustomUnit/AttackSubmarine） 同步 UnitTypeEnum 的 loadTextures 调用点 | 38：AmphibiousJet 7 个短方法改名 |
+| `b(): boolean` | `isWaterMovementMode(): boolean` | b() → isWaterMovementMode（是否按水面单位处理，决定移动类型/速度/射程） L() → loadTextures（载入机体/吊舱/阴影/残骸贴图） f(boolean) → drawPods（绘制左右吊舱，支持水面/阴影形态） a(in… | 38：AmphibiousJet 7 个短方法改名 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `ds(): int` | `getHullTurretIndex(): int` | ds() → getHullTurretIndex（机身炮塔位索引 2） M() → syncAnimationFrame（按 isSubmerged 恢复动画帧） ah() → canAttackTargetsNotTouchingWater（联动 Orde… | 38：AmphibiousJet 7 个短方法改名 |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
+| `f(boolean): void` | `drawPods(boolean): void` | f(boolean) → drawPods（绘制左右吊舱，支持水面/阴影形态） a(int,boolean) → getPodPosition（计算吊舱中心坐标） ds() → getHullTurretIndex（机身炮塔位索引 2） M() → syncA… | 38：AmphibiousJet 7 个短方法改名 |
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -993,6 +1001,7 @@
 | `a(int, boolean): Vector3D` | `computeTurretPosition(int, boolean): Vector3D` | a(int,boolean)→computeTurretPosition（计算炮塔世界坐标） 弹药：a(BaseUnit,int,CustomProjectileTemplate,float,float,float,float)→spawnProjectile… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `a(projectile): void` | `completeQueueItem(projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `aS(): boolean` | `canAcceptCommands(): boolean` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
+| `ah(): boolean` | `canAttackTargetsNotTouchingWater(): boolean` | ah() → canAttackTargetsNotTouchingWater（联动 OrderableUnit/CustomUnit/AttackSubmarine） 同步 UnitTypeEnum 的 loadTextures 调用点 | 38：AmphibiousJet 7 个短方法改名 |
 | `b(AnimationSet): void` | `removeActionTags(AnimationSet): void` | b(AnimationSet)→removeActionTags（移除动画标签） 杂项：a(float,int)→processAllQueuedEvents（处理事件队列，递归上限 105） s(float)→noop（空实现占位） dD()→clearQu… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `b(BaseUnit, boolean, boolean): boolean` | `ejectTransportedUnit(BaseUnit, boolean, boolean): boolean` | b(BaseUnit,boolean,boolean)→ejectTransportedUnit（按出口位置弹出单个搭载单位） dI()→getUsedTransportSlots（已占用运输槽数） 配置切换：a(CustomUnitConfig,boolea… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `b(BaseUnit, int): void` | `onTurretWarmupStart(BaseUnit, int): void` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
@@ -1792,6 +1801,7 @@
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `ah(): boolean` | `canAttackTargetsNotTouchingWater(): boolean` | ah() → canAttackTargetsNotTouchingWater（联动 OrderableUnit/CustomUnit/AttackSubmarine） 同步 UnitTypeEnum 的 loadTextures 调用点 | 38：AmphibiousJet 7 个短方法改名 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
