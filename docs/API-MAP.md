@@ -7,7 +7,7 @@
 > 「依据」列从提交正文中的 `旧名→新名（语义）` 配对提取；早期批次只写「A/B/C 改名 X/Y/Z」而未逐条配对，故部分行显示 `—`。
 > 此时以「批次」列追溯：每个批次名都可在 `git log` 中检得完整 diff。
 
-共 1484 条映射，覆盖 23 个包。
+共 1610 条映射，覆盖 23 个包。
 
 ## `com.corrodinggames.rts.game`
 
@@ -63,6 +63,7 @@
 | `O(): void` | `drawWaypoints(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
 | `P(): boolean` | `usesCustomRendering(): boolean` | P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径，而 FireUnit 自带 f() 绘制 | BaseUnit 的 u/t/q/P 四个判定方法 |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a_(String): void` | `applyTypeName(String): void` | a_(String) → applyTypeName - FactoryQueueInterface.a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → … | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bG(): void` | `commitUnitList(): void` | bG()->commitUnitList（静态，注释：提交全局单位列表的待增删 flush） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `bI(): boolean` | `isBuildingInstance(): boolean` | bI()->isBuildingInstance（BaseBuilding 返回 true | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
@@ -131,6 +132,8 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -148,6 +151,7 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 | `s(): int` | `getVisionRadiusTiles(): int` | s()->getVisionRadiusTiles（单位提供视野半径，格） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `t(): boolean` | `isUnselectable(): boolean` | t()->isUnselectable：CustomUnit 返回 unitConfig.isUnselectable（另有挂载位标记），所有调用点都是排除可选中/可控单位 | BaseUnit 的 u/t/q/P 四个判定方法 |
@@ -169,9 +173,11 @@
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `P(): boolean` | `usesCustomRendering(): boolean` | P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径，而 FireUnit 自带 f() 绘制 | BaseUnit 的 u/t/q/P 四个判定方法 |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -192,12 +198,14 @@
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `O(): void` | `drawWaypoints(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
 | `P(): boolean` | `usesCustomRendering(): boolean` | P()->usesCustomRendering：唯一调用点 GameViewUtils.a 在 P() 为 true 时放弃标准绘制路径，而 FireUnit 自带 f() 绘制 | BaseUnit 的 u/t/q/P 四个判定方法 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(BaseUnit): boolean` | `isAvailableWithoutQueue(BaseUnit): boolean` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(BaseUnit): float` | `getNanoRepairSpeed(BaseUnit): float` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): String` | `getMultiSelectDisplayName(): String` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -255,6 +263,7 @@
 | `C(int): float` | `getTurretRestAngle(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `G(int): PointF` | `getTurretMuzzlePosition(int): PointF` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `H(int): float` | `getTurretRecoilDistance(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
@@ -266,6 +275,7 @@
 | `U(): void` | `logDebugInfo(): void` | U()->logDebugInfo（调试日志） | OrderableUnit 的 U/W 共享短方法族 |
 | `W(): void` | `logUnitUpgraded(): void` | W()->logUnitUpgraded（记录升级到战争日志） | OrderableUnit 的 U/W 共享短方法族 |
 | `a(BaseUnit, boolean): boolean` | `isValidAttackTarget(BaseUnit, boolean): boolean` | a(BaseUnit,boolean)→isValidAttackTarget（是否可作为攻击目标） b(BaseUnit,boolean)→isValidPassiveTarget（被动索敌目标校验） aY()→requiresExactFacingOnAl… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `a(OrderableUnit, float, float, float, AnimationSet): BaseUnit` | `findNearestUnitInRadius(OrderableUnit, float, float, float, AnimationSet): BaseUnit` | a(OrderableUnit,float,float,float,AnimationSet)→findNearestUnitInRadius（在半径内搜索最近的同类资源/单位） 说明：OrderableUnit 其余 26 个短方法中，4 个覆盖 BaseU… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `a(String): void` | `logUnit(String): void` | a(String)→logUnit（带单位类型与 id 的日志） 移动/炮塔：b(float,float)→setPositionAndUpdateFog（设置坐标并在换格时刷新迷雾） a(float,float,int)→rotateTurretToward… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `a(UnitCommand, UnitType, int, float, float): TriggerDebugAction` | `buildUnitForCommand(UnitCommand, UnitType, int, float, float): TriggerDebugAction` | a(UnitCommand,UnitType,int,float,float)→buildUnitForCommand（执行建造命令并返回 TriggerDebugAction） a(OrderableUnit,float,float,float,Animat… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
@@ -273,6 +283,7 @@
 | `a(UnitSize, boolean): void` | `playDestructionEffect(UnitSize, boolean): void` | a(UnitSize)→playDestructionEffect（按单位尺寸播放爆炸音效与特效） a(UnitSize,boolean)→playDestructionEffect（带额外参数的销毁特效重载） 建造/搜索：a(UnitCommand,Unit…；a(UnitSize,boolean)→playDestructionEffect（带额外参数的销毁特效重载） 建造/搜索：a(UnitCommand,UnitType,int,float,float)→buildUnitForCommand（执行建造命令并返… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `a(boolean): GamePaint` | `createTintPaint(boolean): GamePaint` | a(boolean)→createTintPaint（创建带/不带抗锯齿的染色画笔） a(String)→logUnit（带单位类型与 id 的日志） 移动/炮塔：b(float,float)→setPositionAndUpdateFog（设置坐标并在换格时… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `a(float, float, int): float` | `rotateTurretTowards(float, float, int): float` | a(float,float,int)→rotateTurretTowards（按移动层转向速度把炮塔转向目标角） a(BaseUnit,boolean)→isValidAttackTarget（是否可作为攻击目标） b(BaseUnit,boolean)→is… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `a(int, ColorFilter, boolean): Paint` | `getTintPaint(int, ColorFilter, boolean): Paint` | a(int,ColorFilter,boolean)→getTintPaint（取队伍染色缓存画笔） a(boolean)→createTintPaint（创建带/不带抗锯齿的染色画笔） a(String)→logUnit（带单位类型与 id 的日志） 移动/… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `aG(): boolean` | `isPathStuck(): boolean` | aG()->isPathStuck（注释：外部提供者驱动的路径不算卡住，快速单位阈值 150 | BaseUnit.v 与 OrderableUnit.aG/I 短方法 |
 | `aS(): boolean` | `canAcceptCommands(): boolean` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
@@ -281,6 +292,7 @@
 | `b(BaseUnit, int): void` | `onTurretWarmupStart(BaseUnit, int): void` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
 | `b(float, float): void` | `setPositionAndUpdateFog(float, float): void` | b(float,float)→setPositionAndUpdateFog（设置坐标并在换格时刷新迷雾） a(float,float,int)→rotateTurretTowards（按移动层转向速度把炮塔转向目标角） a(BaseUnit,boolean)… | 改名批次 33：无子类覆盖的安全短方法 13 个 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
+| `b(int, float): boolean` | `updateTurretIdleBehavior(int, float): boolean` | b(int,float) → updateTurretIdleBehavior（7 个类声明 + 2 处调用） 审查修复： - OrderableUnit.advanceMovementLevelTowardTarget 里原 `a(baseUnit, i)`… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bb(): boolean` | `canReverse(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `bd(): float` | `getMaxEnergy(): float` | bd()->getMaxEnergy（CustomUnit 返回 maxEnergy，其余为 0） | BaseUnit 的中立/能量/渲染开关短方法 |
@@ -301,6 +313,7 @@
 | `bx(): void` | `detachFromParent(): void` | bx()->detachFromParent（父实体拒绝时强制清空） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
@@ -340,6 +353,7 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a_(String): void` | `applyTypeName(String): void` | a_(String) → applyTypeName - FactoryQueueInterface.a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → … | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `n(): void` | `onAddedToGame(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
@@ -356,10 +370,12 @@
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(BaseUnit): float` | `getNanoRepairSpeed(BaseUnit): float` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -484,10 +500,12 @@
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bm(): boolean` | `isTurretRotateWithBody(): boolean` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
@@ -512,9 +530,11 @@
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `G(int): PointF` | `getTurretMuzzlePosition(int): PointF` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -532,12 +552,15 @@
 |---|---|---|---|
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(BaseUnit): boolean` | `isAvailableWithoutQueue(BaseUnit): boolean` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `d(BaseUnit, boolean): boolean` | `canLoadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(BaseUnit): void` | `unloadUnit(BaseUnit): void` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
 | `e(BaseUnit, boolean): boolean` | `loadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
@@ -554,10 +577,13 @@
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
@@ -573,10 +599,12 @@
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `I(): boolean` | `isMovable(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `i(): boolean` | `isFlying(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
@@ -593,11 +621,13 @@
 |---|---|---|---|
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bO(): boolean` | `isBioUnit(): boolean` | bO()->isBioUnit | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
 | `bP(): boolean` | `isBugUnit(): boolean` | bP()->isBugUnit（据 CustomUnit 覆盖返回 unitConfig.isBio/isBug 与编辑器 bio 过滤器确认） | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -610,6 +640,8 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `a(Projectile): void` | `completeQueueItem(Projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -626,8 +658,13 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `O(): void` | `drawWaypoints(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(projectile): void` | `completeQueueItem(projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `b(int, float): boolean` | `updateTurretIdleBehavior(int, float): boolean` | b(int,float) → updateTurretIdleBehavior（7 个类声明 + 2 处调用） 审查修复： - OrderableUnit.advanceMovementLevelTowardTarget 里原 `a(baseUnit, i)`… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bV(): float` | `getBuildProgressBar(): float` | bV()->getBuildProgressBar（建造进度条值，-1 表示隐藏，与相邻 getSecondaryBarProgress 对应） | BaseUnit 的 bV 建造进度条方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `cb(): void` | `drawRangeIndicators(): void` | — | BaseUnit 绘制/生命周期 hook: O()/cb()/n() 改名 drawWaypoints/drawRangeIndicators/onAddedToGame |
@@ -648,10 +685,12 @@
 | `a(OrderableUnit, UnitType, UnitMovementType, int, int, boolean): boolean` | `isPlacementAllowed(OrderableUnit, UnitType, UnitMovementType, int, int, boolean): boolean` | a(OrderableUnit,UnitType,UnitMovementType,int,int,boolean)→isPlacementAllowed （快速放置校验：错误键为 null 即允许） a(OrderableUnit,UnitType,Unit… | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
 | `a(OrderableUnit, UnitType, UnitMovementType, int, int, boolean, PlayerTeam): String` | `getPlacementError(OrderableUnit, UnitType, UnitMovementType, int, int, boolean, PlayerTeam): String` | a(OrderableUnit,UnitType,UnitMovementType,int,int,boolean,PlayerTeam)→getPlacementError （逐格放置校验，返回失败原因键或 null） a(OrderableUnit,Uni… | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
 | `a(OrderableUnit, UnitType, UnitMovementType, int, int, int): boolean` | `isPlacementAllowedForTeam(OrderableUnit, UnitType, UnitMovementType, int, int, int): boolean` | a(OrderableUnit,UnitType,UnitMovementType,int,int,int)→isPlacementAllowedForTeam （带队伍 ID 的放置校验，额外检查蓝图占用） 查询/创建：b(int,int)→getGroun… | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int, int): BaseUnit` | `getGroundUnitAtTile(int, int): BaseUnit` | b(int,int)→getGroundUnitAtTile（取格心处的地面单位） g(UnitType)→createUnitInstance（按类型创建单位实例，空类型抛异常） 资源：dt()→loadBuildingIcons（加载建筑图标并生成 10 … | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
 | `bI(): boolean` | `isBuildingInstance(): boolean` | bI()->isBuildingInstance（BaseBuilding 返回 true | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `cc(): Rect` | `getFootprintBounds(): Rect` | cc()->getFootprintBounds | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `cd(): Rect` | `getFootprintSize(): Rect` | cd()->getFootprintSize（footprint Rect） | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `dt(): void` | `loadBuildingIcons(): void` | dt()→loadBuildingIcons（加载建筑图标并生成 10 套队伍配色纹理） 说明：其余 5 个短方法（c(float)/d(float)/a(int)/d(int)/f_()）均为 @Override， 覆盖自 OrderableUnit/Bas… | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(UnitType): BaseUnit` | `createUnitInstance(UnitType): BaseUnit` | g(UnitType)→createUnitInstance（按类型创建单位实例，空类型抛异常） 资源：dt()→loadBuildingIcons（加载建筑图标并生成 10 套队伍配色纹理） 说明：其余 5 个短方法（c(float)/d(float)/a(… | 改名批次 36：无覆盖冲突的 6 个短方法（5 个 @Override 族留待联动批次） |
@@ -664,7 +703,10 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `S(): void` | `refreshTextures(): void` | S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
+| `b(int, float): boolean` | `updateTurretIdleBehavior(int, float): boolean` | b(int,float) → updateTurretIdleBehavior（7 个类声明 + 2 处调用） 审查修复： - OrderableUnit.advanceMovementLevelTowardTarget 里原 `a(baseUnit, i)`… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `bp(): int` | `getBloodParticleCount(): int` | bp()->getBloodParticleCount（实验/建筑/普通分别 8/7/4） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -681,16 +723,26 @@
 |---|---|---|---|
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `S(): void` | `refreshTextures(): void` | S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `a(Projectile): void` | `completeQueueItem(Projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
 | `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
 
+### FactoryQueueManager
+
+| 旧签名 | 新签名 | 依据 | 批次 |
+|---|---|---|---|
+| `a(Projectile): void` | `setActiveQueueItem(Projectile): void` | a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/a b(int,float) → updateTurretIdleBehavior（7 个类声明 + 2 处调用） 审查修复：… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+
 ### FactoryWithQueue
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(Projectile): void` | `completeQueueItem(Projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bV(): float` | `getBuildProgressBar(): float` | bV()->getBuildProgressBar（建造进度条值，-1 表示隐藏，与相邻 getSecondaryBarProgress 对应） | BaseUnit 的 bV 建造进度条方法 |
 | `bv(): void` | `runDeathFlow(): void` | bv()->runDeathFlow（死亡流程，源码注释明确） | BaseUnit 的 bM/bU/bw/bt/bu/bv 方法族 |
@@ -702,6 +754,8 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `S(): void` | `refreshTextures(): void` | S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `a(Projectile): void` | `completeQueueItem(Projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -718,8 +772,13 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(projectile): void` | `completeQueueItem(projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(BaseUnit): boolean` | `isAvailableWithoutQueue(BaseUnit): boolean` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
+| `b(int, float): boolean` | `updateTurretIdleBehavior(int, float): boolean` | b(int,float) → updateTurretIdleBehavior（7 个类声明 + 2 处调用） 审查修复： - OrderableUnit.advanceMovementLevelTowardTarget 里原 `a(baseUnit, i)`… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bd(): float` | `getMaxEnergy(): float` | bd()->getMaxEnergy（CustomUnit 返回 maxEnergy，其余为 0） | BaseUnit 的中立/能量/渲染开关短方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
@@ -734,7 +793,12 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(projectile): void` | `completeQueueItem(projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `b(int, float): boolean` | `updateTurretIdleBehavior(int, float): boolean` | b(int,float) → updateTurretIdleBehavior（7 个类声明 + 2 处调用） 审查修复： - OrderableUnit.advanceMovementLevelTowardTarget 里原 `a(baseUnit, i)`… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bV(): float` | `getBuildProgressBar(): float` | bV()->getBuildProgressBar（建造进度条值，-1 表示隐藏，与相邻 getSecondaryBarProgress 对应） | BaseUnit 的 bV 建造进度条方法 |
 | `bp(): int` | `getBloodParticleCount(): int` | bp()->getBloodParticleCount（实验/建筑/普通分别 8/7/4） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -750,6 +814,8 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
+| `a(Projectile): void` | `completeQueueItem(Projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(BaseUnit): boolean` | `isAvailableWithoutQueue(BaseUnit): boolean` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `bp(): int` | `getBloodParticleCount(): int` | bp()->getBloodParticleCount（实验/建筑/普通分别 8/7/4） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
@@ -761,6 +827,9 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(BaseUnit): float` | `getNanoRepairSpeed(BaseUnit): float` | — | v(BaseUnit) 改名 getReclaimRange, w/x 改名 isReclaimRangeMelee/isRepairRangeMelee, c(BaseUnit) 改名 getNanoRepairSpeed |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -776,6 +845,9 @@
 |---|---|---|---|
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `S(): void` | `refreshTextures(): void` | S()->refreshTextures（重新解析基础/阴影纹理） | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(Projectile): void` | `completeQueueItem(Projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bp(): int` | `getBloodParticleCount(): int` | bp()->getBloodParticleCount（实验/建筑/普通分别 8/7/4） | OrderableUnit 的视野/粒子/挂载短方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -789,6 +861,8 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `a(Projectile): void` | `completeQueueItem(Projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -807,6 +881,8 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
+| `a(Projectile): void` | `completeQueueItem(Projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -816,6 +892,7 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
 | `r(): UnitTypeEnum` | `getUnitType(): UnitTypeEnum` | r() -> getUnitType()）单独修，其中 UnitTransferCodec 两处；r()->getUnitType（单位类型访问器，含 50 处协变覆盖 UnitTypeEnum） | BaseUnit 的 r/x/bG/dn/dq/dr 方法族 |
@@ -827,11 +904,16 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(projectile): void` | `completeQueueItem(projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(BaseUnit): boolean` | `isAvailableWithoutQueue(BaseUnit): boolean` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
@@ -844,17 +926,24 @@
 
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `G(int): PointF` | `getTurretMuzzlePosition(int): PointF` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `H(int): float` | `getTurretRecoilDistance(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `K(): float` | `getProgressPerTick(): float` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `M(int): void` | `refreshTurretShadowJitter(int): void` | M(int)->refreshTurretShadowJitter（-1 刷新全部炮塔阴影抖动，递归调用同步） | OrderableUnit 的视野/粒子/挂载短方法 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(Projectile): void` | `completeQueueItem(Projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(int): void` | `applyUpgradeLevel(int): void` | a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Command/GameUI 调用） - BaseUnit/各单位的 a_(String) → applyTypeName - FactoryQueueInterfac… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a_(String): void` | `applyTypeName(String): void` | a_(String) → applyTypeName - FactoryQueueInterface.a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → … | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(BaseUnit): boolean` | `isAvailableWithoutQueue(BaseUnit): boolean` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
+| `b(int, float): boolean` | `updateTurretIdleBehavior(int, float): boolean` | b(int,float) → updateTurretIdleBehavior（7 个类声明 + 2 处调用） 审查修复： - OrderableUnit.advanceMovementLevelTowardTarget 里原 `a(baseUnit, i)`… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bV(): float` | `getBuildProgressBar(): float` | bV()->getBuildProgressBar（建造进度条值，-1 表示隐藏，与相邻 getSecondaryBarProgress 对应） | BaseUnit 的 bV 建造进度条方法 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `cL(): int` | `getUpgradeCost(): int` | cL()->getUpgradeCost | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
 | `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
@@ -875,6 +964,7 @@
 | `C(int): float` | `getTurretRestAngle(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `F(BaseUnit): void` | `placeUnitAtExit(BaseUnit): void` | F(BaseUnit)→placeUnitAtExit（把单位摆到出口并视情况装回） 腿：du()→initLegInstances（按腿配置初始化腿实例） dv()→resetLegController（重置腿控制器） dB()→resetLegInstan… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `G(int): PointF` | `getTurretMuzzlePosition(int): PointF` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `H(int): float` | `getTurretRecoilDistance(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
@@ -890,6 +980,7 @@
 | `a(AnimationSet, boolean): void` | `setActionTags(AnimationSet, boolean): void` | a(AnimationSet,boolean)→setActionTags（设置当前动作动画集） j(boolean)→resetActionTags（把动画集重置为配置 tags） a(AnimationSet)→addActionTags（合并添加动画标签… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `a(AttachmentSlotDefinition): OrderableUnit` | `getAttachedUnit(AttachmentSlotDefinition): OrderableUnit` | a(AttachmentSlotDefinition)→getAttachedUnit（取挂载槽上的单位） dH()→isAttachmentDamageImmune（挂载数据是否提供伤害免疫） dJ()→ensureOwnUnitStats（若 UnitSt… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `a(BaseUnit, float, float, int, CustomProjectileTemplate, int): Projectile` | `fireTurret(BaseUnit, float, float, int, CustomProjectileTemplate, int): Projectile` | a(BaseUnit,float,float,int,CustomProjectileTemplate,int)→fireTurret（炮塔开火发射炮弹） 动作执行：a(AbstractUnitAction,PointF,BaseUnit,int,int)→e… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `a(BaseUnit, int, CustomProjectileTemplate, float, float, float, float): Projectile` | `spawnProjectile(BaseUnit, int, CustomProjectileTemplate, float, float, float, float): Projectile` | a(BaseUnit,int,CustomProjectileTemplate,float,float,float,float)→spawnProjectile（创建并配置炮弹） a(Projectile,BaseUnit,int,CustomProjecti… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `a(CustomUnitConfig, boolean, boolean): void` | `changeUnitConfig(CustomUnitConfig, boolean, boolean): void` | a(CustomUnitConfig,boolean,boolean)→changeUnitConfig（切换单位配置） a(CustomUnitConfig,boolean,boolean,CustomUnitDataField[])→changeUnitC…；a(CustomUnitConfig,boolean,boolean,CustomUnitDataField[])→changeUnitConfig（切换配置并应用字段差异） 炮塔：a(TurretConfig,int,float,float,boolean)… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `a(CustomUnitConfig, boolean, boolean, CustomUnitDataField[]): void` | `changeUnitConfig(CustomUnitConfig, boolean, boolean, CustomUnitDataField[]): void` | a(CustomUnitConfig,boolean,boolean)→changeUnitConfig（切换单位配置） a(CustomUnitConfig,boolean,boolean,CustomUnitDataField[])→changeUnitC…；a(CustomUnitConfig,boolean,boolean,CustomUnitDataField[])→changeUnitConfig（切换配置并应用字段差异） 炮塔：a(TurretConfig,int,float,float,boolean)… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
@@ -900,6 +991,7 @@
 | `a(float, CustomUnitCondition[]): void` | `evaluateAutoTriggerConditions(float, CustomUnitCondition[]): void` | a(float,CustomUnitCondition[])→evaluateAutoTriggerConditions（评估自动触发条件） b(float,boolean)→updateAutoTriggers（推进自动触发冷却并按频率检查条件） a(Ani… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `a(float, int): void` | `processAllQueuedEvents(float, int): void` | a(float,int)→processAllQueuedEvents（处理事件队列，递归上限 105） s(float)→noop（空实现占位） dD()→clearQueuedEvents（清空待处理事件队列） dE()→noop（空实现占位） dF()→… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `a(int, boolean): Vector3D` | `computeTurretPosition(int, boolean): Vector3D` | a(int,boolean)→computeTurretPosition（计算炮塔世界坐标） 弹药：a(BaseUnit,int,CustomProjectileTemplate,float,float,float,float)→spawnProjectile… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
+| `a(projectile): void` | `completeQueueItem(projectile): void` | a(Projectile) → completeQueueItem（各工厂实现） - FactoryQueueManager.a(Projectile) → setActiveQueueItem（仅管理器内部，和队列完成区分） - OrderableUnit/… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `aS(): boolean` | `canAcceptCommands(): boolean` | — | aS() 改名 canAcceptCommands, m(BaseUnit) 改名 onUnitConstructed, b(BaseUnit,int) 改名 onTurretWarmupStart |
 | `b(AnimationSet): void` | `removeActionTags(AnimationSet): void` | b(AnimationSet)→removeActionTags（移除动画标签） 杂项：a(float,int)→processAllQueuedEvents（处理事件队列，递归上限 105） s(float)→noop（空实现占位） dD()→clearQu… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `b(BaseUnit, boolean, boolean): boolean` | `ejectTransportedUnit(BaseUnit, boolean, boolean): boolean` | b(BaseUnit,boolean,boolean)→ejectTransportedUnit（按出口位置弹出单个搭载单位） dI()→getUsedTransportSlots（已占用运输槽数） 配置切换：a(CustomUnitConfig,boolea… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
@@ -908,6 +1000,7 @@
 | `b(UnitEventType): void` | `triggerUnitEvent(UnitEventType): void` | b(UnitEventType)→triggerUnitEvent（入队并触发单位事件绑定） a(float,CustomUnitCondition[])→evaluateAutoTriggerConditions（评估自动触发条件） b(float,bool… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `b(float, boolean): void` | `updateAutoTriggers(float, boolean): void` | b(float,boolean)→updateAutoTriggers（推进自动触发冷却并按频率检查条件） a(AnimationSet,boolean)→setActionTags（设置当前动作动画集） j(boolean)→resetActionTags（… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
+| `b(int, float): boolean` | `updateTurretIdleBehavior(int, float): boolean` | b(int,float) → updateTurretIdleBehavior（7 个类声明 + 2 处调用） 审查修复： - OrderableUnit.advanceMovementLevelTowardTarget 里原 `a(baseUnit, i)`… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `bI(): boolean` | `isBuildingInstance(): boolean` | bI()->isBuildingInstance（BaseBuilding 返回 true | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `bJ(): boolean` | `canBuildUnits(): boolean` | bJ()->canBuildUnits（CustomUnit 返回 unitConfig.canBuildUnits，各工厂返回 true，即能否生产单位） | BaseUnit 的 bI/bJ 建筑与生产判定方法 |
 | `bO(): boolean` | `isBioUnit(): boolean` | bO()->isBioUnit | BaseUnit 的 bO/bP/bQ/bR/bS 方法族 |
@@ -932,6 +1025,7 @@
 | `cm(): ActionId` | `getHighPriorityActionId(): ActionId` | cm()->getHighPriorityActionId | BaseUnit 的 cc/cd/cL/cm/dl/dm 方法族 |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `d(BaseUnit, boolean): boolean` | `canLoadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `dB(): void` | `resetLegInstances(): void` | dB()→resetLegInstances（标记全部腿实例待重置并刷新） dC()→getAvailableUpgradeActions（收集可用升级动作） 事件与动画：b(UnitEventType)→triggerUnitEvent（入队并触发单位事件绑… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `dC(): ArrayList` | `getAvailableUpgradeActions(): ArrayList` | dC()→getAvailableUpgradeActions（收集可用升级动作） 事件与动画：b(UnitEventType)→triggerUnitEvent（入队并触发单位事件绑定） a(float,CustomUnitCondition[])→eval… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
 | `dD(): void` | `clearQueuedEvents(): void` | dD()→clearQueuedEvents（清空待处理事件队列） dE()→noop（空实现占位） dF()→refreshDrawLayer（按移动类型刷新绘制层） dG()→passesVisibilityChecks（对本地玩家的可见性检查） a(At… | 改名批次 32：自有短方法 39 个（@Override 族留待基类/接口联动批次） |
@@ -1429,9 +1523,11 @@
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -1445,9 +1541,11 @@
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -1465,10 +1563,12 @@
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `G(int): PointF` | `getTurretMuzzlePosition(int): PointF` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `T(): Texture` | `getSpecialTurretTexture(): Texture` | T()->getSpecialTurretTexture | OrderableUnit 的炮塔访问器与纹理刷新 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
@@ -1487,10 +1587,12 @@
 | `H(int): float` | `getTurretRecoilDistance(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `I(int): float` | `getTurretRecoilInTime(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `J(int): float` | `getTurretRecoilOutTime(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
@@ -1505,9 +1607,11 @@
 |---|---|---|---|
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -1524,10 +1628,12 @@
 | `H(int): float` | `getTurretRecoilDistance(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `I(int): float` | `getTurretRecoilInTime(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `J(int): float` | `getTurretRecoilOutTime(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -1549,9 +1655,11 @@
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `E(): boolean` | `isFixedFiring(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -1566,11 +1674,13 @@
 |---|---|---|---|
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(BaseUnit): boolean` | `isAvailableWithoutQueue(BaseUnit): boolean` | — | AbstractUnitAction 与 PopupQueueAction 的短方法 |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
 | `d(BaseUnit, boolean): boolean` | `canLoadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(BaseUnit): void` | `unloadUnit(BaseUnit): void` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
 | `e(BaseUnit, boolean): boolean` | `loadUnit(BaseUnit, boolean): boolean` | — | d/e(BaseUnit,boolean) 改名 canLoadUnit/loadUnit, 接口 e(BaseUnit) 改名 unloadUnit, y(BaseUnit) 改名 isResourceNode |
@@ -1590,9 +1700,11 @@
 |---|---|---|---|
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
@@ -1607,10 +1719,12 @@
 |---|---|---|---|
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
@@ -1624,9 +1738,11 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -1638,9 +1754,11 @@
 | 旧签名 | 新签名 | 依据 | 批次 |
 |---|---|---|---|
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -1653,9 +1771,11 @@
 |---|---|---|---|
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -1671,9 +1791,11 @@
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `Q(): boolean` | `isSubmerged(): boolean` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
@@ -1694,10 +1816,12 @@
 | `H(int): float` | `getTurretRecoilDistance(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `I(int): float` | `getTurretRecoilInTime(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `J(int): float` | `getTurretRecoilOutTime(int): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `g(int): float` | `getTurretBarrelY(int): float` | — | w/x/y/g(int) 改名 getTurretTurnSpeedAcceleration/getTurretMaxAttackAngle/getTurretTurnSpeedDeceleration/getTurretBarrelY |
@@ -1714,9 +1838,11 @@
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `G(int): PointF` | `getTurretMuzzlePosition(int): PointF` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `e(int): float` | `getTurretWarmup(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `f(int): float` | `getTurretWarmupCooldownRate(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
@@ -1735,9 +1861,11 @@
 |---|---|---|---|
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
 | `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
@@ -1750,10 +1878,13 @@
 |---|---|---|---|
 | `B(): float` | `getTurnAcceleration(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
 | `D(): float` | `getMoveDecelerationSpeed(): float` | — | B/D/E/I/Q() 改名 getTurnAcceleration/getMoveDecelerationSpeed/isFixedFiring/isMovable/isSubmerged |
+| `E(int): PointF` | `getTurretAimPoint(int): PointF` | E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） - OrderableUnit.a(int) → applyUpgradeLevel（升级钩子与 UnitTypeEnum/Comman… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
+| `a(BaseUnit, int): void` | `fireProjectile(BaseUnit, int): void` | a(BaseUnit,int) → fireProjectile（含全部子类实现与 TurretFactory 转发） - OrderableUnit.d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - O… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `b(int): float` | `getAttackDelay(int): float` | — | OrderableUnit q/r/b(int) 改名 getDamage/canTurretShoot/getAttackDelay |
 | `bc(): float` | `getReverseSpeedPercentage(): float` | — | A/B/C/G/H/I/J(int) 与 bb/bc/bf/bg/bm() 共 12 方法语义改名 |
 | `c(int): float` | `getTurretTurnSpeed(int): float` | — | c/e/f/p/s/t(int) 改名 getTurretTurnSpeed/getTurretWarmup/getTurretWarmupCooldownRate/getTurretImageScale/isTurretWarmupNoReset/getTurretWarmupShootDelayTransfer |
 | `d(): Texture` | `getBaseTexture(): Texture` | d()->getBaseTexture（按队伍色返回基础纹理） | OrderableUnit 的纹理与射程访问器 |
+| `d(int): Texture` | `getTurretTexture(int): Texture` | d(int) → getTurretTexture（所有炮塔类与 GameViewUtils 调用） - OrderableUnit.E(int) → getTurretAimPoint（含 CustomUnit/Dropship/Gunship 等覆盖） -… | 37：炮塔族联动改名（开火/瞄准点/贴图/升级/类型名/队列完成/待机行为） |
 | `e(): boolean` | `onDeath(): boolean` | — | BaseUnit 判定族: i()/y()/e() 改名 isFlying/getBuildRange/onDeath, 纠正 L() 为 playLargeExplosion 避免撞名 |
 | `k(): Texture` | `getShadowTexture(): Texture` | k()->getShadowTexture（阴影纹理） | OrderableUnit 的纹理与射程访问器 |
 | `m(): float` | `getAttackRange(): float` | m()->getAttackRange（各机型返回 170/280 等交战距离，被 getEngagementRange 用作基础射程） | OrderableUnit 的纹理与射程访问器 |
