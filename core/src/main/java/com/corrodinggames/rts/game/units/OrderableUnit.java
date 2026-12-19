@@ -376,7 +376,7 @@ public abstract class OrderableUnit extends UnitBase {
     /* JADX INFO: renamed from: k */
     public abstract Texture getShadowTexture();
 
-    public abstract Texture d(int i);
+    public abstract Texture getTurretTexture(int i);
 
     public abstract boolean isMovable();
 
@@ -394,7 +394,7 @@ public abstract class OrderableUnit extends UnitBase {
     /* JADX INFO: renamed from: z */
     public abstract float getMoveSpeed();
 
-    public abstract void a(BaseUnit baseUnit, int i);
+    public abstract void fireProjectile(BaseUnit baseUnit, int i);
 
     static {
         defaultTeamPaint.a(128, 255, 255, 255);
@@ -930,7 +930,7 @@ public abstract class OrderableUnit extends UnitBase {
                 continue;
             }
             float restAngle = getTurretRestAngle(level);
-            if (b(level, delta) && movement.targetX != restAngle) {
+            if (updateTurretIdleBehavior(level, delta) && movement.targetX != restAngle) {
                 if (Utility.abs(Utility.rotateTowardsAngle(movement.targetX, restAngle, 360.0f)) < 0.5f) {
                     movement.velocityY = 20.0f;
                     movement.velocityX = 0.0f;
@@ -1310,7 +1310,7 @@ public abstract class OrderableUnit extends UnitBase {
     }
 
     /** 子类的升级钩子；默认无行为。 */
-    public void a(int upgradeLevel) {
+    public void applyUpgradeLevel(int upgradeLevel) {
     }
 
     /** 记录“单位已升级”到战争日志（只对本地玩家队伍）。 */
@@ -3552,7 +3552,7 @@ public abstract class OrderableUnit extends UnitBase {
                 if (!turretReady) {
                     movement.speed = 0.0f;
                 }
-                a(baseUnit, i);
+                fireProjectile(baseUnit, i);
                 refreshTurretShadowJitter(i);
                 movement.isOddShot = !movement.isOddShot;
                 return true;
@@ -5040,7 +5040,7 @@ public abstract class OrderableUnit extends UnitBase {
         return false;
     }
 
-    public boolean b(int i, float f) {
+    public boolean updateTurretIdleBehavior(int i, float f) {
         return true;
     }
 
@@ -5095,12 +5095,12 @@ public abstract class OrderableUnit extends UnitBase {
 
     public Vector3D D(int turretIndex) {
         // 复用共享向量对象，避免每帧分配。
-        bf.a(E(turretIndex));
+        bf.a(getTurretAimPoint(turretIndex));
         return bf;
     }
 
 
-    public PointF E(int turretIndex) {
+    public PointF getTurretAimPoint(int turretIndex) {
         UnitMovementData movement = this.movementLevels[turretIndex];
         float muzzleDistance = getTurretBarrelY(turretIndex);
         // 忽略移动命令的单位（建筑/开火中）用当前车体朝向，否则用炮塔目标角。
@@ -5603,7 +5603,7 @@ public abstract class OrderableUnit extends UnitBase {
         if (this.turretTurnSpeed == 0.0f) {
             this.turretTurnSpeed = 5.0f;
             if (isVisibleOnScreen()) {
-                PointF muzzlePoint = E(0);
+                PointF muzzlePoint = getTurretAimPoint(0);
                 Effect spark = GameEngine.getInstance().effectManager.createEffectInternal(baseUnit.posX, baseUnit.posY, baseUnit.posZ, EffectType.custom, false, EffectQuality.low);
                 if (spark != null) {
                     float sparkAngle = Utility.getAngleBetweenPoints(baseUnit.posX, baseUnit.posY - baseUnit.posZ, (float) (((double) muzzlePoint.x) + (-8.0d) + (Math.random() * 16.0d)), (float) (((double) muzzlePoint.y) + (-8.0d) + (Math.random() * 16.0d)));
@@ -5675,7 +5675,7 @@ public abstract class OrderableUnit extends UnitBase {
         building.applyUnitTeam(this.team);
         building.setCommandTargetUnit(this);
         if (buildQueueSize != 1 && (building instanceof OrderableUnit)) {
-            ((OrderableUnit) building).a(buildQueueSize);
+            ((OrderableUnit) building).applyUpgradeLevel(buildQueueSize);
         }
         building.onUnitSpawned();
         // 阶段 6：落位后立即检查重叠；重叠则撤销并返回就近同类单位。

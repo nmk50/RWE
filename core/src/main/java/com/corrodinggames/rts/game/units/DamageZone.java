@@ -291,7 +291,7 @@ public class DamageZone extends DummyUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
         this.currentRadius = i * 100;
         this.targetRadius = i * 100;
     }

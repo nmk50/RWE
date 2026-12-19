@@ -327,7 +327,7 @@ public class UnitSpawner {
 
                                 var35.posZ = var35.posZ + var15.offsetHeight;
                                 if (var15.techLevel != -1 && var35 instanceof OrderableUnit) {
-                                    ((OrderableUnit) var35).a(var15.techLevel);
+                                    ((OrderableUnit) var35).applyUpgradeLevel(var15.techLevel);
                                 }
 
                                 float var26 = var15.offsetDir;

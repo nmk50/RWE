@@ -103,7 +103,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         return b;
     }
 
@@ -174,7 +174,7 @@ public class ExperimentalHoverTank extends HoverLandUnit {
             this.unitShieldMax = 50.0f;
         }
         if (this.chargedProjectile != null) {
-            PointF pointFE = E(0);
+            PointF pointFE = getTurretAimPoint(0);
             this.chargedProjectile.posX = pointFE.x;
             this.chargedProjectile.posY = pointFE.y;
             this.chargedProjectile.posZ = this.posZ;
@@ -212,9 +212,9 @@ public class ExperimentalHoverTank extends HoverLandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
         GameEngine.getInstance();
-        PointF pointFE = E(i);
+        PointF pointFE = getTurretAimPoint(i);
         if (this.chargedProjectile != null) {
             boolean z = false;
             if (this.chargedProjectile.isDestroyed) {

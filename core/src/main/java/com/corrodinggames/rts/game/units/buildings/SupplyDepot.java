@@ -118,7 +118,7 @@ public class SupplyDepot extends FactoryWithQueue {
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.PositionedObject, com.corrodinggames.rts.gameFramework.GameObject
     public void a(GameInputStream gameInputStream) throws IOException {
-        a(gameInputStream.readInt());
+        applyUpgradeLevel(gameInputStream.readInt());
         super.a(gameInputStream);
     }
 
@@ -194,7 +194,7 @@ public class SupplyDepot extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(Projectile projectile) {
+    public void completeQueueItem(Projectile projectile) {
         if (projectile.j.equals(upgradeAction.getActionId())) {
             upgradeToTier2();
             logUnitUpgraded();
@@ -203,7 +203,7 @@ public class SupplyDepot extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i2) {
+    public void applyUpgradeLevel(int i2) {
         this.depotLevel = i2;
     }
 

@@ -57,7 +57,7 @@ public class AirFactory extends FactoryWithQueue {
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.PositionedObject, com.corrodinggames.rts.gameFramework.GameObject
     public void a(GameInputStream gameInputStream) throws IOException {
         if (gameInputStream.getProtocolVersion() >= 17) {
-            a(gameInputStream.readInt());
+            applyUpgradeLevel(gameInputStream.readInt());
         }
         super.a(gameInputStream);
     }
@@ -142,15 +142,15 @@ public class AirFactory extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(Projectile projectile) {
+    public void completeQueueItem(Projectile projectile) {
         if (projectile.j.equals(upgradeActionId)) {
             PlayerTeam.showUnit((BaseUnit) this);
-            a(2);
+            applyUpgradeLevel(2);
             PlayerTeam.hideUnit(this);
             logUnitUpgraded();
             return;
         }
-        super.a(projectile);
+        super.completeQueueItem(projectile);
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit
@@ -161,7 +161,7 @@ public class AirFactory extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
         if (i == 1) {
             this.factoryLevel = 1;
         } else if (i == 2 && this.factoryLevel == 1) {

@@ -75,7 +75,7 @@ public class LaserTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         return c;
     }
 
@@ -113,8 +113,8 @@ public class LaserTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
-        PointF pointFE = E(i);
+    public void fireProjectile(BaseUnit baseUnit, int i) {
+        PointF pointFE = getTurretAimPoint(i);
         Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y);
         projectileA.damage = getDamage(i);
         projectileA.targetUnit = baseUnit;
@@ -195,7 +195,7 @@ public class LaserTankUnit extends LandUnit {
         if (!this.isDead) {
             float fE = this.movementLevels[0].speed / getTurretWarmup(0);
             if (fE != 0.0f) {
-                PointF pointFE = E(0);
+                PointF pointFE = getTurretAimPoint(0);
                 gameEngine.renderGraphicsEngine.i();
                 gameEngine.renderGraphicsEngine.b(pointFE.x - gameEngine.viewpointXSnapped, pointFE.y - gameEngine.viewpointYSnapped);
                 gameEngine.renderGraphicsEngine.a(fE, fE);

@@ -119,7 +119,7 @@ public class RepairBay extends BaseBuilding implements UnitPathPoints {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
     }
 
     @Override // com.corrodinggames.rts.game.units.buildings.BaseBuilding
@@ -208,7 +208,7 @@ public class RepairBay extends BaseBuilding implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
         throw new RuntimeException("Unit cannot shoot");
     }
 
@@ -223,7 +223,7 @@ public class RepairBay extends BaseBuilding implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF E(int i) {
+    public PointF getTurretAimPoint(int i) {
         PointF pointFG = getTurretMuzzlePosition(i);
         tempPointF2.a(pointFG.x + 0.0f, pointFG.y - 33.0f);
         return tempPointF2;

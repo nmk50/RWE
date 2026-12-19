@@ -41,7 +41,7 @@ public abstract class TurretImplementation {
 
     /* JADX INFO: renamed from: c */
     public PointF getTurretType(final int integer) {
-        return this.a.E(integer);
+        return this.a.getTurretAimPoint(integer);
     }
 
     /* JADX INFO: renamed from: a */

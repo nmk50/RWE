@@ -78,7 +78,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i2) {
+    public Texture getTurretTexture(int i2) {
         return c;
     }
 
@@ -203,7 +203,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
         if (!this.isDead) {
             float fE = this.movementLevels[0].speed / getTurretWarmup(0);
             if (fE != 0.0f) {
-                PointF pointFE = E(0);
+                PointF pointFE = getTurretAimPoint(0);
                 gameEngine.renderGraphicsEngine.i();
                 gameEngine.renderGraphicsEngine.b(pointFE.x - gameEngine.viewpointXSnapped, (pointFE.y - gameEngine.viewpointYSnapped) - this.posZ);
                 gameEngine.renderGraphicsEngine.a(fE, fE);
@@ -292,7 +292,7 @@ public class BuilderShip extends WaterUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i2) {
+    public void fireProjectile(BaseUnit baseUnit, int i2) {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

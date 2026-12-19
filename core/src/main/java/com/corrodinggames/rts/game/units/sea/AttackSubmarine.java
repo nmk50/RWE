@@ -290,7 +290,7 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i2) {
+    public Texture getTurretTexture(int i2) {
         return null;
     }
 
@@ -346,9 +346,9 @@ public class AttackSubmarine extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i2) {
+    public void fireProjectile(BaseUnit baseUnit, int i2) {
         if (!isSubmerged()) {
-            PointF pointFE = E(i2);
+            PointF pointFE = getTurretAimPoint(i2);
             Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y, this.posZ, i2);
             PointF pointFK = getShadowOffsetForLevel(i2);
             projectileA.trackOffsetX = pointFK.x;
@@ -366,7 +366,7 @@ public class AttackSubmarine extends WaterUnit {
             gameEngine.effectManager.createLightEffect(this.posX, this.posY, this.posZ, -1118720);
             return;
         }
-        PointF pointFE2 = E(i2);
+        PointF pointFE2 = getTurretAimPoint(i2);
         Projectile projectileA2 = Projectile.a(this, pointFE2.x, pointFE2.y, this.posZ, i2);
         PointF pointFK2 = getShadowOffsetForLevel(i2);
         projectileA2.trackOffsetX = pointFK2.x;

@@ -208,7 +208,7 @@ public class MapObject {
                 if (playerTeamK != null) {
                     baseUnitA.setUnitTeam(playerTeamK);
                     if (properties.getProperty("type") != null) {
-                        baseUnitA.a_(properties.getProperty("type"));
+                        baseUnitA.applyTypeName(properties.getProperty("type"));
                     }
                     if (properties.getProperty("randomRotate") != null && !baseUnitA.isBuildingInstance()) {
                         baseUnitA.h(Utility.getDeterministicRandomInt(baseUnitA, -180, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_STB_INPUT));

@@ -42,7 +42,7 @@ public class CrystalResource extends BaseBuilding {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
     }
 
     public CrystalResource(boolean z) {
@@ -129,7 +129,7 @@ public class CrystalResource extends BaseBuilding {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit

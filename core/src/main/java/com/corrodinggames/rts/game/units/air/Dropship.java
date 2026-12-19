@@ -170,7 +170,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         return null;
     }
 
@@ -295,7 +295,7 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF E(int i) {
+    public PointF getTurretAimPoint(int i) {
         float fG = getTurretBarrelY(i);
         float f = this.rotationSpeed;
         tempPointF2.a(this.posX + (Utility.fastCos(f) * fG), this.posY + (Utility.fastSin(f) * fG));
@@ -303,8 +303,8 @@ public class Dropship extends AirUnit implements TransportUnitInterface {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
-        PointF pointFE = E(i);
+    public void fireProjectile(BaseUnit baseUnit, int i) {
+        PointF pointFE = getTurretAimPoint(i);
         Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y, this.posZ, i);
         projectileA.color = ArgbColor.a(255, 150, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE, 40);
         projectileA.damage = 35.0f;

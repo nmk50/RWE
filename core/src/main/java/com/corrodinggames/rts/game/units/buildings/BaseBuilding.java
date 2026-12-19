@@ -98,7 +98,7 @@ public abstract class BaseBuilding extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         return null;
     }
 
@@ -286,7 +286,7 @@ public abstract class BaseBuilding extends OrderableUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
     }
 
     public static BaseUnit createUnitInstance(UnitType unitType) {

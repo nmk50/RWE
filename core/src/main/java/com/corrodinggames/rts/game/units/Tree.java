@@ -116,7 +116,7 @@ public class Tree extends NaturalUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void a_(String str) {
+    public void applyTypeName(String str) {
         int i = -1;
         String[] strArrSplit = str.split("\\.");
         if (strArrSplit.length != 0 && strArrSplit.length != 1) {

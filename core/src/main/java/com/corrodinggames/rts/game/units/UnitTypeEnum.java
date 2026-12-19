@@ -1507,7 +1507,7 @@ public enum UnitTypeEnum implements UnitType {
         /* JADX INFO: renamed from: a */
         public BaseUnit createUnitInstanceWithBoolean(boolean z) {
             TurretFactory turretFactory = new TurretFactory(z);
-            turretFactory.a_("artillery");
+            turretFactory.applyTypeName("artillery");
             return turretFactory;
         }
 
@@ -1542,7 +1542,7 @@ public enum UnitTypeEnum implements UnitType {
         /* JADX INFO: renamed from: a */
         public BaseUnit createUnitInstanceWithBoolean(boolean z) {
             TurretFactory turretFactory = new TurretFactory(z);
-            turretFactory.a_("flamethrower");
+            turretFactory.applyTypeName("flamethrower");
             return turretFactory;
         }
 
@@ -1635,7 +1635,7 @@ public enum UnitTypeEnum implements UnitType {
         /* JADX INFO: renamed from: a */
         public BaseUnit createUnitInstanceWithBoolean(boolean z) {
             AntiAirTurret antiAirTurret = new AntiAirTurret(z);
-            antiAirTurret.a(2);
+            antiAirTurret.applyUpgradeLevel(2);
             return antiAirTurret;
         }
 
@@ -1670,7 +1670,7 @@ public enum UnitTypeEnum implements UnitType {
         /* JADX INFO: renamed from: a */
         public BaseUnit createUnitInstanceWithBoolean(boolean z) {
             TurretFactory turretFactory = new TurretFactory(z);
-            turretFactory.a_("gunT2");
+            turretFactory.applyTypeName("gunT2");
             return turretFactory;
         }
 
@@ -1705,7 +1705,7 @@ public enum UnitTypeEnum implements UnitType {
         /* JADX INFO: renamed from: a */
         public BaseUnit createUnitInstanceWithBoolean(boolean z) {
             TurretFactory turretFactory = new TurretFactory(z);
-            turretFactory.a_("gunT3");
+            turretFactory.applyTypeName("gunT3");
             return turretFactory;
         }
 
@@ -2010,7 +2010,7 @@ public enum UnitTypeEnum implements UnitType {
         boolean zBI = baseUnitCanAttack.isBuildingInstance();
         baseUnitCanAttack.setUnitTeam(playerTeam);
         if (baseUnitCanAttack instanceof OrderableUnit) {
-            ((OrderableUnit) baseUnitCanAttack).a(i);
+            ((OrderableUnit) baseUnitCanAttack).applyUpgradeLevel(i);
         }
         baseUnitCanAttack.posZ = f4;
         if (baseUnitCanAttack.getMovementType() == UnitMovementType.HOVER || baseUnitCanAttack.getMovementType() == UnitMovementType.OVER_CLIFF || baseUnitCanAttack.getMovementType() == UnitMovementType.OVER_CLIFF_WATER) {
@@ -2114,7 +2114,7 @@ public enum UnitTypeEnum implements UnitType {
         if (baseUnitCanAttack instanceof OrderableUnit) {
             OrderableUnit orderableUnit2 = (OrderableUnit) baseUnitCanAttack;
             orderableUnit2.setTurretBaseAngle(0.0f);
-            orderableUnit2.a(1);
+            orderableUnit2.applyUpgradeLevel(1);
         }
         baseUnitCanAttack.isUnitInvulnerable = false;
         baseUnitCanAttack.isUnitUntargetable = false;
@@ -2281,7 +2281,7 @@ public enum UnitTypeEnum implements UnitType {
                         if (unitCountByUnit2 > 0) {
                             str3 = str3 + formatStringWithThreeStrings("T2 Upgrade Price", "$" + unitCountByUnit2, VariableScope.nullOrMissingString);
                             OrderableUnit orderableUnit2 = (OrderableUnit) unitType.createUnitInstance();
-                            orderableUnit2.a(2);
+                            orderableUnit2.applyUpgradeLevel(2);
                             if (orderableUnit2.getUpgradeLevel() == 2 && (unitCountByUnit = getUnitCountByUnit(orderableUnit2)) > 0) {
                                 str3 = str3 + formatStringWithThreeStrings("T3 Upgrade Price", "$" + unitCountByUnit, VariableScope.nullOrMissingString);
                             }

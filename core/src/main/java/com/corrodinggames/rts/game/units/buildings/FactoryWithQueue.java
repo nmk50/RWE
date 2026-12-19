@@ -70,7 +70,7 @@ public abstract class FactoryWithQueue extends BaseBuilding implements FactoryQu
         return true;
     }
 
-    public void a(Projectile projectile) {
+    public void completeQueueItem(Projectile projectile) {
         float f;
         if (this.queueManager.b != null) {
             f = this.radius * 2.0f;
@@ -212,7 +212,7 @@ public abstract class FactoryWithQueue extends BaseBuilding implements FactoryQu
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
         throw new RuntimeException("Unit cannot shoot");
     }
 

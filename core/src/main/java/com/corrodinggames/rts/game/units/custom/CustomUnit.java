@@ -694,7 +694,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         TurretConfig turretConfig = this.unitConfig.turrets[i];
         if (turretConfig.invisibilityCondition != null && turretConfig.invisibilityCondition.read(this)) {
             return null;
@@ -970,7 +970,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
             UnitMovementData unitMovementData = this.movementLevels[i];
             GameEngine.log("Dir was:" + unitMovementData.targetX + " for name:" + this.unitConfig.turrets[i].name);
             GameEngine.log("lockDelay:" + unitMovementData.velocityY + " shootCooldown:" + unitMovementData.rotation);
-            GameEngine.log("updateAndShouldResetTurret:" + b(i, 0.0f));
+            GameEngine.log("updateAndShouldResetTurret:" + updateTurretIdleBehavior(i, 0.0f));
             float fC = getTurretRestAngle(i);
             GameEngine.log("idleDir:" + fC);
             GameEngine.log("diffDir:" + Utility.rotateTowardsAngle(unitMovementData.targetX, fC, 360.0f));
@@ -1340,7 +1340,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
         TurretConfig turretConfig = this.unitConfig.turrets[i];
         if (!turretConfig.canShoot || !canTurretAttackUnit(turretConfig, i, baseUnit, false, false)) {
             return;
@@ -2767,7 +2767,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     public void onTurretWarmupStart(BaseUnit baseUnit, int i) {
         TurretConfig turretConfig = this.unitConfig.turrets[i];
         if (turretConfig.warmupStartEffect != null) {
-            PointF pointFE = E(i);
+            PointF pointFE = getTurretAimPoint(i);
             turretConfig.warmupStartEffect.spawn(pointFE.x, pointFE.y, this.posZ, this.movementLevels[i].targetX, this);
         }
     }
@@ -4026,7 +4026,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean b(int i, float f) {
+    public boolean updateTurretIdleBehavior(int i, float f) {
         float fC;
         TurretConfig turretConfig = this.unitConfig.turrets[i];
         if (turretConfig.idleSweepAngle != 0.0f) {
@@ -4330,7 +4330,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
+    public void completeQueueItem(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
         float fFloatValue;
         AbstractUnitAction abstractUnitActionValidateActionId = validateActionId(projectile.j);
         if (abstractUnitActionValidateActionId != null && executeActionAtPoint(abstractUnitActionValidateActionId, projectile.targetPoint, projectile.targetUnit, 0, 0)) {
@@ -4524,7 +4524,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF E(int i) {
+    public PointF getTurretAimPoint(int i) {
         Vector3D vector3DD = D(i);
         ef.x = vector3DD.x;
         ef.y = vector3DD.y;
@@ -4554,7 +4554,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 this.turretTurnSpeed = this.unitConfig.repairEffectRate;
                 if (this.unitConfig.repairEffect != null) {
                     UnitMovementData unitMovementData = this.movementLevels[i];
-                    PointF pointFE = E(i);
+                    PointF pointFE = getTurretAimPoint(i);
                     this.unitConfig.repairEffect.spawn(pointFE.x, pointFE.y, this.posZ, unitMovementData.targetX, this);
                 }
                 if (this.unitConfig.repairEffectAtTarget != null) {
@@ -4579,7 +4579,7 @@ public class CustomUnit extends MovableUnit implements TransportUnitInterface, U
                 this.turretTurnSpeed = this.unitConfig.reclaimEffectRate;
                 if (this.unitConfig.reclaimEffect != null) {
                     UnitMovementData unitMovementData = this.movementLevels[i];
-                    PointF pointFE = E(i);
+                    PointF pointFE = getTurretAimPoint(i);
                     this.unitConfig.reclaimEffect.spawn(pointFE.x, pointFE.y, this.posZ, unitMovementData.targetX, this);
                 }
                 if (this.unitConfig.reclaimEffectAtTarget != null) {

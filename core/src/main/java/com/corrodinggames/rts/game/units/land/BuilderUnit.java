@@ -121,7 +121,7 @@ public class BuilderUnit extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         return null;
     }
 
@@ -291,7 +291,7 @@ public class BuilderUnit extends LandUnit implements UnitPathPoints {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit

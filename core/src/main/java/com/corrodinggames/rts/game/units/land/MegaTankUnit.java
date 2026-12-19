@@ -52,7 +52,7 @@ public class MegaTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         return c;
     }
 
@@ -94,9 +94,9 @@ public class MegaTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
         if (!baseUnit.isFlying()) {
-            PointF pointFE = E(i);
+            PointF pointFE = getTurretAimPoint(i);
             Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y);
             projectileA.color = ArgbColor.a(255, 150, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE, 40);
             projectileA.damage = 50.0f;

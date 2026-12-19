@@ -57,7 +57,7 @@ public class LandFactory extends FactoryWithQueue {
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit, com.corrodinggames.rts.game.units.BaseUnit, com.corrodinggames.rts.gameFramework.PositionedObject, com.corrodinggames.rts.gameFramework.GameObject
     public void a(GameInputStream gameInputStream) throws IOException {
         if (gameInputStream.readBoolean()) {
-            a(2);
+            applyUpgradeLevel(2);
         }
         gameInputStream.readByte();
         super.a(gameInputStream);
@@ -138,20 +138,20 @@ public class LandFactory extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(Projectile projectile) {
+    public void completeQueueItem(Projectile projectile) {
         if (upgradeActionId.fromString(projectile.j)) {
             PlayerTeam.showUnit((BaseUnit) this);
-            a(2);
+            applyUpgradeLevel(2);
             PlayerTeam.hideUnit(this);
             logUnitUpgraded();
             return;
         }
-        super.a(projectile);
+        super.completeQueueItem(projectile);
     }
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
         if (i == 1) {
             this.isUpgraded = false;
         } else if (i == 2 && !this.isUpgraded) {

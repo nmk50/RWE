@@ -62,7 +62,7 @@ class GunTurretT3 extends TurretImplementation {
     @Override // com.corrodinggames.rts.game.units.buildings.turrets.TurretImplementation
     /* JADX INFO: renamed from: c */
     public PointF getTurretType(final int integer) {
-        final PointF c = this.turretFactory.E(integer);
+        final PointF c = this.turretFactory.getTurretAimPoint(integer);
         float n = this.turretFactory.isFixedFiring() ? this.turretFactory.rotationSpeed : this.turretFactory.movementLevels[integer].targetX;
         n += ((this.turretFactory.turretType == 1) ? -90 : 90);
         final PointF pointF = c;

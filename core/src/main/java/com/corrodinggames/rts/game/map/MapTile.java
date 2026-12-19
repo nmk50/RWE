@@ -175,7 +175,7 @@ public final class MapTile {
                 if (playerTeamK != null) {
                     missileShip.setUnitTeam(playerTeamK);
                     if (embeddedPngBase64.getProperty("type") != null) {
-                        missileShip.a_(embeddedPngBase64.getProperty("type"));
+                        missileShip.applyTypeName(embeddedPngBase64.getProperty("type"));
                     }
                     if (embeddedPngBase64.getProperty("randomRotate") != null) {
                         missileShip.rotationSpeed = Utility.getDeterministicRandomInt(missileShip, -180, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_STB_INPUT);

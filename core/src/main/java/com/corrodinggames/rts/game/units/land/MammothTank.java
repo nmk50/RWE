@@ -58,7 +58,7 @@ public class MammothTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         return b;
     }
 
@@ -122,8 +122,8 @@ public class MammothTank extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
-        PointF pointFE = E(i);
+    public void fireProjectile(BaseUnit baseUnit, int i) {
+        PointF pointFE = getTurretAimPoint(i);
         Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y);
         projectileA.color = ArgbColor.a(255, 247, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_EISU, 129);
         projectileA.damage = 260.0f;

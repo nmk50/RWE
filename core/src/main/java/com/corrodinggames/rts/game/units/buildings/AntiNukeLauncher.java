@@ -243,7 +243,7 @@ public class AntiNukeLauncher extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
     }
 
     @Override // com.corrodinggames.rts.game.units.buildings.BaseBuilding
@@ -301,7 +301,7 @@ public class AntiNukeLauncher extends FactoryWithQueue {
             return;
         }
         this.antiNukeCount--;
-        PointF pointFE = E(0);
+        PointF pointFE = getTurretAimPoint(0);
         Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y);
         projectileA.S(10);
         projectileA.textureFrame = (short) 10;
@@ -335,14 +335,14 @@ public class AntiNukeLauncher extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF E(int i) {
+    public PointF getTurretAimPoint(int i) {
         tempPointF2.a(this.posX, this.posY - 9.0f);
         return tempPointF2;
     }
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
     }
 
     @Override
@@ -358,7 +358,7 @@ public class AntiNukeLauncher extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean b(int i, float f) {
+    public boolean updateTurretIdleBehavior(int i, float f) {
         return false;
     }
 
@@ -399,7 +399,7 @@ public class AntiNukeLauncher extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
+    public void completeQueueItem(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
         if (projectile.j.equals(buildAntiNukeAction.getActionId())) {
             addAntiNuke();
         }

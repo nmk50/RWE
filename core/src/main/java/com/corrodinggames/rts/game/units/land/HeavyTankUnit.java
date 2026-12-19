@@ -67,7 +67,7 @@ public class HeavyTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         return b;
     }
 
@@ -160,10 +160,10 @@ public class HeavyTankUnit extends LandUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
         GameEngine gameEngine = GameEngine.getInstance();
         if (!baseUnit.isFlying()) {
-            PointF pointFE = E(i);
+            PointF pointFE = getTurretAimPoint(i);
             Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y);
             PointF pointFK = getShadowOffsetForLevel(i);
             projectileA.trackOffsetX = pointFK.x;
@@ -182,7 +182,7 @@ public class HeavyTankUnit extends LandUnit {
             gameEngine.soundEngine.playSound(SoundEngine.gunFire4Sound, 0.3f, this.posX, this.posY);
             return;
         }
-        PointF pointFE2 = E(i);
+        PointF pointFE2 = getTurretAimPoint(i);
         pointFE2.a(this.posX, this.posY);
         Projectile projectileA2 = Projectile.a(this, this.posX, this.posY);
         projectileA2.color = ArgbColor.a(255, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_TV_DATA_SERVICE, 50);

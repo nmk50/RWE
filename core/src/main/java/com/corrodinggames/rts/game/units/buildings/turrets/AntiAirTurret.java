@@ -159,9 +159,9 @@ public class AntiAirTurret extends TurretFactory {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory, com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF E(int i) {
+    public PointF getTurretAimPoint(int i) {
         if (!this.isUpgraded || i == 0) {
-            return super.E(i);
+            return super.getTurretAimPoint(i);
         }
         float f = isFixedFiring() ? this.rotationSpeed : this.movementLevels[i].targetX;
         PointF pointFG = getTurretMuzzlePosition(i);
@@ -172,8 +172,8 @@ public class AntiAirTurret extends TurretFactory {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory, com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
-        PointF pointFE = E(i);
+    public void fireProjectile(BaseUnit baseUnit, int i) {
+        PointF pointFE = getTurretAimPoint(i);
         Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y);
         PointF pointFK = getShadowOffsetForLevel(i);
         projectileA.trackOffsetX = pointFK.x;
@@ -218,7 +218,7 @@ public class AntiAirTurret extends TurretFactory {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory, com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         if (!this.isUpgraded) {
             return level1Texture;
         }
@@ -302,9 +302,9 @@ public class AntiAirTurret extends TurretFactory {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory, com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
+    public void completeQueueItem(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
         if (projectile.j.equals(upgradeToLevel2Action.getActionId())) {
-            a(2);
+            applyUpgradeLevel(2);
             logUnitUpgraded();
         }
     }
@@ -327,7 +327,7 @@ public class AntiAirTurret extends TurretFactory {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.turrets.TurretFactory, com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
         if (i == 1) {
             this.isUpgraded = false;
         } else if (i == 2 && !this.isUpgraded) {

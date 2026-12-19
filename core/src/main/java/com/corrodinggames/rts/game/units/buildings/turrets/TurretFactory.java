@@ -467,7 +467,7 @@ public class TurretFactory extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
-    public void a_(String typeName) {
+    public void applyTypeName(String typeName) {
         setTurretTypeInternal(typeName);
     }
 
@@ -527,7 +527,7 @@ public class TurretFactory extends FactoryWithQueue {
         // 旧字段：是否升级
         boolean upgradedFlag = gameInputStream.readBoolean();
         if (upgradedFlag) {
-            a(2);
+            applyUpgradeLevel(2);
         }
 
         // 协议 27+：布尔形式的炮塔类型
@@ -582,7 +582,7 @@ public class TurretFactory extends FactoryWithQueue {
     /** 顶部炮塔纹理（由具体实现决定）。 */
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int index) {
+    public Texture getTurretTexture(int index) {
         return this.turretImplementation.getTurretTopTexture(index);
     }
 
@@ -690,7 +690,7 @@ public class TurretFactory extends FactoryWithQueue {
     /** 开火：由具体实现决定弹道/弹药类型。 */
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit target, int turretIndex) {
+    public void fireProjectile(BaseUnit target, int turretIndex) {
         this.turretImplementation.fireProjectile(target, turretIndex);
     }
 
@@ -721,9 +721,9 @@ public class TurretFactory extends FactoryWithQueue {
         return this.turretImplementation.getTurretTurnSpeed(turretIndex);
     }
 
-    /** 炮塔不支持"是否可打某目标"的额外判定。 */
+    /** 炮塔不做待机摆动，也不自动回正到静止角（保持最后朝向）。 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean b(int turretIndex, float angle) {
+    public boolean updateTurretIdleBehavior(int turretIndex, float angle) {
         return false;
     }
 
@@ -739,9 +739,9 @@ public class TurretFactory extends FactoryWithQueue {
         return this.turretImplementation.getAttackDamage(turretIndex);
     }
 
-    /** 炮塔朝向参考点。 */
+    /** 炮塔瞄准参考点（由炮塔实现给出）。 */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF E(int turretIndex) {
+    public PointF getTurretAimPoint(int turretIndex) {
         return this.turretImplementation.getTurretType(turretIndex);
     }
 
@@ -810,7 +810,7 @@ public class TurretFactory extends FactoryWithQueue {
     /* JADX INFO: renamed from: dC */
     void drawTurret() {
         GameEngine gameEngine = GameEngine.getInstance();
-        Texture topTexture = d(0);
+        Texture topTexture = getTurretTexture(0);
         PointF muzzlePosition = getTurretMuzzlePosition(0);
         gameEngine.renderGraphicsEngine.a(
                 topTexture,
@@ -864,7 +864,7 @@ public class TurretFactory extends FactoryWithQueue {
      */
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(Projectile completedItem) {
+    public void completeQueueItem(Projectile completedItem) {
         AbstractUnitAction action = validateActionId(completedItem.j);
         if (action != null) {
             action.onConfirmed(this);
@@ -901,7 +901,7 @@ public class TurretFactory extends FactoryWithQueue {
     /** 兼容旧的"升级等级"接口：1 = 未升级，2 = 已升级（幂等）。 */
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int level) {
+    public void applyUpgradeLevel(int level) {
         if (level == 1) {
             this.isUpgraded = false;
         } else if (level == 2 && !this.isUpgraded) {

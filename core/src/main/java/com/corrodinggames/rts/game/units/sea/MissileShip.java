@@ -71,7 +71,7 @@ public class MissileShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i) {
+    public Texture getTurretTexture(int i) {
         return null;
     }
 
@@ -104,7 +104,7 @@ public class MissileShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF E(int i) {
+    public PointF getTurretAimPoint(int i) {
         float f = this.rotationSpeed;
         e.a(this.posX + (Utility.fastCos(f) * 6.0f), this.posY + (Utility.fastSin(f) * 6.0f));
         return e;
@@ -116,9 +116,9 @@ public class MissileShip extends WaterUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
         GameEngine gameEngine = GameEngine.getInstance();
-        PointF pointFE = E(i);
+        PointF pointFE = getTurretAimPoint(i);
         if (!baseUnit.isSubmerged()) {
             Projectile projectileA = Projectile.a(this, pointFE.x, pointFE.y, this.posZ, i);
             PointF pointFK = getShadowOffsetForLevel(i);

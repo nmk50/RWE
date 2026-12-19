@@ -193,7 +193,7 @@ public final class GameViewUtils {
     }
 
     public static void drawTurret(OrderableUnit orderableUnit, int i) {
-        Texture textureD = orderableUnit.d(i);
+        Texture textureD = orderableUnit.getTurretTexture(i);
         if (textureD == null) {
             return;
         }

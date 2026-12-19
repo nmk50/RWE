@@ -239,7 +239,7 @@ public class LaserDefense extends FactoryWithQueue {
             this.isRecharging = false;
         }
         this.laserEffectTimer -= f;
-        this.laserOriginPoint.a(E(0));
+        this.laserOriginPoint.a(getTurretAimPoint(0));
         if (this.currentEnergy > 0.0f && !this.isRecharging) {
             if (!this.isUpgraded) {
                 f2 = 0.11f;
@@ -321,14 +321,14 @@ public class LaserDefense extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF E(int i) {
+    public PointF getTurretAimPoint(int i) {
         tempPointF2.a(this.posX, this.posY - 13.0f);
         return tempPointF2;
     }
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
     }
 
     @Override
@@ -347,7 +347,7 @@ public class LaserDefense extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean b(int i, float f) {
+    public boolean updateTurretIdleBehavior(int i, float f) {
         return false;
     }
 
@@ -397,10 +397,10 @@ public class LaserDefense extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
+    public void completeQueueItem(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
         if (projectile.j.equals(upgradeAction.getActionId())) {
             PlayerTeam.showUnit((BaseUnit) this);
-            a(2);
+            applyUpgradeLevel(2);
             PlayerTeam.hideUnit(this);
             logUnitUpgraded();
         }
@@ -425,7 +425,7 @@ public class LaserDefense extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
         if (i == 1) {
             this.isUpgraded = false;
         } else if (i == 2 && !this.isUpgraded) {

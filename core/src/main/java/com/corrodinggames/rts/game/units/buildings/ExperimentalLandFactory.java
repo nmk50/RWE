@@ -139,7 +139,7 @@ public class ExperimentalLandFactory extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
@@ -185,11 +185,11 @@ public class ExperimentalLandFactory extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(Projectile projectile) {
+    public void completeQueueItem(Projectile projectile) {
         if (projectile.j.equals(upgradeAction.getActionId())) {
             M();
         } else {
-            super.a(projectile);
+            super.completeQueueItem(projectile);
         }
     }
 

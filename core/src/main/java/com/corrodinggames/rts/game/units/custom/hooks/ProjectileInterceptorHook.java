@@ -21,7 +21,7 @@ public class ProjectileInterceptorHook extends CustomUnitRenderHook {
             TurretConfig turretConfig = customUnitConfig.turrets[i];
             if (turretConfig.laserDefenceEnergyUse != null && customUnit.currentEnergy > 0.0f && !customUnit.v) {
                 float fFloatValue = turretConfig.laserDefenceEnergyUse.floatValue();
-                b.a(customUnit.E(i));
+                b.a(customUnit.getTurretAimPoint(i));
                 float fM = customUnit.getAttackRange();
                 if (turretConfig.limitingRange < 99999.0f) {
                     fM = turretConfig.limitingRange;

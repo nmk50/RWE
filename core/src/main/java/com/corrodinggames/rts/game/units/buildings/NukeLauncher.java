@@ -235,7 +235,7 @@ public class NukeLauncher extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
     }
 
     @Override // com.corrodinggames.rts.game.units.buildings.BaseBuilding
@@ -282,14 +282,14 @@ public class NukeLauncher extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public PointF E(int i) {
+    public PointF getTurretAimPoint(int i) {
         tempPointF2.a(this.posX, this.posY - 3.0f);
         return tempPointF2;
     }
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
     }
 
     @Override
@@ -299,7 +299,7 @@ public class NukeLauncher extends FactoryWithQueue {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public boolean b(int i, float f) {
+    public boolean updateTurretIdleBehavior(int i, float f) {
         return false;
     }
 
@@ -346,7 +346,7 @@ public class NukeLauncher extends FactoryWithQueue {
             return;
         }
         this.nukeCount--;
-        PointF pointFE = E(0);
+        PointF pointFE = getTurretAimPoint(0);
         a(this, pointFE.x, pointFE.y, f, f2).initialDelay = 5.0f;
         Effect effectCreateLightEffect = gameEngine.effectManager.createLightEffect(pointFE.x, pointFE.y, this.posZ, -1127220);
         if (effectCreateLightEffect != null) {
@@ -423,7 +423,7 @@ public class NukeLauncher extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
+    public void completeQueueItem(com.corrodinggames.rts.game.units.buildings.Projectile projectile) {
         if (projectile.j.equals(buildNukeAction.getActionId())) {
             initializeTextures();
         }

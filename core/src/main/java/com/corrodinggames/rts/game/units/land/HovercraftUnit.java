@@ -163,7 +163,7 @@ public class HovercraftUnit extends HoverLandUnit implements TransportUnitInterf
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int i2) {
+    public Texture getTurretTexture(int i2) {
         return null;
     }
 
@@ -324,7 +324,7 @@ public class HovercraftUnit extends HoverLandUnit implements TransportUnitInterf
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i2) {
+    public void fireProjectile(BaseUnit baseUnit, int i2) {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit

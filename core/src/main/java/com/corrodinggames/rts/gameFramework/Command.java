@@ -777,7 +777,7 @@ public class Command {
                     }
                     spawnedUnit.setCommandTargetUnit(null);
                     if (buildQueueSize != 1 && (spawnedUnit instanceof OrderableUnit)) {
-                        ((OrderableUnit) spawnedUnit).a(buildQueueSize);
+                        ((OrderableUnit) spawnedUnit).applyUpgradeLevel(buildQueueSize);
                     }
                     spawnedUnit.onUnitSpawned();
                     if (spawnedUnit instanceof OrderableUnit) {

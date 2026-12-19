@@ -282,7 +282,7 @@ public class AmphibiousJet extends AirUnit {
                     float turnSpeed = this.movementLevels[turretIndex].speed / getTurretWarmup(turretIndex);
                     if (turnSpeed != 0.0f) {
                         GameEngine gameEngine = GameEngine.getInstance();
-                        PointF turretPoint = E(turretIndex);
+                        PointF turretPoint = getTurretAimPoint(turretIndex);
                         gameEngine.renderGraphicsEngine.i();
                         gameEngine.renderGraphicsEngine.b(turretPoint.x - gameEngine.viewpointXSnapped,
                                 (turretPoint.y - gameEngine.viewpointYSnapped) - this.posZ);
@@ -409,7 +409,7 @@ public class AmphibiousJet extends AirUnit {
     }
 
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public Texture d(int turretIndex) {
+    public Texture getTurretTexture(int turretIndex) {
         return d;
     }
 
@@ -561,11 +561,11 @@ public class AmphibiousJet extends AirUnit {
      * 带轻微对建筑减伤（0.5）与 0.1 溅射，并在命中点补一道光照与音效。
      */
     @Override // com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int turretIndex) {
+    public void fireProjectile(BaseUnit baseUnit, int turretIndex) {
         if (turretIndex == ds()) {
             return;
         }
-        PointF muzzle = E(turretIndex);
+        PointF muzzle = getTurretAimPoint(turretIndex);
         Projectile projectile = Projectile.a(this, muzzle.x, muzzle.y, this.posZ, turretIndex);
         projectile.color = ArgbColor.a(255, 247, SlickToAndroidKeycodes.AndroidCodes.KEYCODE_EISU, 129);
         projectile.damage = getDamage(turretIndex);

@@ -243,7 +243,7 @@ public class ResourceExtractor extends FactoryWithQueue {
     /**
      * 读档：协议版本 31 起读真实等级，更老的存档只有"是否升级过"的布尔值（true 视为 T2）。
      *
-     * <p><b>原版怪癖</b>：{@code a(level)} 在 {@code super.a(...)} 之前调用，
+     * <p><b>原版怪癖</b>：{@code applyUpgradeLevel(level)} 在 {@code super.a(...)} 之前调用，
      * 因此它做的加血/队伍统计更新会先执行，随后又被基类反序列化出的血量覆盖
      * （见本方法末尾的 super 调用）。等级与 {@code S()} 的外观刷新才是有效结果。
      */
@@ -262,7 +262,7 @@ public class ResourceExtractor extends FactoryWithQueue {
 
         // 只在非 1 级时应用：1 级是默认值，不必触发"重置血量"分支
         if (level != 1) {
-            a(level);
+            applyUpgradeLevel(level);
         }
         super.a(gameInputStream);
     }
@@ -544,7 +544,7 @@ public class ResourceExtractor extends FactoryWithQueue {
     /** 不会开火；真被调用说明上层逻辑有 bug，直接抛异常暴露 */
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(BaseUnit baseUnit, int i) {
+    public void fireProjectile(BaseUnit baseUnit, int i) {
         throw new RuntimeException("Unit cannot shoot");
     }
 
@@ -575,13 +575,13 @@ public class ResourceExtractor extends FactoryWithQueue {
      */
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(Projectile projectile) {
+    public void completeQueueItem(Projectile projectile) {
         if (projectile.j.equals(upgradeToLevel2Action.getActionId())) {
-            a(2);
+            applyUpgradeLevel(2);
             logUnitUpgraded();
         }
         if (projectile.j.equals(upgradeToLevel3Action.getActionId())) {
-            a(3);
+            applyUpgradeLevel(3);
             logUnitUpgraded();
         }
     }
@@ -619,7 +619,7 @@ public class ResourceExtractor extends FactoryWithQueue {
      */
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int level) {
+    public void applyUpgradeLevel(int level) {
         PlayerTeam.showUnit((BaseUnit) this);
 
         if (this.extractorLevel > level) {

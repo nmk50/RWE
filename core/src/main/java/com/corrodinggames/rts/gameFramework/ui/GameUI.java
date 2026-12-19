@@ -2318,7 +2318,7 @@ public final class GameUI extends Serializable {
             final OrderableUnit orderableUnit2 = y;
             orderableUnit2.posY += y.getTileOffsetY();
             y.setUnitTeam(this.selectedBuilder.team);
-            y.a(queueSize);
+            y.applyUpgradeLevel(queueSize);
             y.isUnitParalyzed = true;
             String string = y.getPlacementFailureReason(false, instance.playerTeam);
             if (BuildPreview.isUnitOverBlueprint(instance.playerTeam, y, this.buildQueueId)) {
@@ -2354,7 +2354,7 @@ public final class GameUI extends Serializable {
                     this.validateBuildingPlacement(y, y.posX, y.posY, true, isKeyboardShiftPressed, baseUnit2);
                 }
             }
-            y.a(1);
+            y.applyUpgradeLevel(1);
             if (b9 && this.canUseMouseSelection()) {
                 this.isSelectionBoxActive = false;
                 if (this.isShiftKeyPressed(instance)) {

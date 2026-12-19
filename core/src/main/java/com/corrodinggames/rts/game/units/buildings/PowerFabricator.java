@@ -201,7 +201,7 @@ public class PowerFabricator extends FactoryWithQueue {
         this.powerGenerationTimer = gameInputStream.readFloat();
         boolean z = gameInputStream.readBoolean();
         if (gameInputStream.getProtocolVersion() < 51 && z) {
-            a(2);
+            applyUpgradeLevel(2);
         }
         super.a(gameInputStream);
     }
@@ -209,7 +209,7 @@ public class PowerFabricator extends FactoryWithQueue {
     @Override // com.corrodinggames.rts.game.units.buildings.BaseBuilding
     /* JADX INFO: renamed from: R */
     public void setBuildingAnimationState(int i) {
-        a(i);
+        applyUpgradeLevel(i);
     }
 
     @Override // com.corrodinggames.rts.game.units.BaseUnit
@@ -335,13 +335,13 @@ public class PowerFabricator extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.FactoryWithQueue, com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
-    public void a(Projectile projectile) {
+    public void completeQueueItem(Projectile projectile) {
         if (projectile.j.equals(upgradeToLevel2Action.getActionId())) {
-            a(2);
+            applyUpgradeLevel(2);
             logUnitUpgraded();
         }
         if (projectile.j.equals(upgradeToLevel3Action.getActionId())) {
-            a(3);
+            applyUpgradeLevel(3);
             logUnitUpgraded();
         }
     }
@@ -365,7 +365,7 @@ public class PowerFabricator extends FactoryWithQueue {
 
     @Override
     // com.corrodinggames.rts.game.units.buildings.BaseBuilding, com.corrodinggames.rts.game.units.OrderableUnit
-    public void a(int i) {
+    public void applyUpgradeLevel(int i) {
         PlayerTeam.showUnit((BaseUnit) this);
         if (this.buildingAnimationState > i) {
             this.buildingAnimationState = 1;

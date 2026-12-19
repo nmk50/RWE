@@ -2266,7 +2266,7 @@ public abstract class BaseUnit extends SizedObject {
         return false;
     }
 
-    public void a_(String str) {
+    public void applyTypeName(String str) {
     }
 
     /* JADX INFO: renamed from: cH */

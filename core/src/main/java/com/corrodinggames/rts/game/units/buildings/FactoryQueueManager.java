@@ -212,7 +212,8 @@ public class FactoryQueueManager {
         return null;
     }
 
-    public void a(Projectile projectile) {
+    /** 记录当前正在生产/处理的队列项，并让建筑刷新移动逻辑。 */
+    public void setActiveQueueItem(Projectile projectile) {
         this.f = projectile;
         this.a.updateUnitMovement();
     }
@@ -246,7 +247,7 @@ public class FactoryQueueManager {
                 if (this.f != null) {
                     this.e = projectile.m;
                 }
-                a(projectile);
+                setActiveQueueItem(projectile);
             }
             float fCx = projectile.b * this.a.getNanoFactorySpeed() * f;
             boolean z = false;
@@ -299,12 +300,12 @@ public class FactoryQueueManager {
                     }
                 }
                 PlayerTeam.hideUnit(this.a);
-                ((FactoryQueueInterface) this.a).a(projectile);
+                ((FactoryQueueInterface) this.a).completeQueueItem(projectile);
                 return;
             }
             return;
         }
-        a((Projectile) null);
+        setActiveQueueItem((Projectile) null);
         this.e = 0.0f;
         if (this.d.size > 0) {
             Projectile projectile2 = (Projectile) this.d.get(0);

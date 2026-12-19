@@ -12,7 +12,7 @@ public interface FactoryQueueInterface {
 
     void b(Projectile projectile);
 
-    void a(Projectile projectile);
+    void completeQueueItem(Projectile projectile);
 
     int h(UnitType unitType);
 
