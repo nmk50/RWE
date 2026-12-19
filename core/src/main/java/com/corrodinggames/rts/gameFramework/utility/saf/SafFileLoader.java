@@ -26,11 +26,11 @@ public class SafFileLoader extends IFileLoader {
     public static void k(String str) {
     }
 
-    public static boolean l(String str) {
+    public static boolean isSafLinkPath(String str) {
         return str.contains(".[saflink]/") || str.contains(".[saflink]\\") || str.endsWith(".[saflink]");
     }
 
-    public static String m(String str) {
+    public static String extractSafLink(String str) {
         int iIndexOf = str.indexOf(".[saflink]/");
         int iIndexOf2 = str.indexOf(".[saflink]\\");
         if (iIndexOf2 != -1 && (iIndexOf2 < iIndexOf || iIndexOf == -1)) {
@@ -45,8 +45,8 @@ public class SafFileLoader extends IFileLoader {
         return str.substring(0, iIndexOf + ".[saflink]".length());
     }
 
-    public static String n(String str) {
-        String strSubstring = str.substring(m(str).length());
+    public static String relativePath(String str) {
+        String strSubstring = str.substring(extractSafLink(str).length());
         if (strSubstring.startsWith("/") || strSubstring.startsWith("\\")) {
             strSubstring = strSubstring.substring(1);
         }
@@ -77,7 +77,7 @@ public class SafFileLoader extends IFileLoader {
         return strSubstring;
     }
 
-    public static String a(String str, boolean z) {
+    public static String registerSafTree(String str, boolean z) {
         String link = SafPlatformBridge.registerTree(str);
         if (link == null) {
             FileHelper.setLastError("Unable to register SAF folder");

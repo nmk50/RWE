@@ -795,7 +795,7 @@ public class SettingsEngine {
         GameEngine.log("External saf shown path: " + shownPath);
         GameEngine.log("External saf extra: " + extraPath);
 
-        String virtualPathBase = SafFileLoader.a(safLink, true);
+        String virtualPathBase = SafFileLoader.registerSafTree(safLink, true);
         GameEngine.log("safVirualPathBase: " + virtualPathBase);
         if (virtualPathBase == null) {
             gameEngine.settingsEngine.externalSAFWorking = false;

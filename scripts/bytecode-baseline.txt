@@ -287,3 +287,4 @@ com.corrodinggames.rts.gameFramework.utility.GameObjectArrayList	1cafbab8b7fabfe
 com.corrodinggames.rts.gameFramework.utility.GameObjectArrayListIterator	3a12e3de5879862c5da4cbcd47c2a4a4
 com.corrodinggames.rts.gameFramework.utility.TransactionalArrayList	89233c2115aeca1a3b64bc3a99cae095
 com.corrodinggames.rts.gameFramework.utility.TransactionalListIterator	929c863a98ff1e17a575f41e483c6a84
+com.corrodinggames.rts.gameFramework.utility.saf.SafFileLoader	1aac0d553b995c14de45b39654094bf0
