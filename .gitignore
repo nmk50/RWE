@@ -53,8 +53,12 @@ bin/
 *.keystore
 *.p12
 
-### 运行时缓存（游戏启动时生成） ###
+### 运行时缓存与配置（游戏启动时生成） ###
 cache/
+/p2p.toml
+/preferences.toml
+/logs/
+/replays/
 
 ### 本地笔记与工具状态 ###
 .workbuddy/

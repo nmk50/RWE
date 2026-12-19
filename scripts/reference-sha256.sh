@@ -20,7 +20,8 @@ fi
 cd "$REF_DIR"
 
 # 统一的文件枚举规则：--update 与校验必须完全一致，否则会误报。
-# 排除：Gradle/Maven 构建目录、Kotlin/IDE 缓存、git 元数据、工具与运行时缓存。
+# 排除：Gradle/Maven 构建目录、Kotlin/IDE 缓存、git 元数据、工具与运行时缓存，
+# 以及游戏启动时在原版目录生成的顶层运行时文件（配置、日志、存档、回放）。
 # 注意：buildSrc 里有一个源码包就叫 build（.../io/github/rwx/build），
 # 所以只排除不在 src/ 路径下的 build 目录，避免漏掉源码。
 list_files() {
@@ -30,7 +31,9 @@ list_files() {
          -o -name .idea -o -name out -o -name .freebuff -o -name .workbuddy \
          -o -name cache \
        \) ! -path '*/src/*' -prune \) \
-    -o -type f -print0
+    -o -type d \( -path './logs' -o -path './saves' -o -path './replays' \) -prune \
+    -o -type f ! -path './p2p.toml' ! -path './preferences.toml' \
+       ! -path './crashes.txt' -print0
 }
 
 if [ "${1:-}" = "--update" ]; then
